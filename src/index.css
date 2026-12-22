@@ -1,0 +1,8 @@
+@import "tailwindcss";
+@import "./styles/tokens.css";
+@import "./styles/motion.css";
+
+.lesson-content .text-xs {
+  font-size: 0.875rem;
+  line-height: 1.7;
+}

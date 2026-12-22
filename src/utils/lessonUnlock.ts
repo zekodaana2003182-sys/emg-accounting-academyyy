@@ -1,0 +1,58 @@
+import { ALL_AVAILABLE_LESSONS } from "@/data/curriculumIndex";
+import type { AppStateV1 } from "@/types/domain";
+import type { LessonDefinition } from "@/types/lesson";
+import { resolveTrackMode } from "@/utils/trackMode";
+import { readSkipUnlocks } from "@/utils/skipUnlockStorage";
+
+export function isLessonMastered(lesson: LessonDefinition, state: AppStateV1): boolean {
+  const progress = state.skillProgress[lesson.skillId];
+  if (!progress) return false;
+  const proven = progress.demonstratedContextIds ?? [];
+  // Previously mastered skills remain accessible after a spaced-review setback.
+  return progress.status === "demonstrated_competence" ||
+    (lesson.soloTasks.length >= 2 && lesson.soloTasks.slice(0, 2).every((task) => proven.includes(task.contextId)));
+}
+
+export interface LessonUnlockResult {
+  unlocked: boolean;
+  lesson: LessonDefinition | null;
+  previousLesson: LessonDefinition | null;
+  reasonAr: string;
+  reasonEn: string;
+}
+
+export function getLessonUnlock(lessonId: string, state: AppStateV1): LessonUnlockResult {
+  const lesson = ALL_AVAILABLE_LESSONS.find((item) => item.id === lessonId) ?? null;
+  if (!lesson) {
+    return { unlocked: false, lesson: null, previousLesson: null, reasonAr: "الدرس غير موجود.", reasonEn: "Lesson not found." };
+  }
+
+  const mode = resolveTrackMode(state);
+  const refresher = mode === "refresher" || mode === "practitioner";
+  const sequence = refresher ? ALL_AVAILABLE_LESSONS.filter((item) => item.level >= 1) : ALL_AVAILABLE_LESSONS;
+  if ((refresher && lesson.level === 0) || isLessonMastered(lesson, state)) {
+    return { unlocked: true, lesson, previousLesson: null, reasonAr: "", reasonEn: "" };
+  }
+  const index = sequence.findIndex((item) => item.id === lesson.id);
+  const previousLesson = index > 0 ? sequence[index - 1] : null;
+  const skipUnlock = readSkipUnlocks()[lesson.id];
+  const unlocked = index >= 0 && (!previousLesson || isLessonMastered(previousLesson, state) || skipUnlock?.previousLessonId === previousLesson.id);
+  return {
+    unlocked,
+    lesson,
+    previousLesson,
+    reasonAr: previousLesson ? `أكمل ${previousLesson.titleAr} (2/2) لفتح هذا الدرس` : "الدرس غير متاح.",
+    reasonEn: previousLesson ? `Complete ${previousLesson.titleEn} (2/2) to unlock this lesson.` : "Lesson unavailable.",
+  };
+}
+
+export function wasLessonSkipped(lessonId: string): boolean {
+  return Object.values(readSkipUnlocks()).some((record) => record.previousLessonId === lessonId);
+}
+
+export function getCurrentJourneyLesson(state: AppStateV1): LessonDefinition | null {
+  const mode = resolveTrackMode(state);
+  const sequence = mode === "refresher" || mode === "practitioner" ? ALL_AVAILABLE_LESSONS.filter((lesson) => lesson.level >= 1) : ALL_AVAILABLE_LESSONS;
+  return sequence.find((lesson) => !isLessonMastered(lesson, state) && !wasLessonSkipped(lesson.id) && getLessonUnlock(lesson.id, state).unlocked) ??
+    sequence.find((lesson) => !isLessonMastered(lesson, state) && getLessonUnlock(lesson.id, state).unlocked) ?? sequence[0] ?? null;
+}

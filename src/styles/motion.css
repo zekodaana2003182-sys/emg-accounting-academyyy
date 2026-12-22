@@ -1,0 +1,338 @@
+/* ==========================================================================
+   EMG Accounting Academy — Motion (pure CSS, GPU-friendly only)
+   Animates: transform, opacity, grid-template-rows, SVG stroke-dashoffset
+   ========================================================================== */
+
+@keyframes emg-fade-slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes emg-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes emg-scrim-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes emg-drawer-in {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes emg-drawer-in-rtl {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes emg-sheet-in {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes emg-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes emg-check-draw {
+  from {
+    stroke-dashoffset: 28;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes emg-soft-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+.tab-enter {
+  animation: emg-fade-slide-in var(--emg-dur) var(--emg-ease) both;
+}
+
+.fade-in {
+  animation: emg-fade-in var(--emg-dur) var(--emg-ease) both;
+}
+
+.fade-slide {
+  animation: emg-fade-slide-in var(--emg-dur) var(--emg-ease) both;
+}
+
+.drawer-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: var(--emg-scrim);
+  animation: emg-scrim-in var(--emg-dur-fast) ease-out both;
+}
+
+.drawer-panel {
+  position: fixed;
+  inset-block: 0;
+  inset-inline-end: 0;
+  z-index: 61;
+  display: flex;
+  flex-direction: column;
+  width: min(560px, 100%);
+  background: var(--emg-surface);
+  box-shadow: var(--emg-shadow-pop);
+  animation: emg-drawer-in var(--emg-dur-slow) var(--emg-ease) both;
+}
+[dir="rtl"] .drawer-panel {
+  animation-name: emg-drawer-in-rtl;
+}
+.drawer-head {
+  flex: 0 0 auto;
+  padding: 1rem;
+  border-bottom: 1px solid var(--emg-border);
+}
+.drawer-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 1rem;
+}
+.drawer-foot {
+  flex: 0 0 auto;
+  padding: 1rem;
+  border-top: 1px solid var(--emg-border);
+  background: var(--emg-surface);
+}
+
+.modal-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: var(--emg-scrim);
+  animation: emg-scrim-in var(--emg-dur-fast) ease-out both;
+}
+.emg-skip-scrim { z-index: 90; }
+.modal-panel {
+  z-index: 71;
+  width: min(520px, 100%);
+  max-height: 90dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--emg-surface);
+  border: 1px solid var(--emg-border);
+  border-radius: var(--emg-radius-card);
+  box-shadow: var(--emg-shadow-pop);
+  animation: emg-fade-slide-in var(--emg-dur) var(--emg-ease) both;
+}
+
+.toast-region {
+  position: fixed;
+  inset-inline: 0;
+  bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  pointer-events: none;
+  padding-inline: 1rem;
+}
+@media (min-width: 1024px) {
+  .toast-region {
+    bottom: 1.5rem;
+  }
+}
+.toast-item {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: 420px;
+  padding: 0.625rem 0.875rem;
+  border-radius: 999px;
+  border: 1px solid var(--emg-border);
+  background: var(--emg-ink);
+  color: #ffffff;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  box-shadow: var(--emg-shadow-pop);
+  animation: emg-toast-in var(--emg-dur) var(--emg-ease) both;
+}
+.toast-item[data-kind="error"] {
+  background: var(--emg-danger-text);
+  border-color: var(--emg-danger-text);
+}
+.toast-item[data-kind="success"] {
+  background: var(--emg-success);
+  border-color: var(--emg-success);
+}
+.toast-item[data-kind="info"] {
+  background: var(--emg-brand);
+  border-color: var(--emg-brand);
+}
+
+/* Accordion: grid-template-rows 0fr -> 1fr */
+.accordion-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--emg-dur-slow) var(--emg-ease);
+}
+.accordion-body[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+.accordion-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* Sliding active pill */
+.slide-pill {
+  position: absolute;
+  inset-block: 3px;
+  width: calc(25% - 6px);
+  border-radius: 999px;
+  background: var(--emg-brand);
+  transition: transform var(--emg-dur-slow) var(--emg-ease);
+  pointer-events: none;
+}
+
+.check-draw path {
+  stroke-dasharray: 28;
+  stroke-dashoffset: 28;
+  animation: emg-check-draw var(--emg-dur-slow) var(--emg-ease) 60ms forwards;
+}
+
+.live-dot {
+  animation: emg-soft-pulse 1200ms ease-in-out 2;
+}
+
+@keyframes emg-impact-pulse {
+  0% {
+    transform: translateY(2px);
+    opacity: 0.7;
+  }
+  60% {
+    transform: translateY(-2px);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.impact-pulse {
+  animation: emg-impact-pulse 280ms var(--emg-ease) both;
+}
+
+@keyframes emg-icon-pop {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(0.96) rotate(-1deg); }
+}
+@keyframes emg-pop {
+  0% { opacity: 0.8; transform: scale(0.88); }
+  65% { opacity: 1; transform: scale(1.09); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes emg-badge-pop {
+  0% { opacity: 0; transform: scale(0.7); }
+  70% { opacity: 1; transform: scale(1.12); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes emg-lock-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-3px); }
+  55% { transform: translateX(3px); }
+  80% { transform: translateX(-1px); }
+}
+@keyframes emg-alert-shake {
+  0%, 100% { opacity: 1; transform: translateX(0); }
+  25% { opacity: 0.8; transform: translateX(-4px); }
+  55% { opacity: 1; transform: translateX(4px); }
+  80% { transform: translateX(-2px); }
+}
+.emg-pop { animation: emg-pop 320ms var(--emg-ease) both; }
+.emg-badge-pop { animation: emg-badge-pop 320ms var(--emg-ease) both; }
+.emg-lock-shake { animation: emg-lock-shake 320ms ease-out both; }
+.emg-alert-shake { animation: emg-alert-shake 380ms ease-out both; }
+.emg-notice-dot { animation: emg-soft-pulse 1800ms ease-in-out infinite; }
+.emg-card-art { transition: transform 300ms ease-out, scale 300ms ease-out; }
+.emg-interactions button svg, .emg-nav-label { transition: transform 180ms ease-out; }
+@media (hover: hover) {
+  .emg-card-group:hover .emg-card-art { transform: translateY(-4px) scale(1.04) rotate(0.8deg); }
+  .emg-interactions button:hover svg, .emg-interactions button:hover .emg-nav-label { transform: translateY(-2px) scale(1.04); }
+}
+.emg-card-group:active .emg-card-art { animation: emg-icon-pop 260ms ease-out; }
+.emg-interactions button:active svg { transform: scale(0.94); }
+
+/* Reduced motion: honors OS preference AND explicit user toggle */
+@media (prefers-reduced-motion: reduce) {
+  .emg-card-group:hover .emg-card-art,
+  .emg-card-group:active .emg-card-art,
+  .emg-interactions button:hover svg,
+  .emg-interactions button:active svg,
+  .emg-interactions button:hover .emg-nav-label { transform: none !important; }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+[data-reduced-motion="true"] *,
+[data-reduced-motion="true"] *::before,
+[data-reduced-motion="true"] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+[data-reduced-motion="true"] .emg-card-art,
+[data-reduced-motion="true"] .emg-interactions button svg,
+[data-reduced-motion="true"] .emg-nav-label { transform: none !important; }

@@ -1,0 +1,627 @@
+import { useEffect, useRef, useState } from "react";
+import {
+  AlertTriangle,
+  BookOpen,
+  Check,
+  ChevronDown,
+  Copy,
+  ExternalLink,
+  ListChecks,
+  Search,
+  Table2,
+  Video,
+} from "lucide-react";
+import { cn } from "@/utils/cn";
+import type { LessonStudyGuide } from "@/types/studyGuide";
+import type { AppApi } from "@/types/ui";
+
+/* ==========================================================================
+   LessonStudyGuidePanel — Self-Contained In-Lesson Textbook Panel
+   - Compact 3-pill switcher: الشرح (includes table & steps) | الأخطاء والملخص | مصادر الدرس
+   - Copyable plain-Arabic revision note ("نسخ مذكرة الدرس" → "تم النسخ ✓").
+   - Horizontal scroll table wrapper safe on 360px mobile.
+   - Safe `encodeURIComponent` search links (Google / YouTube) clearly labeled
+     as external search links — ZERO invented PDF/chapter/video IDs.
+   ========================================================================== */
+
+export type StudyGuideTab = "concepts" | "mistakes_cheat" | "resources";
+const GUIDE_TABS: StudyGuideTab[] = ["concepts", "mistakes_cheat", "resources"];
+const sessionVisits = new Map<string, StudyGuideTab[]>();
+
+function readVisitedTabs(lessonId: string, initialTab: StudyGuideTab): StudyGuideTab[] {
+  try {
+    const raw = window.sessionStorage.getItem(`emg_guide_tabs_session_v1:${lessonId}`);
+    const parsed: unknown = raw ? JSON.parse(raw) : sessionVisits.get(lessonId);
+    const tabs = Array.isArray(parsed) ? parsed.filter((item): item is StudyGuideTab => GUIDE_TABS.includes(item)) : [];
+    return Array.from(new Set([...tabs, initialTab]));
+  } catch {
+    return Array.from(new Set([...(sessionVisits.get(lessonId) ?? []), initialTab]));
+  }
+}
+
+function rememberVisitedTabs(lessonId: string, tabs: StudyGuideTab[]): void {
+  sessionVisits.set(lessonId, tabs);
+  try { window.sessionStorage.setItem(`emg_guide_tabs_session_v1:${lessonId}`, JSON.stringify(tabs)); } catch { /* Keep the in-memory session fallback. */ }
+}
+
+function buildPlainTextNote(titleAr: string, guide: LessonStudyGuide): string {
+  const lines: string[] = [
+    `مذكرة الدرس: ${titleAr}`,
+    "أكاديمية EMG للمحاسبة",
+    "",
+    "مقدمة:",
+    guide.overviewAr,
+    "",
+    "المفاهيم الأساسية:",
+  ];
+
+  guide.coreConcepts.forEach((c) => {
+    lines.push(`- ${c.titleAr}: ${c.explanationAr}`);
+    lines.push(`  مثال: ${c.practicalExampleAr}`);
+  });
+
+  lines.push("", "القواعد والمعادلات:");
+  guide.keyRulesOrFormulas.forEach((r) => {
+    lines.push(
+      `- ${r.labelAr}${r.expressionLtr ? ` (${r.expressionLtr})` : ""}: ${r.ruleTextAr}`,
+    );
+  });
+
+  lines.push("", "خطوات التطبيق:");
+  guide.stepByStepMethodAr.forEach((step, idx) => {
+    lines.push(`${idx + 1}. ${step}`);
+  });
+
+  lines.push("", "أخطاء شائعة يجب تجنبها:");
+  guide.commonMistakes.forEach((m) => {
+    lines.push(`- الخطأ: ${m.mistakeAr}`);
+    lines.push(`  السبب: ${m.whyWrongAr}`);
+    lines.push(`  التصحيح: ${m.fixAr}`);
+  });
+
+  lines.push("", "ورقة المراجعة السريعة:");
+  guide.cheatSheetAr.forEach((bullet) => {
+    lines.push(`• ${bullet}`);
+  });
+
+  lines.push("", `موضوع البحث في الكتب المفتوحة: ${guide.tailoredResources.openBookTopicAr} (${guide.tailoredResources.openBookTopicEn})`);
+  return lines.join("\n");
+}
+
+function buildSearchUrl(kind: "web" | "video", query: string): string {
+  const encoded = encodeURIComponent(query);
+  if (kind === "video") {
+    return `https://www.youtube.com/results?search_query=${encoded}`;
+  }
+  return `https://www.google.com/search?q=${encoded}`;
+}
+
+export default function LessonStudyGuidePanel({
+  api,
+  lessonId,
+  lessonTitleAr,
+  guide,
+  corePoints,
+  defaultOpen = false,
+  initialTab = "concepts",
+  onGoToWorked,
+}: {
+  api: AppApi;
+  lessonId: string;
+  lessonTitleAr: string;
+  guide: LessonStudyGuide;
+  corePoints?: string[];
+  defaultOpen?: boolean;
+  initialTab?: StudyGuideTab;
+  onGoToWorked?: () => void;
+}) {
+  const { isEn, showToast } = api;
+  const [open, setOpen] = useState(defaultOpen);
+  const [tab, setTab] = useState<StudyGuideTab>(initialTab);
+  const [copiedNote, setCopiedNote] = useState(false);
+  const [copiedQueryKey, setCopiedQueryKey] = useState<string | null>(null);
+  const [visited, setVisited] = useState<StudyGuideTab[]>(() => readVisitedTabs(lessonId, initialTab));
+  const guideRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    setTab(initialTab);
+    setVisited((previous) => previous.includes(initialTab) ? previous : [...previous, initialTab]);
+  }, [initialTab]);
+
+  useEffect(() => {
+    setOpen(defaultOpen);
+  }, [defaultOpen]);
+
+  useEffect(() => {
+    rememberVisitedTabs(lessonId, visited);
+  }, [lessonId, visited]);
+
+  const visitTab = (next: StudyGuideTab, scroll = false) => {
+    setTab(next);
+    setVisited((previous) => previous.includes(next) ? previous : [...previous, next]);
+    if (scroll) window.requestAnimationFrame(() => guideRef.current?.scrollIntoView({ behavior: api.state.reducedMotion || window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }));
+  };
+
+  const copyTextWithFallback = async (text: string, onSuccess: () => void) => {
+    try {
+      if (
+        navigator.clipboard &&
+        typeof navigator.clipboard.writeText === "function"
+      ) {
+        await navigator.clipboard.writeText(text);
+      } else {
+        const el = document.createElement("textarea");
+        el.value = text;
+        el.setAttribute("readonly", "true");
+        el.style.position = "fixed";
+        el.style.opacity = "0";
+        document.body.appendChild(el);
+        el.select();
+        document.execCommand("copy");
+        document.body.removeChild(el);
+      }
+      onSuccess();
+    } catch {
+      showToast(
+        isEn
+          ? "Could not copy automatically — please copy manually."
+          : "تعذّر النسخ التلقائي — يمكنك التحديد والنسخ يدويًا.",
+        "info",
+      );
+    }
+  };
+
+  const handleCopyNote = () => {
+    copyTextWithFallback(buildPlainTextNote(lessonTitleAr, guide), () => {
+      setCopiedNote(true);
+      window.setTimeout(() => setCopiedNote(false), 2000);
+    });
+  };
+
+  const handleCopyQuery = (key: string, text: string) => {
+    copyTextWithFallback(text, () => {
+      setCopiedQueryKey(key);
+      window.setTimeout(() => {
+        setCopiedQueryKey((prev) => (prev === key ? null : prev));
+      }, 2000);
+    });
+  };
+
+  const tabs: { id: StudyGuideTab; ar: string; en: string }[] = [
+    { id: "concepts", ar: "الشرح", en: "Guide" },
+    { id: "mistakes_cheat", ar: "الأخطاء والملخص", en: "Mistakes & Sheet" },
+    { id: "resources", ar: "مصادر الدرس", en: "Resources" },
+  ];
+
+  return (
+    <section ref={guideRef} className="scroll-mt-48 overflow-hidden rounded-2xl border border-[#174B4E]/35 bg-[var(--emg-surface)]">
+      <div className="flex items-center gap-1 bg-[var(--emg-surface-alt)] pe-2">
+        <button
+          type="button"
+          onClick={() => setOpen((prev) => !prev)}
+          aria-expanded={open}
+          className="flex min-h-12 min-w-0 flex-1 items-center justify-between gap-2 px-3.5 py-2.5 text-start transition-colors hover:bg-[#e4eceb]"
+        >
+          <span className="flex min-w-0 items-center gap-2">
+            <span
+              className="relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#174B4E] text-white"
+              aria-hidden="true"
+            >
+              <BookOpen size={15} />
+            </span>
+            <span className="min-w-0">
+              <span className="block truncate text-xs font-bold text-[var(--emg-ink)]">
+                {isEn
+                  ? "Complete Study Guide (Lesson Chapter)"
+                  : "مذكرة الشرح الكاملة (مادة الدرس)"}
+              </span>
+              <span className="block truncate text-[10px] text-[var(--emg-muted)]">
+                {isEn
+                  ? "Concepts, rules, table, steps, mistakes & open-book sources"
+                  : "شرح، قواعد، جدول، خطوات الحل، أخطاء شائعة، ومصادر الدرس"}
+              </span>
+            </span>
+          </span>
+          <ChevronDown
+            size={17}
+            aria-hidden="true"
+            className={cn(
+              "shrink-0 text-[var(--emg-brand)] transition-transform",
+              open ? "rotate-180" : "rotate-0",
+            )}
+          />
+        </button>
+        <button
+          type="button"
+          onClick={handleCopyNote}
+          aria-label={isEn ? "Copy lesson note" : "نسخ مذكرة الدرس"}
+          title={isEn ? "Copy lesson note" : "نسخ مذكرة الدرس"}
+          className="relative z-10 inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-[#174B4E]/30 bg-white text-[#174B4E] transition hover:bg-[#F2F7F6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B4E]/40 active:scale-95"
+        >
+          {copiedNote ? (
+            <Check size={15} aria-hidden="true" className="emg-badge-pop text-[var(--emg-success)]" />
+          ) : (
+            <Copy size={15} aria-hidden="true" />
+          )}
+        </button>
+      </div>
+
+      <div className="accordion-body" data-open={open}>
+        <div className="accordion-inner">
+          <div className="space-y-3 border-t border-[var(--emg-border)] p-3.5">
+            {/* Compact header bar with Copy Note */}
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div
+                className="flex max-w-full gap-1.5 overflow-x-auto pb-1"
+                role="tablist"
+                aria-label={isEn ? "Study guide tabs" : "أقسام مذكرة الدرس"}
+              >
+                {tabs.map((item) => {
+                  const active = tab === item.id;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      onClick={() => visitTab(item.id)}
+                      className={cn(
+                        "relative z-10 min-h-9 shrink-0 whitespace-nowrap rounded-full border px-3 text-[11px] font-bold transition-colors",
+                        active
+                          ? "border-[#174B4E] bg-[#174B4E] text-white"
+                          : "border-[var(--emg-border)] bg-[var(--emg-surface-alt)] text-[var(--emg-ink)] hover:border-[var(--emg-secondary)]",
+                      )}
+                    >
+                      {isEn ? item.en : item.ar}
+                      {visited.includes(item.id) ? <Check size={11} aria-label={isEn ? "Visited" : "تمت الزيارة"} className="ms-1 inline-block" /> : item.id === "mistakes_cheat" || item.id === "resources" ? <span className="emg-notice-dot ms-1 inline-block h-2 w-2 rounded-full bg-[#D6AD73]" aria-label={isEn ? "Not yet visited" : "لم تزر بعد"} /> : null}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* ---------------- Tab 1: Concepts & Rules ---------------- */}
+            {tab === "concepts" ? (
+              <div className="space-y-3">
+                <p className="text-xs leading-relaxed text-[var(--emg-ink)]">
+                  {guide.overviewAr}
+                </p>
+
+                <div>
+                  {guide.coreConcepts.map((concept, idx) => (
+                    <article
+                      key={idx}
+                      className="border-b border-[#EAE8E1] py-3 first:pt-1 last:border-b-0"
+                    >
+                      <h4 className="text-xs font-bold text-[var(--emg-brand)]">
+                        <span dir="ltr" className="num-tabular">{idx + 1})</span> {concept.titleAr}
+                      </h4>
+                      <p className="mt-1 text-xs leading-relaxed text-[var(--emg-ink)]">
+                        {concept.explanationAr}
+                      </p>
+                      <p className="mt-2 border-r-2 border-[#174B4E]/40 bg-[#F4F8F7] px-3 py-2 text-[11px] leading-relaxed text-[var(--emg-ink)]">
+                        <span className="font-bold text-[var(--emg-success)]">
+                          مثال عملي:{" "}
+                        </span>
+                        {concept.practicalExampleAr}
+                      </p>
+                    </article>
+                  ))}
+                </div>
+
+                <div>
+                  <p className="flex items-center gap-1.5 text-xs font-bold text-[var(--emg-ink)]">
+                    <ListChecks size={14} aria-hidden="true" className="text-[var(--emg-brand)]" />
+                    القواعد والمعادلات الأساسية
+                  </p>
+                  {guide.keyRulesOrFormulas.map((rule, idx) => (
+                    <div
+                      key={idx}
+                      className="border-b border-[#EAE8E1] py-3 last:border-b-0"
+                    >
+                      <p className="text-xs font-bold text-[var(--emg-ink)]">
+                        {rule.labelAr}
+                      </p>
+                      {rule.expressionLtr ? (
+                        <code
+                          dir="ltr"
+                          className="num-tabular mt-1.5 block whitespace-normal break-words font-mono text-xs font-bold leading-relaxed text-[#103537] sm:text-sm"
+                        >
+                          {rule.expressionLtr}
+                        </code>
+                      ) : null}
+                      <p className="mt-1.5 text-[11px] leading-relaxed text-[var(--emg-ink)]">
+                        {rule.ruleTextAr}
+                      </p>
+                      {rule.noteAr ? (
+                        <p className="mt-1 text-[10px] font-semibold text-[var(--emg-muted)]">
+                          ملاحظة: {rule.noteAr}
+                        </p>
+                      ) : null}
+                    </div>
+                  ))}
+                </div>
+                {/* Merged sub-section: table & steps live inside الشرح */}
+                <div className="space-y-3">
+                  <p className="flex items-center gap-1.5 text-xs font-bold text-[var(--emg-ink)]">
+                    <Table2 size={14} aria-hidden="true" className="text-[var(--emg-brand)]" />
+                    {isEn ? "Table & steps" : "الجدول والخطوات"}
+                  </p>
+                  {guide.referenceTable ? (
+                    <div className="space-y-1.5">
+                      <p className="text-xs font-bold text-[var(--emg-ink)]">{guide.referenceTable.titleAr}</p>
+                      <div className="overflow-x-auto rounded-xl border border-[var(--emg-border)]">
+                        <table className="min-w-[460px] w-full border-collapse text-start text-[11px]">
+                          <thead>
+                            <tr className="bg-[#174B4E] text-white">
+                              {guide.referenceTable.columnsAr.map((col, i) => (
+                                <th key={i} className="whitespace-nowrap px-2.5 py-2 text-start font-bold">{col}</th>
+                              ))}
+                            </tr>
+                          </thead>
+                          <tbody className="divide-y divide-[var(--emg-border)] bg-[var(--emg-surface)]">
+                            {guide.referenceTable.rows.map((row, rIdx) => (
+                              <tr key={rIdx} className={rIdx % 2 === 1 ? "bg-[var(--emg-surface-alt)]/60" : undefined}>
+                                {row.map((cell, cIdx) => {
+                                  const isNumericParen = /^\([\d,.]+\)$|^[+-]?[\d,.]+%?$/.test(cell.trim());
+                                  return (
+                                    <td key={cIdx} dir={isNumericParen ? "ltr" : undefined} className={cn("num-tabular px-2.5 py-2 leading-relaxed text-[var(--emg-ink)]", isNumericParen && "money-ltr font-semibold")}>
+                                      {cell}
+                                    </td>
+                                  );
+                                })}
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  ) : null}
+                  <div className="space-y-2">
+                    <p className="text-xs font-bold text-[var(--emg-ink)]">خطوات التطبيق العملي وحل أي مسألة بالترتيب</p>
+                    <ol className="space-y-1.5">
+                      {guide.stepByStepMethodAr.map((step, idx) => (
+                        <li key={idx} className="flex items-start gap-2 border-b border-[#EAE8E1] py-2.5 last:border-b-0">
+                          <span className="relative z-10 num-tabular flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#174B4E] text-[10px] font-bold text-white" dir="ltr">{idx + 1}</span>
+                          <p className="text-xs leading-relaxed text-[var(--emg-ink)]">{step}</p>
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
+                </div>
+                <div className="rounded-xl border border-[#174B4E]/25 border-s-4 border-s-[#D6AD73] bg-[#F2F7F6] px-4 py-3">
+                  <p className="text-sm font-bold text-[#172B2C]">{isEn ? "Finished the explanation? Continue with these important tabs:" : "خلّصت الشرح؟ متقفش هنا — كمّل التبويبات المهمة دي:"}</p>
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    {tabs.filter((item) => item.id !== "concepts").map((item) => <button key={item.id} type="button" onClick={() => visitTab(item.id, true)} className={cn("inline-flex min-h-10 items-center gap-1 rounded-lg border px-3 text-xs font-bold", item.id === "mistakes_cheat" ? "relative z-10 border-[#174B4E] bg-[#174B4E] text-white" : "border-[#174B4E]/25 bg-white text-[#174B4E]")}>{isEn ? item.en : item.ar}{visited.includes(item.id) ? <Check size={13} aria-hidden="true" /> : null}</button>)}
+                  </div>
+                </div>
+              </div>
+            ) : null}
+
+            {/* ---------------- Tab 3: Common Mistakes & Cheat Sheet ---------------- */}
+            {tab === "mistakes_cheat" ? (
+              <div className="space-y-3">
+                <div className="space-y-2">
+                  <p className="flex items-center gap-1.5 text-xs font-bold text-[#B42E2A]">
+                    <AlertTriangle size={14} aria-hidden="true" />
+                    أكثر 3 أخطاء شائعة في هذا الدرس
+                  </p>
+                  {guide.commonMistakes.map((item, idx) => (
+                    <article
+                      key={idx}
+                      className="rounded-xl border border-[var(--emg-danger)] bg-[#FDECEC] p-3 text-[11px] leading-relaxed"
+                    >
+                      <p className="font-bold text-[#B42E2A]">
+                        {idx + 1}) {item.mistakeAr}
+                      </p>
+                      <p className="mt-1 text-[var(--emg-ink)]">
+                        <span className="font-bold text-[#B42E2A]">ليه خطأ؟ </span>
+                        {item.whyWrongAr}
+                      </p>
+                      <p className="mt-1 text-[var(--emg-ink)]">
+                        <span className="font-bold text-[var(--emg-success)]">
+                          الصواب:{" "}
+                        </span>
+                        {item.fixAr}
+                      </p>
+                    </article>
+                  ))}
+                </div>
+
+                {corePoints && corePoints.length > 0 ? (
+                  <div>
+                    <p className="text-xs font-bold text-[var(--emg-ink)]">
+                      {isEn ? "Core points" : "النقاط الأساسية"}
+                    </p>
+                    <ul className="mt-1.5 space-y-1.5">
+                      {corePoints.map((point, idx) => (
+                        <li key={idx} className="flex items-start gap-2 border-b border-[#EAE8E1] pb-1.5 text-xs leading-relaxed text-[var(--emg-ink)] last:border-b-0">
+                          <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--emg-secondary)]" aria-hidden="true" />
+                          <span>{point}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ) : null}
+
+                <div className="rounded-xl border border-[#c7e6d5] bg-[var(--emg-success-bg)] p-3">
+                  <p className="text-xs font-bold text-[var(--emg-success)]">
+                    ورقة المراجعة السريعة (Cheat Sheet)
+                  </p>
+                  <ul className="mt-2 space-y-1.5">
+                    {guide.cheatSheetAr.map((bullet, idx) => (
+                      <li
+                        key={idx}
+                        className="flex items-start gap-2 text-xs leading-relaxed text-[var(--emg-ink)]"
+                      >
+                        <Check
+                          size={13}
+                          aria-hidden="true"
+                          className="mt-0.5 shrink-0 text-[var(--emg-success)]"
+                        />
+                        <span>{bullet}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  <button type="button" onClick={() => visitTab("resources", true)} className="relative z-10 emg-btn emg-btn-primary text-white">{isEn ? "Next: lesson resources" : "التالي: مصادر الدرس"}</button>
+                  {onGoToWorked ? <button type="button" onClick={onGoToWorked} className="emg-btn emg-btn-secondary">{isEn ? "Next: worked example" : "التالي: مثال محلول ←"}</button> : null}
+                </div>
+              </div>
+            ) : null}
+
+            {/* ---------------- Tab 3: Tailored Open-Book Resources ---------------- */}
+            {tab === "resources" ? (
+              <div className="space-y-3">
+                <div className="rounded-xl border border-[var(--emg-border)] bg-[var(--emg-surface-alt)] p-3">
+                  <p className="text-xs font-bold text-[var(--emg-ink)]">
+                    موضوع هذا الدرس في الكتب والمراجع المفتوحة
+                  </p>
+                  <p className="mt-1 text-xs font-semibold text-[var(--emg-brand)]">
+                    {guide.tailoredResources.openBookTopicAr}
+                  </p>
+                  <p
+                    dir="ltr"
+                    className="mt-0.5 text-[11px] text-[var(--emg-muted)]"
+                  >
+                    {guide.tailoredResources.openBookTopicEn}
+                  </p>
+                </div>
+
+                <div>
+                  <p className="text-xs font-bold text-[var(--emg-ink)]">
+                    مصادر موثوقة مقترحة لهذا الموضوع
+                  </p>
+                  <ul className="mt-1.5 space-y-1">
+                    {guide.tailoredResources.recommendedSourcesAr.map((src, idx) => (
+                      <li
+                        key={idx}
+                        className="flex items-start gap-2 rounded-lg border border-[var(--emg-border)] bg-[var(--emg-surface)] px-2.5 py-2 text-[11px] leading-relaxed text-[var(--emg-ink)]"
+                      >
+                        <BookOpen
+                          size={13}
+                          aria-hidden="true"
+                          className="mt-0.5 shrink-0 text-[var(--emg-brand)]"
+                        />
+                        <span>
+                          <span className="block font-semibold">{src}</span>
+                          <span className="block text-[10px] text-[var(--emg-muted)]">
+                            {isEn ? "Open reference — review this lesson topic in depth." : "مرجع مفتوح — راجع موضوع هذا الدرس منه بعمق أكبر."}
+                          </span>
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                {/* Search-only safe buttons */}
+                <div className="space-y-2 rounded-xl border border-[var(--emg-border)] bg-[var(--emg-surface-alt)] p-3">
+                  <p className="text-[11px] font-bold text-[var(--emg-ink)]">
+                    روابط بحث مباشرة لهذا الدرس فقط (تفتح بحثًا خارجيًا — ليست روابط PDF ثابتة)
+                  </p>
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+                    <a
+                      href={buildSearchUrl("web", guide.tailoredResources.searchQueryAr)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="relative z-10 inline-flex min-h-10 items-center justify-center gap-1.5 rounded-xl border border-[#174B4E] bg-[#174B4E] px-2.5 text-[11px] font-bold text-white transition-colors hover:bg-[#103537]"
+                    >
+                      <Search size={13} aria-hidden="true" />
+                      بحث شرح/كتاب عربي
+                      <ExternalLink size={11} aria-hidden="true" />
+                    </a>
+                    <a
+                      href={buildSearchUrl("web", guide.tailoredResources.searchQueryEn)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-xl border border-[var(--emg-border)] bg-[var(--emg-surface)] px-2.5 text-[11px] font-bold text-[var(--emg-brand)] transition-colors hover:border-[var(--emg-secondary)]"
+                    >
+                      <Search size={13} aria-hidden="true" />
+                      بحث OpenStax / EN
+                      <ExternalLink size={11} aria-hidden="true" />
+                    </a>
+                    <a
+                      href={buildSearchUrl("video", guide.tailoredResources.videoSearchQueryAr)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-xl border border-[var(--emg-border)] bg-[var(--emg-surface)] px-2.5 text-[11px] font-bold text-[var(--emg-brand)] transition-colors hover:border-[var(--emg-secondary)]"
+                    >
+                      <Video size={13} aria-hidden="true" />
+                      بحث فيديو للدرس
+                      <ExternalLink size={11} aria-hidden="true" />
+                    </a>
+                  </div>
+
+                  {/* Copyable search hints */}
+                  <div className="space-y-1.5 pt-1">
+                    {(
+                      [
+                        { key: "ar", label: "عبارة البحث بالعربية", value: guide.tailoredResources.searchQueryAr, dir: "rtl" as const },
+                        { key: "en", label: "English search query", value: guide.tailoredResources.searchQueryEn, dir: "ltr" as const },
+                      ] as const
+                    ).map((q) => (
+                      <div
+                        key={q.key}
+                        className="flex items-center justify-between gap-2 rounded-lg border border-[var(--emg-border)] bg-[var(--emg-surface)] px-2.5 py-1.5"
+                      >
+                        <p
+                          dir={q.dir}
+                          className="min-w-0 flex-1 truncate text-[10px] text-[var(--emg-muted)]"
+                          title={q.value}
+                        >
+                          <span className="font-bold text-[var(--emg-ink)]">
+                            {q.label}:{" "}
+                          </span>
+                          {q.value}
+                        </p>
+                        <button
+                          type="button"
+                          onClick={() => handleCopyQuery(q.key, q.value)}
+                          className="shrink-0 rounded-md border border-[var(--emg-border)] bg-[var(--emg-surface-alt)] px-2 py-1 text-[10px] font-bold text-[var(--emg-ink)] hover:border-[var(--emg-secondary)]"
+                        >
+                          {copiedQueryKey === q.key ? "تم النسخ ✓" : "نسخ"}
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Slot for future verified direct links */}
+                {guide.tailoredResources.verifiedDirectLinks.length > 0 ? (
+                  <div className="space-y-1.5">
+                    <p className="text-xs font-bold text-[var(--emg-ink)]">
+                      روابط مباشرة موثّقة
+                    </p>
+                    <div className="space-y-1.5">
+                      {guide.tailoredResources.verifiedDirectLinks.map((link, idx) => (
+                        <a
+                          key={idx}
+                          href={link.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex min-h-10 items-start justify-between gap-2 rounded-xl border border-[var(--emg-border)] bg-[var(--emg-surface)] px-3 py-2 transition hover:border-[#174B4E]/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B4E]/40"
+                        >
+                          <span className="min-w-0">
+                            <span className="block text-[11px] font-bold leading-relaxed text-[var(--emg-brand)]">
+                              {link.labelAr}
+                            </span>
+                            <span className="block text-[10px] leading-relaxed text-[var(--emg-muted)]">
+                              {isEn ? "Verified external video — opens in a new tab." : "فيديو خارجي موثّق على YouTube — يفتح في تبويب جديد."}
+                            </span>
+                          </span>
+                          <ExternalLink size={12} aria-hidden="true" className="mt-0.5 shrink-0 text-[var(--emg-brand)]" />
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                ) : null}
+                {onGoToWorked ? <button type="button" onClick={onGoToWorked} className="relative z-10 emg-btn emg-btn-primary text-white">{isEn ? "Continue to worked example" : "انتقل للمثال المحلول ←"}</button> : null}
+              </div>
+            ) : null}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
