@@ -1,5 +1,5 @@
 /* ==========================================================================
-   EMG Accounting Academy — 8 Live Impact Events (Phase 3A)
+   ZeroSum — 8 Live Impact Events (Phase 3A)
    Every amount is integer minor units (piastres). Every event obeys:
    deltaAssets === deltaLiabilities + deltaEquity
    deltaEquity === deltaCapital + (deltaRevenue - deltaExpenses)

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   EMG Accounting Academy — Company Simulator Types (Phase 5A)
+   ZeroSum — Company Simulator Types (Phase 5A)
    Isolated simulator state slice; never touches main CoA/journal/lessons.
    ========================================================================== */
 

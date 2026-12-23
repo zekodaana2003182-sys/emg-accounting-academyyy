@@ -1,5 +1,5 @@
 /* ==========================================================================
-   EMG Accounting Academy — Trap Game bank (لعبة الفخ)
+   ZeroSum — Trap Game bank (لعبة الفخ)
    Each question hides one accounting trap in a document, entry, definition
    or Excel formula. The learner spots the trap and picks the correction.
    Every round is exactly 6 questions: 2 easy, 2 medium, 2 hard, with no

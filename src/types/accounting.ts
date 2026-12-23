@@ -1,5 +1,5 @@
 /* ==========================================================================
-   EMG Accounting Academy — Deterministic Accounting Engine Types (Phase 2A)
+   ZeroSum — Deterministic Accounting Engine Types (Phase 2A)
    All monetary values are integer minor units (piastres). No floats.
    ========================================================================== */
 

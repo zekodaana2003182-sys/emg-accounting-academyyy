@@ -1,5 +1,5 @@
 /* ==========================================================================
-   EMG Accounting Academy — Arab-World Accounting Software Guide (Phase 7A)
+   ZeroSum — Arab-World Accounting Software Guide (Phase 7A)
    Neutral, educational, non-sponsored overview of 10 key accounting & ERP
    tools commonly used in Egypt and the Arab world.
    Zero external URLs, zero invented prices, zero unverified compliance claims.

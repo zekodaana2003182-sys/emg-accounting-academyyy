@@ -94,7 +94,7 @@ export default function UnitReviewQuiz({
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex min-h-10 shrink-0 cursor-pointer items-center gap-1.5 rounded-xl border border-[var(--emg-border)] bg-white px-3 text-xs font-bold text-[var(--emg-brand)] transition hover:border-[#174B4E]/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B4E]/40 active:scale-[0.98]"
+          className="inline-flex min-h-10 shrink-0 cursor-pointer items-center gap-1.5 rounded-xl border border-[var(--emg-border)] bg-white px-3 text-xs font-bold text-[var(--emg-brand)] transition hover:border-[#047857]/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40 active:scale-[0.98]"
         >
           <ArrowRight size={14} aria-hidden="true" className="rtl:-scale-x-100" />
           {isEn ? "Back to challenges" : "رجوع للتحديات"}
@@ -120,7 +120,7 @@ export default function UnitReviewQuiz({
               <button
                 type="button"
                 onClick={restart}
-                className="relative z-10 inline-flex min-h-11 flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#174B4E] bg-[#174B4E] px-4 text-xs font-bold text-white transition hover:bg-[#103537] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B4E]/40 active:scale-[0.98]"
+                className="relative z-10 inline-flex min-h-11 flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#047857] bg-[#047857] px-4 text-xs font-bold text-white transition hover:bg-[#065F46] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40 active:scale-[0.98]"
               >
                 <RotateCcw size={14} aria-hidden="true" />
                 {isEn ? "Review again with fresh questions" : "راجع تاني بأسئلة متجددة"}
@@ -154,8 +154,8 @@ export default function UnitReviewQuiz({
                     disabled={answered}
                     onClick={() => answer(option.id, option.isCorrect)}
                     className={cn(
-                      "flex min-h-12 w-full items-start gap-2 rounded-xl border p-3 text-start text-xs font-semibold leading-relaxed transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B4E]/40",
-                      !answered && "cursor-pointer border-[var(--emg-border)] bg-white text-[var(--emg-ink)] hover:border-[#174B4E]/50 active:scale-[0.99]",
+                      "flex min-h-12 w-full items-start gap-2 rounded-xl border p-3 text-start text-xs font-semibold leading-relaxed transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40",
+                      !answered && "cursor-pointer border-[var(--emg-border)] bg-white text-[var(--emg-ink)] hover:border-[#047857]/50 active:scale-[0.99]",
                       answered && option.isCorrect && "border-[var(--emg-success)] bg-[var(--emg-success-bg)] text-[var(--emg-ink)]",
                       answered && isSelected && !option.isCorrect && "border-[var(--emg-danger)] bg-[#FDECEC] text-[var(--emg-ink)]",
                       answered && !isSelected && !option.isCorrect && "border-[var(--emg-border)] bg-white text-[var(--emg-muted)] opacity-70",
@@ -185,7 +185,7 @@ export default function UnitReviewQuiz({
                   <button
                     type="button"
                     onClick={next}
-                    className="relative z-10 inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#174B4E] bg-[#174B4E] px-4 text-xs font-bold text-white transition hover:bg-[#103537] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B4E]/40 active:scale-[0.98] sm:w-auto"
+                    className="relative z-10 inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#047857] bg-[#047857] px-4 text-xs font-bold text-white transition hover:bg-[#065F46] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40 active:scale-[0.98] sm:w-auto"
                   >
                     {isEn ? "Next question" : "السؤال اللي بعده ←"}
                   </button>
@@ -193,7 +193,7 @@ export default function UnitReviewQuiz({
                   <button
                     type="button"
                     onClick={() => setShowResult(true)}
-                    className="relative z-10 inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#174B4E] bg-[#174B4E] px-4 text-xs font-bold text-white transition hover:bg-[#103537] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B4E]/40 active:scale-[0.98] sm:w-auto"
+                    className="relative z-10 inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#047857] bg-[#047857] px-4 text-xs font-bold text-white transition hover:bg-[#065F46] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40 active:scale-[0.98] sm:w-auto"
                   >
                     {isEn ? "See your result" : "شوف نتيجتك ←"}
                   </button>

@@ -151,7 +151,7 @@ export default function TrialBalanceView({
       numericColumns: [4, 5, 6, 7],
     });
     const ok = downloadCsv(
-      `emg-trial-balance-${asOfDateISO || todayISODate()}.csv`,
+      `zerosum-trial-balance-${asOfDateISO || todayISODate()}.csv`,
       csv,
     );
     api.showToast(

@@ -324,10 +324,10 @@ export default function RolesDirectoryView({
                     setCollapsedGroups((previous) => ({ ...previous, [group]: !previous[group] }))
                   }
                   aria-expanded={!collapsed}
-                  className="flex w-full cursor-pointer items-center justify-between gap-3 px-4 py-3 text-start transition hover:bg-[var(--emg-surface-alt)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B4E]/40"
+                  className="flex w-full cursor-pointer items-center justify-between gap-3 px-4 py-3 text-start transition hover:bg-[var(--emg-surface-alt)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40"
                 >
                   <span className="flex min-w-0 items-center gap-2">
-                    <span className="num-tabular flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#174B4E] text-[11px] font-bold text-white" dir="ltr">
+                    <span className="num-tabular flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#047857] text-[11px] font-bold text-white" dir="ltr">
                       {group}
                     </span>
                     <span className="truncate text-sm font-bold text-[var(--emg-ink)]">
@@ -356,7 +356,7 @@ export default function RolesDirectoryView({
                             type="button"
                             onClick={() => setSelectedRoleId(role.id)}
                             className={cn(
-                              "flex cursor-pointer flex-col gap-2 rounded-xl border bg-white p-3.5 text-start transition hover:border-[#174B4E]/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B4E]/40 active:scale-[0.99]",
+                              "flex cursor-pointer flex-col gap-2 rounded-xl border bg-white p-3.5 text-start transition hover:border-[#047857]/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40 active:scale-[0.99]",
                               target ? "border-[var(--emg-brand)]" : "border-[var(--emg-border)]",
                             )}
                           >

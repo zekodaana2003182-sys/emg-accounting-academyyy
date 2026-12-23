@@ -1,5 +1,5 @@
 /* ==========================================================================
-   EMG Accounting Academy — Cost Accounting Track, Units 04-06
+   ZeroSum — Cost Accounting Track, Units 04-06
    Materials cost & control, labor cost (costing angle), and production
    overhead with service-center allocation. Original Egyptian content.
    ========================================================================== */

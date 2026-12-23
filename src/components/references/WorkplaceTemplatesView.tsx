@@ -183,7 +183,7 @@ export default function WorkplaceTemplatesView({ api }: { api: AppApi }) {
                 className={cn(
                   "relative z-10 min-h-11 shrink-0 whitespace-nowrap rounded-full border px-3.5 text-xs font-bold transition-colors",
                   active
-                    ? "border-[#174B4E] bg-[#174B4E] text-white"
+                    ? "border-[#047857] bg-[#047857] text-white"
                     : "border-[var(--emg-border)] bg-[var(--emg-surface)] text-[var(--emg-ink)] hover:border-[var(--emg-secondary)]",
                 )}
               >
@@ -309,7 +309,7 @@ export default function WorkplaceTemplatesView({ api }: { api: AppApi }) {
                                   type="checkbox"
                                   checked={checked}
                                   onChange={() => toggleItem(template.id, idx)}
-                                  className="mt-0.5 h-4 w-4 shrink-0 accent-[#174B4E]"
+                                  className="mt-0.5 h-4 w-4 shrink-0 accent-[#047857]"
                                 />
                                 <span
                                   className={cn(
@@ -342,8 +342,8 @@ export default function WorkplaceTemplatesView({ api }: { api: AppApi }) {
                           className={cn(
                             "relative z-10 inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-xl border px-3 text-xs font-bold transition-colors",
                             isCopied
-                              ? "border-[#174B4E] bg-[#174B4E] text-white"
-                              : "border-[#174B4E] bg-[#174B4E] text-white hover:bg-[#103537]",
+                              ? "border-[#047857] bg-[#047857] text-white"
+                              : "border-[#047857] bg-[#047857] text-white hover:bg-[#065F46]",
                           )}
                         >
                           {isCopied ? (

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   EMG Accounting Academy — Unified Mistake Log (emg_mistakes_log_v1)
+   ZeroSum — Unified Mistake Log (emg_mistakes_log_v1)
    - Independent safe storage key wrapped in try/catch with memory fallback.
    - Dedup by dedupKey: repeating the same mistake bumps count, refreshes
      lastWrongAt, and flips resolved back to false.

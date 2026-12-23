@@ -162,7 +162,7 @@ export default function AccountingSoftwareGuide({ api }: { api: AppApi }) {
                 className={cn(
                   "relative z-10 min-h-11 shrink-0 rounded-full border px-3.5 text-xs font-bold transition-colors",
                   active
-                    ? "border-[#174B4E] bg-[#174B4E] text-white"
+                    ? "border-[#047857] bg-[#047857] text-white"
                     : "border-[var(--emg-border)] bg-[var(--emg-surface)] text-[var(--emg-ink)] hover:border-[var(--emg-secondary)]",
                 )}
               >
@@ -223,7 +223,7 @@ export default function AccountingSoftwareGuide({ api }: { api: AppApi }) {
                         className={cn(
                           "relative z-10 min-h-9 rounded-lg border px-2.5 text-[11px] font-bold transition-colors",
                           active
-                            ? "border-[#103537] bg-[#103537] text-white"
+                            ? "border-[#065F46] bg-[#065F46] text-white"
                             : "border-[var(--emg-border)] bg-[var(--emg-surface)] text-[var(--emg-ink)]",
                         )}
                       >
@@ -257,7 +257,7 @@ export default function AccountingSoftwareGuide({ api }: { api: AppApi }) {
                         className={cn(
                           "relative z-10 min-h-9 rounded-lg border px-2.5 text-[11px] font-bold transition-colors",
                           active
-                            ? "border-[#103537] bg-[#103537] text-white"
+                            ? "border-[#065F46] bg-[#065F46] text-white"
                             : "border-[var(--emg-border)] bg-[var(--emg-surface)] text-[var(--emg-ink)]",
                         )}
                       >
@@ -291,7 +291,7 @@ export default function AccountingSoftwareGuide({ api }: { api: AppApi }) {
                         className={cn(
                           "relative z-10 min-h-9 rounded-lg border px-2.5 text-[11px] font-bold transition-colors",
                           active
-                            ? "border-[#103537] bg-[#103537] text-white"
+                            ? "border-[#065F46] bg-[#065F46] text-white"
                             : "border-[var(--emg-border)] bg-[var(--emg-surface)] text-[var(--emg-ink)]",
                         )}
                       >
@@ -313,7 +313,7 @@ export default function AccountingSoftwareGuide({ api }: { api: AppApi }) {
                   key={tool.id}
                   type="button"
                   onClick={() => setCategory("all")}
-                  className="relative z-10 rounded-full border border-[#174B4E] bg-[#174B4E] px-2.5 py-1 text-[11px] font-bold text-white transition-colors hover:bg-[#103537]"
+                  className="relative z-10 rounded-full border border-[#047857] bg-[#047857] px-2.5 py-1 text-[11px] font-bold text-white transition-colors hover:bg-[#065F46]"
                 >
                   {isEn ? tool.nameEn : tool.nameAr}
                 </button>
@@ -334,7 +334,7 @@ export default function AccountingSoftwareGuide({ api }: { api: AppApi }) {
               key={item.id}
               className={cn(
                 "emg-card flex h-full flex-col p-4 transition-colors",
-                isMatch && "border-[#174B4E] ring-1 ring-[#174B4E]/20",
+                isMatch && "border-[#047857] ring-1 ring-[#047857]/20",
               )}
             >
               <div className="flex flex-wrap items-start justify-between gap-2">
@@ -425,7 +425,7 @@ export default function AccountingSoftwareGuide({ api }: { api: AppApi }) {
                     className={cn(
                       "relative z-10 inline-flex min-h-9 shrink-0 items-center gap-1 rounded-lg border px-2.5 text-[11px] font-bold transition-colors",
                       isCopied
-                        ? "border-[#174B4E] bg-[#174B4E] text-white"
+                        ? "border-[#047857] bg-[#047857] text-white"
                         : "border-[var(--emg-border)] bg-[var(--emg-surface)] text-[var(--emg-ink)] hover:border-[var(--emg-secondary)]",
                     )}
                   >

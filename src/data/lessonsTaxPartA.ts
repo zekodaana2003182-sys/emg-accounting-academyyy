@@ -1,5 +1,5 @@
 /* ==========================================================================
-   EMG Accounting Academy — Egyptian Taxes Track, Units 01-03
+   ZeroSum — Egyptian Taxes Track, Units 01-03
    VAT foundations & entries, registration & compliance file, and timing /
    place of supply / debit-credit notes. Egyptian ETA rules only, with
    every rate referenced to src/config/taxPayrollConfig.ts (educational

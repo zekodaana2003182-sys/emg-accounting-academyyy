@@ -170,7 +170,7 @@ export default function ExcelForAccountantsGuide({ api }: { api: AppApi }) {
                 className={cn(
                   "relative z-10 min-h-11 shrink-0 whitespace-nowrap rounded-full border px-3.5 text-xs font-bold transition-colors sm:border-transparent sm:px-2",
                   active
-                    ? "border-[#174B4E] bg-[#174B4E] text-white"
+                    ? "border-[#047857] bg-[#047857] text-white"
                     : "border-[var(--emg-border)] bg-[var(--emg-surface)] text-[var(--emg-ink)] sm:bg-transparent",
                 )}
               >
@@ -239,7 +239,7 @@ export default function ExcelForAccountantsGuide({ api }: { api: AppApi }) {
                     className={cn(
                       "relative z-10 min-h-10 shrink-0 whitespace-nowrap rounded-full border px-3 text-[11px] font-bold transition-colors",
                       active
-                        ? "border-[#174B4E] bg-[#174B4E] text-white"
+                        ? "border-[#047857] bg-[#047857] text-white"
                         : "border-[var(--emg-border)] bg-[var(--emg-surface)] text-[var(--emg-ink)] hover:border-[var(--emg-secondary)]",
                     )}
                   >
@@ -273,7 +273,7 @@ export default function ExcelForAccountantsGuide({ api }: { api: AppApi }) {
                     <div className="flex flex-wrap items-start justify-between gap-2">
                       <div className="min-w-0 flex-1">
                         <span
-                          className="relative z-10 num-tabular inline-block rounded-lg bg-[#103537] px-2.5 py-1 font-mono text-xs font-bold text-white"
+                          className="relative z-10 num-tabular inline-block rounded-lg bg-[#065F46] px-2.5 py-1 font-mono text-xs font-bold text-white"
                           dir="ltr"
                         >
                           {item.name}
@@ -303,7 +303,7 @@ export default function ExcelForAccountantsGuide({ api }: { api: AppApi }) {
                           className={cn(
                             "relative z-10 inline-flex min-h-8 shrink-0 items-center gap-1 rounded-lg border px-2.5 text-[11px] font-bold transition-colors",
                             isCopied
-                              ? "border-[#174B4E] bg-[#174B4E] text-white"
+                              ? "border-[#047857] bg-[#047857] text-white"
                               : "border-[var(--emg-border)] bg-[var(--emg-surface)] text-[var(--emg-ink)] hover:border-[var(--emg-secondary)]",
                           )}
                         >
@@ -317,7 +317,7 @@ export default function ExcelForAccountantsGuide({ api }: { api: AppApi }) {
                       </div>
                       <code
                         dir="ltr"
-                        className="num-tabular mt-1.5 block overflow-x-auto whitespace-nowrap rounded-lg border border-[var(--emg-border)] bg-[var(--emg-surface)] px-2.5 py-2 font-mono text-[11px] font-semibold text-[#103537]"
+                        className="num-tabular mt-1.5 block overflow-x-auto whitespace-nowrap rounded-lg border border-[var(--emg-border)] bg-[var(--emg-surface)] px-2.5 py-2 font-mono text-[11px] font-semibold text-[#065F46]"
                       >
                         {item.formulaSyntaxLtr}
                       </code>
@@ -422,7 +422,7 @@ export default function ExcelForAccountantsGuide({ api }: { api: AppApi }) {
                   className="flex items-start gap-2.5 rounded-xl border border-[var(--emg-border)] bg-[var(--emg-surface-alt)] p-3"
                 >
                   <span
-                    className="relative z-10 num-tabular flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#174B4E] text-xs font-bold text-white"
+                    className="relative z-10 num-tabular flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#047857] text-xs font-bold text-white"
                     dir="ltr"
                   >
                     {item.step}
@@ -485,7 +485,7 @@ export default function ExcelForAccountantsGuide({ api }: { api: AppApi }) {
                 >
                   <div className="flex items-start gap-2.5">
                     <span
-                      className="relative z-10 num-tabular flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#103537] text-[11px] font-bold text-white"
+                      className="relative z-10 num-tabular flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#065F46] text-[11px] font-bold text-white"
                       dir="ltr"
                     >
                       {dIndex + 1}

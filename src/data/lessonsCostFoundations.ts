@@ -1,5 +1,5 @@
 /* ==========================================================================
-   EMG Accounting Academy — Cost Accounting Track, Units 01-03
+   ZeroSum — Cost Accounting Track, Units 01-03
    Foundations of cost accounting, cost element classification & behavior,
    and production cost flow with absorption/variable/throughput-style
    capacity comparison. Original Egyptian content on EMG Trading.

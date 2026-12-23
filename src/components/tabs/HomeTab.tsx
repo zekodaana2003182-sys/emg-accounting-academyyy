@@ -44,7 +44,7 @@ import type { TabProps } from "@/types/ui";
    ========================================================================== */
 
 const CARD_BUTTON =
-  "cursor-pointer w-full text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B4E]/40 hover:border-[#174B4E]/40 active:scale-[0.98] transition";
+  "cursor-pointer w-full text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40 hover:border-[#047857]/40 active:scale-[0.98] transition";
 
 export default function HomeTab({
   api,
@@ -56,6 +56,26 @@ export default function HomeTab({
   const [reviewOpen, setReviewOpen] = useState(false);
   const [firstMonthOpen, setFirstMonthOpen] = useState(false);
   const [welcome] = useState(() => pickEgyptianFeedback("welcome"));
+  /* Collapsible track card (التأسيس 6 lessons + progress) — persisted in
+     zerosum_track_open_v1. Default: open for new learners, closed once the
+     track is fully mastered to lighten the page. */
+  const [trackOpen, setTrackOpen] = useState<boolean>(() => {
+    try {
+      const stored = window.localStorage.getItem("zerosum_track_open_v1");
+      if (stored === "1") return true;
+      if (stored === "0") return false;
+    } catch {
+      // Storage unavailable — fall through to the completion-based default.
+    }
+    const core = ACADEMY_TRACKS.find((track) => track.id === "core");
+    const coreLessons = (core?.lessonIds ?? [])
+      .map((lessonId) => ALL_AVAILABLE_LESSON_BY_ID.get(lessonId))
+      .filter((lesson): lesson is NonNullable<typeof lesson> => Boolean(lesson));
+    const coreDone =
+      coreLessons.length > 0 &&
+      coreLessons.every((lesson) => isLessonMastered(lesson, state));
+    return !coreDone;
+  });
 
   const trackMode = resolveTrackMode(state);
   const trackMeta = TRACK_MODE_META[trackMode];
@@ -99,6 +119,18 @@ export default function HomeTab({
   const setTrack = (trackId: TrackId) => {
     if (trackId === selectedTrackId) return;
     patchState({ selectedTrackId: trackId });
+  };
+
+  const toggleTrackOpen = () => {
+    setTrackOpen((open) => {
+      const next = !open;
+      try {
+        window.localStorage.setItem("zerosum_track_open_v1", next ? "1" : "0");
+      } catch {
+        // Storage unavailable — collapse still works for this session.
+      }
+      return next;
+    });
   };
 
   const openUnitTest = (trackId: TrackId, lessonId: string) => {
@@ -205,7 +237,7 @@ export default function HomeTab({
           <button
             type="button"
             onClick={closeCurriculum}
-            className="inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-xl border border-[var(--emg-border)] bg-white px-3.5 text-xs font-bold text-[var(--emg-brand)] transition hover:border-[#174B4E]/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B4E]/40 active:scale-[0.98]"
+            className="inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-xl border border-[var(--emg-border)] bg-white px-3.5 text-xs font-bold text-[var(--emg-brand)] transition hover:border-[#047857]/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40 active:scale-[0.98]"
           >
             <ArrowRight size={15} aria-hidden="true" className="rtl:-scale-x-100" />
             {isEn ? "Back to My Journey" : "رجوع لرحلتي"}
@@ -273,7 +305,7 @@ export default function HomeTab({
             <button
               type="button"
               onClick={() => setReviewOpen(true)}
-              className="num-tabular mt-3 inline-flex min-h-10 w-fit cursor-pointer items-center gap-1.5 rounded-full border border-[#ead9b8] bg-[var(--emg-warning-bg)] px-3 text-xs font-bold text-[#6E4E1F] transition hover:border-[#D6AD73] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B4E]/40 active:scale-[0.98]"
+              className="num-tabular mt-3 inline-flex min-h-10 w-fit cursor-pointer items-center gap-1.5 rounded-full border border-[#ead9b8] bg-[var(--emg-warning-bg)] px-3 text-xs font-bold text-[#6E4E1F] transition hover:border-[#D6AD73] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40 active:scale-[0.98]"
             >
               <Clock size={13} aria-hidden="true" />
               {isEn
@@ -312,7 +344,7 @@ export default function HomeTab({
               <button
                 type="button"
                 onClick={() => openTab("workspace")}
-                className="relative z-10 inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#174B4E] bg-[#174B4E] px-4 text-sm font-bold text-white transition hover:bg-[#103537] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B4E]/40 active:scale-[0.98]"
+                className="relative z-10 inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#047857] bg-[#047857] px-4 text-sm font-bold text-white transition hover:bg-[#065F46] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40 active:scale-[0.98]"
               >
                 {isEn ? "Open simulator" : "افتح معمل المحاكاة"}
                 <ArrowIcon size={15} aria-hidden="true" />
@@ -346,7 +378,7 @@ export default function HomeTab({
                 <button
                   type="button"
                   onClick={() => openLesson(nextLesson.id)}
-                  className="relative z-10 inline-flex min-h-11 flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#174B4E] bg-[#174B4E] px-4 text-sm font-bold text-white transition hover:bg-[#103537] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B4E]/40 active:scale-[0.98]"
+                  className="relative z-10 inline-flex min-h-11 flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#047857] bg-[#047857] px-4 text-sm font-bold text-white transition hover:bg-[#065F46] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40 active:scale-[0.98]"
                 >
                   {isEn ? "Continue your next lesson" : "كمّل درسك التالي"}
                   <ArrowIcon size={15} aria-hidden="true" />
@@ -354,7 +386,7 @@ export default function HomeTab({
                 <button
                   type="button"
                   onClick={openCurriculum}
-                  className="inline-flex min-h-11 cursor-pointer items-center px-2 text-xs font-bold text-[var(--emg-brand)] underline decoration-[var(--emg-border)] underline-offset-4 transition hover:decoration-[var(--emg-brand)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B4E]/40"
+                  className="inline-flex min-h-11 cursor-pointer items-center px-2 text-xs font-bold text-[var(--emg-brand)] underline decoration-[var(--emg-border)] underline-offset-4 transition hover:decoration-[var(--emg-brand)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40"
                 >
                   {isEn ? "View all 18 lessons" : "عرض الـ 18 درس"}
                 </button>
@@ -419,10 +451,10 @@ export default function HomeTab({
                 aria-pressed={active}
                 onClick={() => setTrack(track.id)}
                 className={cn(
-                  "relative z-10 inline-flex min-h-10 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 text-xs font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B4E]/40 active:scale-[0.98]",
+                  "relative z-10 inline-flex min-h-10 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 text-xs font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40 active:scale-[0.98]",
                   active
-                    ? "border-[#174B4E] bg-[#174B4E] text-white"
-                    : "border-[var(--emg-border)] bg-white text-[var(--emg-ink)] hover:border-[#174B4E]/40",
+                    ? "border-[#047857] bg-[#047857] text-white"
+                    : "border-[var(--emg-border)] bg-white text-[var(--emg-ink)] hover:border-[#047857]/40",
                 )}
               >
                 {isEn ? track.titleEn : track.titleAr}
@@ -437,24 +469,52 @@ export default function HomeTab({
         </div>
 
         <div className="rounded-2xl border border-[var(--emg-border)] bg-white p-4 sm:p-5">
-          <div className="flex flex-wrap items-end justify-between gap-2">
-            <div className="min-w-0">
-              <h3 className="text-base font-bold text-[var(--emg-ink)]">
+          <button
+            type="button"
+            onClick={toggleTrackOpen}
+            aria-expanded={trackOpen}
+            aria-controls="track-lessons-body"
+            disabled={trackLessons.length === 0}
+            className="flex w-full cursor-pointer items-start justify-between gap-3 text-start transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--emg-secondary)]/40 disabled:cursor-default disabled:hover:opacity-100"
+          >
+            <span className="min-w-0 flex-1">
+              <span className="block text-base font-bold text-[var(--emg-ink)]">
                 {isEn ? selectedTrack.titleEn : selectedTrack.titleAr}
-              </h3>
-              <p className="mt-0.5 max-w-[52ch] text-xs leading-relaxed text-[var(--emg-muted)]">
+              </span>
+              <span className="mt-0.5 block max-w-[52ch] text-xs leading-relaxed text-[var(--emg-muted)]">
                 {isEn ? selectedTrack.taglineEn : selectedTrack.taglineAr}
-              </p>
-            </div>
+              </span>
+              {trackLessons.length > 0 ? (
+                <span className="num-tabular mt-1.5 block text-sm font-bold text-[var(--emg-ink)]" dir="ltr">
+                  {trackMasteredCount} / {trackLessons.length}
+                  <span className="ms-1 text-[11px] font-semibold text-[var(--emg-muted)]">
+                    {isEn ? "lessons completed" : "دروس مكتملة"}
+                  </span>
+                </span>
+              ) : null}
+            </span>
             {trackLessons.length > 0 ? (
-              <span className="num-tabular shrink-0 text-sm font-bold text-[var(--emg-ink)]" dir="ltr">
-                {trackMasteredCount} / {trackLessons.length}
-                <span className="ms-1 text-[11px] font-semibold text-[var(--emg-muted)]">
-                  {isEn ? "lessons completed" : "دروس مكتملة"}
+              <span className="flex shrink-0 flex-col items-center gap-1">
+                <ChevronDown
+                  size={18}
+                  aria-hidden="true"
+                  className={cn(
+                    "text-[var(--emg-muted)] transition-transform",
+                    trackOpen ? "rotate-180" : "rotate-0",
+                  )}
+                />
+                <span className="text-[10px] font-bold text-[var(--emg-brand)]">
+                  {trackOpen
+                    ? isEn
+                      ? "Hide lessons"
+                      : "إخفاء الدروس"
+                    : isEn
+                      ? "Show lessons"
+                      : "عرض الدروس"}
                 </span>
               </span>
             ) : null}
-          </div>
+          </button>
           {trackLessons.length > 0 ? (
             <div className="emg-progress-track mt-2.5 h-1.5">
               <span
@@ -463,6 +523,12 @@ export default function HomeTab({
               />
             </div>
           ) : null}
+          <div
+            id="track-lessons-body"
+            className="accordion-body"
+            data-open={trackOpen}
+          >
+            <div className="accordion-inner">
 
           {trackLessons.length === 0 ? (
             <div className="mt-4 rounded-xl border border-dashed border-[var(--emg-border)] bg-[var(--emg-surface-alt)] p-5 text-center">
@@ -497,7 +563,7 @@ export default function HomeTab({
                           mastered
                             ? "bg-[var(--emg-success-bg)] text-[var(--emg-success)]"
                             : access.unlocked
-                              ? "bg-[#F2F7F6] text-[#174B4E]"
+                              ? "bg-[#F2F7F6] text-[#047857]"
                               : "bg-[var(--emg-surface-alt)] text-[var(--emg-muted)]",
                         )}
                       >
@@ -521,7 +587,7 @@ export default function HomeTab({
                     <button
                       type="button"
                       onClick={() => openLesson(lesson.id)}
-                      className="min-w-0 flex-1 cursor-pointer text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B4E]/40"
+                      className="min-w-0 flex-1 cursor-pointer text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40"
                       aria-label={isEn ? lesson.titleEn : lesson.titleAr}
                     >
                       <span className="block text-sm font-bold leading-snug text-[var(--emg-ink)]">
@@ -544,7 +610,7 @@ export default function HomeTab({
                     <button
                       type="button"
                       onClick={() => openUnitTest(selectedTrackId, lesson.id)}
-                      className="relative z-10 inline-flex min-h-10 w-full cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-[#174B4E]/30 bg-white px-3 text-xs font-bold text-[#174B4E] transition hover:bg-[#F2F7F6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B4E]/40 active:scale-[0.98]"
+                      className="relative z-10 inline-flex min-h-10 w-full cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-[#047857]/30 bg-white px-3 text-xs font-bold text-[#047857] transition hover:bg-[#F2F7F6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40 active:scale-[0.98]"
                     >
                       <Sparkles size={13} aria-hidden="true" />
                       {isEn ? "Unit test" : "اختبار الوحدة"}
@@ -554,6 +620,8 @@ export default function HomeTab({
               })}
             </div>
           )}
+            </div>
+          </div>
         </div>
       </section>
 
@@ -563,7 +631,7 @@ export default function HomeTab({
           type="button"
           onClick={() => setFirstMonthOpen((open) => !open)}
           aria-expanded={firstMonthOpen}
-          className="flex w-full cursor-pointer items-center justify-between gap-3 px-4 py-4 text-start transition hover:bg-[var(--emg-bg)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B4E]/40 sm:px-5"
+          className="flex w-full cursor-pointer items-center justify-between gap-3 px-4 py-4 text-start transition hover:bg-[var(--emg-bg)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40 sm:px-5"
         >
           <span className="flex min-w-0 items-center gap-2.5">
             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--emg-surface-alt)] text-[var(--emg-brand)]" aria-hidden="true">

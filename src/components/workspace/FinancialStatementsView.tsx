@@ -153,7 +153,7 @@ export default function FinancialStatementsView({
     }
     const csv = toCsv({ headers, rows, numericColumns: [2] });
     const ok = downloadCsv(
-      `emg-financial-statements-${periodKey}-${todayISODate()}.csv`,
+      `zerosum-financial-statements-${periodKey}-${todayISODate()}.csv`,
       csv,
     );
     api.showToast(

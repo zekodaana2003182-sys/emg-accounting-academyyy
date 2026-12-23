@@ -1,23 +1,23 @@
 /* ==========================================================================
-   EMG Accounting Academy — Design Tokens (locked Phase 1A)
+   ZeroSum — Design Tokens (brand emerald #047857, extracted from logo PNG)
    ========================================================================== */
 
 :root {
-  /* Palette (locked) */
-  --emg-ink: #172b2c;
-  --emg-brand: #174b4e;
-  --emg-secondary: #237272;
-  --emg-deep: #103537;
+  /* Palette — ZeroSum brand emerald #047857 (light mode) */
+  --emg-ink: #0f2a26;
+  --emg-brand: #047857;
+  --emg-secondary: #059669;
+  --emg-deep: #065f46;
   --emg-gold: #d6ad73;
   --emg-danger: #b42e2a;
   --emg-danger-text: #b42e2a;
-  --emg-bg: #faf9f6;
+  --emg-bg: #f7faf8;
   --emg-surface: #ffffff;
-  --emg-surface-alt: #f4f3ee;
-  --emg-border: #eae8e1;
-  --emg-muted: #4b6364;
-  --emg-success: #146c43;
-  --emg-success-bg: #e8f5ee;
+  --emg-surface-alt: #eff5f1;
+  --emg-border: #e3ede8;
+  --emg-muted: #47635e;
+  --emg-success: #047857;
+  --emg-success-bg: #e6f4ee;
   --emg-warning: #b42e2a;
   --emg-warning-bg: #fef6e6;
 
@@ -26,9 +26,9 @@
   --emg-radius-control: 12px;
 
   /* Effects */
-  --emg-shadow-card: 0 1px 2px rgba(23, 43, 44, 0.04);
-  --emg-shadow-pop: 0 12px 32px rgba(23, 43, 44, 0.14);
-  --emg-scrim: rgba(23, 43, 44, 0.42);
+  --emg-shadow-card: 0 1px 2px rgba(4, 60, 44, 0.05);
+  --emg-shadow-pop: 0 12px 32px rgba(4, 60, 44, 0.14);
+  --emg-scrim: rgba(4, 40, 30, 0.42);
 
   /* Motion */
   --emg-ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -45,6 +45,236 @@
   --mobile-topbar-h: 56px;
 
   color-scheme: light;
+}
+
+/* ==========================================================================
+   ZeroSum — Dark theme (calm deep-green navy, high contrast)
+   Brand emerald lightens to #10B981 / #34D399 for text & accents on dark.
+   ========================================================================== */
+:root[data-theme="dark"] {
+  --emg-ink: #eaf4ef;
+  --emg-brand: #10b981;
+  --emg-secondary: #34d399;
+  --emg-deep: #059669;
+  --emg-gold: #e8c88a;
+  --emg-danger: #f87171;
+  --emg-danger-text: #fca5a5;
+  --emg-bg: #0a1a17;
+  --emg-surface: #11261f;
+  --emg-surface-alt: #1a332c;
+  --emg-border: #24443a;
+  --emg-muted: #9db8b0;
+  --emg-success: #34d399;
+  --emg-success-bg: #0f2e24;
+  --emg-warning: #fbbf24;
+  --emg-warning-bg: #2e2410;
+
+  --emg-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --emg-shadow-pop: 0 12px 32px rgba(0, 0, 0, 0.5);
+  --emg-scrim: rgba(0, 0, 0, 0.62);
+
+  color-scheme: dark;
+}
+
+/* ZeroSum logo — show the variant matching the active theme (no flash). */
+.zerosum-logo-dark {
+  display: none;
+}
+:root[data-theme="dark"] .zerosum-logo-light {
+  display: none;
+}
+:root[data-theme="dark"] .zerosum-logo-dark {
+  display: block;
+}
+
+/* Dark-mode primary buttons keep white-text contrast on mid emerald. */
+:root[data-theme="dark"] .emg-btn-primary {
+  background: #047857;
+  color: #ffffff;
+}
+:root[data-theme="dark"] .emg-btn-primary:hover:not(:disabled) {
+  background: #059669;
+}
+:root[data-theme="dark"] .emg-chip[data-active="true"] {
+  background: #047857;
+  border-color: #047857;
+  color: #ffffff;
+}
+:root[data-theme="dark"] .emg-switch[aria-checked="true"] {
+  background: #047857;
+  border-color: #047857;
+}
+:root[data-theme="dark"] .slide-pill {
+  background: #047857;
+}
+:root[data-theme="dark"] .toast-item[data-kind="info"] {
+  background: #047857;
+  border-color: #047857;
+}
+
+/* Dark-mode overrides for hardcoded light utilities used across components. */
+:root[data-theme="dark"] .bg-white {
+  background-color: var(--emg-surface) !important;
+}
+:root[data-theme="dark"] .bg-\[\#FFFFFF\] {
+  background-color: var(--emg-surface) !important;
+}
+:root[data-theme="dark"] .text-slate-600 {
+  color: var(--emg-muted) !important;
+}
+:root[data-theme="dark"] .border-\[\#047857\] {
+  border-color: #10b981 !important;
+}
+:root[data-theme="dark"] .border-\[\#047857\]\/25,
+:root[data-theme="dark"] .border-\[\#047857\]\/30,
+:root[data-theme="dark"] .border-\[\#047857\]\/35,
+:root[data-theme="dark"] .border-\[\#047857\]\/40,
+:root[data-theme="dark"] .hover\:border-\[\#047857\]\/40:hover,
+:root[data-theme="dark"] .hover\:border-\[\#047857\]\/50:hover,
+:root[data-theme="dark"] .border-\[\#065F46\]\/40 {
+  border-color: rgba(16, 185, 129, 0.5) !important;
+}
+:root[data-theme="dark"] .text-\[\#047857\] {
+  color: #34d399 !important;
+}
+:root[data-theme="dark"] .text-\[\#065F46\] {
+  color: #34d399 !important;
+}
+:root[data-theme="dark"] .border-\[\#065F46\] {
+  border-color: #10b981 !important;
+}
+:root[data-theme="dark"] .text-\[\#0F2A26\] {
+  color: var(--emg-ink) !important;
+}
+:root[data-theme="dark"] .border-\[\#B42E2A\] {
+  border-color: #f87171 !important;
+}
+:root[data-theme="dark"] .border-\[\#B42E2A\]\/30,
+:root[data-theme="dark"] .border-\[\#B42E2A\]\/40 {
+  border-color: rgba(248, 113, 113, 0.45) !important;
+}
+:root[data-theme="dark"] .bg-\[\#FAF9F6\] {
+  background-color: var(--emg-bg) !important;
+}
+:root[data-theme="dark"] .bg-\[\#F2F7F6\] {
+  background-color: var(--emg-surface-alt) !important;
+}
+:root[data-theme="dark"] .hover\:bg-\[\#F2F7F6\]:hover {
+  background-color: var(--emg-surface-alt) !important;
+}
+:root[data-theme="dark"] .bg-\[\#FDECEC\] {
+  background-color: #3a1d1d !important;
+}
+:root[data-theme="dark"] .bg-\[\#FFF5F5\] {
+  background-color: #2a1e1e !important;
+}
+:root[data-theme="dark"] .bg-\[\#FDF3F2\] {
+  background-color: #2a1e1e !important;
+}
+:root[data-theme="dark"] .text-\[\#B42E2A\] {
+  color: #f87171 !important;
+}
+:root[data-theme="dark"] .border-\[\#c7e6d5\] {
+  border-color: var(--emg-border) !important;
+}
+:root[data-theme="dark"] .text-\[\#6E4E1F\] {
+  color: #fbbf24 !important;
+}
+:root[data-theme="dark"] .bg-\[\#F4F8F7\] {
+  background-color: var(--emg-surface-alt) !important;
+}
+:root[data-theme="dark"] .bg-\[\#F4F3EE\] {
+  background-color: var(--emg-surface-alt) !important;
+}
+:root[data-theme="dark"] .text-\[\#5B6470\] {
+  color: var(--emg-muted) !important;
+}
+:root[data-theme="dark"] .text-\[\#1E242B\] {
+  color: var(--emg-ink) !important;
+}
+:root[data-theme="dark"] .border-\[\#EAE8E1\] {
+  border-color: var(--emg-border) !important;
+}
+:root[data-theme="dark"] .bg-\[\#EAE8E1\] {
+  background-color: var(--emg-border) !important;
+}
+:root[data-theme="dark"] .bg-\[\#EBCBC9\] {
+  background-color: #3a1d1d !important;
+}
+:root[data-theme="dark"] .border-\[\#D8B4B2\] {
+  border-color: #5a2e2e !important;
+}
+:root[data-theme="dark"] .bg-\[\#FAD6D6\] {
+  background-color: #3a1d1d !important;
+}
+:root[data-theme="dark"] .border-\[\#f3c9c7\] {
+  border-color: #5a2e2e !important;
+}
+:root[data-theme="dark"] .border-\[\#ead9b8\] {
+  border-color: #5a4a2a !important;
+}
+:root[data-theme="dark"] .bg-\[\#fef6e6\] {
+  background-color: #2e2410 !important;
+}
+:root[data-theme="dark"] .bg-\[\#e4eceb\] {
+  background-color: var(--emg-surface-alt) !important;
+}
+:root[data-theme="dark"] .text-\[\#146C43\] {
+  color: #34d399 !important;
+}
+:root[data-theme="dark"] .border-\[\#146C43\] {
+  border-color: #34d399 !important;
+}
+:root[data-theme="dark"] .text-\[\#237272\] {
+  color: #34d399 !important;
+}
+:root[data-theme="dark"] .text-\[\#4B6364\] {
+  color: var(--emg-muted) !important;
+}
+:root[data-theme="dark"] .bg-\[var\(--emg-ink\)\] {
+  background-color: #0a1a17 !important;
+}
+:root[data-theme="dark"] .bg-\[var\(--emg-brand\)\] {
+  background-color: #047857 !important;
+}
+:root[data-theme="dark"] .focus-visible\:ring-\[\#047857\]\/40:focus-visible {
+  --tw-ring-color: rgba(16, 185, 129, 0.45);
+}
+:root[data-theme="dark"] .ring-\[\#047857\]\/40 {
+  --tw-ring-color: rgba(16, 185, 129, 0.45);
+}
+:root[data-theme="dark"] .ring-\[\#047857\]\/20 {
+  --tw-ring-color: rgba(16, 185, 129, 0.3);
+}
+:root[data-theme="dark"] .ring-\[\#047857\]\/15 {
+  --tw-ring-color: rgba(16, 185, 129, 0.25);
+}
+:root[data-theme="dark"] .bg-\[\#FAF9F6\]\/95 {
+  background-color: rgba(10, 26, 23, 0.95) !important;
+}
+:root[data-theme="dark"] .bg-\[\#0F2A26\]\/5 {
+  background-color: rgba(52, 211, 153, 0.08) !important;
+}
+:root[data-theme="dark"] .bg-white\/70 {
+  background-color: rgba(26, 51, 44, 0.75) !important;
+}
+:root[data-theme="dark"] .bg-white\/80 {
+  background-color: rgba(26, 51, 44, 0.85) !important;
+}
+:root[data-theme="dark"] .hover\:bg-white:hover {
+  background-color: var(--emg-surface-alt) !important;
+}
+:root[data-theme="dark"] .app-desktop-topbar {
+  background: rgba(10, 26, 23, 0.96);
+}
+:root[data-theme="dark"] ::selection {
+  background: #047857;
+  color: #ffffff;
+}
+:root[data-theme="dark"] .emg-input:focus,
+:root[data-theme="dark"] .emg-select:focus,
+:root[data-theme="dark"] .emg-textarea:focus {
+  box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.22);
 }
 
 @layer base {
@@ -564,8 +794,26 @@ pre.emg-pre {
   word-break: break-word;
 }
 
-/* Print defaults */
+/* Print defaults — always light & clean (ZeroSum mono logo, B&W safe) */
 @media print {
+  :root {
+    --emg-ink: #000000;
+    --emg-brand: #000000;
+    --emg-secondary: #000000;
+    --emg-deep: #000000;
+    --emg-bg: #ffffff;
+    --emg-surface: #ffffff;
+    --emg-surface-alt: #ffffff;
+    --emg-border: #999999;
+    --emg-muted: #333333;
+    --emg-success: #000000;
+    --emg-success-bg: #ffffff;
+    --emg-warning: #000000;
+    --emg-warning-bg: #ffffff;
+    --emg-danger: #000000;
+    --emg-danger-text: #000000;
+    color-scheme: light;
+  }
   body {
     background: #ffffff;
     color: #000000;

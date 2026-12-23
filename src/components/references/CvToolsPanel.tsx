@@ -109,10 +109,10 @@ export default function CvToolsPanel({ api }: { api: AppApi }) {
                 if (first) setRoleId(first.id);
               }}
               className={cn(
-                "relative z-10 inline-flex min-h-9 shrink-0 cursor-pointer items-center gap-1 whitespace-nowrap rounded-full border px-3 text-[11px] font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B4E]/40",
+                "relative z-10 inline-flex min-h-9 shrink-0 cursor-pointer items-center gap-1 whitespace-nowrap rounded-full border px-3 text-[11px] font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40",
                 group === item
-                  ? "border-[#174B4E] bg-[#174B4E] text-white"
-                  : "border-[var(--emg-border)] bg-white text-[var(--emg-ink)] hover:border-[#174B4E]/40",
+                  ? "border-[#047857] bg-[#047857] text-white"
+                  : "border-[var(--emg-border)] bg-white text-[var(--emg-ink)] hover:border-[#047857]/40",
               )}
             >
               <span dir="ltr" className="num-tabular">{item}</span> · {ROLE_GROUP_LABELS[item]}
@@ -184,7 +184,7 @@ export default function CvToolsPanel({ api }: { api: AppApi }) {
         {analysis ? (
           <div className="mt-3 space-y-2.5">
             <div className="flex items-center gap-3">
-              <span dir="ltr" className="num-tabular text-2xl font-bold text-[#174B4E]">
+              <span dir="ltr" className="num-tabular text-2xl font-bold text-[#047857]">
                 {analysis.coverage}%
               </span>
               <div className="emg-progress-track h-2 flex-1">
@@ -250,7 +250,7 @@ export default function CvToolsPanel({ api }: { api: AppApi }) {
                 key={flag.id}
                 className={cn(
                   "flex cursor-pointer items-start gap-2 rounded-xl border px-3 py-2.5 text-[11px] leading-relaxed transition",
-                  checked ? "border-[#B42E2A]/40 bg-[#FFF5F5]" : "border-[var(--emg-border)] bg-white hover:border-[#174B4E]/30",
+                  checked ? "border-[#B42E2A]/40 bg-[#FFF5F5]" : "border-[var(--emg-border)] bg-white hover:border-[#047857]/30",
                 )}
               >
                 <input

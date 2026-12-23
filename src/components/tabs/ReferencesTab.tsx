@@ -305,10 +305,10 @@ export default function ReferencesTab({
                   if (first && SECTION_GROUP[section] !== group.id) onSectionChange(first.id);
                 }}
                 className={cn(
-                  "relative z-10 inline-flex min-h-11 cursor-pointer items-center justify-center gap-1.5 rounded-xl border px-2 text-xs font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B4E]/40 active:scale-[0.98]",
+                  "relative z-10 inline-flex min-h-11 cursor-pointer items-center justify-center gap-1.5 rounded-xl border px-2 text-xs font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40 active:scale-[0.98]",
                   active
-                    ? "border-[#174B4E] bg-[#174B4E] text-white"
-                    : "border-[var(--emg-border)] bg-[var(--emg-surface-alt)] text-[var(--emg-ink)] hover:border-[#174B4E]/40",
+                    ? "border-[#047857] bg-[#047857] text-white"
+                    : "border-[var(--emg-border)] bg-[var(--emg-surface-alt)] text-[var(--emg-ink)] hover:border-[#047857]/40",
                 )}
               >
                 <GroupIcon size={14} aria-hidden="true" className={cn("shrink-0", active && "emg-pop")} />
@@ -337,7 +337,7 @@ export default function ReferencesTab({
                 className={cn(
                   "relative z-10 inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-full border px-3.5 text-xs font-bold transition-colors",
                   active
-                    ? "border-[#174B4E] bg-[#174B4E] text-white"
+                    ? "border-[#047857] bg-[#047857] text-white"
                     : "border-[var(--emg-border)] bg-[var(--emg-surface-alt)] text-[var(--emg-ink)] hover:border-[var(--emg-secondary)]",
                 )}
               >
@@ -406,7 +406,7 @@ export default function ReferencesTab({
           {(isEn ? CYCLE_STEPS_EN : CYCLE_STEPS_AR).map((step, index, steps) => (
             <li key={step} className="flex items-center gap-1.5">
               <span className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-[var(--emg-border)] bg-[var(--emg-surface-alt)] px-3 text-[11px] font-bold text-[var(--emg-ink)]">
-                <span className="num-tabular flex h-5 w-5 items-center justify-center rounded-full bg-[#174B4E] text-[10px] font-bold text-white" dir="ltr">
+                <span className="num-tabular flex h-5 w-5 items-center justify-center rounded-full bg-[#047857] text-[10px] font-bold text-white" dir="ltr">
                   {index + 1}
                 </span>
                 {step}
@@ -425,7 +425,7 @@ export default function ReferencesTab({
           type="button"
           onClick={() => setBranchesOpen((value) => !value)}
           aria-expanded={branchesOpen}
-          className="flex w-full cursor-pointer items-center justify-between gap-3 px-4 py-3.5 text-start transition hover:bg-[var(--emg-surface-alt)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B4E]/40"
+          className="flex w-full cursor-pointer items-center justify-between gap-3 px-4 py-3.5 text-start transition hover:bg-[var(--emg-surface-alt)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40"
         >
           <span className="text-sm font-bold text-[var(--emg-ink)]">
             {isEn ? "The 6 branches of accounting" : "فروع المحاسبة الـ 6"}
@@ -441,7 +441,7 @@ export default function ReferencesTab({
             <div className="overflow-x-auto border-t border-[var(--emg-border)]">
               <table className="w-full min-w-[520px] border-collapse text-start text-[11px]">
                 <thead>
-                  <tr className="bg-[#174B4E] text-white">
+                  <tr className="bg-[#047857] text-white">
                     <th className="whitespace-nowrap px-3 py-2 text-start font-bold">{isEn ? "Branch" : "الفرع"}</th>
                     <th className="whitespace-nowrap px-3 py-2 text-start font-bold">{isEn ? "What it does" : "وظيفته"}</th>
                     <th className="whitespace-nowrap px-3 py-2 text-start font-bold">{isEn ? "Career path in My Profile" : "مسار ملفي"}</th>
@@ -456,7 +456,7 @@ export default function ReferencesTab({
                         <button
                           type="button"
                           onClick={() => api.openTab("profile")}
-                          className="cursor-pointer rounded-full border border-[var(--emg-border)] bg-[var(--emg-surface-alt)] px-2 py-0.5 text-[10px] font-bold text-[var(--emg-brand)] transition hover:border-[#174B4E]/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B4E]/40"
+                          className="cursor-pointer rounded-full border border-[var(--emg-border)] bg-[var(--emg-surface-alt)] px-2 py-0.5 text-[10px] font-bold text-[var(--emg-brand)] transition hover:border-[#047857]/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40"
                         >
                           {branch.pathAr}
                         </button>
@@ -478,7 +478,7 @@ export default function ReferencesTab({
           type="button"
           onClick={() => setVideosOpen((value) => !value)}
           aria-expanded={videosOpen}
-          className="flex w-full cursor-pointer items-center justify-between gap-3 px-4 py-3.5 text-start transition hover:bg-[var(--emg-surface-alt)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B4E]/40"
+          className="flex w-full cursor-pointer items-center justify-between gap-3 px-4 py-3.5 text-start transition hover:bg-[var(--emg-surface-alt)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40"
         >
           <span className="flex items-center gap-2 text-sm font-bold text-[var(--emg-ink)]">
             <Play size={16} aria-hidden="true" className="text-[var(--emg-brand)]" />
@@ -502,7 +502,7 @@ export default function ReferencesTab({
                       href={link.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex min-h-10 items-start justify-between gap-2 rounded-xl border border-[var(--emg-border)] bg-white px-3 py-2 transition hover:border-[#174B4E]/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B4E]/40"
+                      className="flex min-h-10 items-start justify-between gap-2 rounded-xl border border-[var(--emg-border)] bg-white px-3 py-2 transition hover:border-[#047857]/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40"
                     >
                       <span className="min-w-0">
                         <span className="block text-[11px] font-bold leading-relaxed text-[var(--emg-brand)]">{link.labelAr}</span>

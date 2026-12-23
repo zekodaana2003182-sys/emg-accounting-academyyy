@@ -96,7 +96,7 @@ function buildPlainGuideText(counts: {
   glossary: number;
 }): string {
   return [
-    "دليل الاستخدام الكامل — أكاديمية EMG المحاسبية",
+    "دليل الاستخدام الكامل — منصة ZeroSum المحاسبية",
     "",
     "1) خريطة التبويبات الأربعة (أسفل الشاشة على الموبايل):",
     "- رحلتي: نقطة البداية اليومية، بطاقة درسك التالي، المسار الكامل (18 درس)، تركيز مسارك الوظيفي، والمراجعة السريعة.",
@@ -390,7 +390,7 @@ export default function AppUserGuidePanel({
               className={cn(
                 "inline-flex min-h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3 text-[11px] font-bold transition-colors",
                 active
-                  ? "relative z-10 border-[#174B4E] bg-[#174B4E] text-white"
+                  ? "relative z-10 border-[#047857] bg-[#047857] text-white"
                   : "border-[var(--emg-border)] bg-[var(--emg-surface-alt)] text-[var(--emg-ink)] hover:border-[var(--emg-secondary)]",
               )}
             >
@@ -421,7 +421,7 @@ export default function AppUserGuidePanel({
                   >
                     <div className="flex items-center gap-2">
                       <span
-                        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#103537] text-white"
+                        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#065F46] text-white"
                         aria-hidden="true"
                       >
                         <Icon size={15} />
@@ -490,7 +490,7 @@ export default function AppUserGuidePanel({
               <button
                 type="button"
                 onClick={() => goTab("home")}
-                className="relative z-10 inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-[#174B4E] bg-[#174B4E] px-4 text-xs font-bold text-white transition-colors hover:bg-[#103537]"
+                className="relative z-10 inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-[#047857] bg-[#047857] px-4 text-xs font-bold text-white transition-colors hover:bg-[#065F46]"
               >
                 <Compass size={14} aria-hidden="true" />
                 ابدأ من رحلتي
@@ -557,7 +557,7 @@ export default function AppUserGuidePanel({
                 <button
                   type="button"
                   onClick={() => onOpenLesson(FIRST_LESSON_ID)}
-                  className="relative z-10 inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-[#174B4E] bg-[#174B4E] px-3.5 text-xs font-bold text-white transition-colors hover:bg-[#103537]"
+                  className="relative z-10 inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-[#047857] bg-[#047857] px-3.5 text-xs font-bold text-white transition-colors hover:bg-[#065F46]"
                 >
                   <Play size={13} aria-hidden="true" />
                   افتح الدرس الأول
@@ -581,7 +581,7 @@ export default function AppUserGuidePanel({
         <div className="space-y-3">
           {!searchActive ||
           matchesSearch("المعمل محاكي EMG Trading 18 مهمة قيود يومية أستاذ عام ميزان مراجعة تسويات إقفال قوائم") ? (
-            <div className="rounded-xl border border-[#174B4E]/30 bg-[var(--emg-surface)] p-3.5">
+            <div className="rounded-xl border border-[#047857]/30 bg-[var(--emg-surface)] p-3.5">
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div className="min-w-0 flex-1">
                   <p className="flex items-center gap-1.5 text-xs font-bold text-[var(--emg-ink)]">
@@ -595,7 +595,7 @@ export default function AppUserGuidePanel({
                 <button
                   type="button"
                   onClick={() => goTab("workspace")}
-                  className="relative z-10 inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-xl border border-[#174B4E] bg-[#174B4E] px-3 text-xs font-bold text-white transition-colors hover:bg-[#103537]"
+                  className="relative z-10 inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-xl border border-[#047857] bg-[#047857] px-3 text-xs font-bold text-white transition-colors hover:bg-[#065F46]"
                 >
                   <Layers size={13} aria-hidden="true" />
                   روح للمعمل الآن
@@ -615,7 +615,7 @@ export default function AppUserGuidePanel({
                   >
                     <div className="flex min-w-0 flex-1 items-start gap-2.5">
                       <span
-                        className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#103537] text-white"
+                        className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#065F46] text-white"
                         aria-hidden="true"
                       >
                         <Icon size={14} />
@@ -655,7 +655,7 @@ export default function AppUserGuidePanel({
               <button
                 type="button"
                 onClick={() => goRefs("roles")}
-                className="relative z-10 inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-[#174B4E] bg-[#174B4E] px-3.5 text-xs font-bold text-white transition-colors hover:bg-[#103537]"
+                className="relative z-10 inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-[#047857] bg-[#047857] px-3.5 text-xs font-bold text-white transition-colors hover:bg-[#065F46]"
               >
                 <BookOpen size={14} aria-hidden="true" />
                 افتح المراجع

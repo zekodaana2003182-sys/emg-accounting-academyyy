@@ -54,7 +54,7 @@ export default function CareerLaunchPanel({
       <ol className="space-y-2">
         {COURSES_ROADMAP.map((step) => (
           <li key={step.order} className="flex items-start gap-3 rounded-2xl border border-[var(--emg-border)] bg-white p-3.5">
-            <span className="num-tabular flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#174B4E] text-xs font-bold text-white" dir="ltr">
+            <span className="num-tabular flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#047857] text-xs font-bold text-white" dir="ltr">
               {step.order}
             </span>
             <span className="min-w-0 flex-1">
@@ -81,7 +81,7 @@ export default function CareerLaunchPanel({
                 type="button"
                 onClick={() => setOpenWeek(open ? null : week.week)}
                 aria-expanded={open}
-                className="flex w-full cursor-pointer items-center justify-between gap-3 px-4 py-3 text-start transition hover:bg-[var(--emg-surface-alt)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B4E]/40"
+                className="flex w-full cursor-pointer items-center justify-between gap-3 px-4 py-3 text-start transition hover:bg-[var(--emg-surface-alt)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40"
               >
                 <span className="text-sm font-bold text-[var(--emg-ink)]">{week.titleAr}</span>
                 <ChevronDown size={17} aria-hidden="true" className={cn("shrink-0 text-[var(--emg-muted)] transition-transform", open ? "rotate-180" : "rotate-0")} />

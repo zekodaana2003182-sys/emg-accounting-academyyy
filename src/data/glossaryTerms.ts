@@ -1,5 +1,5 @@
 /* ==========================================================================
-   EMG Accounting Academy — 20 Bilingual Foundational Accounting Terms
+   ZeroSum — 20 Bilingual Foundational Accounting Terms
    Each term has a simple Egyptian explanation, an academic explanation,
    and a concrete EMG Trading example. Used by the GlossaryView + HomeTab
    quick review drawer.

@@ -30,7 +30,7 @@ export default function DocumentsLibrary({ api }: { api: AppApi }) {
                 type="button"
                 onClick={() => setOpenId(open ? null : doc.id)}
                 aria-expanded={open}
-                className="flex w-full cursor-pointer items-center justify-between gap-3 px-4 py-3.5 text-start transition hover:bg-[var(--emg-surface-alt)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B4E]/40"
+                className="flex w-full cursor-pointer items-center justify-between gap-3 px-4 py-3.5 text-start transition hover:bg-[var(--emg-surface-alt)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40"
               >
                 <span className="min-w-0">
                   <span className="block text-sm font-bold leading-snug text-[var(--emg-ink)]">
@@ -51,7 +51,7 @@ export default function DocumentsLibrary({ api }: { api: AppApi }) {
                 <div className="accordion-inner">
                   <div className="space-y-3 border-t border-[var(--emg-border)] p-4">
                     {/* Simplified visual model */}
-                    <div className="rounded-xl border border-dashed border-[#174B4E]/40 bg-[#FAF9F6] p-3">
+                    <div className="rounded-xl border border-dashed border-[#047857]/40 bg-[#FAF9F6] p-3">
                       <p className="text-[10px] font-bold text-[var(--emg-muted)]">
                         {isEn ? "Simplified model" : "نموذج مبسّط"}
                       </p>
@@ -85,7 +85,7 @@ export default function DocumentsLibrary({ api }: { api: AppApi }) {
                     </div>
 
                     <p className="rounded-lg bg-[#F2F7F6] px-3 py-2 text-[11px] leading-relaxed text-[var(--emg-ink)]">
-                      <span className="font-bold text-[#174B4E]">{isEn ? "When & where is it recorded? " : "بيتسجل إمتى وفين محاسبيًا؟ "}</span>
+                      <span className="font-bold text-[#047857]">{isEn ? "When & where is it recorded? " : "بيتسجل إمتى وفين محاسبيًا؟ "}</span>
                       {doc.recordedWhenAr}
                     </p>
 

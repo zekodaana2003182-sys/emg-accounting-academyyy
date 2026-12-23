@@ -315,7 +315,7 @@ export default function GeneralLedgerView({
 
     const csv = toCsv({ headers, rows, numericColumns: [4, 5, 6] });
     const ok = downloadCsv(
-      `emg-general-ledger-${selectedAccount.code}-${todayISODate()}.csv`,
+      `zerosum-general-ledger-${selectedAccount.code}-${todayISODate()}.csv`,
       csv,
     );
     api.showToast(

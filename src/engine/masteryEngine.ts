@@ -1,5 +1,5 @@
 /* ==========================================================================
-   EMG Accounting Academy — Strict 2/2 Unassisted Mastery + Spaced Repetition
+   ZeroSum — Strict 2/2 Unassisted Mastery + Spaced Repetition
    Pure, deterministic functions. All date math is integer-safe and avoids
    timezone off-by-one bugs by using UTC components on ISO date strings.
    ========================================================================== */

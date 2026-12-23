@@ -1,5 +1,5 @@
 /* ==========================================================================
-   EMG Accounting Academy — التوأم المُربِك (Confusing Twins)
+   ZeroSum — التوأم المُربِك (Confusing Twins)
    Original Egyptian content tied to EMG Trading. One fixed block inside a
    lesson: the real difference, why the twin is a trap, and a fast example.
    ========================================================================== */

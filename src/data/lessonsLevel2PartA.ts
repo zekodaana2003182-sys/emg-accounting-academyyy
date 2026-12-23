@@ -1,5 +1,5 @@
 /* ==========================================================================
-   EMG Accounting Academy — Level 2 Part A Lessons (Phase 6B)
+   ZeroSum — Level 2 Part A Lessons (Phase 6B)
    Orders 7–12 (Core Daily Cycle):
    - lesson_2_journal_entries (order 7)
    - lesson_2_ledgers_tb (order 8)

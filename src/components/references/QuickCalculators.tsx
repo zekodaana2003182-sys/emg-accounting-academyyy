@@ -65,7 +65,7 @@ function ResultRow({ label, value, strong = false }: { label: string; value: str
   return (
     <div className="flex items-center justify-between gap-2 border-b border-[#EAE8E1] py-1.5 last:border-b-0">
       <span className="text-[11px] font-semibold text-[var(--emg-muted)]">{label}</span>
-      <span dir="ltr" className={cn("num-tabular text-xs text-[var(--emg-ink)]", strong && "text-sm font-bold text-[#174B4E]")}>
+      <span dir="ltr" className={cn("num-tabular text-xs text-[var(--emg-ink)]", strong && "text-sm font-bold text-[#047857]")}>
         {value}
       </span>
     </div>
@@ -107,8 +107,8 @@ function VatCalculator({ isEn }: { isEn: boolean }) {
             aria-pressed={inclusive === option.id}
             onClick={() => setInclusive(option.id)}
             className={cn(
-              "relative z-10 min-h-9 cursor-pointer rounded-full px-2 text-[11px] font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B4E]/40",
-              inclusive === option.id ? "bg-[#174B4E] text-white" : "text-[var(--emg-ink)] hover:bg-white",
+              "relative z-10 min-h-9 cursor-pointer rounded-full px-2 text-[11px] font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40",
+              inclusive === option.id ? "bg-[#047857] text-white" : "text-[var(--emg-ink)] hover:bg-white",
             )}
           >
             {isEn ? option.en : option.ar}
@@ -186,10 +186,10 @@ function MarginMarkupCalculator({ isEn }: { isEn: boolean }) {
               aria-pressed={targetMode === option.id}
               onClick={() => setTargetMode(option.id)}
               className={cn(
-                "min-h-9 cursor-pointer rounded-full border px-2 text-[11px] font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B4E]/40",
+                "min-h-9 cursor-pointer rounded-full border px-2 text-[11px] font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40",
                 targetMode === option.id
-                  ? "relative z-10 border-[#174B4E] bg-[#174B4E] text-white"
-                  : "border-[var(--emg-border)] bg-white text-[var(--emg-ink)] hover:border-[#174B4E]/40",
+                  ? "relative z-10 border-[#047857] bg-[#047857] text-white"
+                  : "border-[var(--emg-border)] bg-white text-[var(--emg-ink)] hover:border-[#047857]/40",
               )}
             >
               {isEn ? option.en : option.ar}

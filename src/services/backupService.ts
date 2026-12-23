@@ -1,5 +1,5 @@
 /* ==========================================================================
-   EMG Accounting Academy — Versioned Local Backup & Safety Service (Phase 8)
+   ZeroSum — Versioned Local Backup & Safety Service (Phase 8)
    - Bundles:
      1) emg_academy_v1 (validated via dataRepository.ts)
      2) emg_interview_checked_v1 (string[])
@@ -36,7 +36,9 @@ import type { AppStateV1 } from "../types/domain";
 export const INTERVIEW_STORAGE_KEY = "emg_interview_checked_v1";
 export const CHECKLIST_STORAGE_KEY = "emg_workplace_checklists_v1";
 export { CAREER_CHECKLIST_STORAGE_KEY };
-export const BACKUP_FORMAT = "emg_academy_backup" as const;
+export const BACKUP_FORMAT = "zerosum_backup" as const;
+/** Legacy format written by older builds — still accepted on import. */
+export const LEGACY_BACKUP_FORMAT = "emg_academy_backup" as const;
 export const BACKUP_SCHEMA_VERSION = 1 as const;
 
 export type WorkplaceChecklistsMap = Record<string, number[]>;
@@ -177,7 +179,7 @@ export function downloadBackupFile(currentState?: AppStateV1): {
   payload: EmgBackupPayloadV1;
 } {
   const payload = buildBackupPayload(currentState);
-  const filename = `emg-accounting-backup-${todayISODate()}.json`;
+  const filename = `zerosum-backup-${todayISODate()}.json`;
   const ok = downloadJson(payload, filename);
   return { ok, filename, payload };
 }
@@ -203,15 +205,15 @@ export function parseAndValidateBackup(rawJson: string): ParseBackupResult {
   if (!isPlainObject(parsed)) {
     return {
       ok: false,
-      errorAr: "بنية الملف غير صالحة — المتوقع كائن JSON لنسخة EMG Accounting Academy.",
+      errorAr: "بنية الملف غير صالحة — المتوقع كائن JSON لنسخة ZeroSum.",
     };
   }
 
-  if (parsed.format !== BACKUP_FORMAT) {
+  if (parsed.format !== BACKUP_FORMAT && parsed.format !== LEGACY_BACKUP_FORMAT) {
     return {
       ok: false,
       errorAr:
-        "هذا الملف ليس نسخة احتياطية بصيغة emg_academy_backup. لم تتغير بياناتك الحالية.",
+        "هذا الملف ليس نسخة احتياطية بصيغة zerosum_backup. لم تتغير بياناتك الحالية.",
     };
   }
 
@@ -406,7 +408,7 @@ export function buildShareableProgressSummaryText(
       : "لا توجد موضوعات متعثرة حاليًا — استمر في المراجعة الدورية.";
 
   return [
-    "ملخص تقدّمي في أكاديمية EMG المحاسبية",
+    "ملخص تقدّمي في منصة ZeroSum المحاسبية",
     `الاسم: ${displayName}`,
     `التاريخ: ${dateIso}`,
     "",

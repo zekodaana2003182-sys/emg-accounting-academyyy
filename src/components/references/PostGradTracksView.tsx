@@ -167,7 +167,7 @@ export default function PostGradTracksView({
             className={cn(
               "relative z-10 flex min-h-11 items-center justify-center gap-1.5 rounded-full px-2 text-xs font-bold transition-colors",
               mode === "tracks"
-                ? "bg-[#174B4E] text-white"
+                ? "bg-[#047857] text-white"
                 : "text-[var(--emg-ink)]",
             )}
           >
@@ -184,7 +184,7 @@ export default function PostGradTracksView({
             className={cn(
               "relative z-10 flex min-h-11 items-center justify-center gap-1.5 rounded-full px-2 text-xs font-bold transition-colors",
               mode === "interviews"
-                ? "bg-[#174B4E] text-white"
+                ? "bg-[#047857] text-white"
                 : "text-[var(--emg-ink)]",
             )}
           >
@@ -217,7 +217,7 @@ export default function PostGradTracksView({
                     className={cn(
                       "relative z-10 min-h-11 shrink-0 rounded-full border px-3.5 text-xs font-bold transition-colors",
                       active
-                        ? "border-[#174B4E] bg-[#174B4E] text-white"
+                        ? "border-[#047857] bg-[#047857] text-white"
                         : "border-[var(--emg-border)] bg-[var(--emg-surface)] text-[var(--emg-ink)] hover:border-[var(--emg-secondary)]",
                     )}
                   >
@@ -290,7 +290,7 @@ export default function PostGradTracksView({
                   >
                     <div className="flex items-center gap-2">
                       <span
-                        className="relative z-10 num-tabular flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#103537] text-[10px] font-bold text-white"
+                        className="relative z-10 num-tabular flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#065F46] text-[10px] font-bold text-white"
                         dir="ltr"
                       >
                         {index + 1}
@@ -326,7 +326,7 @@ export default function PostGradTracksView({
                 <div className="rounded-xl border border-[#c7e6d5] bg-[var(--emg-success-bg)] p-3">
                   <p className="flex items-center gap-1 text-[11px] font-bold text-[var(--emg-success)]">
                     <Sparkles size={12} aria-hidden="true" />
-                    {isEn ? "Start inside EMG Academy:" : "ابدأ داخل أكاديمية EMG:"}
+                    {isEn ? "Start inside ZeroSum:" : "ابدأ داخل ZeroSum:"}
                   </p>
                   <p className="mt-1 text-[11px] leading-relaxed text-[var(--emg-ink)]">
                     {isEn ? activeTrack.emgBridgeTipEn : activeTrack.emgBridgeTipAr}
@@ -378,13 +378,13 @@ export default function PostGradTracksView({
                     className={cn(
                       "rounded-xl border p-3.5 transition-colors",
                       isSuggested
-                        ? "border-[#174B4E] bg-[var(--emg-surface)] ring-1 ring-[#174B4E]/15"
+                        ? "border-[#047857] bg-[var(--emg-surface)] ring-1 ring-[#047857]/15"
                         : "border-[var(--emg-border)] bg-[var(--emg-surface)]",
                     )}
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span
-                        className="relative z-10 num-tabular rounded-lg bg-[#103537] px-2.5 py-1 text-xs font-bold text-white"
+                        className="relative z-10 num-tabular rounded-lg bg-[#065F46] px-2.5 py-1 text-xs font-bold text-white"
                         dir="ltr"
                       >
                         {cert.code}
@@ -486,7 +486,7 @@ export default function PostGradTracksView({
                   className={cn(
                     "relative z-10 min-h-10 shrink-0 rounded-full border px-3 text-[11px] font-bold transition-colors",
                     active
-                      ? "border-[#174B4E] bg-[#174B4E] text-white"
+                      ? "border-[#047857] bg-[#047857] text-white"
                       : "border-[var(--emg-border)] bg-[var(--emg-surface)] text-[var(--emg-ink)]",
                   )}
                 >
@@ -540,7 +540,7 @@ export default function PostGradTracksView({
                             "relative z-10 num-tabular flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-[11px] font-bold",
                             checked
                               ? "border border-[var(--emg-success)] bg-[var(--emg-success-bg)] text-[var(--emg-success)]"
-                              : "bg-[#103537] text-white",
+                              : "bg-[#065F46] text-white",
                           )}
                           dir="ltr"
                         >
@@ -612,7 +612,7 @@ export default function PostGradTracksView({
                               className={cn(
                                 "relative z-10 inline-flex min-h-10 items-center gap-1.5 rounded-xl border px-3 text-xs font-bold transition-colors",
                                 checked
-                                  ? "border-[#174B4E] bg-[#174B4E] text-white"
+                                  ? "border-[#047857] bg-[#047857] text-white"
                                   : "border-[var(--emg-border)] bg-[var(--emg-surface)] text-[var(--emg-ink)] hover:border-[var(--emg-secondary)]",
                               )}
                             >

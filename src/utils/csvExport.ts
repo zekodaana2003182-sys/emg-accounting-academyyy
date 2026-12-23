@@ -1,5 +1,5 @@
 /* ==========================================================================
-   EMG Accounting Academy — Safe browser CSV export (Phase 2B)
+   ZeroSum — Safe browser CSV export (Phase 2B)
    - UTF-8 BOM so Excel opens Arabic text correctly.
    - RFC-4180 quoting for commas, quotes, CR/LF.
    - Formula-injection guard for text cells starting with = + - @ tab CR.

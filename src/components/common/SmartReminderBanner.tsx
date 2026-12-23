@@ -71,7 +71,7 @@ export default function SmartReminderBanner({
           <button
             type="button"
             onClick={handleResolved}
-            className="relative z-10 inline-flex min-h-9 cursor-pointer items-center gap-1 rounded-lg border border-[#174B4E] bg-[#174B4E] px-3 text-[11px] font-bold text-white transition hover:bg-[#103537] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B4E]/40 active:scale-[0.98]"
+            className="relative z-10 inline-flex min-h-9 cursor-pointer items-center gap-1 rounded-lg border border-[#047857] bg-[#047857] px-3 text-[11px] font-bold text-white transition hover:bg-[#065F46] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40 active:scale-[0.98]"
           >
             <Check size={13} aria-hidden="true" />
             {isEn ? "Got it ✓" : "خلاص فهمتها ✓"}
@@ -87,7 +87,7 @@ export default function SmartReminderBanner({
         type="button"
         onClick={() => setDismissed(true)}
         aria-label={isEn ? "Hide reminder for now" : "إخفاء التذكير مؤقتًا"}
-        className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg text-[var(--emg-muted)] transition hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B4E]/40"
+        className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg text-[var(--emg-muted)] transition hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40"
       >
         <X size={14} aria-hidden="true" />
       </button>

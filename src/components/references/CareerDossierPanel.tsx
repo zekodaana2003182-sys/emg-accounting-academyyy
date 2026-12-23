@@ -256,7 +256,7 @@ export default function CareerDossierPanel({
           <button
             type="button"
             onClick={handleSetTargetRole}
-            className="relative z-10 inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-xl border border-[#174B4E] bg-[#174B4E] px-3 text-xs font-bold text-white transition-colors hover:bg-[#103537]"
+            className="relative z-10 inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-xl border border-[#047857] bg-[#047857] px-3 text-xs font-bold text-white transition-colors hover:bg-[#065F46]"
           >
             <Target size={14} aria-hidden="true" />
             {isEn
@@ -285,7 +285,7 @@ export default function CareerDossierPanel({
               className={cn(
                 "min-h-10 shrink-0 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-3 text-[11px] font-bold transition-colors",
                 active
-                  ? "relative z-10 border-[#174B4E] bg-[#174B4E] text-white"
+                  ? "relative z-10 border-[#047857] bg-[#047857] text-white"
                   : "border-[var(--emg-border)] bg-[var(--emg-surface-alt)] text-[var(--emg-ink)] hover:border-[var(--emg-secondary)]",
               )}
             >
@@ -376,7 +376,7 @@ export default function CareerDossierPanel({
                   className="rounded-lg border border-[var(--emg-border)] bg-[var(--emg-surface-alt)] p-2.5"
                 >
                   <span
-                    className="num-tabular inline-block rounded-md bg-[#103537] px-2 py-0.5 font-mono text-[11px] font-bold text-white"
+                    className="num-tabular inline-block rounded-md bg-[#065F46] px-2 py-0.5 font-mono text-[11px] font-bold text-white"
                     dir="ltr"
                   >
                     {skill.formula}
@@ -444,7 +444,7 @@ export default function CareerDossierPanel({
                 style={{ transform: `scaleX(${studyRatio})` }}
               />
             </div>
-            {studyProgress.doneCount > 0 ? <p className="num-tabular mt-2 text-xs font-semibold text-[#174B4E]">{state.explanationTone === "colleague" && !isEn ? careerMessage : getFeedback("careerProgress", state.explanationTone, isEn)} {Math.round(studyRatio * 100)}%</p> : null}
+            {studyProgress.doneCount > 0 ? <p className="num-tabular mt-2 text-xs font-semibold text-[#047857]">{state.explanationTone === "colleague" && !isEn ? careerMessage : getFeedback("careerProgress", state.explanationTone, isEn)} {Math.round(studyRatio * 100)}%</p> : null}
           </div>
 
           <ul className="space-y-2">
@@ -467,7 +467,7 @@ export default function CareerDossierPanel({
                         "num-tabular flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-[11px] font-bold",
                         done
                           ? "bg-[var(--emg-success)] text-white"
-                          : "bg-[#103537] text-white",
+                          : "bg-[#065F46] text-white",
                       )}
                       dir="ltr"
                     >
@@ -500,7 +500,7 @@ export default function CareerDossierPanel({
                         "min-h-9 shrink-0 inline-flex items-center gap-1 rounded-lg border px-2.5 text-[11px] font-bold transition-colors",
                         done
                           ? "border-[var(--emg-border)] bg-[var(--emg-surface)] text-[var(--emg-ink)] hover:border-[var(--emg-secondary)]"
-                          : "relative z-10 border-[#174B4E] bg-[#174B4E] text-white hover:bg-[#103537]",
+                          : "relative z-10 border-[#047857] bg-[#047857] text-white hover:bg-[#065F46]",
                       )}
                     >
                       {access.unlocked ? <Play size={11} aria-hidden="true" /> : <Lock size={11} aria-hidden="true" />}
@@ -583,7 +583,7 @@ export default function CareerDossierPanel({
                   className="flex items-start gap-2.5 rounded-lg border border-[var(--emg-border)] bg-[var(--emg-surface)] p-2.5"
                 >
                   <span
-                    className="num-tabular flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#103537] text-[10px] font-bold text-white"
+                    className="num-tabular flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#065F46] text-[10px] font-bold text-white"
                     dir="ltr"
                   >
                     {index + 1}

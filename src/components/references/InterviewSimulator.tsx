@@ -301,10 +301,10 @@ export default function InterviewSimulator({
                       aria-pressed={level === option.id}
                       onClick={() => setLevel(option.id)}
                       className={cn(
-                        "min-h-10 cursor-pointer rounded-full border px-3 text-xs font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B4E]/40",
+                        "min-h-10 cursor-pointer rounded-full border px-3 text-xs font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40",
                         level === option.id
-                          ? "relative z-10 border-[#174B4E] bg-[#174B4E] text-white"
-                          : "border-[var(--emg-border)] bg-white text-[var(--emg-ink)] hover:border-[#174B4E]/40",
+                          ? "relative z-10 border-[#047857] bg-[#047857] text-white"
+                          : "border-[var(--emg-border)] bg-white text-[var(--emg-ink)] hover:border-[#047857]/40",
                       )}
                     >
                       {isEn ? option.en : option.ar}
@@ -322,10 +322,10 @@ export default function InterviewSimulator({
                       aria-pressed={roundType === option.id}
                       onClick={() => setRoundType(option.id)}
                       className={cn(
-                        "min-h-9 cursor-pointer rounded-full border px-3 text-[11px] font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B4E]/40",
+                        "min-h-9 cursor-pointer rounded-full border px-3 text-[11px] font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40",
                         roundType === option.id
-                          ? "relative z-10 border-[#174B4E] bg-[#174B4E] text-white"
-                          : "border-[var(--emg-border)] bg-white text-[var(--emg-ink)] hover:border-[#174B4E]/40",
+                          ? "relative z-10 border-[#047857] bg-[#047857] text-white"
+                          : "border-[var(--emg-border)] bg-white text-[var(--emg-ink)] hover:border-[#047857]/40",
                       )}
                     >
                       {isEn ? option.en : option.ar}
@@ -348,7 +348,7 @@ export default function InterviewSimulator({
           <button
             type="button"
             onClick={startRound}
-            className="relative z-10 inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#174B4E] bg-[#174B4E] px-5 text-sm font-bold text-white transition hover:bg-[#103537] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B4E]/40 active:scale-[0.98] sm:w-auto"
+            className="relative z-10 inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#047857] bg-[#047857] px-5 text-sm font-bold text-white transition hover:bg-[#065F46] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40 active:scale-[0.98] sm:w-auto"
           >
             <Sparkles size={16} aria-hidden="true" />
             {finished ? (isEn ? "Start a new round" : "ابدأ جولة جديدة") : isEn ? "Start the interview" : "ابدأ المقابلة"}
@@ -390,7 +390,7 @@ export default function InterviewSimulator({
               type="button"
               onClick={submitAnswer}
               disabled={answerText.trim().length < 3}
-              className="relative z-10 inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#174B4E] bg-[#174B4E] px-5 text-xs font-bold text-white transition hover:bg-[#103537] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B4E]/40 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
+              className="relative z-10 inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#047857] bg-[#047857] px-5 text-xs font-bold text-white transition hover:bg-[#065F46] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
             >
               <Check size={14} aria-hidden="true" />
               {isEn ? "Evaluate my answer" : "قيّم إجابتي"}
@@ -403,7 +403,7 @@ export default function InterviewSimulator({
                     <p className="text-[11px] font-bold text-[var(--emg-ink)]">
                       {isEn ? AXIS_LABEL[item.axis].en : AXIS_LABEL[item.axis].ar}
                     </p>
-                    <p dir="ltr" className="num-tabular mt-0.5 text-xl font-bold text-[#174B4E]">
+                    <p dir="ltr" className="num-tabular mt-0.5 text-xl font-bold text-[#047857]">
                       {item.score}
                       <span className="text-[10px] text-[var(--emg-muted)]"> / 100</span>
                     </p>
@@ -433,7 +433,7 @@ export default function InterviewSimulator({
               <button
                 type="button"
                 onClick={nextQuestion}
-                className="relative z-10 inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#174B4E] bg-[#174B4E] px-5 text-xs font-bold text-white transition hover:bg-[#103537] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B4E]/40 active:scale-[0.98]"
+                className="relative z-10 inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#047857] bg-[#047857] px-5 text-xs font-bold text-white transition hover:bg-[#065F46] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40 active:scale-[0.98]"
               >
                 {index >= queue.length - 1 ? (isEn ? "Finish round" : "انهي الجولة") : isEn ? "Next question" : "السؤال اللي بعده ←"}
               </button>

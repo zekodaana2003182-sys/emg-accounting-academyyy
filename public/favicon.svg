@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="ZeroSum">
+  <rect width="64" height="64" rx="14" fill="#047857"/>
+  <!-- Letter U -->
+  <path fill="#FFFFFF" d="M16 12h8v24c0 4.4 3.6 8 8 8s8-3.6 8-8V12h8v24c0 8.8-7.2 16-16 16S16 44.8 16 36V12z"/>
+  <!-- Open book inside the U -->
+  <path fill="#047857" d="M32 24.5 24.5 21v13.5L32 38v-13.5z"/>
+  <path fill="#047857" d="M32 24.5 39.5 21v13.5L32 38v-13.5z"/>
+  <path fill="#FFFFFF" d="M32 24.5v13.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/>
+</svg>

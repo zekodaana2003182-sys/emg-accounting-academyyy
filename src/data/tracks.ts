@@ -1,5 +1,5 @@
 /* ==========================================================================
-   EMG Accounting Academy — Learning Tracks (trackId)
+   ZeroSum — Learning Tracks (trackId)
    Seven ordered tracks shown on the track-selection screen. `core` and
    `financial` are populated from the real curriculum lessons; the other
    five are honest "coming soon" tracks with no scattered sub-tracks.

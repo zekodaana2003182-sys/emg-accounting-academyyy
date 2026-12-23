@@ -1,5 +1,5 @@
 /* ==========================================================================
-   EMG Accounting Academy — 3 Complete Starter Lessons (Phase 3B)
+   ZeroSum — 3 Complete Starter Lessons (Phase 3B)
    Each lesson is a reusable LessonDefinition with worked, faded, solo,
    summary, desk bridge and tone-aware content. All calculations are exact.
    ========================================================================== */

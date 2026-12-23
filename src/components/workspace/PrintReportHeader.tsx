@@ -1,4 +1,4 @@
-import EmgLogo from "@/components/common/EmgLogo";
+import ZeroSumLogo from "@/components/common/ZeroSumLogo";
 import { COMPANY_CONFIG } from "@/config/emgConfig";
 import { formatDateDDMMYYYY, todayISODate } from "@/utils/money";
 
@@ -36,12 +36,12 @@ export default function PrintReportHeader({
           justifyContent: "space-between",
           alignItems: "center",
           gap: "12px",
-          borderBottom: "2px solid #172B2C",
+          borderBottom: "2px solid #0F2A26",
           paddingBottom: "8px",
           marginBottom: "10px",
         }}
       >
-        <EmgLogo variant="horizontal" theme="light" size="md" />
+        <ZeroSumLogo variant="mono" size="md" />
         <div style={{ textAlign: "left" }}>
           <p style={{ fontWeight: 700, fontSize: "13px", margin: 0 }}>
             {COMPANY_CONFIG.name}

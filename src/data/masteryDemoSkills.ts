@@ -1,5 +1,5 @@
 /* ==========================================================================
-   EMG Accounting Academy — 3 Testable Mastery Demo Skills (Phase 3A)
+   ZeroSum — 3 Testable Mastery Demo Skills (Phase 3A)
    Each skill has 2 DISTINCT practical contextIds so the strict 2/2 rule can
    be exercised immediately, plus a spaced-repetition flash prompt.
    ========================================================================== */

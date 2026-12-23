@@ -1,5 +1,5 @@
 /* ==========================================================================
-   EMG Accounting Academy — Egyptian Taxes Track, Units 04-06
+   ZeroSum — Egyptian Taxes Track, Units 04-06
    Integrated returns & the e-invoicing system, imports/exports/deemed
    supplies, and income tax / withholding / real-estate taxes. Egyptian
    ETA rules only; rates live in src/config/taxPayrollConfig.ts.

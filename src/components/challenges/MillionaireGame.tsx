@@ -150,7 +150,7 @@ export default function MillionaireGame({
       {/* Header */}
       <div className="flex items-center justify-between gap-3 border-b border-[var(--emg-border)] bg-[var(--emg-surface-alt)] px-4 py-3">
         <div className="flex min-w-0 items-center gap-2.5">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#174B4E] text-white" aria-hidden="true">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#047857] text-white" aria-hidden="true">
             <Trophy size={19} />
           </span>
           <div className="min-w-0">
@@ -164,7 +164,7 @@ export default function MillionaireGame({
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex min-h-10 shrink-0 cursor-pointer items-center gap-1.5 rounded-xl border border-[var(--emg-border)] bg-white px-3 text-xs font-bold text-[var(--emg-brand)] transition hover:border-[#174B4E]/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B4E]/40 active:scale-[0.98]"
+            className="inline-flex min-h-10 shrink-0 cursor-pointer items-center gap-1.5 rounded-xl border border-[var(--emg-border)] bg-white px-3 text-xs font-bold text-[var(--emg-brand)] transition hover:border-[#047857]/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40 active:scale-[0.98]"
           >
             <ArrowRight size={14} aria-hidden="true" className="rtl:-scale-x-100" />
             {isEn ? "Back to challenges" : "رجوع للتحديات"}
@@ -187,10 +187,10 @@ export default function MillionaireGame({
                       aria-pressed={active}
                       onClick={() => setCategory(option.id)}
                       className={cn(
-                        "relative z-10 min-h-10 cursor-pointer rounded-full border px-3.5 text-xs font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B4E]/40 active:scale-[0.98]",
+                        "relative z-10 min-h-10 cursor-pointer rounded-full border px-3.5 text-xs font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40 active:scale-[0.98]",
                         active
-                          ? "border-[#174B4E] bg-[#174B4E] text-white"
-                          : "border-[var(--emg-border)] bg-white text-[var(--emg-ink)] hover:border-[#174B4E]/40",
+                          ? "border-[#047857] bg-[#047857] text-white"
+                          : "border-[var(--emg-border)] bg-white text-[var(--emg-ink)] hover:border-[#047857]/40",
                       )}
                     >
                       {isEn ? option.en : option.ar}
@@ -207,7 +207,7 @@ export default function MillionaireGame({
             <button
               type="button"
               onClick={() => startRound()}
-              className="relative z-10 inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#174B4E] bg-[#174B4E] px-5 text-sm font-bold text-white transition hover:bg-[#103537] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B4E]/40 active:scale-[0.98] sm:w-auto"
+              className="relative z-10 inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#047857] bg-[#047857] px-5 text-sm font-bold text-white transition hover:bg-[#065F46] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40 active:scale-[0.98] sm:w-auto"
             >
               <Play size={16} aria-hidden="true" />
               {isEn ? "Start the round" : "ابدأ الجولة"}
@@ -246,8 +246,8 @@ export default function MillionaireGame({
                       disabled={answered || isEliminated}
                       onClick={() => answer(optionIndex)}
                       className={cn(
-                        "flex min-h-12 w-full items-start gap-2 rounded-xl border p-3 text-start text-xs font-semibold leading-relaxed transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B4E]/40",
-                        !answered && !isEliminated && "cursor-pointer border-[var(--emg-border)] bg-white text-[var(--emg-ink)] hover:border-[#174B4E]/50 active:scale-[0.99]",
+                        "flex min-h-12 w-full items-start gap-2 rounded-xl border p-3 text-start text-xs font-semibold leading-relaxed transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40",
+                        !answered && !isEliminated && "cursor-pointer border-[var(--emg-border)] bg-white text-[var(--emg-ink)] hover:border-[#047857]/50 active:scale-[0.99]",
                         isEliminated && "border-[var(--emg-border)] bg-[var(--emg-surface-alt)] text-[var(--emg-muted)] opacity-40",
                         answered && isCorrect && "border-[var(--emg-success)] bg-[var(--emg-success-bg)] text-[var(--emg-ink)]",
                         answered && isSelected && !isCorrect && "border-[var(--emg-danger)] bg-[#FDECEC] text-[var(--emg-ink)]",
@@ -270,7 +270,7 @@ export default function MillionaireGame({
                   type="button"
                   onClick={useFifty}
                   disabled={fiftyUsed}
-                  className="inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-full border border-[#ead9b8] bg-[var(--emg-warning-bg)] px-3.5 text-xs font-bold text-[#6E4E1F] transition hover:border-[#D6AD73] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B4E]/40 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-45"
+                  className="inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-full border border-[#ead9b8] bg-[var(--emg-warning-bg)] px-3.5 text-xs font-bold text-[#6E4E1F] transition hover:border-[#D6AD73] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-45"
                 >
                   <Scissors size={14} aria-hidden="true" />
                   {isEn ? "Remove two answers 50:50" : "حذف إجابتين 50:50"}
@@ -299,7 +299,7 @@ export default function MillionaireGame({
                   <button
                     type="button"
                     onClick={next}
-                    className="relative z-10 inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#174B4E] bg-[#174B4E] px-4 text-xs font-bold text-white transition hover:bg-[#103537] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B4E]/40 active:scale-[0.98] sm:w-auto"
+                    className="relative z-10 inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#047857] bg-[#047857] px-4 text-xs font-bold text-white transition hover:bg-[#065F46] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40 active:scale-[0.98] sm:w-auto"
                   >
                     {index >= round.length - 1
                       ? isEn
@@ -325,7 +325,7 @@ export default function MillionaireGame({
                       aria-current={isCurrent ? "step" : undefined}
                       className={cn(
                         "num-tabular flex h-8 items-center justify-center rounded-lg border text-[10px] font-bold",
-                        isCurrent && "relative z-10 border-[#174B4E] bg-[#174B4E] text-white",
+                        isCurrent && "relative z-10 border-[#047857] bg-[#047857] text-white",
                         !isCurrent && done && results[questionIndex] && "border-[#c7e6d5] bg-[var(--emg-success-bg)] text-[var(--emg-success)]",
                         !isCurrent && done && !results[questionIndex] && "border-[#f3c9c7] bg-[#FDECEC] text-[var(--emg-danger-text)]",
                         !isCurrent && !done && "border-[var(--emg-border)] bg-[var(--emg-surface-alt)] text-[var(--emg-muted)]",
@@ -346,7 +346,7 @@ export default function MillionaireGame({
           /* Result screen */
           <div className="space-y-4">
             <div className="flex flex-col items-center gap-1.5 py-2 text-center">
-              <Trophy size={34} aria-hidden="true" className="emg-badge-pop text-[#174B4E]" />
+              <Trophy size={34} aria-hidden="true" className="emg-badge-pop text-[#047857]" />
               <p className="num-tabular text-3xl font-bold text-[var(--emg-ink)]" dir="ltr">
                 {correctCount} / {round.length}
               </p>
@@ -407,7 +407,7 @@ export default function MillionaireGame({
               <button
                 type="button"
                 onClick={() => startRound()}
-                className="relative z-10 inline-flex min-h-11 flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#174B4E] bg-[#174B4E] px-4 text-xs font-bold text-white transition hover:bg-[#103537] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B4E]/40 active:scale-[0.98]"
+                className="relative z-10 inline-flex min-h-11 flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#047857] bg-[#047857] px-4 text-xs font-bold text-white transition hover:bg-[#065F46] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40 active:scale-[0.98]"
               >
                 <RotateCcw size={14} aria-hidden="true" />
                 {isEn ? "New round with fresh questions" : "جولة جديدة بأسئلة متجددة"}

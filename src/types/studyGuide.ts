@@ -1,5 +1,5 @@
 /* ==========================================================================
-   EMG Accounting Academy — Self-Contained In-Lesson Study Guide Schema
+   ZeroSum — Self-Contained In-Lesson Study Guide Schema
    Part 1 of 3: Supports structured textbook notes, rules, tables, solving
    steps, common mistakes, quick revision sheets, and open-book search links.
    ========================================================================== */

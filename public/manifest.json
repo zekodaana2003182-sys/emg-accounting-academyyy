@@ -1,0 +1,19 @@
+{
+  "name": "ZeroSum — أكاديمية المحاسبة",
+  "short_name": "ZeroSum",
+  "description": "ZeroSum: رحلة عملية من الصفر إلى محاسب محترف — 52 درسًا تفاعليًا، معمل محاسبة، محاكي شركة EMG Trading، ومراجع مهنية محفوظة محليًا.",
+  "lang": "ar",
+  "dir": "rtl",
+  "display": "standalone",
+  "start_url": "/",
+  "theme_color": "#047857",
+  "background_color": "#F7FAF8",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

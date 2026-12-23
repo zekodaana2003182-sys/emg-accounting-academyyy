@@ -1,5 +1,5 @@
 /* ==========================================================================
-   EMG Accounting Academy — Split-out independent lesson
+   ZeroSum — Split-out independent lesson
    lesson_2_provisions: Provisions, doubtful debts, and allowance for
    doubtful accounts. Split from the previous combined lesson 15 so fixed
    assets/depreciation keep their original IDs and learner progress.

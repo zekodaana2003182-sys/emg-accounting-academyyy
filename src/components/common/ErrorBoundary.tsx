@@ -38,7 +38,7 @@ export default class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBo
   };
 
   private handleExport = () => {
-    downloadJson(safeExportSnapshot(), `emg-academy-error-${todayISODate()}.json`);
+    downloadJson(safeExportSnapshot(), `zerosum-error-${todayISODate()}.json`);
   };
 
   render() {

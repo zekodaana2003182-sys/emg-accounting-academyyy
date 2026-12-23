@@ -10,7 +10,7 @@ import {
 import Drawer from "@/components/common/Drawer";
 import ConfirmModal from "@/components/common/ConfirmModal";
 import { Money } from "@/components/common/Amount";
-import EmgLogo from "@/components/common/EmgLogo";
+import ZeroSumLogo from "@/components/common/ZeroSumLogo";
 import DocumentTrailStrip from "@/components/simulator/DocumentTrailStrip";
 import BusinessDocumentCard from "@/components/simulator/BusinessDocumentCard";
 import SimulatorEntryComposer from "@/components/simulator/SimulatorEntryComposer";
@@ -152,7 +152,7 @@ export default function CompanySimulator({
       <section className="overflow-hidden rounded-2xl border border-[var(--emg-border)] bg-[var(--emg-ink)] text-white">
         <div className="p-4 sm:p-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <EmgLogo variant="horizontal" theme="dark" size="md" />
+            <ZeroSumLogo variant="dark" size="md" />
             <span className="relative z-10 emg-badge border border-[var(--emg-gold)] bg-[var(--emg-ink)] text-[var(--emg-gold)]">
               <Lock size={11} aria-hidden="true" />
               {taxSnapshot.enabled
@@ -271,7 +271,7 @@ export default function CompanySimulator({
         </div>
 
         {sim?.badgeEarned ? (
-          <div className="mt-3 rounded-xl border-2 border-[#D6AD73] bg-[#172B2C] p-3 text-white">
+          <div className="mt-3 rounded-xl border-2 border-[#D6AD73] bg-[#0F2A26] p-3 text-white">
             <div className="flex items-center gap-2.5">
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#D6AD73] bg-black/20 text-[#D6AD73]">
                 <Award size={18} aria-hidden="true" />
@@ -616,7 +616,7 @@ export default function CompanySimulator({
                       ? "Unbalanced ⚠"
                       : "غير متوازن ⚠"}
                 </span>
-                {balanceMessage ? <p className={cn("mt-2 text-xs font-semibold", bs.isBalanced && tb.isFullyBalanced ? "text-[#174B4E]" : "text-[#B42E2A]")}>{balanceMessage}</p> : null}
+                {balanceMessage ? <p className={cn("mt-2 text-xs font-semibold", bs.isBalanced && tb.isFullyBalanced ? "text-[#047857]" : "text-[#B42E2A]")}>{balanceMessage}</p> : null}
               </div>
               <div className="rounded-xl border border-[var(--emg-border)] bg-[var(--emg-surface)] p-3">
                 <p className="text-xs font-bold text-[var(--emg-ink)]">

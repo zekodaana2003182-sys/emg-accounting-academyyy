@@ -175,7 +175,7 @@ export default function BackupAndSafetyPanel({
         <button
           type="button"
           onClick={handleExport}
-          className="relative z-10 inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-[#174B4E] bg-[#174B4E] px-4 text-xs font-bold text-white transition-colors hover:bg-[#103537]"
+          className="relative z-10 inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-[#047857] bg-[#047857] px-4 text-xs font-bold text-white transition-colors hover:bg-[#065F46]"
         >
           {exportedFile ? (
             <Check size={16} aria-hidden="true" />
@@ -222,7 +222,7 @@ export default function BackupAndSafetyPanel({
 
       {/* Import Preview + Explicit Confirm/Cancel */}
       {pending ? (
-        <div className="rounded-xl border border-[#174B4E] bg-[var(--emg-surface-alt)] p-3.5 space-y-3">
+        <div className="rounded-xl border border-[#047857] bg-[var(--emg-surface-alt)] p-3.5 space-y-3">
           <div className="flex flex-wrap items-start justify-between gap-2">
             <div>
               <p className="text-xs font-bold text-[var(--emg-ink)]">
@@ -283,7 +283,7 @@ export default function BackupAndSafetyPanel({
             <button
               type="button"
               onClick={confirmRestore}
-              className="relative z-10 inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-[#174B4E] bg-[#174B4E] px-3.5 text-xs font-bold text-white transition-colors hover:bg-[#103537]"
+              className="relative z-10 inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-[#047857] bg-[#047857] px-3.5 text-xs font-bold text-white transition-colors hover:bg-[#065F46]"
             >
               <Check size={14} aria-hidden="true" />
               استعادة هذه النسخة (يستبدل البيانات الحالية)

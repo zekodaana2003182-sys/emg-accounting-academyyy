@@ -1,5 +1,5 @@
 /* ==========================================================================
-   EMG Accounting Academy — In-Lesson Study Guides (Part 3 of 3 — FINAL)
+   ZeroSum — In-Lesson Study Guides (Part 3 of 3 — FINAL)
    Lessons 13–18 (Remaining Level 2 + Full Level 3): textbook-grade
    structured notes in Egyptian Arabic, grounded in real `emgConfig.ts` codes
    (explicitly marking reserved codes as `كود محجوز` and non-EMG accounts as

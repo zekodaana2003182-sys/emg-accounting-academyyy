@@ -1,5 +1,5 @@
 /* ==========================================================================
-   EMG Accounting Academy — Shared Career Dossier Helpers
+   ZeroSum — Shared Career Dossier Helpers
    - Persists interactive 90-day checklists in `emg_career_checklist_v1`
      safely inside try/catch (never breaks emg_academy_v1).
    - Shared target-role setter so HomeTab, ProfileTab, RolesDirectoryView,
@@ -215,7 +215,7 @@ export function buildCareerPlanCopyText(
 
   return [
     `خطة المسار الوظيفي: ${titleAr}`,
-    "أكاديمية EMG المحاسبية",
+    "منصة ZeroSum المحاسبية",
     "",
     "ملخص الدور:",
     dossier.summaryAr,

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   EMG Accounting Academy — 24 Accounting Roles Directory (Phase 1B)
+   ZeroSum — 24 Accounting Roles Directory (Phase 1B)
    All roles are honest market previews, not hiring guarantees.
    ========================================================================== */
 

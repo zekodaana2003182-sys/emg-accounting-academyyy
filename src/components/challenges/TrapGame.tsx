@@ -120,7 +120,7 @@ export default function TrapGame({
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex min-h-10 shrink-0 cursor-pointer items-center gap-1.5 rounded-xl border border-[var(--emg-border)] bg-white px-3 text-xs font-bold text-[var(--emg-brand)] transition hover:border-[#174B4E]/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B4E]/40 active:scale-[0.98]"
+            className="inline-flex min-h-10 shrink-0 cursor-pointer items-center gap-1.5 rounded-xl border border-[var(--emg-border)] bg-white px-3 text-xs font-bold text-[var(--emg-brand)] transition hover:border-[#047857]/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40 active:scale-[0.98]"
           >
             <ArrowRight size={14} aria-hidden="true" className="rtl:-scale-x-100" />
             {isEn ? "Back to challenges" : "رجوع للتحديات"}
@@ -139,7 +139,7 @@ export default function TrapGame({
             <button
               type="button"
               onClick={startRound}
-              className="relative z-10 inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#174B4E] bg-[#174B4E] px-5 text-sm font-bold text-white transition hover:bg-[#103537] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B4E]/40 active:scale-[0.98] sm:w-auto"
+              className="relative z-10 inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#047857] bg-[#047857] px-5 text-sm font-bold text-white transition hover:bg-[#065F46] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40 active:scale-[0.98] sm:w-auto"
             >
               <Play size={16} aria-hidden="true" />
               {isEn ? "Start spotting traps" : "ابدأ اكتشاف الفخاخ"}
@@ -161,7 +161,7 @@ export default function TrapGame({
                     aria-current={questionIndex === index ? "step" : undefined}
                     className={cn(
                       "num-tabular flex h-6 w-6 items-center justify-center rounded-md border text-[9px] font-bold",
-                      questionIndex === index && "relative z-10 border-[#174B4E] bg-[#174B4E] text-white",
+                      questionIndex === index && "relative z-10 border-[#047857] bg-[#047857] text-white",
                       questionIndex < results.length && results[questionIndex] && "border-[#c7e6d5] bg-[var(--emg-success-bg)] text-[var(--emg-success)]",
                       questionIndex < results.length && !results[questionIndex] && "border-[#f3c9c7] bg-[#FDECEC] text-[var(--emg-danger-text)]",
                       questionIndex > index && "border-[var(--emg-border)] bg-[var(--emg-surface-alt)] text-[var(--emg-muted)]",
@@ -186,7 +186,7 @@ export default function TrapGame({
               {current.scenarioLtr ? (
                 <p
                   dir="ltr"
-                  className="num-tabular mt-2 overflow-x-auto whitespace-nowrap rounded-lg border border-[var(--emg-border)] bg-white px-3 py-2 font-mono text-xs font-bold text-[#103537]"
+                  className="num-tabular mt-2 overflow-x-auto whitespace-nowrap rounded-lg border border-[var(--emg-border)] bg-white px-3 py-2 font-mono text-xs font-bold text-[#065F46]"
                 >
                   {current.scenarioLtr}
                 </p>
@@ -208,8 +208,8 @@ export default function TrapGame({
                     disabled={answered}
                     onClick={() => answer(optionIndex)}
                     className={cn(
-                      "flex min-h-12 w-full items-start gap-2 rounded-xl border p-3 text-start text-xs font-semibold leading-relaxed transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B4E]/40",
-                      !answered && "cursor-pointer border-[var(--emg-border)] bg-white text-[var(--emg-ink)] hover:border-[#174B4E]/50 active:scale-[0.99]",
+                      "flex min-h-12 w-full items-start gap-2 rounded-xl border p-3 text-start text-xs font-semibold leading-relaxed transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40",
+                      !answered && "cursor-pointer border-[var(--emg-border)] bg-white text-[var(--emg-ink)] hover:border-[#047857]/50 active:scale-[0.99]",
                       answered && isCorrect && "border-[var(--emg-success)] bg-[var(--emg-success-bg)] text-[var(--emg-ink)]",
                       answered && isSelected && !isCorrect && "border-[var(--emg-danger)] bg-[#FDECEC] text-[var(--emg-ink)]",
                       answered && !isSelected && !isCorrect && "border-[var(--emg-border)] bg-white text-[var(--emg-muted)] opacity-70",
@@ -253,7 +253,7 @@ export default function TrapGame({
                 <button
                   type="button"
                   onClick={next}
-                  className="relative z-10 inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#174B4E] bg-[#174B4E] px-4 text-xs font-bold text-white transition hover:bg-[#103537] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B4E]/40 active:scale-[0.98] sm:w-auto"
+                  className="relative z-10 inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#047857] bg-[#047857] px-4 text-xs font-bold text-white transition hover:bg-[#065F46] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40 active:scale-[0.98] sm:w-auto"
                 >
                   {index >= round.length - 1
                     ? isEn
@@ -269,7 +269,7 @@ export default function TrapGame({
         ) : (
           <div className="space-y-4">
             <div className="flex flex-col items-center gap-1.5 py-2 text-center">
-              <Crosshair size={34} aria-hidden="true" className="emg-badge-pop text-[#174B4E]" />
+              <Crosshair size={34} aria-hidden="true" className="emg-badge-pop text-[#047857]" />
               <p className="num-tabular text-3xl font-bold text-[var(--emg-ink)]" dir="ltr">
                 {correctCount} / {round.length}
               </p>
@@ -307,7 +307,7 @@ export default function TrapGame({
               <button
                 type="button"
                 onClick={startRound}
-                className="relative z-10 inline-flex min-h-11 flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#174B4E] bg-[#174B4E] px-4 text-xs font-bold text-white transition hover:bg-[#103537] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B4E]/40 active:scale-[0.98]"
+                className="relative z-10 inline-flex min-h-11 flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#047857] bg-[#047857] px-4 text-xs font-bold text-white transition hover:bg-[#065F46] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40 active:scale-[0.98]"
               >
                 <RotateCcw size={14} aria-hidden="true" />
                 {isEn ? "New round" : "جولة جديدة"}

@@ -257,7 +257,7 @@ export default function WorkspaceTab({ api }: TabProps) {
           setLedgerLaunchView("financial");
           setWorkspaceSection("ledger");
         }}
-        className="flex w-full cursor-pointer items-center gap-3 rounded-2xl border border-[#174B4E]/35 bg-[#174B4E] p-4 text-start text-white transition hover:bg-[#103537] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B4E]/40 active:scale-[0.99]"
+        className="flex w-full cursor-pointer items-center gap-3 rounded-2xl border border-[#047857]/35 bg-[#047857] p-4 text-start text-white transition hover:bg-[#065F46] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40 active:scale-[0.99]"
       >
         <span className="pointer-events-none flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/15 text-white" aria-hidden="true">
           <BookOpen size={20} />
@@ -281,7 +281,7 @@ export default function WorkspaceTab({ api }: TabProps) {
       <button
         type="button"
         onClick={() => setImpactOpen(true)}
-        className="flex w-full cursor-pointer items-center gap-3 rounded-2xl border border-[var(--emg-border)] bg-white p-3.5 text-start transition hover:border-[#174B4E]/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B4E]/40 active:scale-[0.99]"
+        className="flex w-full cursor-pointer items-center gap-3 rounded-2xl border border-[var(--emg-border)] bg-white p-3.5 text-start transition hover:border-[#047857]/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40 active:scale-[0.99]"
       >
         <span className="pointer-events-none flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--emg-surface-alt)] text-[var(--emg-brand)]" aria-hidden="true">
           <Sparkles size={18} />
@@ -302,7 +302,7 @@ export default function WorkspaceTab({ api }: TabProps) {
         <>
       {/* ---------------- Company card ---------------- */}
       <section className="overflow-hidden rounded-2xl border border-[var(--emg-border)] bg-[var(--emg-surface)] shadow-[0_1px_2px_rgba(23,43,44,0.04)]">
-        <div className="h-1.5 w-full" style={{ background: "linear-gradient(90deg,#174B4E,#237272,#D6AD73)" }} />
+        <div className="h-1.5 w-full" style={{ background: "linear-gradient(90deg,#047857,#10B981,#D6AD73)" }} />
         <div className="emg-card-pad">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="flex min-w-0 items-start gap-3">
@@ -367,7 +367,7 @@ export default function WorkspaceTab({ api }: TabProps) {
             type="button"
             onClick={() => setCoaOpen((open) => !open)}
             aria-expanded={coaOpen}
-            className="flex min-h-12 min-w-0 flex-1 cursor-pointer items-center justify-between gap-3 rounded-xl px-1 py-1 text-start transition hover:bg-[var(--emg-surface-alt)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B4E]/40"
+            className="flex min-h-12 min-w-0 flex-1 cursor-pointer items-center justify-between gap-3 rounded-xl px-1 py-1 text-start transition hover:bg-[var(--emg-surface-alt)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40"
           >
             <span className="min-w-0">
               <span className="emg-section-title">
@@ -682,7 +682,7 @@ export default function WorkspaceTab({ api }: TabProps) {
             <div className="overflow-x-auto rounded-xl border border-[var(--emg-border)]">
               <table className="w-full min-w-[480px] border-collapse text-start text-[11px]">
                 <thead>
-                  <tr className="bg-[#174B4E] text-white">
+                  <tr className="bg-[#047857] text-white">
                     <th className="whitespace-nowrap px-3 py-2 text-start font-bold">{isEn ? "Point" : "وجه المقارنة"}</th>
                     <th className="whitespace-nowrap px-3 py-2 text-start font-bold">{isEn ? "By totals" : "بالمجاميع"}</th>
                     <th className="whitespace-nowrap px-3 py-2 text-start font-bold">{isEn ? "By balances" : "بالأرصدة"}</th>

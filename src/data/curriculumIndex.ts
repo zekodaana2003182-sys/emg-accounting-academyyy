@@ -1,5 +1,5 @@
 /* ==========================================================================
-   EMG Accounting Academy — Unified 18-Lesson Curriculum Index (Phase 6C)
+   ZeroSum — Unified 18-Lesson Curriculum Index (Phase 6C)
    - Preserves EXACT IDs & skillIds of lessons 1..12 so existing
      emg_academy_v1 progress is never lost.
    - Maps all 18 active lessons across Levels 0–3 with prerequisite graph.

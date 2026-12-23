@@ -1,5 +1,5 @@
 /* ==========================================================================
-   EMG Accounting Academy — Post-Graduation Career Tracks, Certifications
+   ZeroSum — Post-Graduation Career Tracks, Certifications
    Overview & 18-Question Interactive Interview Bank (Phase 7A)
    - Honest & uninflated: ZERO fabricated exam fees, pass rates, or URLs.
    - Every `relatedLessonId` references a real ID in ALL_AVAILABLE_LESSONS.

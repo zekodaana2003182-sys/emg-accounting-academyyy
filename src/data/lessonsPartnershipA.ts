@@ -1,5 +1,5 @@
 /* ==========================================================================
-   EMG Accounting Academy — Corporate Track, Section 1 (Partnerships) 01-04
+   ZeroSum — Corporate Track, Section 1 (Partnerships) 01-04
    Introduction, formation capital, current accounts & distributions,
    and closing adjustments & final accounts. One clean comprehensive
    case per unit, original Egyptian content.

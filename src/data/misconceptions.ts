@@ -1,5 +1,5 @@
 /* ==========================================================================
-   EMG Accounting Academy — 9-Trap Misconception Diagnostic Bank (Phase 3B)
+   ZeroSum — 9-Trap Misconception Diagnostic Bank (Phase 3B)
    Each trap has three tone-aware diagnostic sections:
    whereWrong / whyCommon / howToThinkRight.
    ========================================================================== */

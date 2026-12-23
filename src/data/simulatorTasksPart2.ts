@@ -1,5 +1,5 @@
 /* ==========================================================================
-   EMG Accounting Academy — Simulator January 2026 Tasks 11–18 (Phase 5B)
+   ZeroSum — Simulator January 2026 Tasks 11–18 (Phase 5B)
    All amounts are strict integer minor units (piastres). ZERO float math.
    ========================================================================== */
 

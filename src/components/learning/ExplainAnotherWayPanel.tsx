@@ -39,7 +39,7 @@ export default function ExplainAnotherWayPanel({
         type="button"
         onClick={() => setOpen((prev) => !prev)}
         aria-expanded={open}
-        className="flex min-h-11 w-full cursor-pointer items-center justify-between gap-2 px-3 py-2.5 text-start transition hover:bg-[var(--emg-surface-alt)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B4E]/40"
+        className="flex min-h-11 w-full cursor-pointer items-center justify-between gap-2 px-3 py-2.5 text-start transition hover:bg-[var(--emg-surface-alt)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40"
       >
         <span className="flex items-center gap-1.5 text-xs font-bold text-[var(--emg-ink)]">
           <Sparkles size={14} aria-hidden="true" className="text-[var(--emg-warning)]" />

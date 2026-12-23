@@ -218,7 +218,7 @@ export default function SubsidiaryLedgerView({
     );
     const csv = toCsv({ headers, rows, numericColumns: [4, 5, 6] });
     const ok = downloadCsv(
-      `emg-statement-${statementParty.partyType}-${statementParty.partyName}-${todayISODate()}.csv`,
+      `zerosum-statement-${statementParty.partyType}-${statementParty.partyName}-${todayISODate()}.csv`,
       csv,
     );
     api.showToast(

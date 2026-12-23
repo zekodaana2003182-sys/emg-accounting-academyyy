@@ -58,7 +58,7 @@ class RootErrorBoundary extends Component<
     return (
       <div
         dir="rtl"
-        className="flex min-h-screen items-center justify-center bg-[#FAF9F6] p-4 text-[#172B2C]"
+        className="flex min-h-screen items-center justify-center bg-[#FAF9F6] p-4 text-[#0F2A26]"
       >
         <div className="w-full max-w-lg rounded-2xl border border-[#EAE8E1] bg-white p-6 shadow-sm">
           <h1 className="text-lg font-bold text-[#1E242B]">
@@ -77,7 +77,7 @@ class RootErrorBoundary extends Component<
             <button
               type="button"
               onClick={this.handleReload}
-              className="relative z-10 rounded-xl bg-[#174B4E] px-4 py-2.5 text-sm font-semibold text-white transition hover:opacity-90"
+              className="relative z-10 rounded-xl bg-[#047857] px-4 py-2.5 text-sm font-semibold text-white transition hover:opacity-90"
             >
               إعادة تحميل
             </button>

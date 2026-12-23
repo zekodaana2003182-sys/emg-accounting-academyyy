@@ -1,5 +1,5 @@
 /* ==========================================================================
-   EMG Accounting Academy — Interview Simulator Bank (rule-based, local)
+   ZeroSum — Interview Simulator Bank (rule-based, local)
    Original Egyptian interview questions and daily-company situations for
    the 24 roles in groups A-F. Every question carries content keywords,
    a strong-answer skeleton (مشكلة ← خطوة ← نتيجة/أثر), a common-mistake

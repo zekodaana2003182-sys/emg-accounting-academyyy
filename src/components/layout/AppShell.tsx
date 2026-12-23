@@ -6,9 +6,12 @@ import {
   Gamepad2,
   HelpCircle,
   Layers,
+  Moon,
   SlidersHorizontal,
+  Sun,
 } from "lucide-react";
-import EmgLogo from "@/components/common/EmgLogo";
+import ZeroSumLogo from "@/components/common/ZeroSumLogo";
+import { useTheme } from "@/utils/theme";
 import ErrorBoundary from "@/components/common/ErrorBoundary";
 import HomeTab from "@/components/tabs/HomeTab";
 import WorkspaceTab from "@/components/tabs/WorkspaceTab";
@@ -72,6 +75,30 @@ const PAGE_TITLES: Record<TabId, { ar: string; en: string }> = {
 function pageTitle(tab: TabId, isEn: boolean): string {
   const entry = PAGE_TITLES[tab];
   return isEn ? entry.en : entry.ar;
+}
+
+function ThemeToggleButton() {
+  const { theme, toggleTheme } = useTheme();
+  const isDark = theme === "dark";
+  const label = isDark
+    ? "التبديل إلى الوضع الفاتح"
+    : "التبديل إلى الوضع الداكن";
+  return (
+    <button
+      type="button"
+      onClick={toggleTheme}
+      aria-label={label}
+      title={label}
+      aria-pressed={isDark}
+      className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-xl text-[var(--emg-brand)] transition-colors hover:bg-[var(--emg-surface-alt)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--emg-secondary)]/40 active:scale-95"
+    >
+      {isDark ? (
+        <Sun size={18} aria-hidden="true" />
+      ) : (
+        <Moon size={18} aria-hidden="true" />
+      )}
+    </button>
+  );
 }
 
 function SavedToast({ visible, isEn }: { visible: boolean; isEn: boolean }) {
@@ -164,8 +191,8 @@ export default function AppShell({
       {/* ---------------- Mobile top bar ---------------- */}
       <header className="app-mobile-topbar">
         <div className="mx-auto flex h-14 max-w-5xl items-center gap-2 px-3 sm:px-4">
-          <button type="button" onClick={() => onTabChange("home")} aria-label={isEn ? "EMG Academy — My Journey" : "أكاديمية EMG — رحلتي"} className="shrink-0 cursor-pointer rounded-xl transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B4E]/40 active:scale-95">
-            <span className="pointer-events-none block"><EmgLogo variant="square" theme="light" size="sm" /></span>
+          <button type="button" onClick={() => onTabChange("home")} aria-label={isEn ? "ZeroSum — My Journey" : "ZeroSum — رحلتي"} className="shrink-0 cursor-pointer rounded-xl transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--emg-secondary)]/40 active:scale-95">
+            <span className="pointer-events-none block"><ZeroSumLogo size="sm" /></span>
           </button>
           <div className="min-w-0 flex-1">
             <p className="truncate text-sm font-bold leading-tight text-[var(--emg-ink)]">
@@ -175,6 +202,7 @@ export default function AppShell({
               {COMPANY_CONFIG.name} · {COMPANY_CONFIG.baseCurrency}
             </p>
           </div>
+          <ThemeToggleButton />
           {onOpenUserGuide ? (
             <button
               type="button"
@@ -199,10 +227,8 @@ export default function AppShell({
               onClick={() => onTabChange("home")}
               className="flex shrink-0 items-center gap-2.5 rounded-xl px-1 py-1 text-start transition-opacity hover:opacity-90"
             >
-              <EmgLogo variant="square" theme="light" size="sm" />
-              <span className="text-[15px] font-bold tracking-tight text-[var(--emg-ink)]">
-                {L("أكاديمية EMG", "EMG Academy", isEn)}
-              </span>
+              <ZeroSumLogo size="md" />
+              <span className="sr-only">ZeroSum</span>
             </button>
 
             {/* Center: Minimal Navigation with Subtle Gold Underline */}
@@ -239,6 +265,7 @@ export default function AppShell({
 
             {/* End (Left in RTL): Essential Compact Controls — zero clipping */}
             <div className="flex shrink-0 items-center gap-2">
+              <ThemeToggleButton />
               {onOpenUserGuide ? (
                 <button
                   type="button"

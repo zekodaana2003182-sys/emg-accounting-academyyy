@@ -124,7 +124,7 @@ export default function SkipLessonChallengeModal({ api, target, previous, onClos
               </div>
               <h2 id="skip-challenge-title" className="mt-3 text-lg font-bold leading-relaxed text-white sm:text-xl">{SKIP_FAILURE_TITLE}</h2>
             </div>
-            <div className="space-y-3 p-4 text-[#172B2C] sm:p-5" role="alert">
+            <div className="space-y-3 p-4 text-[#0F2A26] sm:p-5" role="alert">
               <p className="text-sm font-semibold">{message}</p>
               <p className="text-sm leading-relaxed"><strong>فين الغلط؟ </strong>{wrongNote}</p>
               <p className="text-sm leading-relaxed"><strong>الإجابة الصحيحة: </strong>{correctAnswer(question)}</p>
@@ -140,27 +140,27 @@ export default function SkipLessonChallengeModal({ api, target, previous, onClos
           </div>
         ) : status === "passed" ? (
           <div className="space-y-4 p-5 sm:p-6">
-            <LockOpen className="emg-badge-pop text-[#174B4E]" size={30} aria-hidden="true" />
-            <h2 id="skip-challenge-title" className="text-xl font-bold text-[#172B2C]">{message}</h2>
+            <LockOpen className="emg-badge-pop text-[#047857]" size={30} aria-hidden="true" />
+            <h2 id="skip-challenge-title" className="text-xl font-bold text-[#0F2A26]">{message}</h2>
             <p className="text-sm leading-relaxed text-[#4B6364]">{api.isEn ? "The target lesson is unlocked. The previous lesson is marked as skipped, not mastered." : "اتفتح الدرس المطلوب. الدرس السابق متسجل كتخطي بالاختبار، مش كإتقان للدرس."}</p>
             {!persisted ? <p role="alert" className="text-sm font-semibold text-[#B42E2A]">تعذّر الحفظ في المتصفح؛ الفتح متاح في الجلسة الحالية فقط.</p> : null}
-            <button type="button" onClick={() => onOpenTarget(target.id)} className="relative z-10 min-h-11 rounded-xl bg-[#174B4E] px-5 text-sm font-bold text-white">{api.isEn ? "Open lesson now" : "افتح الدرس الآن ←"}</button>
+            <button type="button" onClick={() => onOpenTarget(target.id)} className="relative z-10 min-h-11 rounded-xl bg-[#047857] px-5 text-sm font-bold text-white">{api.isEn ? "Open lesson now" : "افتح الدرس الآن ←"}</button>
           </div>
         ) : status === "storage_error" ? (
           <div className="space-y-3 p-5"><h2 id="skip-challenge-title" className="font-bold text-[#B42E2A]">تعذّر فتح الدرس.</h2><button type="button" className="emg-btn emg-btn-secondary" onClick={onClose}>إغلاق</button></div>
         ) : (
           <div className="space-y-4 p-4 sm:p-6">
             <div className="flex items-start justify-between gap-3">
-              <div><p className="num-tabular text-xs font-bold text-[#6E4E1F]">{api.isEn ? `Unlock challenge · ${index + 1}/2` : `تحدّي فتح الدرس · ${index + 1}/2`}</p><h2 id="skip-challenge-title" className="mt-1 text-lg font-bold text-[#172B2C]">{api.isEn ? "Prove your understanding" : "اختبر فهمك وافتح الدرس"}</h2></div>
+              <div><p className="num-tabular text-xs font-bold text-[#6E4E1F]">{api.isEn ? `Unlock challenge · ${index + 1}/2` : `تحدّي فتح الدرس · ${index + 1}/2`}</p><h2 id="skip-challenge-title" className="mt-1 text-lg font-bold text-[#0F2A26]">{api.isEn ? "Prove your understanding" : "اختبر فهمك وافتح الدرس"}</h2></div>
               <button type="button" onClick={onClose} aria-label={api.isEn ? "Close" : "إغلاق"} className="emg-icon-btn"><X size={18} /></button>
             </div>
             <p className="text-sm leading-relaxed text-[#4B6364]">{api.isEn ? `Two unassisted questions from: ${previous.titleEn}. One incorrect answer ends the challenge.` : `سؤالان من الدرس السابق: ${previous.titleAr}. الإجابتان صح بدون تلميح؛ أي إجابة غلط تنهي التحدي.`}</p>
             {question ? <div data-testid="skip-question" className="space-y-3 border-t border-[#EAE8E1] pt-4">
-              <p className="font-bold text-[#172B2C]">{question.titleAr}</p>
-              <p className="num-tabular whitespace-pre-line text-sm leading-relaxed text-[#172B2C]">{question.scenarioAr}</p>
+              <p className="font-bold text-[#0F2A26]">{question.titleAr}</p>
+              <p className="num-tabular whitespace-pre-line text-sm leading-relaxed text-[#0F2A26]">{question.scenarioAr}</p>
               {question.type === "mcq" ? <div className="space-y-2">{question.options.map((option, optionIndex) => (
-                <button key={option.id} type="button" onClick={() => submit(checkMcqAnswer(question, option.id), option)} className="flex min-h-11 w-full items-start gap-2 rounded-xl border border-[#EAE8E1] bg-white p-3 text-start text-sm text-[#172B2C] transition-colors hover:border-[#174B4E]">
-                  <span className="num-tabular shrink-0 font-bold text-[#174B4E]">{optionIndex + 1}.</span><span className="num-tabular min-w-0 break-words">{option.labelAr}</span>
+                <button key={option.id} type="button" onClick={() => submit(checkMcqAnswer(question, option.id), option)} className="flex min-h-11 w-full items-start gap-2 rounded-xl border border-[#EAE8E1] bg-white p-3 text-start text-sm text-[#0F2A26] transition-colors hover:border-[#047857]">
+                  <span className="num-tabular shrink-0 font-bold text-[#047857]">{optionIndex + 1}.</span><span className="num-tabular min-w-0 break-words">{option.labelAr}</span>
                 </button>
               ))}</div> : <div className="space-y-2">
                 <label htmlFor="skip-answer" className="block text-sm font-bold">{question.type === "numeric" ? "إجابتك الرقمية" : "سطور القيد: الحساب | مدين/دائن | المبلغ"}</label>

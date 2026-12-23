@@ -1,5 +1,5 @@
 /* ==========================================================================
-   EMG Accounting Academy — Level 2 Part B & Level 3 Lessons (Phase 6C)
+   ZeroSum — Level 2 Part B & Level 3 Lessons (Phase 6C)
    Completes the full 18-lesson curriculum (orders 13–18):
    - lesson_2_inventory (order 13)
    - lesson_2_adjustments (order 14)

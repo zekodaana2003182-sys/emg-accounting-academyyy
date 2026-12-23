@@ -1,5 +1,5 @@
 /* ==========================================================================
-   EMG Accounting Academy — Explained Documents Library (مكتبة المستندات)
+   ZeroSum — Explained Documents Library (مكتبة المستندات)
    Simplified visual reference models for the most common Egyptian company
    documents. Original training models — no copied forms or glossary.
    ========================================================================== */

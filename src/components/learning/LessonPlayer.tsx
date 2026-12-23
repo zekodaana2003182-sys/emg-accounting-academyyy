@@ -370,10 +370,10 @@ export default function LessonPlayer({
   }));
 
   return (
-    <div className="emg-interactions min-h-dvh bg-[#FAF9F6] text-[#172B2C]">
+    <div className="emg-interactions min-h-dvh bg-[#FAF9F6] text-[#0F2A26]">
       {/* Title block scrolls with the page — only the steps bar is sticky */}
       <div className="mx-auto w-full max-w-3xl px-4 pt-4 sm:px-6 sm:pt-5">
-        <button type="button" onClick={onClose} className="inline-flex min-h-9 items-center gap-2 text-sm font-bold text-[#174B4E] hover:underline">
+        <button type="button" onClick={onClose} className="inline-flex min-h-9 items-center gap-2 text-sm font-bold text-[#047857] hover:underline">
           <ArrowLeft size={16} aria-hidden="true" />
           {isEn ? "Back to My Journey" : "العودة إلى رحلتي"}
         </button>
@@ -387,7 +387,7 @@ export default function LessonPlayer({
       <div className="sticky top-0 z-20 border-b border-[#EAE8E1] bg-[#FAF9F6]/95 backdrop-blur">
         <nav className="mx-auto grid w-full max-w-3xl grid-cols-5 gap-1 px-4 py-2 sm:px-6" aria-label={isEn ? "Lesson steps" : "خطوات الدرس"}>
           {stageLabels.map((item) => (
-            <button key={item.id} type="button" onClick={() => goToStage(item.id)} aria-current={stage === item.id ? "step" : undefined} title={item.id === 5 && !mastered ? (isEn ? "Complete both questions first" : "أكمل السؤالين أولاً") : undefined} className={cn("num-tabular inline-flex min-h-10 min-w-0 items-center justify-center gap-1 whitespace-nowrap rounded-lg px-1 text-[11px] font-bold transition-colors sm:gap-1.5 sm:px-3 sm:text-xs", stage === item.id ? "relative z-10 bg-[#174B4E] text-white" : "text-[#4B6364] hover:bg-[#EAE8E1]")}>
+            <button key={item.id} type="button" onClick={() => goToStage(item.id)} aria-current={stage === item.id ? "step" : undefined} title={item.id === 5 && !mastered ? (isEn ? "Complete both questions first" : "أكمل السؤالين أولاً") : undefined} className={cn("num-tabular inline-flex min-h-10 min-w-0 items-center justify-center gap-1 whitespace-nowrap rounded-lg px-1 text-[11px] font-bold transition-colors sm:gap-1.5 sm:px-3 sm:text-xs", stage === item.id ? "relative z-10 bg-[#047857] text-white" : "text-[#4B6364] hover:bg-[#EAE8E1]")}>
               <span dir="ltr">{item.id}</span>
               <span className="sm:hidden">{item.shortLabel}</span>
               <span className="hidden sm:inline">{item.label}</span>
@@ -399,14 +399,14 @@ export default function LessonPlayer({
 
       <main className="mx-auto w-full max-w-3xl px-4 py-5 sm:px-6 sm:py-8">
       <div className="lesson-content space-y-4">
-        {summaryNotice ? <p role="status" className="rounded-xl border border-[#EAE8E1] bg-white px-4 py-3 text-sm text-[#174B4E]">{isEn ? "Solve both test questions unassisted (2/2) to unlock the summary and next lesson." : "حل سؤالي الاختبار (2/2 بدون تلميح) أولاً لفتح الملخص والدرس التالي."}</p> : null}
+        {summaryNotice ? <p role="status" className="rounded-xl border border-[#EAE8E1] bg-white px-4 py-3 text-sm text-[#047857]">{isEn ? "Solve both test questions unassisted (2/2) to unlock the summary and next lesson." : "حل سؤالي الاختبار (2/2 بدون تلميح) أولاً لفتح الملخص والدرس التالي."}</p> : null}
         {/* Single collapsible settings bar: lesson mode + the 3 tones */}
         <div className="overflow-hidden rounded-2xl border border-[var(--emg-border)] bg-white">
           <button
             type="button"
             onClick={() => setSettingsOpen((open) => !open)}
             aria-expanded={settingsOpen}
-            className="flex min-h-12 w-full cursor-pointer items-center justify-between gap-2 px-3.5 py-2.5 text-start transition hover:bg-[var(--emg-surface-alt)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B4E]/40"
+            className="flex min-h-12 w-full cursor-pointer items-center justify-between gap-2 px-3.5 py-2.5 text-start transition hover:bg-[var(--emg-surface-alt)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40"
           >
             <span className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
               <span className="emg-badge emg-badge-gold shrink-0">
@@ -465,7 +465,7 @@ export default function LessonPlayer({
                         className={cn(
                           "relative z-10 inline-flex min-h-10 items-center justify-center gap-1 rounded-full px-2 text-[11px] font-bold transition-colors",
                           active
-                            ? "bg-[#174B4E] text-white"
+                            ? "bg-[#047857] text-white"
                             : "text-[var(--emg-ink)] hover:bg-[var(--emg-surface)]",
                         )}
                       >
@@ -536,7 +536,7 @@ export default function LessonPlayer({
                 type="button"
                 onClick={() => setObjectivesOpen((open) => !open)}
                 aria-expanded={objectivesOpen}
-                className="mt-2 inline-flex min-h-9 cursor-pointer items-center gap-1 text-[11px] font-bold text-[var(--emg-brand)] underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B4E]/40"
+                className="mt-2 inline-flex min-h-9 cursor-pointer items-center gap-1 text-[11px] font-bold text-[var(--emg-brand)] underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40"
               >
                 {objectivesOpen
                   ? isEn
@@ -557,7 +557,7 @@ export default function LessonPlayer({
 
         {/* Beginner analogy only — the warm-up question moved below the guide */}
         {trackFocus && activeMode === "beginner" && stage === 1 ? (
-          <section className="space-y-2 rounded-2xl border border-[#174B4E]/30 bg-[var(--emg-surface-alt)] p-3.5">
+          <section className="space-y-2 rounded-2xl border border-[#047857]/30 bg-[var(--emg-surface-alt)] p-3.5">
             <div className="flex items-center gap-1.5 text-xs font-bold text-[var(--emg-brand)]">
               <Lightbulb size={15} aria-hidden="true" />
               <span>التشبيه البسيط</span>
@@ -572,9 +572,9 @@ export default function LessonPlayer({
         ) : null}
 
         {trackFocus && activeMode === "fast" && stage === 1 ? (
-          <section className="space-y-2.5 rounded-2xl border border-[#103537]/40 bg-[#172B2C]/5 p-3.5">
+          <section className="space-y-2.5 rounded-2xl border border-[#065F46]/40 bg-[#0F2A26]/5 p-3.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-1.5 text-xs font-bold text-[#103537]">
+              <div className="flex items-center gap-1.5 text-xs font-bold text-[#065F46]">
                 <Zap size={15} aria-hidden="true" />
                 <span>زاوية الشغل والفخ + تحدّي سريع للتنشيط</span>
               </div>
@@ -585,7 +585,7 @@ export default function LessonPlayer({
                     onClose();
                     api.openReferencesSection("postgrad");
                   }}
-                  className="inline-flex min-h-8 items-center gap-1 rounded-full border border-[#174B4E]/40 bg-white px-2.5 text-[10px] font-bold text-[#174B4E] hover:bg-[var(--emg-surface-alt)]"
+                  className="inline-flex min-h-8 items-center gap-1 rounded-full border border-[#047857]/40 bg-white px-2.5 text-[10px] font-bold text-[#047857] hover:bg-[var(--emg-surface-alt)]"
                 >
                   <Target size={11} aria-hidden="true" />
                   <span className="num-tabular">
@@ -609,14 +609,14 @@ export default function LessonPlayer({
                   size={15}
                   aria-hidden="true"
                   className={cn(
-                    "shrink-0 text-[#103537] transition-transform",
+                    "shrink-0 text-[#065F46] transition-transform",
                     challengeOpen ? "rotate-180" : "rotate-0",
                   )}
                 />
               </button>
               {challengeOpen ? (
                 <p className="border-t border-[var(--emg-border)] bg-[var(--emg-surface-alt)] px-3 py-2 text-[11px] leading-relaxed text-[var(--emg-ink)]">
-                  <span className="font-bold text-[#103537]">
+                  <span className="font-bold text-[#065F46]">
                     مفتاح الحل المختصر:{" "}
                   </span>
                   {trackFocus.experiencedHintAr}
@@ -630,7 +630,7 @@ export default function LessonPlayer({
               <button
                 type="button"
                 onClick={() => goToStage(4)}
-                className="relative z-10 inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-xl border border-[#174B4E] bg-[#174B4E] px-4 text-xs font-bold text-white transition-colors hover:bg-[#103537]"
+                className="relative z-10 inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-xl border border-[#047857] bg-[#047857] px-4 text-xs font-bold text-white transition-colors hover:bg-[#065F46]"
               >
                 <Zap size={14} aria-hidden="true" />
                 جاهز؟ ادخل على التمرين العملي مباشرة
@@ -685,12 +685,12 @@ export default function LessonPlayer({
 
             {/* Station 6 — think-first bridge, asked only after the explanation */}
             {trackFocus ? (
-              <section className="overflow-hidden rounded-2xl border border-[#174B4E]/30 bg-[var(--emg-surface-alt)]">
+              <section className="overflow-hidden rounded-2xl border border-[#047857]/30 bg-[var(--emg-surface-alt)]">
                 <button
                   type="button"
                   aria-expanded={warmupOpen}
                   onClick={() => setWarmupOpen((prev) => !prev)}
-                  className="flex min-h-11 w-full cursor-pointer items-center justify-between gap-2 px-3.5 py-2.5 text-start text-xs font-bold text-[var(--emg-ink)] transition hover:bg-[#e4eceb] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B4E]/40"
+                  className="flex min-h-11 w-full cursor-pointer items-center justify-between gap-2 px-3.5 py-2.5 text-start text-xs font-bold text-[var(--emg-ink)] transition hover:bg-[#e4eceb] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40"
                 >
                   <span>فكّر ثانية قبل الحل: {trackFocus.beginnerWarmupQAr}</span>
                   <ChevronDown
@@ -1037,7 +1037,7 @@ export default function LessonPlayer({
                   <MisconceptionCard misconception={soloMisconception} tone={tone} isEn={isEn} />
                 ) : null}
                 {!soloCorrect ? (
-                  <div className="rounded-xl border border-[#EAE8E1] bg-white p-3 text-xs leading-relaxed text-[#172B2C]">
+                  <div className="rounded-xl border border-[#EAE8E1] bg-white p-3 text-xs leading-relaxed text-[#0F2A26]">
                     <p className="font-bold">{isEn ? "The rule and how to check" : "القاعدة وطريقة التحقق"}</p>
                     {currentTask.verificationLines.map((line, index) => <p key={index} className="mt-1">{line}</p>)}
                   </div>

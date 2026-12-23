@@ -166,7 +166,7 @@ export default function ProfileTab({
           <button
             type="button"
             onClick={() => openTab("challenges")}
-            className="inline-flex min-h-9 cursor-pointer items-center text-[11px] font-bold text-[var(--emg-brand)] underline decoration-[var(--emg-border)] underline-offset-4 transition hover:decoration-[var(--emg-brand)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B4E]/40"
+            className="inline-flex min-h-9 cursor-pointer items-center text-[11px] font-bold text-[var(--emg-brand)] underline decoration-[var(--emg-border)] underline-offset-4 transition hover:decoration-[var(--emg-brand)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40"
           >
             {isEn ? "Go to Challenges tab" : "روح لتبويب التحديات"}
           </button>
@@ -203,7 +203,7 @@ export default function ProfileTab({
                 className={cn(
                   "relative z-10 min-h-10 rounded-full px-3 text-[11px] font-bold transition-colors sm:text-xs",
                   active
-                    ? "bg-[#174B4E] text-white"
+                    ? "bg-[#047857] text-white"
                     : "text-[var(--emg-ink)] hover:bg-[var(--emg-surface)]",
                 )}
               >
@@ -224,7 +224,7 @@ export default function ProfileTab({
         >
           <span className="flex min-w-0 items-center gap-2.5">
             <span
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#103537] text-white"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#065F46] text-white"
               aria-hidden="true"
             >
               <HelpCircle size={17} />
@@ -551,10 +551,10 @@ function PreferencesSection({ api }: { api: AppApi }) {
                     aria-pressed={active}
                     onClick={() => setStartingTrack(item.value)}
                     className={cn(
-                      "relative z-10 min-h-10 cursor-pointer rounded-full border px-3 text-xs font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B4E]/40 active:scale-[0.98]",
+                      "relative z-10 min-h-10 cursor-pointer rounded-full border px-3 text-xs font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40 active:scale-[0.98]",
                       active
-                        ? "border-[#174B4E] bg-[#174B4E] text-white"
-                        : "border-[var(--emg-border)] bg-white text-[var(--emg-ink)] hover:border-[#174B4E]/40",
+                        ? "border-[#047857] bg-[#047857] text-white"
+                        : "border-[var(--emg-border)] bg-white text-[var(--emg-ink)] hover:border-[#047857]/40",
                     )}
                   >
                     {isEn ? item.en : item.ar}
@@ -575,9 +575,9 @@ function PreferencesSection({ api }: { api: AppApi }) {
                 onClick={() => setLanguage("ar_egy_ar_terms")}
                 aria-pressed={state.languageMode !== "en_core"}
                 className={cn(
-                  "num-tabular relative z-10 min-h-9 cursor-pointer rounded-full px-3.5 text-[11px] font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B4E]/40 active:scale-[0.98]",
+                  "num-tabular relative z-10 min-h-9 cursor-pointer rounded-full px-3.5 text-[11px] font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40 active:scale-[0.98]",
                   state.languageMode !== "en_core"
-                    ? "bg-[#174B4E] text-white"
+                    ? "bg-[#047857] text-white"
                     : "text-[var(--emg-muted)] hover:bg-[var(--emg-surface-alt)]",
                 )}
               >
@@ -588,9 +588,9 @@ function PreferencesSection({ api }: { api: AppApi }) {
                 onClick={() => setLanguage("en_core")}
                 aria-pressed={state.languageMode === "en_core"}
                 className={cn(
-                  "num-tabular relative z-10 min-h-9 cursor-pointer rounded-full px-3.5 text-[11px] font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B4E]/40 active:scale-[0.98]",
+                  "num-tabular relative z-10 min-h-9 cursor-pointer rounded-full px-3.5 text-[11px] font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40 active:scale-[0.98]",
                   state.languageMode === "en_core"
-                    ? "bg-[#174B4E] text-white"
+                    ? "bg-[#047857] text-white"
                     : "text-[var(--emg-muted)] hover:bg-[var(--emg-surface-alt)]",
                 )}
               >
@@ -698,7 +698,7 @@ function PreferencesSection({ api }: { api: AppApi }) {
                   className={cn(
                     "relative z-10 min-h-11 rounded-xl border p-2.5 text-start transition-colors",
                     active
-                      ? "border-[#174B4E] bg-[#174B4E] text-white"
+                      ? "border-[#047857] bg-[#047857] text-white"
                       : "border-[var(--emg-border)] bg-[var(--emg-surface)] text-[var(--emg-ink)] hover:border-[var(--emg-secondary)]",
                   )}
                 >
@@ -755,10 +755,10 @@ function PreferencesSection({ api }: { api: AppApi }) {
                   aria-pressed={active}
                   onClick={() => setTargetCareerRole(api, path.primaryRoleId)}
                   className={cn(
-                    "flex w-full cursor-pointer items-start gap-2.5 rounded-xl border p-3 text-start transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B4E]/40 active:scale-[0.98]",
+                    "flex w-full cursor-pointer items-start gap-2.5 rounded-xl border p-3 text-start transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40 active:scale-[0.98]",
                     active
-                      ? "relative z-10 border-[#174B4E] bg-[#174B4E] text-white"
-                      : "border-[var(--emg-border)] bg-[var(--emg-surface)] text-[var(--emg-ink)] hover:border-[#174B4E]/40",
+                      ? "relative z-10 border-[#047857] bg-[#047857] text-white"
+                      : "border-[var(--emg-border)] bg-[var(--emg-surface)] text-[var(--emg-ink)] hover:border-[#047857]/40",
                   )}
                 >
                   <span

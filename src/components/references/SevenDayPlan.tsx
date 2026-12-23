@@ -161,7 +161,7 @@ export default function SevenDayPlan({
         <button
           type="button"
           onClick={() => setGenerated(true)}
-          className="relative z-10 inline-flex min-h-11 cursor-pointer items-center justify-center self-end rounded-xl border border-[#174B4E] bg-[#174B4E] px-5 text-xs font-bold text-white transition hover:bg-[#103537] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B4E]/40 active:scale-[0.98]"
+          className="relative z-10 inline-flex min-h-11 cursor-pointer items-center justify-center self-end rounded-xl border border-[#047857] bg-[#047857] px-5 text-xs font-bold text-white transition hover:bg-[#065F46] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40 active:scale-[0.98]"
         >
           {isEn ? "Generate my 7-day plan" : "ولّد خطة الـ 7 أيام"}
         </button>
@@ -177,7 +177,7 @@ export default function SevenDayPlan({
           {plan.map((item) => (
             <li key={item.day} className="rounded-xl border border-[var(--emg-border)] bg-[var(--emg-surface-alt)] p-3">
               <p className="flex items-center gap-2 text-xs font-bold text-[var(--emg-ink)]">
-                <span className="num-tabular flex h-6 w-6 items-center justify-center rounded-full bg-[#174B4E] text-[10px] font-bold text-white" dir="ltr">
+                <span className="num-tabular flex h-6 w-6 items-center justify-center rounded-full bg-[#047857] text-[10px] font-bold text-white" dir="ltr">
                   {item.day}
                 </span>
                 {item.titleAr}
@@ -195,7 +195,7 @@ export default function SevenDayPlan({
                   type="button"
                   onClick={() => onOpenLesson(item.lessonId!)}
                   className={cn(
-                    "mt-2 inline-flex min-h-9 cursor-pointer items-center rounded-lg border border-[#174B4E]/30 bg-white px-2.5 text-[11px] font-bold text-[#174B4E] transition hover:bg-[#F2F7F6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B4E]/40",
+                    "mt-2 inline-flex min-h-9 cursor-pointer items-center rounded-lg border border-[#047857]/30 bg-white px-2.5 text-[11px] font-bold text-[#047857] transition hover:bg-[#F2F7F6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40",
                   )}
                 >
                   {isEn ? "Open the linked lesson" : "افتح الدرس المرتبط"}

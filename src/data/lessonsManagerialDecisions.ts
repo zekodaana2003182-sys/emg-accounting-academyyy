@@ -1,5 +1,5 @@
 /* ==========================================================================
-   EMG Accounting Academy — Managerial Accounting Track, Units 01-03
+   ZeroSum — Managerial Accounting Track, Units 01-03
    Introduction & information quality, advanced cost/CVP analysis without
    repeating the Cost track, and short-term decision information.
    ========================================================================== */

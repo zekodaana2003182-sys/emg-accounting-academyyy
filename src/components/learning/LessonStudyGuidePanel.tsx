@@ -47,7 +47,7 @@ function rememberVisitedTabs(lessonId: string, tabs: StudyGuideTab[]): void {
 function buildPlainTextNote(titleAr: string, guide: LessonStudyGuide): string {
   const lines: string[] = [
     `مذكرة الدرس: ${titleAr}`,
-    "أكاديمية EMG للمحاسبة",
+    "ZeroSum للمحاسبة",
     "",
     "مقدمة:",
     guide.overviewAr,
@@ -194,7 +194,7 @@ export default function LessonStudyGuidePanel({
   ];
 
   return (
-    <section ref={guideRef} className="scroll-mt-48 overflow-hidden rounded-2xl border border-[#174B4E]/35 bg-[var(--emg-surface)]">
+    <section ref={guideRef} className="scroll-mt-48 overflow-hidden rounded-2xl border border-[#047857]/35 bg-[var(--emg-surface)]">
       <div className="flex items-center gap-1 bg-[var(--emg-surface-alt)] pe-2">
         <button
           type="button"
@@ -204,7 +204,7 @@ export default function LessonStudyGuidePanel({
         >
           <span className="flex min-w-0 items-center gap-2">
             <span
-              className="relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#174B4E] text-white"
+              className="relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#047857] text-white"
               aria-hidden="true"
             >
               <BookOpen size={15} />
@@ -236,7 +236,7 @@ export default function LessonStudyGuidePanel({
           onClick={handleCopyNote}
           aria-label={isEn ? "Copy lesson note" : "نسخ مذكرة الدرس"}
           title={isEn ? "Copy lesson note" : "نسخ مذكرة الدرس"}
-          className="relative z-10 inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-[#174B4E]/30 bg-white text-[#174B4E] transition hover:bg-[#F2F7F6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B4E]/40 active:scale-95"
+          className="relative z-10 inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-[#047857]/30 bg-white text-[#047857] transition hover:bg-[#F2F7F6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40 active:scale-95"
         >
           {copiedNote ? (
             <Check size={15} aria-hidden="true" className="emg-badge-pop text-[var(--emg-success)]" />
@@ -268,7 +268,7 @@ export default function LessonStudyGuidePanel({
                       className={cn(
                         "relative z-10 min-h-9 shrink-0 whitespace-nowrap rounded-full border px-3 text-[11px] font-bold transition-colors",
                         active
-                          ? "border-[#174B4E] bg-[#174B4E] text-white"
+                          ? "border-[#047857] bg-[#047857] text-white"
                           : "border-[var(--emg-border)] bg-[var(--emg-surface-alt)] text-[var(--emg-ink)] hover:border-[var(--emg-secondary)]",
                       )}
                     >
@@ -299,7 +299,7 @@ export default function LessonStudyGuidePanel({
                       <p className="mt-1 text-xs leading-relaxed text-[var(--emg-ink)]">
                         {concept.explanationAr}
                       </p>
-                      <p className="mt-2 border-r-2 border-[#174B4E]/40 bg-[#F4F8F7] px-3 py-2 text-[11px] leading-relaxed text-[var(--emg-ink)]">
+                      <p className="mt-2 border-r-2 border-[#047857]/40 bg-[#F4F8F7] px-3 py-2 text-[11px] leading-relaxed text-[var(--emg-ink)]">
                         <span className="font-bold text-[var(--emg-success)]">
                           مثال عملي:{" "}
                         </span>
@@ -325,7 +325,7 @@ export default function LessonStudyGuidePanel({
                       {rule.expressionLtr ? (
                         <code
                           dir="ltr"
-                          className="num-tabular mt-1.5 block whitespace-normal break-words font-mono text-xs font-bold leading-relaxed text-[#103537] sm:text-sm"
+                          className="num-tabular mt-1.5 block whitespace-normal break-words font-mono text-xs font-bold leading-relaxed text-[#065F46] sm:text-sm"
                         >
                           {rule.expressionLtr}
                         </code>
@@ -353,7 +353,7 @@ export default function LessonStudyGuidePanel({
                       <div className="overflow-x-auto rounded-xl border border-[var(--emg-border)]">
                         <table className="min-w-[460px] w-full border-collapse text-start text-[11px]">
                           <thead>
-                            <tr className="bg-[#174B4E] text-white">
+                            <tr className="bg-[#047857] text-white">
                               {guide.referenceTable.columnsAr.map((col, i) => (
                                 <th key={i} className="whitespace-nowrap px-2.5 py-2 text-start font-bold">{col}</th>
                               ))}
@@ -382,17 +382,17 @@ export default function LessonStudyGuidePanel({
                     <ol className="space-y-1.5">
                       {guide.stepByStepMethodAr.map((step, idx) => (
                         <li key={idx} className="flex items-start gap-2 border-b border-[#EAE8E1] py-2.5 last:border-b-0">
-                          <span className="relative z-10 num-tabular flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#174B4E] text-[10px] font-bold text-white" dir="ltr">{idx + 1}</span>
+                          <span className="relative z-10 num-tabular flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#047857] text-[10px] font-bold text-white" dir="ltr">{idx + 1}</span>
                           <p className="text-xs leading-relaxed text-[var(--emg-ink)]">{step}</p>
                         </li>
                       ))}
                     </ol>
                   </div>
                 </div>
-                <div className="rounded-xl border border-[#174B4E]/25 border-s-4 border-s-[#D6AD73] bg-[#F2F7F6] px-4 py-3">
-                  <p className="text-sm font-bold text-[#172B2C]">{isEn ? "Finished the explanation? Continue with these important tabs:" : "خلّصت الشرح؟ متقفش هنا — كمّل التبويبات المهمة دي:"}</p>
+                <div className="rounded-xl border border-[#047857]/25 border-s-4 border-s-[#D6AD73] bg-[#F2F7F6] px-4 py-3">
+                  <p className="text-sm font-bold text-[#0F2A26]">{isEn ? "Finished the explanation? Continue with these important tabs:" : "خلّصت الشرح؟ متقفش هنا — كمّل التبويبات المهمة دي:"}</p>
                   <div className="mt-3 flex flex-wrap gap-2">
-                    {tabs.filter((item) => item.id !== "concepts").map((item) => <button key={item.id} type="button" onClick={() => visitTab(item.id, true)} className={cn("inline-flex min-h-10 items-center gap-1 rounded-lg border px-3 text-xs font-bold", item.id === "mistakes_cheat" ? "relative z-10 border-[#174B4E] bg-[#174B4E] text-white" : "border-[#174B4E]/25 bg-white text-[#174B4E]")}>{isEn ? item.en : item.ar}{visited.includes(item.id) ? <Check size={13} aria-hidden="true" /> : null}</button>)}
+                    {tabs.filter((item) => item.id !== "concepts").map((item) => <button key={item.id} type="button" onClick={() => visitTab(item.id, true)} className={cn("inline-flex min-h-10 items-center gap-1 rounded-lg border px-3 text-xs font-bold", item.id === "mistakes_cheat" ? "relative z-10 border-[#047857] bg-[#047857] text-white" : "border-[#047857]/25 bg-white text-[#047857]")}>{isEn ? item.en : item.ar}{visited.includes(item.id) ? <Check size={13} aria-hidden="true" /> : null}</button>)}
                   </div>
                 </div>
               </div>
@@ -525,7 +525,7 @@ export default function LessonStudyGuidePanel({
                       href={buildSearchUrl("web", guide.tailoredResources.searchQueryAr)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="relative z-10 inline-flex min-h-10 items-center justify-center gap-1.5 rounded-xl border border-[#174B4E] bg-[#174B4E] px-2.5 text-[11px] font-bold text-white transition-colors hover:bg-[#103537]"
+                      className="relative z-10 inline-flex min-h-10 items-center justify-center gap-1.5 rounded-xl border border-[#047857] bg-[#047857] px-2.5 text-[11px] font-bold text-white transition-colors hover:bg-[#065F46]"
                     >
                       <Search size={13} aria-hidden="true" />
                       بحث شرح/كتاب عربي
@@ -600,7 +600,7 @@ export default function LessonStudyGuidePanel({
                           href={link.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex min-h-10 items-start justify-between gap-2 rounded-xl border border-[var(--emg-border)] bg-[var(--emg-surface)] px-3 py-2 transition hover:border-[#174B4E]/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B4E]/40"
+                          className="flex min-h-10 items-start justify-between gap-2 rounded-xl border border-[var(--emg-border)] bg-[var(--emg-surface)] px-3 py-2 transition hover:border-[#047857]/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40"
                         >
                           <span className="min-w-0">
                             <span className="block text-[11px] font-bold leading-relaxed text-[var(--emg-brand)]">

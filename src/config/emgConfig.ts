@@ -1,5 +1,5 @@
 /* ==========================================================================
-   EMG Accounting Academy — LOCKED CENTRAL CONFIG (Phase 1A)
+   ZeroSum — LOCKED CENTRAL CONFIG (Phase 1A)
    Company identity, 19 baseline accounts, 6 reserved expansion accounts,
    training tax defaults, mastery rules and demo role permissions.
    ========================================================================== */

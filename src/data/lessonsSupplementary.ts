@@ -1,5 +1,5 @@
 /* ==========================================================================
-   EMG Accounting Academy — Supplementary financial lessons (Part 1)
+   ZeroSum — Supplementary financial lessons (Part 1)
    Financing operations, applied trading-company statements (COGS), and
    accounting errors & correction. Full original Egyptian content on
    EMG Trading with numbered examples and two solo mastery tasks each.

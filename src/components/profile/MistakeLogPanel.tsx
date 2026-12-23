@@ -122,7 +122,7 @@ export default function MistakeLogPanel({
         type="button"
         onClick={() => setOpen((value) => !value)}
         aria-expanded={open}
-        className="flex w-full cursor-pointer items-center justify-between gap-3 px-4 py-3.5 text-start transition hover:bg-[var(--emg-surface-alt)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B4E]/40"
+        className="flex w-full cursor-pointer items-center justify-between gap-3 px-4 py-3.5 text-start transition hover:bg-[var(--emg-surface-alt)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40"
       >
         <span className="flex min-w-0 items-center gap-2.5">
           <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#B42E2A] text-white" aria-hidden="true">
@@ -170,10 +170,10 @@ export default function MistakeLogPanel({
                     aria-pressed={active}
                     onClick={() => setSourceFilter(filter.id)}
                     className={cn(
-                      "relative z-10 min-h-9 shrink-0 cursor-pointer whitespace-nowrap rounded-full border px-3 text-[11px] font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B4E]/40 active:scale-[0.98]",
+                      "relative z-10 min-h-9 shrink-0 cursor-pointer whitespace-nowrap rounded-full border px-3 text-[11px] font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40 active:scale-[0.98]",
                       active
-                        ? "border-[#174B4E] bg-[#174B4E] text-white"
-                        : "border-[var(--emg-border)] bg-white text-[var(--emg-ink)] hover:border-[#174B4E]/40",
+                        ? "border-[#047857] bg-[#047857] text-white"
+                        : "border-[var(--emg-border)] bg-white text-[var(--emg-ink)] hover:border-[#047857]/40",
                     )}
                   >
                     {isEn ? filter.en : filter.ar}
@@ -191,10 +191,10 @@ export default function MistakeLogPanel({
                     aria-pressed={active}
                     onClick={() => setCategoryFilter(filter.id)}
                     className={cn(
-                      "min-h-9 shrink-0 cursor-pointer whitespace-nowrap rounded-full border px-3 text-[11px] font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B4E]/40 active:scale-[0.98]",
+                      "min-h-9 shrink-0 cursor-pointer whitespace-nowrap rounded-full border px-3 text-[11px] font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40 active:scale-[0.98]",
                       active
-                        ? "relative z-10 border-[#174B4E] bg-[#174B4E] text-white"
-                        : "border-[var(--emg-border)] bg-white text-[var(--emg-ink)] hover:border-[#174B4E]/40",
+                        ? "relative z-10 border-[#047857] bg-[#047857] text-white"
+                        : "border-[var(--emg-border)] bg-white text-[var(--emg-ink)] hover:border-[#047857]/40",
                     )}
                   >
                     {isEn ? filter.en : filter.ar}
@@ -262,7 +262,7 @@ export default function MistakeLogPanel({
                         <button
                           type="button"
                           onClick={() => jumpTo(mistake)}
-                          className="inline-flex min-h-9 cursor-pointer items-center gap-1 rounded-lg border border-[#174B4E]/30 bg-white px-2.5 text-[11px] font-bold text-[#174B4E] transition hover:bg-[#F2F7F6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B4E]/40 active:scale-[0.98]"
+                          className="inline-flex min-h-9 cursor-pointer items-center gap-1 rounded-lg border border-[#047857]/30 bg-white px-2.5 text-[11px] font-bold text-[#047857] transition hover:bg-[#F2F7F6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40 active:scale-[0.98]"
                         >
                           {mistake.excelFunctionId ? (
                             <Table2 size={12} aria-hidden="true" />
@@ -276,7 +276,7 @@ export default function MistakeLogPanel({
                         <button
                           type="button"
                           onClick={() => handleResolved(mistake.id)}
-                          className="relative z-10 inline-flex min-h-9 cursor-pointer items-center gap-1 rounded-lg border border-[#174B4E] bg-[#174B4E] px-2.5 text-[11px] font-bold text-white transition hover:bg-[#103537] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B4E]/40 active:scale-[0.98]"
+                          className="relative z-10 inline-flex min-h-9 cursor-pointer items-center gap-1 rounded-lg border border-[#047857] bg-[#047857] px-2.5 text-[11px] font-bold text-white transition hover:bg-[#065F46] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40 active:scale-[0.98]"
                         >
                           <Check size={12} aria-hidden="true" />
                           {isEn ? "Got it ✓" : "فهمتها خلاص ✓"}
@@ -297,7 +297,7 @@ export default function MistakeLogPanel({
                   <button
                     type="button"
                     onClick={handleClear}
-                    className="relative z-10 inline-flex min-h-9 cursor-pointer items-center gap-1 rounded-lg border border-[#B42E2A] bg-[#B42E2A] px-3 text-[11px] font-bold text-white transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B4E]/40 active:scale-[0.98]"
+                    className="relative z-10 inline-flex min-h-9 cursor-pointer items-center gap-1 rounded-lg border border-[#B42E2A] bg-[#B42E2A] px-3 text-[11px] font-bold text-white transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40 active:scale-[0.98]"
                   >
                     <Trash2 size={12} aria-hidden="true" />
                     {isEn ? "Yes, clear it" : "أيوة، امسح"}
@@ -314,7 +314,7 @@ export default function MistakeLogPanel({
                 <button
                   type="button"
                   onClick={() => setConfirmingClear(true)}
-                  className="inline-flex min-h-9 cursor-pointer items-center gap-1 rounded-lg border border-[var(--emg-danger)] bg-white px-3 text-[11px] font-bold text-[#B42E2A] transition hover:bg-[#FDECEC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B4E]/40 active:scale-[0.98]"
+                  className="inline-flex min-h-9 cursor-pointer items-center gap-1 rounded-lg border border-[var(--emg-danger)] bg-white px-3 text-[11px] font-bold text-[#B42E2A] transition hover:bg-[#FDECEC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40 active:scale-[0.98]"
                 >
                   <Trash2 size={12} aria-hidden="true" />
                   {isEn ? "Clear the log" : "مسح السجل"}

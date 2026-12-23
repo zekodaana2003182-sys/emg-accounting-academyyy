@@ -1,5 +1,5 @@
 /* ==========================================================================
-   EMG Accounting Academy — Corporate Track, Section 1 (Partnerships) 05-07
+   ZeroSum — Corporate Track, Section 1 (Partnerships) 05-07
    Capital adjustment, admission/retirement/death of a partner, and
    partnership dissolution & liquidation. One clean comprehensive case
    per unit, original Egyptian content.

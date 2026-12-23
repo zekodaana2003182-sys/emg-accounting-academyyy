@@ -263,7 +263,7 @@ export default function MasterySandboxDrawer({
                   className={cn(
                     "relative z-10 inline-flex min-h-10 items-center gap-2 rounded-full border px-3 text-[11px] font-semibold transition-colors",
                     active
-                      ? "border-[#174B4E] bg-[#174B4E] text-white"
+                      ? "border-[#047857] bg-[#047857] text-white"
                       : "border-[var(--emg-border)] bg-[var(--emg-surface)] text-[var(--emg-ink)] hover:border-[var(--emg-secondary)]",
                   )}
                 >

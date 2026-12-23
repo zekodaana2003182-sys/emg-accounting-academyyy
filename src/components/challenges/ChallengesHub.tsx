@@ -19,7 +19,7 @@ import type { AppApi } from "@/types/ui";
 type OpenGame = "none" | "millionaire" | "trap" | "unitPicker" | "unit";
 
 const CARD_BUTTON =
-  "cursor-pointer w-full text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B4E]/40 hover:border-[#174B4E]/40 active:scale-[0.98] transition";
+  "cursor-pointer w-full text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40 hover:border-[#047857]/40 active:scale-[0.98] transition";
 
 export default function ChallengesHub({ api }: { api: AppApi }) {
   const { state, isEn, openTab } = api;
@@ -85,7 +85,7 @@ export default function ChallengesHub({ api }: { api: AppApi }) {
           <button
             type="button"
             onClick={back}
-            className="inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-xl border border-[var(--emg-border)] bg-white px-3 text-xs font-bold text-[var(--emg-brand)] transition hover:border-[#174B4E]/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B4E]/40 active:scale-[0.98]"
+            className="inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-xl border border-[var(--emg-border)] bg-white px-3 text-xs font-bold text-[var(--emg-brand)] transition hover:border-[#047857]/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40 active:scale-[0.98]"
           >
             <ArrowRight size={14} aria-hidden="true" className="rtl:-scale-x-100" />
             {isEn ? "Back to challenges" : "رجوع للتحديات"}
@@ -104,10 +104,10 @@ export default function ChallengesHub({ api }: { api: AppApi }) {
                 aria-pressed={active}
                 onClick={() => setUnitTrackId(track.id)}
                 className={cn(
-                  "relative z-10 inline-flex min-h-10 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 text-xs font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B4E]/40 active:scale-[0.98]",
+                  "relative z-10 inline-flex min-h-10 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 text-xs font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40 active:scale-[0.98]",
                   active
-                    ? "border-[#174B4E] bg-[#174B4E] text-white"
-                    : "border-[var(--emg-border)] bg-white text-[var(--emg-ink)] hover:border-[#174B4E]/40",
+                    ? "border-[#047857] bg-[#047857] text-white"
+                    : "border-[var(--emg-border)] bg-white text-[var(--emg-ink)] hover:border-[#047857]/40",
                   empty && "cursor-not-allowed opacity-50",
                 )}
               >
@@ -134,7 +134,7 @@ export default function ChallengesHub({ api }: { api: AppApi }) {
                   setUnitLessonId(lessonId);
                   open("unit");
                 }}
-                className="cursor-pointer rounded-2xl border border-[var(--emg-border)] bg-white p-3.5 text-start transition hover:border-[#174B4E]/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B4E]/40 active:scale-[0.99]"
+                className="cursor-pointer rounded-2xl border border-[var(--emg-border)] bg-white p-3.5 text-start transition hover:border-[#047857]/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40 active:scale-[0.99]"
               >
                 <span className="num-tabular block text-[11px] font-bold text-[var(--emg-muted)]" dir="ltr">
                   {String(lesson.order).padStart(2, "0")} · L{lesson.level}
@@ -168,7 +168,7 @@ export default function ChallengesHub({ api }: { api: AppApi }) {
         <button
           type="button"
           onClick={() => openTab("profile")}
-          className="num-tabular inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full border border-[var(--emg-border)] bg-white px-3 text-[11px] font-bold text-[var(--emg-brand)] transition hover:border-[#174B4E]/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B4E]/40 active:scale-[0.98]"
+          className="num-tabular inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full border border-[var(--emg-border)] bg-white px-3 text-[11px] font-bold text-[var(--emg-brand)] transition hover:border-[#047857]/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40 active:scale-[0.98]"
         >
           <NotebookPen size={13} aria-hidden="true" />
           {isEn ? "My mistake log for review" : "سجل أخطائي للمراجعة"}
@@ -185,7 +185,7 @@ export default function ChallengesHub({ api }: { api: AppApi }) {
             "emg-card-group flex flex-col items-start gap-2.5 rounded-2xl border border-[var(--emg-border)] bg-white p-4 sm:p-5",
           )}
         >
-          <span className="pointer-events-none flex h-11 w-11 items-center justify-center rounded-xl bg-[#174B4E] text-white" aria-hidden="true">
+          <span className="pointer-events-none flex h-11 w-11 items-center justify-center rounded-xl bg-[#047857] text-white" aria-hidden="true">
             <Trophy size={20} />
           </span>
           <span className="pointer-events-none text-base font-bold leading-snug text-[var(--emg-ink)]">
@@ -249,7 +249,7 @@ export default function ChallengesHub({ api }: { api: AppApi }) {
       <button
         type="button"
         onClick={() => openTab("profile")}
-        className="inline-flex min-h-10 cursor-pointer items-center gap-1.5 text-xs font-bold text-[var(--emg-brand)] underline decoration-[var(--emg-border)] underline-offset-4 transition hover:decoration-[var(--emg-brand)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B4E]/40"
+        className="inline-flex min-h-10 cursor-pointer items-center gap-1.5 text-xs font-bold text-[var(--emg-brand)] underline decoration-[var(--emg-border)] underline-offset-4 transition hover:decoration-[var(--emg-brand)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40"
       >
         {isEn ? "Review your unresolved mistakes in My Profile" : "راجع أخطاءك غير المحلولة في ملفي"}
         <ArrowRight size={14} aria-hidden="true" className="rtl:-scale-x-100" />

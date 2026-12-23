@@ -1,5 +1,5 @@
 /* ==========================================================================
-   EMG Accounting Academy — Financial Statements Engine (Phase 4)
+   ZeroSum — Financial Statements Engine (Phase 4)
    Pure, deterministic, integer-only calculations for:
    - Income Statement
    - Statement of Changes in Equity

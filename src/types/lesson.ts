@@ -1,5 +1,5 @@
 /* ==========================================================================
-   EMG Accounting Academy — Reusable Structured Lesson Schema (Phase 3B)
+   ZeroSum — Reusable Structured Lesson Schema (Phase 3B)
    Designed so Prompts 6A–6C can plug in lesson arrays without UI changes.
    ========================================================================== */
 

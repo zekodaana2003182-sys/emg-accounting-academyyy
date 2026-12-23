@@ -10,13 +10,16 @@ import {
   GraduationCap,
   Languages,
   Lightbulb,
+  Moon,
   SkipForward,
   Sparkles,
+  Sun,
   Target,
   UserRound,
   X,
 } from "lucide-react";
-import EmgLogo from "@/components/common/EmgLogo";
+import ZeroSumLogo from "@/components/common/ZeroSumLogo";
+import { useTheme } from "@/utils/theme";
 import {
   DAILY_TIME_OPTIONS,
   DIAGNOSTIC_QUESTIONS,
@@ -209,20 +212,37 @@ export default function OnboardingFlow({ api, mode, onExit }: OnboardingFlowProp
       ? STARTING_TRACKS.find((item) => item.value === (selectedTrack ?? state.startingTrack))
       : undefined;
 
+  const { theme, toggleTheme } = useTheme();
+  const isDark = theme === "dark";
+  const themeLabel = isDark
+    ? "التبديل إلى الوضع الفاتح"
+    : "التبديل إلى الوضع الداكن";
+
   return (
     <div className="min-h-dvh w-full bg-[var(--emg-bg)]">
       <div className="mx-auto flex min-h-dvh w-full max-w-3xl flex-col px-4 py-4 sm:px-6 sm:py-6">
         {/* Header */}
         <div className="emg-card flex items-center gap-3 p-3">
-          <EmgLogo variant="square" theme="light" size="sm" />
+          <ZeroSumLogo size="sm" />
           <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-bold leading-tight text-[var(--emg-ink)]">
-              EMG Accounting Academy
-            </p>
             <p className="truncate text-[11px] leading-tight text-[var(--emg-muted)]">
               {isEn ? "From Zero to Professional Accountant" : "من الصفر إلى محاسب محترف"}
             </p>
           </div>
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={themeLabel}
+            title={themeLabel}
+            aria-pressed={isDark}
+            className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-xl text-[var(--emg-brand)] transition-colors hover:bg-[var(--emg-surface-alt)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--emg-secondary)]/40 active:scale-95"
+          >
+            {isDark ? (
+              <Sun size={18} aria-hidden="true" />
+            ) : (
+              <Moon size={18} aria-hidden="true" />
+            )}
+          </button>
           <button
             type="button"
             className="emg-btn emg-btn-ghost min-h-11 px-2 text-xs"

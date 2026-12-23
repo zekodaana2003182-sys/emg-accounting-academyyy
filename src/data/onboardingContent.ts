@@ -1,5 +1,5 @@
 /* ==========================================================================
-   EMG Accounting Academy — Onboarding, diagnostic quiz, pathways & Level-0 lesson
+   ZeroSum — Onboarding, diagnostic quiz, pathways & Level-0 lesson
    Exact content locked for Phase 1A.
    ========================================================================== */
 

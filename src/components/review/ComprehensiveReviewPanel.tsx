@@ -457,7 +457,7 @@ export default function ComprehensiveReviewPanel({
           <button
             type="button"
             onClick={handleCopySummary}
-            className="relative z-10 inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-xl border border-[#174B4E] bg-[#174B4E] px-3 text-xs font-bold text-white transition-colors hover:bg-[#103537]"
+            className="relative z-10 inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-xl border border-[#047857] bg-[#047857] px-3 text-xs font-bold text-white transition-colors hover:bg-[#065F46]"
           >
             {copiedSummary ? (
               <Check size={14} aria-hidden="true" />
@@ -595,7 +595,7 @@ export default function ComprehensiveReviewPanel({
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-1.5">
                       <span
-                        className="relative z-10 num-tabular rounded bg-[#103537] px-1.5 py-0.5 text-[10px] font-bold text-white"
+                        className="relative z-10 num-tabular rounded bg-[#065F46] px-1.5 py-0.5 text-[10px] font-bold text-white"
                         dir="ltr"
                       >
                         L{item.level} · #{item.order}
@@ -637,7 +637,7 @@ export default function ComprehensiveReviewPanel({
             <button
               type="button"
               onClick={handleReshuffle}
-              className="relative z-10 inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-[#174B4E] bg-[#174B4E] px-3 text-xs font-bold text-white transition-colors hover:bg-[#103537]"
+              className="relative z-10 inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-[#047857] bg-[#047857] px-3 text-xs font-bold text-white transition-colors hover:bg-[#065F46]"
             >
               <RotateCcw size={13} aria-hidden="true" />
               اختبار جديد
@@ -661,7 +661,7 @@ export default function ComprehensiveReviewPanel({
             <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="text-sm font-bold">{tier.title}</p>
               <span
-                className="relative z-10 num-tabular rounded-full bg-[#103537] px-3 py-1 text-xs font-bold text-white"
+                className="relative z-10 num-tabular rounded-full bg-[#065F46] px-3 py-1 text-xs font-bold text-white"
                 dir="ltr"
               >
                 {correctCount} / {quizQuestions.length}
@@ -695,7 +695,7 @@ export default function ComprehensiveReviewPanel({
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div className="flex min-w-0 flex-1 items-start gap-2.5">
                     <span
-                      className="relative z-10 num-tabular flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#103537] text-[11px] font-bold text-white"
+                      className="relative z-10 num-tabular flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#065F46] text-[11px] font-bold text-white"
                       dir="ltr"
                     >
                       {qIndex + 1}

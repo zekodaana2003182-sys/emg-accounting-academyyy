@@ -1,5 +1,5 @@
 /* ==========================================================================
-   EMG Accounting Academy — Practical Excel Guide for Junior Accountants
+   ZeroSum — Practical Excel Guide for Junior Accountants
    Phase 7B: 12 essential formulas, 5 common errors, 4 formula-selection
    drills, and a 5-step PivotTable monthly summary checklist.
    Zero external URLs, strict Latin numerals, honest version notes.

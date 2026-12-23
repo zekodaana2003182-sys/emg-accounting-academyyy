@@ -1,5 +1,5 @@
 /* ==========================================================================
-   EMG Accounting Academy — Managerial Accounting Track, Units 04-05
+   ZeroSum — Managerial Accounting Track, Units 04-05
    Pricing decisions and inventory planning & control (EOQ, reorder
    point, safety stock) linked to EMG Trading.
    ========================================================================== */

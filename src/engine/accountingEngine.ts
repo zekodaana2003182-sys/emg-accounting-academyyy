@@ -1,5 +1,5 @@
 /* ==========================================================================
-   EMG Accounting Academy — Deterministic Integer Accounting Engine (Phase 2A)
+   ZeroSum — Deterministic Integer Accounting Engine (Phase 2A)
    - Pure, side-effect free functions.
    - ALL monetary calculations use integer minor units (piastres).
    - No parseFloat, no float multiplication, no floating-point drift.

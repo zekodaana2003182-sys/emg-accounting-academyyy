@@ -1,5 +1,5 @@
 /* ==========================================================================
-   EMG Accounting Academy — Copy-Ready Workplace Templates & Checklists
+   ZeroSum — Copy-Ready Workplace Templates & Checklists
    Phase 7B: 6 practical editable drafts for junior accountants.
    Uses [placeholder] markers — ZERO invented real people, phones, or emails.
    Checklists persist locally in `emg_workplace_checklists_v1`.

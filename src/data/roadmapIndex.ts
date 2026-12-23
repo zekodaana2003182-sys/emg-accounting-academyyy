@@ -1,5 +1,5 @@
 /* ==========================================================================
-   EMG Accounting Academy — Software & Excel Roadmap Index (Phase 1B)
+   ZeroSum — Software & Excel Roadmap Index (Phase 1B)
    Honest, non-commercial preview: no invented links, no prices, no fake
    players. Interactive templates are explicitly deferred to Prompt 7A/7B.
    ========================================================================== */

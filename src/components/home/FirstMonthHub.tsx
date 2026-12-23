@@ -185,7 +185,7 @@ export default function FirstMonthHub({ api, cardIds, embedded = false }: { api:
                 key={card.id}
                 type="button"
                 onClick={() => setOpenCard(card.id)}
-                className="flex min-h-16 w-full cursor-pointer items-start gap-2.5 rounded-xl border border-[var(--emg-border)] bg-[var(--emg-surface)] p-3 text-start transition hover:border-[#174B4E]/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B4E]/40 active:scale-[0.98]"
+                className="flex min-h-16 w-full cursor-pointer items-start gap-2.5 rounded-xl border border-[var(--emg-border)] bg-[var(--emg-surface)] p-3 text-start transition hover:border-[#047857]/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40 active:scale-[0.98]"
               >
                 <span
                   className="pointer-events-none flex h-9 w-9 shrink-0 items-center justify-center rounded-lg"

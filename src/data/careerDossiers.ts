@@ -1,5 +1,5 @@
 /* ==========================================================================
-   EMG Accounting Academy — Rich Actionable Career Dossiers (24 Roles + 5 Tracks)
+   ZeroSum — Rich Actionable Career Dossiers (24 Roles + 5 Tracks)
    - Zero invented salaries, market percentages, exam fees, pass rates, or URLs.
    - Every cross-link ID (lessons, Excel formulas, templates, interview Qs, CoA)
      is verified against real data files on disk.

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   EMG Accounting Academy — Adaptive Track Mode Helper
+   ZeroSum — Adaptive Track Mode Helper
    Maps existing `emg_academy_v1` profile fields cleanly into 4 UX modes
    without adding or mutating persisted storage schemas.
    ========================================================================== */

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   EMG Accounting Academy — "اختبر ذاكرتك المحاسبية" question bank
+   ZeroSum — "اختبر ذاكرتك المحاسبية" question bank
    Internal ids keep the 'millionaire' prefix for forward compatibility.
    - Static authored bank balanced across term / excel / entry / balance.
    - Data-driven variants from the glossary (20 terms) and the Excel

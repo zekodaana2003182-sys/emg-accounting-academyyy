@@ -1,5 +1,5 @@
 /* ==========================================================================
-   EMG Accounting Academy — Advanced unit: توسّع في المعايير والتقرير المالي
+   ZeroSum — Advanced unit: توسّع في المعايير والتقرير المالي
    IFRS 15 revenue, IFRS 16 leases (lessee), FX differences, IAS 1 /
    IFRS 18 presentation readiness, deferred tax, and IAS 7 + statement
    analysis interview warnings. Original Egyptian content on EMG Trading.

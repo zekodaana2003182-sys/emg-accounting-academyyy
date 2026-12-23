@@ -1,5 +1,5 @@
 /* ==========================================================================
-   EMG Accounting Academy — In-Lesson Study Guides (Part 2 of 3)
+   ZeroSum — In-Lesson Study Guides (Part 2 of 3)
    Level 2 Part A (Lessons 7–12 · Core Daily Cycle): textbook-grade structured
    notes in Egyptian Arabic, grounded in real `emgConfig.ts` codes (with
    reserved/extended codes explicitly marked), Tax OFF training examples, and

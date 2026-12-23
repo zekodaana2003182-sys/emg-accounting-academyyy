@@ -233,9 +233,9 @@ export default function MonthEndCloseTask({
         ) : null}
       </div>
 
-      {/* Completion Badge Card (#172B2C surface, #D6AD73 gold border/icon) */}
+      {/* Completion Badge Card (#0F2A26 surface, #D6AD73 gold border/icon) */}
       {badgeEarned ? (
-        <div className="rounded-2xl border-2 border-[#D6AD73] bg-[#172B2C] p-4 text-white">
+        <div className="rounded-2xl border-2 border-[#D6AD73] bg-[#0F2A26] p-4 text-white">
           <div className="flex items-start gap-3">
             <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#D6AD73] bg-black/20 text-[#D6AD73]">
               <Award size={22} aria-hidden="true" />

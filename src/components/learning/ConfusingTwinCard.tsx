@@ -16,14 +16,14 @@ export default function ConfusingTwinCard({
 }) {
   const { isEn } = api;
   return (
-    <section className="space-y-2 rounded-2xl border border-[#174B4E]/30 bg-[#F2F7F6] p-3.5">
-      <p className="flex items-center gap-1.5 text-xs font-bold text-[#174B4E]">
+    <section className="space-y-2 rounded-2xl border border-[#047857]/30 bg-[#F2F7F6] p-3.5">
+      <p className="flex items-center gap-1.5 text-xs font-bold text-[#047857]">
         <GitCompareArrows size={15} aria-hidden="true" />
         {isEn ? "Confusing twins" : "التوأم المُربِك"}: {twin.pairAr}
       </p>
       <div className="space-y-1.5 text-[11px] leading-relaxed text-[var(--emg-ink)]">
         <p>
-          <span className="font-bold text-[#174B4E]">{isEn ? "The real difference: " : "الفرق الحقيقي: "}</span>
+          <span className="font-bold text-[#047857]">{isEn ? "The real difference: " : "الفرق الحقيقي: "}</span>
           {twin.realDifferenceAr}
         </p>
         <p>

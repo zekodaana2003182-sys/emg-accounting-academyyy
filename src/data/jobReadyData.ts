@@ -1,5 +1,5 @@
 /* ==========================================================================
-   EMG Accounting Academy — Job-Ready data (تبويب جاهز للشغل)
+   ZeroSum — Job-Ready data (تبويب جاهز للشغل)
    CV before/after examples, ATS keyword bank per role group (A-F),
    job-ad red flags, course/certificate roadmap, and the first-30-days
    plan. All Egyptian-market, original, and fully local.

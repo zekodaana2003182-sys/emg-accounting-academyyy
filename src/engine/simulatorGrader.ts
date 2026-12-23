@@ -1,5 +1,5 @@
 /* ==========================================================================
-   EMG Accounting Academy — Deterministic Simulator Grader (Phase 5A)
+   ZeroSum — Deterministic Simulator Grader (Phase 5A)
    - Aggregates learner lines by account code (order-independent).
    - Exact 0-piastre tolerance against expected net debit-minus-credit.
    - Soft party-tag validation and misconception detection.

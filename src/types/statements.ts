@@ -1,5 +1,5 @@
 /* ==========================================================================
-   EMG Accounting Academy — Financial Statements Types (Phase 4)
+   ZeroSum — Financial Statements Types (Phase 4)
    ========================================================================== */
 
 import type { JournalEntry } from "./accounting";

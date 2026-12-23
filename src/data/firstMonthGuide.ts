@@ -1,5 +1,5 @@
 /* ==========================================================================
-   EMG Accounting Academy — First 30 Days & Anti-Anxiety Hub (Phase 1B)
+   ZeroSum — First 30 Days & Anti-Anxiety Hub (Phase 1B)
    Tone-aware first-month roadmap, universal 4-step document workflow,
    "normal vs red line" anxiety compass, and theory↔desk translator.
    ========================================================================== */

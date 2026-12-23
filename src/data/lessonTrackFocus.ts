@@ -1,5 +1,5 @@
 /* ==========================================================================
-   EMG Accounting Academy — Per-Lesson Adaptive Track Focus (18 / 18 Lessons)
+   ZeroSum — Per-Lesson Adaptive Track Focus (18 / 18 Lessons)
    Sidecar data providing distinct Beginner (from-zero analogy + warm-up) and
    Experienced/Refresher (office angle + trap + fast self-check challenge)
    layers without touching any lesson source file, soloTasks, or 2/2 mastery.

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   EMG Accounting Academy — Unified Study Guide Index
+   ZeroSum — Unified Study Guide Index
    All 3 parts active (Lessons 1–18: full curriculum — 18 / 18 study guides).
    ========================================================================== */
 

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   EMG Accounting Academy — Domain Schema (Phase 1A + 2A, forward-compatible)
+   ZeroSum — Domain Schema (Phase 1A + 2A, forward-compatible)
    ========================================================================== */
 
 import type { JournalEntry } from "./accounting";

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   EMG Accounting Academy — In-Lesson Study Guides (Part 1 of 3)
+   ZeroSum — In-Lesson Study Guides (Part 1 of 3)
    Levels 0 & 1 (Lessons 1–6): textbook-grade structured notes in Egyptian
    Arabic, grounded in real `emgConfig.ts` codes and honest open-book search
    links (zero invented PDF URLs, chapters, pages, editions, or video IDs).

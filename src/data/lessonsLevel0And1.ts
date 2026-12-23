@@ -1,5 +1,5 @@
 /* ==========================================================================
-   EMG Accounting Academy — Level 0 & 1 New Lessons (Phase 6A)
+   ZeroSum — Level 0 & 1 New Lessons (Phase 6A)
    Three complete LessonDefinition entries:
    - lesson_0_daily_math (Level 0, order 2)
    - lesson_1_coa_documents (Level 1, order 5)

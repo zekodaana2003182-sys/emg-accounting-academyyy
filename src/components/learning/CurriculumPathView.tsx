@@ -177,7 +177,7 @@ export default function CurriculumPathView({
                 className={cn(
                   "relative z-10 min-h-10 shrink-0 rounded-full border px-3.5 text-xs font-bold transition-colors",
                   active
-                    ? "border-[#174B4E] bg-[#174B4E] text-white"
+                    ? "border-[#047857] bg-[#047857] text-white"
                     : "border-[var(--emg-border)] bg-[var(--emg-surface)] text-[var(--emg-ink)] hover:border-[var(--emg-secondary)]",
                 )}
               >
@@ -326,7 +326,7 @@ export default function CurriculumPathView({
                             type="button"
                             onClick={() => handleTapLesson(item)}
                             aria-label={isEn ? item.titleEn : item.titleAr}
-                            className="flex min-w-0 flex-1 cursor-pointer items-start gap-3 rounded-xl text-start transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B4E]/40 active:scale-[0.99]"
+                            className="flex min-w-0 flex-1 cursor-pointer items-start gap-3 rounded-xl text-start transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40 active:scale-[0.99]"
                           >
                             <span
                               className={cn(
@@ -392,7 +392,7 @@ export default function CurriculumPathView({
                               "relative z-10 inline-flex min-h-10 shrink-0 items-center justify-center gap-1.5 self-start rounded-xl border px-3.5 text-xs font-bold transition-colors sm:flex-nowrap sm:self-center",
                               mastered || completed
                                 ? "border-[var(--emg-border)] bg-[var(--emg-surface)] text-[var(--emg-ink)] hover:border-[var(--emg-secondary)]"
-                                : "border-[#174B4E] bg-[#174B4E] text-white hover:bg-[#103537]",
+                                : "border-[#047857] bg-[#047857] text-white hover:bg-[#065F46]",
                             )}
                           >
                             <Play size={12} aria-hidden="true" />
