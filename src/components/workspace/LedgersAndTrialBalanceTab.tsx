@@ -37,6 +37,7 @@ import type { TaxTreatment } from "@/types/domain";
 interface LedgersAndTrialBalanceTabProps {
   api: AppApi;
   initialAccountCode?: string;
+  initialSubView?: SubView;
   onGoToJournal?: () => void;
 }
 
@@ -100,12 +101,13 @@ function LineRow({ line, isEn }: { line: JournalLine; isEn: boolean }) {
 export default function LedgersAndTrialBalanceTab({
   api,
   initialAccountCode,
+  initialSubView,
   onGoToJournal,
 }: LedgersAndTrialBalanceTabProps) {
   const { state, isEn } = api;
   const readOnly = state.demoRole === "REVIEWER";
 
-  const [subView, setSubView] = useState<SubView>("general");
+  const [subView, setSubView] = useState<SubView>(initialSubView ?? "general");
   const [selectedAccountCode, setSelectedAccountCode] = useState<string | null>(
     initialAccountCode ?? null,
   );

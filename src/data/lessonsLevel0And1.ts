@@ -341,7 +341,7 @@ export const LESSONS_LEVEL_0_AND_1_EXTRA: LessonDefinition[] = [
       calm_lecturer:
         "ينقسم دليل حسابات EMG Trading إلى 19 حسابًا أساسيًا و6 أكواد محجوزة لحالات متقدمة. ولا يُرحّل أي قيد دون مستند مؤيد مكتمل ومطابق عبر الدورة المستندية.",
       direct_pro:
-        "CoA = 19 baseline + 6 reserved codes. No document, no entry. Purchases require 3-Way Match: PO = GRN = Invoice.",
+        "CoA = 19 baseline + 6 reserved codes. No document, no entry. Purchases require 3-Way Match: quantities and prices agreed across PO, GRN, and the supplier invoice before payment.",
     },
     corePointsAr: [
       "الـ 19 حسابًا الأساسيًا مقسمة على 5 فئات: أصول (1010–1060)، خصوم (2010–2030)، حقوق ملكية (3010–3020)، إيرادات (4010–4020)، ومصروفات (5010–5060).",

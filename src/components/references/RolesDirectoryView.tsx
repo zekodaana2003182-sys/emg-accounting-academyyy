@@ -53,6 +53,7 @@ export default function RolesDirectoryView({
   const [entryOnly, setEntryOnly] = useState(false);
   const [groupFilter, setGroupFilter] = useState<"all" | RoleGroup>("all");
   const [selectedRoleId, setSelectedRoleId] = useState<string | null>(null);
+  const [collapsedGroups, setCollapsedGroups] = useState<Partial<Record<RoleGroup, boolean>>>({});
   const [guideVisible, setGuideVisible] = useState(true);
   const [ladderOpen, setLadderOpen] = useState(() => {
     if (typeof window === "undefined" || typeof window.matchMedia !== "function") return false;
@@ -308,56 +309,95 @@ export default function RolesDirectoryView({
         </div>
       </section>
 
-      {/* Roles grid */}
+      {/* Roles grouped A-F — each group collapsible, search/filter aware */}
       {filtered.length > 0 ? (
-        <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((role) => {
-            const target = state.targetRoleId === role.id;
+        <div className="space-y-3">
+          {(["A", "B", "C", "D", "E", "F"] as RoleGroup[]).map((group) => {
+            const groupRoles = filtered.filter((role) => role.group === group);
+            if (groupRoles.length === 0) return null;
+            const collapsed = Boolean(collapsedGroups[group]) && !query && groupFilter === "all";
             return (
-              <button
-                key={role.id}
-                type="button"
-                onClick={() => setSelectedRoleId(role.id)}
-                className={cn(
-                  "emg-card flex flex-col gap-2 p-3.5 text-start transition-colors",
-                  target ? "border-[var(--emg-brand)]" : "hover:border-[var(--emg-secondary)]",
-                )}
-              >
-                <span className="flex flex-wrap gap-1">
-                  <span className="emg-badge">
-                    {isEn ? `Group ${role.group}` : `مجموعة ${role.group}`}
-                  </span>
-                  <span className="emg-badge">
-                    {isEn ? ROLE_LEVEL_LABELS[role.level].en : ROLE_LEVEL_LABELS[role.level].ar}
-                  </span>
-                  {role.entryFriendly ? (
-                    <span className="emg-badge emg-badge-success">
-                      <Check size={10} aria-hidden="true" />
-                      {isEn ? "Fresh grad friendly" : "مناسب للبداية"}
+              <section key={group} className="emg-card overflow-hidden">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setCollapsedGroups((previous) => ({ ...previous, [group]: !previous[group] }))
+                  }
+                  aria-expanded={!collapsed}
+                  className="flex w-full cursor-pointer items-center justify-between gap-3 px-4 py-3 text-start transition hover:bg-[var(--emg-surface-alt)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B4E]/40"
+                >
+                  <span className="flex min-w-0 items-center gap-2">
+                    <span className="num-tabular flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#174B4E] text-[11px] font-bold text-white" dir="ltr">
+                      {group}
                     </span>
-                  ) : null}
-                </span>
-                <span className="block">
-                  <span className="block text-sm font-bold leading-snug text-[var(--emg-ink)]">
-                    {isEn ? role.titleEn : role.titleAr}
+                    <span className="truncate text-sm font-bold text-[var(--emg-ink)]">
+                      {ROLE_GROUP_LABELS[group]}
+                    </span>
                   </span>
-                  <span className="mt-0.5 block text-[10px] leading-relaxed text-[var(--emg-muted)]" dir={isEn ? "rtl" : "ltr"}>
-                    {isEn ? role.titleAr : role.titleEn}
+                  <span className="flex shrink-0 items-center gap-2">
+                    <span className="num-tabular emg-badge" dir="ltr">
+                      {groupRoles.length}
+                    </span>
+                    <ChevronDown
+                      size={17}
+                      aria-hidden="true"
+                      className={cn("text-[var(--emg-muted)] transition-transform", collapsed ? "rotate-0" : "rotate-180")}
+                    />
                   </span>
-                </span>
-                <span className="block text-xs leading-relaxed text-[var(--emg-muted)]">
-                  {isEn ? role.summaryEn : role.summaryAr}
-                </span>
-                {target ? (
-                  <span className="emg-badge emg-badge-success mt-auto w-fit">
-                    <Check size={11} aria-hidden="true" />
-                    {isEn ? "My target role ✓" : "وظيفتي المستهدفة ✓"}
-                  </span>
-                ) : null}
-              </button>
+                </button>
+                <div className="accordion-body" data-open={!collapsed}>
+                  <div className="accordion-inner">
+                    <div className="grid gap-3 border-t border-[var(--emg-border)] p-3 sm:grid-cols-2 lg:grid-cols-3">
+                      {groupRoles.map((role) => {
+                        const target = state.targetRoleId === role.id;
+                        return (
+                          <button
+                            key={role.id}
+                            type="button"
+                            onClick={() => setSelectedRoleId(role.id)}
+                            className={cn(
+                              "flex cursor-pointer flex-col gap-2 rounded-xl border bg-white p-3.5 text-start transition hover:border-[#174B4E]/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B4E]/40 active:scale-[0.99]",
+                              target ? "border-[var(--emg-brand)]" : "border-[var(--emg-border)]",
+                            )}
+                          >
+                            <span className="flex flex-wrap gap-1">
+                              <span className="emg-badge">
+                                {isEn ? ROLE_LEVEL_LABELS[role.level].en : ROLE_LEVEL_LABELS[role.level].ar}
+                              </span>
+                              {role.entryFriendly ? (
+                                <span className="emg-badge emg-badge-success">
+                                  <Check size={10} aria-hidden="true" />
+                                  {isEn ? "Fresh grad friendly" : "مناسب للبداية"}
+                                </span>
+                              ) : null}
+                            </span>
+                            <span className="block">
+                              <span className="block text-sm font-bold leading-snug text-[var(--emg-ink)]">
+                                {isEn ? role.titleEn : role.titleAr}
+                              </span>
+                              <span className="mt-0.5 block text-[10px] leading-relaxed text-[var(--emg-muted)]" dir={isEn ? "rtl" : "ltr"}>
+                                {isEn ? role.titleAr : role.titleEn}
+                              </span>
+                            </span>
+                            <span className="block text-xs leading-relaxed text-[var(--emg-muted)]">
+                              {isEn ? role.summaryEn : role.summaryAr}
+                            </span>
+                            {target ? (
+                              <span className="emg-badge emg-badge-success mt-auto w-fit">
+                                <Check size={11} aria-hidden="true" />
+                                {isEn ? "My target role ✓" : "وظيفتي المستهدفة ✓"}
+                              </span>
+                            ) : null}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                </div>
+              </section>
             );
           })}
-        </section>
+        </div>
       ) : null}
 
       {/* Role detail drawer */}

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   BookOpen,
   Briefcase,
@@ -26,6 +26,11 @@ import PostGradTracksView from "@/components/references/PostGradTracksView";
 import ExcelForAccountantsGuide from "@/components/references/ExcelForAccountantsGuide";
 import WorkplaceTemplatesView from "@/components/references/WorkplaceTemplatesView";
 import FirstMonthHub from "@/components/home/FirstMonthHub";
+import QuickCalculators from "@/components/references/QuickCalculators";
+import CvToolsPanel from "@/components/references/CvToolsPanel";
+import DocumentsLibrary from "@/components/references/DocumentsLibrary";
+import InterviewSimulator, { type InterviewAxis } from "@/components/references/InterviewSimulator";
+import CareerLaunchPanel from "@/components/references/CareerLaunchPanel";
 import type { AppApi, ReferencesSection } from "@/types/ui";
 
 /* ==========================================================================
@@ -127,7 +132,7 @@ const ACCOUNTING_BRANCHES_6: { nameAr: string; jobAr: string; pathAr: string }[]
   { nameAr: "المحاسبة المالية", jobAr: "تسجيل العمليات وإعداد القوائم المالية للمستفيدين الخارجيين.", pathAr: "محاسب عام" },
   { nameAr: "محاسبة التكاليف", jobAr: "حساب تكلفة المنتج والرقابة على عناصر التكلفة والهالك.", pathAr: "تكاليف ومخازن" },
   { nameAr: "المحاسبة الإدارية", jobAr: "معلومات وموازنات داخلية تساعد الإدارة على القرار.", pathAr: "تحليل مالي" },
-  { nameAr: "الضرائب والزكاة", jobAr: "الالتزام الضريبي والإقرارات والفحص مع مصلحة الضرائب.", pathAr: "ضرائب ومراجعة" },
+  { nameAr: "محاسبة الضرائب", jobAr: "ضريبة القيمة المضافة VAT والخصم والإضافة والإقرارات والفحص مع مصلحة الضرائب المصرية وفق النسبة السارية.", pathAr: "ضرائب ومراجعة" },
   { nameAr: "المحاسبة الحكومية", jobAr: "محاسبة الجهات الحكومية والموازنة العامة للدولة.", pathAr: "محاسب عام" },
   { nameAr: "المراجعة الخارجية", jobAr: "فحص مستقل للقوائم وإبداء رأي فني محايد عليها.", pathAr: "ضرائب ومراجعة" },
 ];
@@ -159,6 +164,45 @@ const VIDEO_LINK_GROUPS: { titleAr: string; links: { labelAr: string; url: strin
   },
 ];
 
+type ReferenceGroup = "technical" | "ready" | "jobs";
+
+const REFERENCE_GROUPS: { id: ReferenceGroup; ar: string; en: string; icon: typeof Briefcase }[] = [
+  { id: "technical", ar: "المرجع الفني", en: "Technical Reference", icon: BookOpen },
+  { id: "ready", ar: "جاهز للشغل", en: "Job Ready", icon: FileText },
+  { id: "jobs", ar: "الوظائف", en: "Careers", icon: Briefcase },
+];
+
+const SECTION_GROUP: Record<ReferencesSection, ReferenceGroup> = {
+  glossary: "technical",
+  roadmap: "technical",
+  software: "technical",
+  excel: "technical",
+  templates: "ready",
+  roles: "jobs",
+  postgrad: "jobs",
+};
+
+const CYCLE_STEPS_AR = [
+  "مستند مؤيّد",
+  "تحليل العملية",
+  "قيد اليومية",
+  "الترحيل للأستاذ",
+  "ميزان المراجعة",
+  "التسويات الجردية",
+  "القوائم المالية",
+  "قيود الإقفال",
+];
+const CYCLE_STEPS_EN = [
+  "Source document",
+  "Analyze",
+  "Journal entry",
+  "Post to ledger",
+  "Trial balance",
+  "Adjustments",
+  "Financial statements",
+  "Closing entries",
+];
+
 export default function ReferencesTab({
   api,
   section,
@@ -168,7 +212,17 @@ export default function ReferencesTab({
   const { isEn } = api;
   const [branchesOpen, setBranchesOpen] = useState(false);
   const [videosOpen, setVideosOpen] = useState(false);
+  const [weakestAxis, setWeakestAxis] = useState<InterviewAxis | null>(null);
+  const [interviewRoleId, setInterviewRoleId] = useState<string | null>(null);
+  const [activeGroup, setActiveGroup] = useState<ReferenceGroup>(() => SECTION_GROUP[section]);
+
+  /* External jumps (for example from My Profile) always land in the right group. */
+  useEffect(() => {
+    setActiveGroup(SECTION_GROUP[section]);
+  }, [section]);
+
   const activeMeta = SECTIONS.find((item) => item.id === section) ?? SECTIONS[0];
+  const groupSections = SECTIONS.filter((item) => SECTION_GROUP[item.id] === activeGroup);
 
   return (
     <div className="space-y-4">
@@ -234,13 +288,43 @@ export default function ReferencesTab({
           </div>
         </div>
 
+        {/* Three clean groups: technical reference, job ready, careers */}
+        <div className="mt-4 grid grid-cols-3 gap-1.5" role="tablist" aria-label={isEn ? "Reference groups" : "مجموعات المراجع"}>
+          {REFERENCE_GROUPS.map((group) => {
+            const GroupIcon = group.icon;
+            const active = activeGroup === group.id;
+            return (
+              <button
+                key={group.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => {
+                  setActiveGroup(group.id);
+                  const first = SECTIONS.find((item) => SECTION_GROUP[item.id] === group.id);
+                  if (first && SECTION_GROUP[section] !== group.id) onSectionChange(first.id);
+                }}
+                className={cn(
+                  "relative z-10 inline-flex min-h-11 cursor-pointer items-center justify-center gap-1.5 rounded-xl border px-2 text-xs font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B4E]/40 active:scale-[0.98]",
+                  active
+                    ? "border-[#174B4E] bg-[#174B4E] text-white"
+                    : "border-[var(--emg-border)] bg-[var(--emg-surface-alt)] text-[var(--emg-ink)] hover:border-[#174B4E]/40",
+                )}
+              >
+                <GroupIcon size={14} aria-hidden="true" className={cn("shrink-0", active && "emg-pop")} />
+                <span className="whitespace-nowrap">{isEn ? group.en : group.ar}</span>
+              </button>
+            );
+          })}
+        </div>
+
         {/* Horizontal scroll sub-tab pills — crisp & safe on 360px mobile */}
         <div
-          className="mt-4 flex gap-1.5 overflow-x-auto pb-1"
+          className="mt-3 flex gap-1.5 overflow-x-auto pb-1"
           role="tablist"
           aria-label={isEn ? "Reference sections" : "أقسام المراجع"}
         >
-          {SECTIONS.map((item) => {
+          {groupSections.map((item) => {
             const Icon = item.icon;
             const active = item.id === section;
             return (
@@ -270,7 +354,9 @@ export default function ReferencesTab({
         </div>
       </header>
 
-      {/* Practical desk section (moved from Home): paper-in-hand + theory translator */}
+      {/* Job-ready group: practical desk tools + explained-documents library placeholder */}
+      {activeGroup === "ready" ? (
+        <>
       <section className="emg-card emg-card-pad space-y-3">
         <div>
           <h2 className="text-base font-bold text-[var(--emg-ink)]">
@@ -283,6 +369,54 @@ export default function ReferencesTab({
           </p>
         </div>
         <FirstMonthHub api={api} cardIds={["documents", "translator"]} embedded />
+      </section>
+
+      <CvToolsPanel api={api} />
+
+      <DocumentsLibrary api={api} />
+
+      <InterviewSimulator
+        api={api}
+        onWeakestKnown={(axis, roleId) => {
+          setWeakestAxis(axis);
+          setInterviewRoleId(roleId);
+        }}
+      />
+
+      <CareerLaunchPanel
+        api={api}
+        weakestAxis={weakestAxis}
+        interviewRoleId={interviewRoleId}
+        onOpenLesson={onOpenLesson}
+      />
+        </>
+      ) : null}
+
+      {/* Technical group: accounting cycle at a glance, branches, calculators, videos */}
+      {activeGroup === "technical" ? (
+        <>
+      <section className="emg-card emg-card-pad space-y-2.5">
+        <h2 className="text-base font-bold text-[var(--emg-ink)]">
+          {isEn ? "The accounting cycle on one screen" : "الدورة المحاسبية في شاشة واحدة"}
+        </h2>
+        <p className="text-[11px] leading-relaxed text-[var(--emg-muted)]">
+          {isEn ? "A fast pre-interview recap of the full cycle." : "مراجعة سريعة قبل المقابلات لخطوات الدورة كاملة."}
+        </p>
+        <ol className="flex flex-wrap items-center gap-1.5">
+          {(isEn ? CYCLE_STEPS_EN : CYCLE_STEPS_AR).map((step, index, steps) => (
+            <li key={step} className="flex items-center gap-1.5">
+              <span className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-[var(--emg-border)] bg-[var(--emg-surface-alt)] px-3 text-[11px] font-bold text-[var(--emg-ink)]">
+                <span className="num-tabular flex h-5 w-5 items-center justify-center rounded-full bg-[#174B4E] text-[10px] font-bold text-white" dir="ltr">
+                  {index + 1}
+                </span>
+                {step}
+              </span>
+              {index < steps.length - 1 ? (
+                <span aria-hidden="true" className="text-[var(--emg-muted)]">←</span>
+              ) : null}
+            </li>
+          ))}
+        </ol>
       </section>
 
       {/* Collapsed: the 6 accounting branches, each tagged to its core career path */}
@@ -336,6 +470,8 @@ export default function ReferencesTab({
         </div>
       </section>
 
+      <QuickCalculators api={api} />
+
       {/* Collapsed: verified video links grouped by level */}
       <section className="emg-card overflow-hidden">
         <button
@@ -388,6 +524,9 @@ export default function ReferencesTab({
           </div>
         </div>
       </section>
+
+        </>
+      ) : null}
 
       {/* Active section concise 1-line intro (unboxed, airy) */}
       <div className="px-1">

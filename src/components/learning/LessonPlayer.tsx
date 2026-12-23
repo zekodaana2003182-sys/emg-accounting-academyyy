@@ -15,6 +15,8 @@ import {
 } from "lucide-react";
 import InlineGlossaryText from "@/components/learning/InlineGlossaryText";
 import SmartReminderBanner from "@/components/common/SmartReminderBanner";
+import ConfusingTwinCard from "@/components/learning/ConfusingTwinCard";
+import { CONFUSING_TWIN_BY_LESSON } from "@/data/confusingTwins";
 import ExplainAnotherWayPanel from "@/components/learning/ExplainAnotherWayPanel";
 import LessonStudyGuidePanel from "@/components/learning/LessonStudyGuidePanel";
 import { MISCONCEPTION_BY_ID } from "@/data/misconceptions";
@@ -674,6 +676,10 @@ export default function LessonPlayer({
                 <p className="text-[var(--emg-danger-text)]"><span className="font-bold">{isEn ? "Mistake to avoid:" : "الغلط اللي تتفاداه:"}</span> {lesson.deskBridge.mistakeToAvoidAr}</p>
               </div>
             </div>
+
+            {CONFUSING_TWIN_BY_LESSON.get(lesson.id) ? (
+              <ConfusingTwinCard api={api} twin={CONFUSING_TWIN_BY_LESSON.get(lesson.id)!} />
+            ) : null}
 
             <ExplainAnotherWayPanel api={api} data={lesson.explainAnotherWay} />
 

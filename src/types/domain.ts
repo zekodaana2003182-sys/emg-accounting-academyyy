@@ -189,6 +189,8 @@ export interface AppStateV1 {
   onboardingCompleted: boolean;
   learnerName: string;
   startingTrack: UserStartingTrack | null;
+  /** Selected academy track (tracks.ts). Optional so older emg_academy_v1 saves and backups keep loading. */
+  selectedTrackId?: string;
   activeJourneyPathway: JourneyPathway;
   diagnosticScore: number | null;
   recommendedStartLevel: 0 | 1 | 2;

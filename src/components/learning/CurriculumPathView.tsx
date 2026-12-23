@@ -195,7 +195,7 @@ export default function CurriculumPathView({
         {visibleLevels.map((lvl) => {
           const items = CURRICULUM_BLUEPRINT.filter(
             (item) => item.level === lvl.level,
-          );
+          ).sort((a, b) => a.order - b.order);
           const levelMasteredCount = items.filter((item) => {
             const lesson = ALL_AVAILABLE_LESSON_BY_ID.get(item.id);
             if (!lesson) return false;

@@ -92,6 +92,8 @@ export default function WorkspaceTab({ api }: TabProps) {
   const [ledgerAccountCode, setLedgerAccountCode] = useState<string | null>(
     null,
   );
+  const [ledgerLaunchView, setLedgerLaunchView] = useState<"general" | "financial">("general");
+  const [coaOpen, setCoaOpen] = useState(false);
   const [impactOpen, setImpactOpen] = useState(false);
 
   /* Debounced search (150ms) */
@@ -135,10 +137,39 @@ export default function WorkspaceTab({ api }: TabProps) {
     [activeAccounts, activeByCode],
   );
 
+  /* Search normalization: Latin + Arabic-Indic digits, case folding, and
+     Arabic letter unification (hamza forms, ة/ه, ى/ي) with diacritics and
+     tatweel stripped, so Arabic and English names and codes match alike. */
+  const normalizeSearchText = useCallback((value: string) => {
+    return normalizeDigits(value)
+      .toLowerCase()
+      .replace(/[\u064B-\u0652\u0640]/g, "")
+      .replace(/[أإآ]/g, "ا")
+      .replace(/ة/g, "ه")
+      .replace(/ى/g, "ي")
+      .replace(/ؤ/g, "و")
+      .replace(/ئ/g, "ي")
+      .trim();
+  }, []);
+
   const normalizedQuery = useMemo(
-    () => normalizeDigits(query).trim().toLowerCase(),
-    [query],
+    () => normalizeSearchText(query),
+    [query, normalizeSearchText],
   );
+
+  /* Precomputed search index — built once per account list, not per keystroke. */
+  const accountSearchIndex = useMemo(() => {
+    const index = new Map<string, string>();
+    for (const account of activeAccounts) {
+      index.set(
+        account.code,
+        normalizeSearchText(
+          [account.code, account.nameAr, account.nameEn, ...account.synonymsAr].join(" "),
+        ),
+      );
+    }
+    return index;
+  }, [activeAccounts, normalizeSearchText]);
 
   const filteredAccounts = useMemo(() => {
     return activeAccounts
@@ -146,18 +177,10 @@ export default function WorkspaceTab({ api }: TabProps) {
         if (filterMode === "category" && account.category !== filterCategory) return false;
         if (filterMode === "contra" && !account.isContra) return false;
         if (!normalizedQuery) return true;
-        const haystack = [
-          account.code,
-          account.nameAr,
-          account.nameEn,
-          ...account.synonymsAr,
-        ]
-          .join(" ")
-          .toLowerCase();
-        return haystack.includes(normalizedQuery);
+        return (accountSearchIndex.get(account.code) ?? "").includes(normalizedQuery);
       })
       .sort((a, b) => a.code.localeCompare(b.code));
-  }, [activeAccounts, filterMode, filterCategory, normalizedQuery]);
+  }, [activeAccounts, filterMode, filterCategory, normalizedQuery, accountSearchIndex]);
 
   const isFiltering = Boolean(normalizedQuery) || filterMode !== "all";
   const selectedAccount =
@@ -207,7 +230,7 @@ export default function WorkspaceTab({ api }: TabProps) {
               <button
                 key={item.id}
                 type="button"
-                onClick={() => { setWorkspaceSection(item.id); if (item.id === "simulator") showToast(getFeedback("workspace", state.explanationTone, isEn), "info"); }}
+                onClick={() => { if (item.id === "ledger") setLedgerLaunchView("general"); setWorkspaceSection(item.id); if (item.id === "simulator") showToast(getFeedback("workspace", state.explanationTone, isEn), "info"); }}
                 aria-pressed={active}
                 className={cn(
                   "relative z-10 flex min-h-11 items-center justify-center rounded-full px-1 text-[11px] font-bold transition-colors",
@@ -227,7 +250,34 @@ export default function WorkspaceTab({ api }: TabProps) {
         </p>
       </section>
 
-      {/* Sub-tool inside the lab: live impact sandbox (moved from Home) */}
+      {/* Financial statements — gathered at the very top for direct access */}
+      <button
+        type="button"
+        onClick={() => {
+          setLedgerLaunchView("financial");
+          setWorkspaceSection("ledger");
+        }}
+        className="flex w-full cursor-pointer items-center gap-3 rounded-2xl border border-[#174B4E]/35 bg-[#174B4E] p-4 text-start text-white transition hover:bg-[#103537] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B4E]/40 active:scale-[0.99]"
+      >
+        <span className="pointer-events-none flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/15 text-white" aria-hidden="true">
+          <BookOpen size={20} />
+        </span>
+        <span className="pointer-events-none min-w-0 flex-1">
+          <span className="block text-sm font-bold sm:text-base">
+            {isEn ? "Financial Statements" : "القوائم المالية"}
+          </span>
+          <span className="mt-0.5 block text-xs leading-relaxed text-white/85">
+            {isEn
+              ? "Income statement, financial position, and cash flows from your posted entries."
+              : "قائمة الدخل والمركز المالي والتدفقات النقدية من قيودك المرحّلة مباشرة."}
+          </span>
+        </span>
+        <span className="pointer-events-none shrink-0 rounded-full bg-white/15 px-2.5 py-1 text-[10px] font-bold">
+          {isEn ? "Open now" : "افتح دلوقتي"}
+        </span>
+      </button>
+
+      {/* Sub-tool inside the lab: live impact sandbox (single entry point) */}
       <button
         type="button"
         onClick={() => setImpactOpen(true)}
@@ -310,52 +360,43 @@ export default function WorkspaceTab({ api }: TabProps) {
         </div>
       </section>
 
-      <div className="flex flex-wrap justify-end">
-        <button
-          type="button"
-          className="emg-btn emg-btn-secondary"
-          onClick={() => setImpactOpen(true)}
-        >
-          <Sparkles size={15} aria-hidden="true" />
-          {isEn ? "Live impact sandbox ↔" : "محوّل الأثر اللحظي ↔"}
-        </button>
-      </div>
-
-      {/* ---------------- Chart of accounts ---------------- */}
+      {/* ---------------- Chart of accounts (collapsible, collapsed by default) ---------------- */}
       <section className="emg-card overflow-hidden">
-        <div className="emg-card-pad border-b border-[var(--emg-border)]">
-          <div className="flex flex-wrap items-start justify-between gap-3">
-            <div>
-              <h2 className="emg-section-title">
+        <div className="flex flex-wrap items-center gap-2 px-4 py-2.5">
+          <button
+            type="button"
+            onClick={() => setCoaOpen((open) => !open)}
+            aria-expanded={coaOpen}
+            className="flex min-h-12 min-w-0 flex-1 cursor-pointer items-center justify-between gap-3 rounded-xl px-1 py-1 text-start transition hover:bg-[var(--emg-surface-alt)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B4E]/40"
+          >
+            <span className="min-w-0">
+              <span className="emg-section-title">
                 <Layers size={17} aria-hidden="true" />
                 {isEn ? "Chart of Accounts" : "دليل الحسابات"}
-              </h2>
-              <p className="mt-1 text-xs text-[var(--emg-muted)]">
+              </span>
+              <span className="mt-0.5 block text-xs leading-relaxed text-[var(--emg-muted)]">
                 {isEn
                   ? "Interactive viewer · click any account for its anatomy."
                   : "عارض تفاعلي · اضغط على أي حساب لعرض تفصيله."}
-              </p>
-            </div>
-            {permissions.canAddSubAccount ? (
-              <button type="button" className="emg-btn emg-btn-primary" onClick={() => setAddOpen(true)}>
-                <Plus size={16} aria-hidden="true" />
-                {isEn ? "Add sub-account" : "إضافة حساب فرعي"}
-              </button>
-            ) : (
-              <div>
-                <button type="button" className="emg-btn emg-btn-secondary" disabled>
-                  <Plus size={16} aria-hidden="true" />
-                  {isEn ? "Add sub-account" : "إضافة حساب فرعي"}
-                </button>
-                <p className="mt-1 max-w-[260px] text-[10px] leading-relaxed text-[var(--emg-muted)]">
-                  {isEn
-                    ? `Preview role (${state.demoRole}) is read-only — switch to OWNER or ADMIN from My Profile.`
-                    : `معاينة الدور الحالي (${state.demoRole}) للعرض فقط — بدّل إلى OWNER أو ADMIN من تبويب ملفي`}
-                </p>
-              </div>
-            )}
-          </div>
+              </span>
+            </span>
+            <ChevronDown
+              size={18}
+              aria-hidden="true"
+              className={cn("shrink-0 text-[var(--emg-muted)] transition-transform", coaOpen ? "rotate-180" : "rotate-0")}
+            />
+          </button>
+          {permissions.canAddSubAccount ? (
+            <button type="button" className="emg-btn emg-btn-primary shrink-0" onClick={() => setAddOpen(true)}>
+              <Plus size={16} aria-hidden="true" />
+              {isEn ? "Add sub-account" : "إضافة حساب فرعي"}
+            </button>
+          ) : null}
+        </div>
 
+        <div className="accordion-body" data-open={coaOpen}>
+          <div className="accordion-inner">
+        <div className="emg-card-pad border-t border-[var(--emg-border)]">
           {/* Count strip */}
           <div className="mt-3 grid grid-cols-3 gap-2">
             <div className="rounded-xl border border-[var(--emg-border)] bg-[var(--emg-surface-alt)] px-2.5 py-2 text-center">
@@ -528,6 +569,8 @@ export default function WorkspaceTab({ api }: TabProps) {
             </span>
           </span>
         </div>
+          </div>
+        </div>
       </section>
 
       {/* ---------------- Reserved codes ---------------- */}
@@ -626,41 +669,6 @@ export default function WorkspaceTab({ api }: TabProps) {
           </div>
         </div>
       </section>
-
-      {/* ---------------- Active workshop modules quick jump ---------------- */}
-      <section className="emg-card emg-card-pad">
-        <h2 className="emg-section-title">
-          <Layers size={17} aria-hidden="true" />
-          {isEn ? "Workshop modules" : "أقسام المعمل المتاحة"}
-        </h2>
-        <div className="mt-3 grid gap-2 sm:grid-cols-2">
-          {(
-            [
-              { ar: "القيود اليومية", en: "Daily journal entries", target: "journal" as const },
-              { ar: "الأستاذ وميزان المراجعة", en: "Ledger & trial balance", target: "ledger" as const },
-              { ar: "القوائم المالية", en: "Financial statements", target: "ledger" as const },
-              { ar: "محاكي EMG Trading", en: "EMG Trading simulator", target: "simulator" as const },
-            ] as const
-          ).map((item) => (
-            <button
-              key={item.ar}
-              type="button"
-              onClick={() => setWorkspaceSection(item.target)}
-              className="flex items-center justify-between gap-2 rounded-xl border border-[var(--emg-border)] bg-[var(--emg-surface-alt)] px-3 py-2.5 text-start transition-colors hover:border-[var(--emg-secondary)]"
-            >
-              <span className="text-xs font-bold text-[var(--emg-ink)]">{isEn ? item.en : item.ar}</span>
-              <span className="emg-badge emg-badge-success">
-                {isEn ? "Open" : "افتح القسم"}
-              </span>
-            </button>
-          ))}
-        </div>
-        <p className="mt-2 text-xs leading-relaxed text-[var(--emg-muted)]">
-          {isEn
-            ? "Every workshop module is live and shares your local EMG Trading ledger."
-            : "كل أقسام المعمل شغّالة بالكامل ومحفوظة محليًا على جهازك."}
-        </p>
-      </section>
         </>
       ) : workspaceSection === "journal" ? (
         <JournalLabView api={api} />
@@ -729,9 +737,10 @@ export default function WorkspaceTab({ api }: TabProps) {
           </section>
 
           <LedgersAndTrialBalanceTab
-            key={ledgerAccountCode ?? "default"}
+            key={`${ledgerLaunchView}-${ledgerAccountCode ?? "default"}`}
             api={api}
             initialAccountCode={ledgerAccountCode ?? undefined}
+            initialSubView={ledgerLaunchView}
             onGoToJournal={() => setWorkspaceSection("journal")}
           />
         </div>
@@ -755,6 +764,7 @@ export default function WorkspaceTab({ api }: TabProps) {
               className="emg-btn emg-btn-secondary"
               onClick={() => {
                 if (!selectedAccount) return;
+                setLedgerLaunchView("general");
                 setLedgerAccountCode(selectedAccount.code);
                 setWorkspaceSection("ledger");
                 setSelectedCode(null);
@@ -876,7 +886,9 @@ function AccountRow({
         {account.isContra ? (
           <span className="emg-badge emg-badge-contra">{isEn ? "Contra" : "حساب عكسي"}</span>
         ) : null}
-        <span className="emg-badge">{account.isSystemBaseline ? (isEn ? "Baseline" : "أساسي") : (isEn ? "Custom" : "مخصص")}</span>
+        {!account.isSystemBaseline ? (
+          <span className="emg-badge">{isEn ? "Custom" : "مخصص"}</span>
+        ) : null}
       </span>
     </button>
   );
@@ -930,9 +942,9 @@ function AccountDetail({
         {account.isContra ? (
           <span className="emg-badge emg-badge-contra">{isEn ? "Contra account" : "حساب عكسي"}</span>
         ) : null}
-        <span className="emg-badge">
-          {account.isSystemBaseline ? (isEn ? "Baseline" : "أساسي") : (isEn ? "Custom" : "مخصص")}
-        </span>
+        {!account.isSystemBaseline ? (
+          <span className="emg-badge">{isEn ? "Custom" : "مخصص"}</span>
+        ) : null}
         <span className="emg-badge">
           <span className="num-tabular" dir="ltr">
             {account.category}

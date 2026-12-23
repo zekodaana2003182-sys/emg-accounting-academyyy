@@ -17,7 +17,17 @@ import sectionProfileImg from "@/assets/section-profile.jpg";
 import FirstMonthHub from "@/components/home/FirstMonthHub";
 import QuickReviewModal from "@/components/learning/QuickReviewModal";
 import CurriculumPathView from "@/components/learning/CurriculumPathView";
-import { ALL_AVAILABLE_LESSONS } from "@/data/curriculumIndex";
+import { ALL_AVAILABLE_LESSONS, ALL_AVAILABLE_LESSON_BY_ID } from "@/data/curriculumIndex";
+import {
+  ACADEMY_TRACKS,
+  ACADEMY_TRACK_BY_ID,
+  OPEN_LOCALLY_BADGE_AR,
+  OPEN_LOCALLY_BADGE_EN,
+  isTrackId,
+  levelBadgeAr,
+  levelBadgeEn,
+  type TrackId,
+} from "@/data/tracks";
 import { getFeedback, pickEgyptianFeedback } from "@/data/egyptianFeedback";
 import { getDueReviewSkills } from "@/engine/masteryEngine";
 import { TRACK_MODE_META, resolveTrackMode } from "@/utils/trackMode";
@@ -40,7 +50,7 @@ export default function HomeTab({
   api,
   onOpenLesson,
 }: TabProps & { onOpenUserGuide?: () => void; onOpenLesson: (lessonId: string) => void }) {
-  const { state, isEn, showToast, openTab } = api;
+  const { state, isEn, showToast, openTab, patchState } = api;
 
   const [showFullCurriculum, setShowFullCurriculum] = useState(false);
   const [reviewOpen, setReviewOpen] = useState(false);
@@ -59,7 +69,52 @@ export default function HomeTab({
   const allLessonsDone =
     totalLessonsCount > 0 && masteredLessonsCount >= totalLessonsCount;
 
-  const nextLesson = getCurrentJourneyLesson(state) ?? ALL_AVAILABLE_LESSONS[0];
+  const globalNextLesson = getCurrentJourneyLesson(state) ?? ALL_AVAILABLE_LESSONS[0];
+
+  /* Selected academy track (trackId) — old saves without it fall back to core. */
+  const selectedTrackId: TrackId = isTrackId(state.selectedTrackId)
+    ? state.selectedTrackId
+    : "core";
+  const selectedTrack = ACADEMY_TRACK_BY_ID.get(selectedTrackId) ?? ACADEMY_TRACKS[0];
+  const trackLessons = selectedTrack.lessonIds
+    .map((lessonId) => ALL_AVAILABLE_LESSON_BY_ID.get(lessonId))
+    .filter((lesson): lesson is NonNullable<typeof lesson> => Boolean(lesson));
+  const trackMasteredCount = trackLessons.filter((lesson) =>
+    isLessonMastered(lesson, state),
+  ).length;
+  const trackProgressRatio =
+    trackLessons.length > 0 ? trackMasteredCount / trackLessons.length : 0;
+
+  /* Your next step always follows the selected track and its first
+     unfinished, unlocked lesson — never a lesson from another track. */
+  const trackNextLesson =
+    trackLessons.find(
+      (lesson) => !isLessonMastered(lesson, state) && getLessonUnlock(lesson.id, state).unlocked,
+    ) ?? trackLessons.find((lesson) => !isLessonMastered(lesson, state)) ?? null;
+  const nextLesson =
+    selectedTrack.lessonIds.length > 0
+      ? trackNextLesson ?? globalNextLesson
+      : globalNextLesson;
+
+  const setTrack = (trackId: TrackId) => {
+    if (trackId === selectedTrackId) return;
+    patchState({ selectedTrackId: trackId });
+  };
+
+  const openUnitTest = (trackId: TrackId, lessonId: string) => {
+    try {
+      window.sessionStorage.setItem(
+        "emg_unit_review_target",
+        JSON.stringify({ trackId, lessonId }),
+      );
+    } catch {
+      // Session storage unavailable — the challenges hub still opens normally.
+    }
+    openTab("challenges");
+  };
+
+  const stripGlossaryMarkup = (text: string) =>
+    text.replace(/\[\[[^\]|]+\|([^\]]+)\]\]/g, "$1").replace(/\[\[([^\]]+)\]\]/g, "$1");
 
   const simCompletedTasks = Object.values(state.simulatorState?.taskProgress ?? {}).filter(
     (task) => task.completed,
@@ -339,6 +394,166 @@ export default function HomeTab({
               </span>
             </button>
           ))}
+        </div>
+      </section>
+
+      {/* Learning tracks (trackId) + unit cards for the selected track */}
+      <section aria-labelledby="tracks-heading" className="space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 id="tracks-heading" className="text-lg font-bold text-[var(--emg-ink)]">
+            {isEn ? "Learning tracks" : "مسارات التعلم"}
+          </h2>
+          <span className="rounded-full border border-[var(--emg-border)] bg-white px-2.5 py-1 text-[10px] font-bold text-[var(--emg-muted)]">
+            {isEn ? OPEN_LOCALLY_BADGE_EN : OPEN_LOCALLY_BADGE_AR}
+          </span>
+        </div>
+
+        <div className="flex gap-1.5 overflow-x-auto pb-1" role="group" aria-label={isEn ? "Choose your track" : "اختار مسارك"}>
+          {ACADEMY_TRACKS.map((track) => {
+            const empty = track.lessonIds.length === 0;
+            const active = selectedTrackId === track.id;
+            return (
+              <button
+                key={track.id}
+                type="button"
+                aria-pressed={active}
+                onClick={() => setTrack(track.id)}
+                className={cn(
+                  "relative z-10 inline-flex min-h-10 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 text-xs font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B4E]/40 active:scale-[0.98]",
+                  active
+                    ? "border-[#174B4E] bg-[#174B4E] text-white"
+                    : "border-[var(--emg-border)] bg-white text-[var(--emg-ink)] hover:border-[#174B4E]/40",
+                )}
+              >
+                {isEn ? track.titleEn : track.titleAr}
+                {empty ? (
+                  <span className="rounded-full bg-[var(--emg-surface-alt)] px-1.5 py-0.5 text-[9px] font-bold text-[var(--emg-muted)]">
+                    {isEn ? "Soon" : "قريبًا"}
+                  </span>
+                ) : null}
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="rounded-2xl border border-[var(--emg-border)] bg-white p-4 sm:p-5">
+          <div className="flex flex-wrap items-end justify-between gap-2">
+            <div className="min-w-0">
+              <h3 className="text-base font-bold text-[var(--emg-ink)]">
+                {isEn ? selectedTrack.titleEn : selectedTrack.titleAr}
+              </h3>
+              <p className="mt-0.5 max-w-[52ch] text-xs leading-relaxed text-[var(--emg-muted)]">
+                {isEn ? selectedTrack.taglineEn : selectedTrack.taglineAr}
+              </p>
+            </div>
+            {trackLessons.length > 0 ? (
+              <span className="num-tabular shrink-0 text-sm font-bold text-[var(--emg-ink)]" dir="ltr">
+                {trackMasteredCount} / {trackLessons.length}
+                <span className="ms-1 text-[11px] font-semibold text-[var(--emg-muted)]">
+                  {isEn ? "lessons completed" : "دروس مكتملة"}
+                </span>
+              </span>
+            ) : null}
+          </div>
+          {trackLessons.length > 0 ? (
+            <div className="emg-progress-track mt-2.5 h-1.5">
+              <span
+                className="emg-progress-fill"
+                style={{ transform: `scaleX(${trackProgressRatio})` }}
+              />
+            </div>
+          ) : null}
+
+          {trackLessons.length === 0 ? (
+            <div className="mt-4 rounded-xl border border-dashed border-[var(--emg-border)] bg-[var(--emg-surface-alt)] p-5 text-center">
+              <p className="text-sm font-bold text-[var(--emg-ink)]">{isEn ? "Coming soon" : "قريبًا"}</p>
+              <p className="mx-auto mt-1 max-w-[42ch] text-xs leading-relaxed text-[var(--emg-muted)]">
+                {isEn
+                  ? "This track is planned and will open with full lessons soon. Core and Financial tracks are fully open now."
+                  : "المسار ده مخطط له وهيفتح بدروس كاملة قريبًا. مسارا التأسيس والمحاسبة المالية مفتوحين بالكامل دلوقتي."}
+              </p>
+            </div>
+          ) : (
+            <div className="mt-4 grid gap-3 sm:grid-cols-2">
+              {trackLessons.map((lesson) => {
+                const access = getLessonUnlock(lesson.id, state);
+                const mastered = isLessonMastered(lesson, state);
+                const prereqTitles = lesson.prerequisites
+                  .map((id) => ALL_AVAILABLE_LESSON_BY_ID.get(id))
+                  .filter((item): item is NonNullable<typeof item> => Boolean(item))
+                  .map((item) => (isEn ? item.titleEn : item.titleAr));
+                return (
+                  <article
+                    key={lesson.id}
+                    className="flex flex-col gap-2 rounded-2xl border border-[var(--emg-border)] bg-white p-3.5"
+                  >
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="rounded-full bg-[var(--emg-surface-alt)] px-2 py-0.5 text-[10px] font-bold text-[var(--emg-brand)]">
+                        {isEn ? levelBadgeEn(lesson.level) : levelBadgeAr(lesson.level)}
+                      </span>
+                      <span
+                        className={cn(
+                          "rounded-full px-2 py-0.5 text-[10px] font-bold",
+                          mastered
+                            ? "bg-[var(--emg-success-bg)] text-[var(--emg-success)]"
+                            : access.unlocked
+                              ? "bg-[#F2F7F6] text-[#174B4E]"
+                              : "bg-[var(--emg-surface-alt)] text-[var(--emg-muted)]",
+                        )}
+                      >
+                        {mastered
+                          ? isEn
+                            ? "Mastered"
+                            : "متقن"
+                          : access.unlocked
+                            ? isEn
+                              ? "Open"
+                              : "مفتوح"
+                            : isEn
+                              ? "Locked"
+                              : "مقفل"}
+                      </span>
+                      <span className="num-tabular ms-auto text-[11px] font-bold text-[var(--emg-muted)]" dir="ltr">
+                        {String(lesson.order).padStart(2, "0")}
+                      </span>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => openLesson(lesson.id)}
+                      className="min-w-0 flex-1 cursor-pointer text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B4E]/40"
+                      aria-label={isEn ? lesson.titleEn : lesson.titleAr}
+                    >
+                      <span className="block text-sm font-bold leading-snug text-[var(--emg-ink)]">
+                        {isEn ? lesson.titleEn : lesson.titleAr}
+                      </span>
+                      <span className="mt-1 block text-[11px] leading-relaxed text-[var(--emg-muted)]">
+                        <span className="font-bold text-[var(--emg-brand)]">{isEn ? "You will learn: " : "ستتعلم: "}</span>
+                        {stripGlossaryMarkup((isEn ? lesson.objectivesEn : lesson.objectivesAr)[0] ?? "")}
+                      </span>
+                      <span className="mt-0.5 block text-[11px] leading-relaxed text-[var(--emg-muted)]">
+                        <span className="font-bold text-[var(--emg-brand)]">{isEn ? "Before you start: " : "قبل البدء: "}</span>
+                        {prereqTitles.length > 0
+                          ? prereqTitles.join(isEn ? ", " : "، ")
+                          : isEn
+                            ? "Nothing — start here."
+                            : "لا شيء — ابدأ من هنا."}
+                      </span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => openUnitTest(selectedTrackId, lesson.id)}
+                      className="relative z-10 inline-flex min-h-10 w-full cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-[#174B4E]/30 bg-white px-3 text-xs font-bold text-[#174B4E] transition hover:bg-[#F2F7F6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B4E]/40 active:scale-[0.98]"
+                    >
+                      <Sparkles size={13} aria-hidden="true" />
+                      {isEn ? "Unit test" : "اختبار الوحدة"}
+                    </button>
+                  </article>
+                );
+              })}
+            </div>
+          )}
         </div>
       </section>
 

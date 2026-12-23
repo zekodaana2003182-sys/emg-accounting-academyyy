@@ -9,6 +9,17 @@ import { STARTER_LESSONS } from "./starterLessons";
 import { LESSONS_LEVEL_0_AND_1_EXTRA } from "./lessonsLevel0And1";
 import { LESSONS_LEVEL_2_PART_A } from "./lessonsLevel2PartA";
 import { LESSONS_LEVEL_2_AND_3_FINAL } from "./lessonsLevel2And3Final";
+import { LESSON_PROVISIONS } from "./lessonProvisions";
+import { LESSONS_SUPPLEMENTARY } from "./lessonsSupplementary";
+import { LESSONS_ADVANCED_STANDARDS } from "./lessonsAdvancedStandards";
+import { LESSONS_COST_FOUNDATIONS } from "./lessonsCostFoundations";
+import { LESSONS_COST_OPERATIONS } from "./lessonsCostOperations";
+import { LESSONS_MANAGERIAL_DECISIONS } from "./lessonsManagerialDecisions";
+import { LESSONS_MANAGERIAL_PLANNING } from "./lessonsManagerialPlanning";
+import { LESSONS_TAX_PART_A } from "./lessonsTaxPartA";
+import { LESSONS_TAX_PART_B } from "./lessonsTaxPartB";
+import { LESSONS_PARTNERSHIP_A } from "./lessonsPartnershipA";
+import { LESSONS_PARTNERSHIP_B } from "./lessonsPartnershipB";
 import type { SkillProgress } from "../types/domain";
 import type { LessonDefinition } from "../types/lesson";
 
@@ -137,7 +148,7 @@ export const CURRICULUM_BLUEPRINT: CurriculumBlueprintItem[] = [
 
   /* ------------------------- Level 2 (Orders 7–15) ------------------------ */
   {
-    order: 7,
+    order: 8,
     id: "lesson_2_journal_entries",
     level: 2,
     titleAr: "القيود اليومية البسيطة والمركبة وعكس القيود",
@@ -147,7 +158,7 @@ export const CURRICULUM_BLUEPRINT: CurriculumBlueprintItem[] = [
     batch: "6B",
   },
   {
-    order: 8,
+    order: 9,
     id: "lesson_2_ledgers_tb",
     level: 2,
     titleAr: "الأستاذ العام والمساعد وميزان المراجعة",
@@ -157,7 +168,7 @@ export const CURRICULUM_BLUEPRINT: CurriculumBlueprintItem[] = [
     batch: "6B",
   },
   {
-    order: 9,
+    order: 11,
     id: "lesson_2_cash_petty",
     level: 2,
     titleAr: "الخزينة والعُهد النقدية وجرد الصندوق",
@@ -167,7 +178,7 @@ export const CURRICULUM_BLUEPRINT: CurriculumBlueprintItem[] = [
     batch: "6B",
   },
   {
-    order: 10,
+    order: 13,
     id: "lesson_2_bank_rec",
     level: 2,
     titleAr: "مذكرة تسوية البنك",
@@ -177,7 +188,7 @@ export const CURRICULUM_BLUEPRINT: CurriculumBlueprintItem[] = [
     batch: "6B",
   },
   {
-    order: 11,
+    order: 14,
     id: "lesson_2_checks",
     level: 2,
     titleAr: "الشيكات وأوراق القبض والدفع والشيك المرتد",
@@ -197,7 +208,7 @@ export const CURRICULUM_BLUEPRINT: CurriculumBlueprintItem[] = [
     batch: "6B",
   },
   {
-    order: 13,
+    order: 15,
     id: "lesson_2_inventory",
     level: 2,
     titleAr: "الجرد المستمر والدوري وتكلفة البضاعة المباعة",
@@ -207,7 +218,7 @@ export const CURRICULUM_BLUEPRINT: CurriculumBlueprintItem[] = [
     batch: "6C",
   },
   {
-    order: 14,
+    order: 16,
     id: "lesson_2_adjustments",
     level: 2,
     titleAr: "التسويات الجردية (المستحق والمقدم)",
@@ -217,7 +228,7 @@ export const CURRICULUM_BLUEPRINT: CurriculumBlueprintItem[] = [
     batch: "6C",
   },
   {
-    order: 15,
+    order: 17,
     id: "lesson_2_depreciation",
     level: 2,
     titleAr: "الإهلاك الشهري والمخصصات واستبعاد الأصول",
@@ -227,19 +238,30 @@ export const CURRICULUM_BLUEPRINT: CurriculumBlueprintItem[] = [
     batch: "6C",
   },
 
-  /* ------------------------- Level 3 (Orders 16–18) ----------------------- */
   {
-    order: 16,
+    order: 18,
+    id: "lesson_2_provisions",
+    level: 2,
+    titleAr: "المخصصات والديون المشكوك فيها ومخصص الديون المعدومة",
+    titleEn: "Provisions, Doubtful Debts & Allowance for Doubtful Accounts",
+    estimatedMinutes: 12,
+    prerequisiteIds: ["lesson_2_adjustments", "lesson_2_ar_ap"],
+    batch: "6C",
+  },
+
+  /* ------------------------- Level 3 (Orders 17-19) ----------------------- */
+  {
+    order: 19,
     id: "lesson_3_closing",
     level: 3,
     titleAr: "قيود الإقفال وقفل الفترة المالية",
     titleEn: "Closing Entries & Period Close",
     estimatedMinutes: 12,
-    prerequisiteIds: ["lesson_2_adjustments", "lesson_2_depreciation"],
+    prerequisiteIds: ["lesson_2_adjustments", "lesson_2_depreciation", "lesson_2_provisions"],
     batch: "6C",
   },
   {
-    order: 17,
+    order: 21,
     id: "lesson_3_statements",
     level: 3,
     titleAr: "إعداد وقراءة القوائم المالية الأساسية",
@@ -249,7 +271,7 @@ export const CURRICULUM_BLUEPRINT: CurriculumBlueprintItem[] = [
     batch: "6C",
   },
   {
-    order: 18,
+    order: 22,
     id: "lesson_3_cashflow_ratios",
     level: 3,
     titleAr: "قائمة التدفقات النقدية والنسب المالية",
@@ -258,7 +280,342 @@ export const CURRICULUM_BLUEPRINT: CurriculumBlueprintItem[] = [
     prerequisiteIds: ["lesson_3_statements"],
     batch: "6C",
   },
+  {
+    order: 7,
+    id: "lesson_2_financing_ops",
+    level: 2,
+    titleAr: "العمليات التمويلية: رأس المال والمسحوبات والقروض",
+    titleEn: "Financing Operations: Capital, Drawings & Loans",
+    estimatedMinutes: 12,
+    prerequisiteIds: ["lesson_1_equation"],
+    batch: "6C",
+  },
+  {
+    order: 10,
+    id: "lesson_2_errors_correction",
+    level: 2,
+    titleAr: "الأخطاء المحاسبية وتصحيحها: منهج المقارنة وعدم المسح",
+    titleEn: "Accounting Errors & Correction: Compare, Reverse, Document",
+    estimatedMinutes: 12,
+    prerequisiteIds: ["lesson_2_ledgers_tb"],
+    batch: "6C",
+  },
+  {
+    order: 20,
+    id: "lesson_2_trading_cogs",
+    level: 2,
+    titleAr: "القوائم في المنشآت التجارية: من المشتريات إلى تكلفة البضاعة المباعة",
+    titleEn: "Trading Company Statements: From Purchases to COGS",
+    estimatedMinutes: 12,
+    prerequisiteIds: ["lesson_2_inventory"],
+    batch: "6C",
+  },
+  {
+    order: 23,
+    id: "lesson_3_ifrs15_revenue",
+    level: 3,
+    titleAr: "الاعتراف بالإيراد (IFRS 15): متى يتحقق فعلًا؟",
+    titleEn: "Revenue Recognition (IFRS 15): When Is It Really Earned?",
+    estimatedMinutes: 13,
+    prerequisiteIds: ["lesson_3_statements"],
+    batch: "6C",
+  },
+  {
+    order: 24,
+    id: "lesson_3_ifrs16_leases",
+    level: 3,
+    titleAr: "عقود الإيجار (IFRS 16): حق الاستخدام والتزام الإيجار",
+    titleEn: "Leases (IFRS 16): Right-of-Use Asset & Lease Liability",
+    estimatedMinutes: 13,
+    prerequisiteIds: ["lesson_3_statements"],
+    batch: "6C",
+  },
+  {
+    order: 25,
+    id: "lesson_3_fx_differences",
+    level: 3,
+    titleAr: "فروق أسعار الصرف: من فاتورة الاستيراد حتى التسوية",
+    titleEn: "FX Differences: From Import Invoice to Settlement",
+    estimatedMinutes: 12,
+    prerequisiteIds: ["lesson_3_statements"],
+    batch: "6C",
+  },
+  {
+    order: 26,
+    id: "lesson_3_ias1_presentation",
+    level: 3,
+    titleAr: "العرض المالي (IAS 1): الأرقام الصح محتاجة عرض صح",
+    titleEn: "Presentation (IAS 1): Right Numbers Need Right Display",
+    estimatedMinutes: 12,
+    prerequisiteIds: ["lesson_3_statements"],
+    batch: "6C",
+  },
+  {
+    order: 27,
+    id: "lesson_3_deferred_tax",
+    level: 3,
+    titleAr: "الضريبة المؤجلة: ليه ضريبة القوائم غير ضريبة الإقرار؟",
+    titleEn: "Deferred Tax: Why Statement Tax Differs from the Return",
+    estimatedMinutes: 13,
+    prerequisiteIds: ["lesson_3_statements", "lesson_2_depreciation"],
+    batch: "6C",
+  },
+  {
+    order: 28,
+    id: "lesson_3_ias7_analysis",
+    level: 3,
+    titleAr: "تقوية IAS 7 وتحليل القوائم: أرقام بتقود قرارات مش نسب صماء",
+    titleEn: "IAS 7 & Analysis: Numbers That Drive Decisions, Not Blind Ratios",
+    estimatedMinutes: 13,
+    prerequisiteIds: ["lesson_3_cashflow_ratios"],
+    batch: "6C",
+  },
+  {
+    order: 29,
+    id: "lesson_cost_01_foundations",
+    level: 1,
+    titleAr: "ماهية محاسبة التكاليف وتصميم نظام التكاليف",
+    titleEn: "What Cost Accounting Is & Designing the Cost System",
+    estimatedMinutes: 12,
+    prerequisiteIds: ["lesson_1_equation"],
+    batch: "6C",
+  },
+  {
+    order: 30,
+    id: "lesson_cost_02_classification",
+    level: 1,
+    titleAr: "تبويب عناصر التكاليف وسلوكها: طبيعة ووظيفة ومباشرة وسلوك",
+    titleEn: "Classifying Costs: Nature, Function, Traceability & Behavior",
+    estimatedMinutes: 12,
+    prerequisiteIds: ["lesson_cost_01_foundations"],
+    batch: "6C",
+  },
+  {
+    order: 31,
+    id: "lesson_cost_03_flow_theories",
+    level: 2,
+    titleAr: "تدفق تكلفة الإنتاج وقوائم التكاليف: الكلية والمتغيرة والمستغلة",
+    titleEn: "Production Cost Flow & Cost Statements: Absorption, Variable & Capacity",
+    estimatedMinutes: 13,
+    prerequisiteIds: ["lesson_cost_02_classification"],
+    batch: "6C",
+  },
+  {
+    order: 32,
+    id: "lesson_cost_04_materials",
+    level: 2,
+    titleAr: "تكلفة المواد والرقابة عليها: من الشراء لتسعير المنصرف",
+    titleEn: "Materials Cost & Control: Purchase to Issue Pricing",
+    estimatedMinutes: 13,
+    prerequisiteIds: ["lesson_cost_03_flow_theories"],
+    batch: "6C",
+  },
+  {
+    order: 33,
+    id: "lesson_cost_05_labor",
+    level: 2,
+    titleAr: "تكلفة العمل البشري: قياس الوقت والضائع والإضافي",
+    titleEn: "Labor Cost: Time Measurement, Idle Time & Overtime",
+    estimatedMinutes: 12,
+    prerequisiteIds: ["lesson_cost_04_materials"],
+    batch: "6C",
+  },
+  {
+    order: 34,
+    id: "lesson_cost_06_overhead",
+    level: 2,
+    titleAr: "التكاليف غير المباشرة: من التوزيع الأولي لمراكز الخدمات لمعدل التحميل",
+    titleEn: "Overhead: Primary Distribution, Service Centers & Absorption Rates",
+    estimatedMinutes: 14,
+    prerequisiteIds: ["lesson_cost_05_labor"],
+    batch: "6C",
+  },
+  {
+    order: 35,
+    id: "lesson_man_01_introduction",
+    level: 1,
+    titleAr: "مدخل المحاسبة الإدارية وجودة المعلومات المحاسبية",
+    titleEn: "Managerial Accounting: Purpose, Decisions & Information Quality",
+    estimatedMinutes: 12,
+    prerequisiteIds: ["lesson_cost_01_foundations"],
+    batch: "6C",
+  },
+  {
+    order: 36,
+    id: "lesson_man_02_advanced_cvp",
+    level: 2,
+    titleAr: "إضافات متقدمة في التعادل: المربعات الصغرى والرافعة والمزيج والضريبة",
+    titleEn: "Advanced Break-Even: Least Squares, Leverage, Mix, Tax & Indifference",
+    estimatedMinutes: 14,
+    prerequisiteIds: ["lesson_cost_03_flow_theories"],
+    batch: "6C",
+  },
+  {
+    order: 37,
+    id: "lesson_man_03_decisions",
+    level: 2,
+    titleAr: "قرارات قصيرة الأجل: طلبية خاصة وصنع أو شراء وإيقاف وتشغيل إضافي",
+    titleEn: "Short-Term Decisions: Special Orders, Make-or-Buy, Drop, Process Further",
+    estimatedMinutes: 14,
+    prerequisiteIds: ["lesson_man_02_advanced_cvp"],
+    batch: "6C",
+  },
+  {
+    order: 38,
+    id: "lesson_man_04_pricing",
+    level: 2,
+    titleAr: "قرارات التسعير: من التكلفة إلى سعر السوق رايح جاي",
+    titleEn: "Pricing Decisions: Cost-Plus, Target Margin & Target Costing",
+    estimatedMinutes: 12,
+    prerequisiteIds: ["lesson_man_03_decisions"],
+    batch: "6C",
+  },
+  {
+    order: 39,
+    id: "lesson_man_05_inventory",
+    level: 2,
+    titleAr: "تخطيط ورقابة المخزون السلعي: الحجم الاقتصادي ونقطة إعادة الطلب",
+    titleEn: "Inventory Planning & Control: EOQ, Reorder Point & Safety Stock",
+    estimatedMinutes: 13,
+    prerequisiteIds: ["lesson_man_04_pricing"],
+    batch: "6C",
+  },
+  {
+    order: 40,
+    id: "lesson_tax_01_vat_basics",
+    level: 1,
+    titleAr: "أساسيات ضريبة القيمة المضافة VAT: مدخلات ومخرجات وقيود",
+    titleEn: "Egyptian VAT Foundations: Inputs, Outputs & Entries",
+    estimatedMinutes: 13,
+    prerequisiteIds: ["lesson_2_ar_ap"],
+    batch: "6C",
+  },
+  {
+    order: 41,
+    id: "lesson_tax_02_registration",
+    level: 1,
+    titleAr: "التسجيل وملف الامتثال الضريبي: إلزامي واختياري وتحديث وإلغاء",
+    titleEn: "Registration & the Tax Compliance File: Mandatory, Voluntary, Updates, Deregistration",
+    estimatedMinutes: 12,
+    prerequisiteIds: ["lesson_tax_01_vat_basics"],
+    batch: "6C",
+  },
+  {
+    order: 42,
+    id: "lesson_tax_03_timing_place",
+    level: 2,
+    titleAr: "التوقيت ومكان التوريد والإشعارات الدائنة: إمتى وفين وليه؟",
+    titleEn: "When & Where Tax Falls Due: Timing, Place of Supply & Notes",
+    estimatedMinutes: 13,
+    prerequisiteIds: ["lesson_tax_02_registration"],
+    batch: "6C",
+  },
+  {
+    order: 43,
+    id: "lesson_tax_04_return_esystem",
+    level: 2,
+    titleAr: "الإقرار المتكامل والمنظومة الإلكترونية: من الدفتر للإقرار",
+    titleEn: "The Integrated Return & E-System: From Ledgers to Filing",
+    estimatedMinutes: 14,
+    prerequisiteIds: ["lesson_tax_03_timing_place"],
+    batch: "6C",
+  },
+  {
+    order: 44,
+    id: "lesson_tax_05_imports_exports",
+    level: 2,
+    titleAr: "الاستيراد والتصدير والتالف: حدود الخضوع وسعر الصفر",
+    titleEn: "Imports, Exports & Damaged Goods: Scope Edges & Zero Rating",
+    estimatedMinutes: 13,
+    prerequisiteIds: ["lesson_tax_04_return_esystem"],
+    batch: "6C",
+  },
+  {
+    order: 45,
+    id: "lesson_tax_06_income_withholding",
+    level: 3,
+    titleAr: "ضريبة الدخل والخصم والتحصيل والعقارات: منظومة أوسع من VAT",
+    titleEn: "Beyond VAT: Income Tax, Withholding at Source & Real-Estate Taxes",
+    estimatedMinutes: 14,
+    prerequisiteIds: ["lesson_tax_05_imports_exports", "lesson_3_deferred_tax"],
+    batch: "6C",
+  },
+  {
+    order: 46,
+    id: "lesson_corp_01_introduction",
+    level: 1,
+    titleAr: "مدخل إلى محاسبة الشركات: شركات الأشخاص وأنواعها",
+    titleEn: "Introduction to Company Accounting: Partnership Forms",
+    estimatedMinutes: 12,
+    prerequisiteIds: ["lesson_1_equation"],
+    batch: "6C",
+  },
+  {
+    order: 47,
+    id: "lesson_corp_02_formation",
+    level: 2,
+    titleAr: "تكوين رأسمال شركة التضامن: نقدي وعيني ومنشأة قائمة",
+    titleEn: "Forming Partnership Capital: Cash, In-Kind & Going Concerns",
+    estimatedMinutes: 13,
+    prerequisiteIds: ["lesson_corp_01_introduction"],
+    batch: "6C",
+  },
+  {
+    order: 48,
+    id: "lesson_corp_03_current_distributions",
+    level: 2,
+    titleAr: "الحسابات الجارية والتوزيعات: فوائد ومسحوبات ومكافآت وقروض شركاء",
+    titleEn: "Current Accounts & Distributions: Interest, Drawings, Salaries & Loans",
+    estimatedMinutes: 14,
+    prerequisiteIds: ["lesson_corp_02_formation"],
+    batch: "6C",
+  },
+  {
+    order: 49,
+    id: "lesson_corp_04_closing_final",
+    level: 2,
+    titleAr: "التسويات الجردية والحسابات الختامية: من المتاجرة لتوزيع الربح",
+    titleEn: "Closing Adjustments & Final Accounts: Trading to Appropriation",
+    estimatedMinutes: 13,
+    prerequisiteIds: ["lesson_corp_03_current_distributions"],
+    batch: "6C",
+  },
+  {
+    order: 50,
+    id: "lesson_corp_05_capital_adjustment",
+    level: 2,
+    titleAr: "تعديل رأس المال: إعادة تقدير وزيادة وتخفيض",
+    titleEn: "Capital Adjustment: Revaluation, Increase & Reduction",
+    estimatedMinutes: 13,
+    prerequisiteIds: ["lesson_corp_04_closing_final"],
+    batch: "6C",
+  },
+  {
+    order: 51,
+    id: "lesson_corp_06_admission_retirement",
+    level: 2,
+    titleAr: "انضمام وانفصال ووفاة شريك: الشهرة والتضحية وتسوية الحقوق",
+    titleEn: "Admission, Retirement & Death: Goodwill, Sacrifice & Settlements",
+    estimatedMinutes: 14,
+    prerequisiteIds: ["lesson_corp_05_capital_adjustment"],
+    batch: "6C",
+  },
+  {
+    order: 52,
+    id: "lesson_corp_07_liquidation",
+    level: 3,
+    titleAr: "انقضاء وتصفية شركات التضامن: من المصفي لآخر جنيه",
+    titleEn: "Partnership Liquidation: Realization, Insolvency & Final Distribution",
+    estimatedMinutes: 14,
+    prerequisiteIds: ["lesson_corp_06_admission_retirement"],
+    batch: "6C",
+  },
 ];
+
+
+
+
+
 
 export const CURRICULUM_BLUEPRINT_BY_ID = new Map<string, CurriculumBlueprintItem>(
   CURRICULUM_BLUEPRINT.map((item) => [item.id, item]),
@@ -275,6 +632,17 @@ for (const lesson of LESSONS_LEVEL_2_PART_A) {
 for (const lesson of LESSONS_LEVEL_2_AND_3_FINAL) {
   RAW_AVAILABLE_MAP.set(lesson.id, lesson);
 }
+RAW_AVAILABLE_MAP.set(LESSON_PROVISIONS.id, LESSON_PROVISIONS);
+for (const lesson of LESSONS_SUPPLEMENTARY) RAW_AVAILABLE_MAP.set(lesson.id, lesson);
+for (const lesson of LESSONS_ADVANCED_STANDARDS) RAW_AVAILABLE_MAP.set(lesson.id, lesson);
+for (const lesson of LESSONS_COST_FOUNDATIONS) RAW_AVAILABLE_MAP.set(lesson.id, lesson);
+for (const lesson of LESSONS_COST_OPERATIONS) RAW_AVAILABLE_MAP.set(lesson.id, lesson);
+for (const lesson of LESSONS_MANAGERIAL_DECISIONS) RAW_AVAILABLE_MAP.set(lesson.id, lesson);
+for (const lesson of LESSONS_MANAGERIAL_PLANNING) RAW_AVAILABLE_MAP.set(lesson.id, lesson);
+for (const lesson of LESSONS_TAX_PART_A) RAW_AVAILABLE_MAP.set(lesson.id, lesson);
+for (const lesson of LESSONS_TAX_PART_B) RAW_AVAILABLE_MAP.set(lesson.id, lesson);
+for (const lesson of LESSONS_PARTNERSHIP_A) RAW_AVAILABLE_MAP.set(lesson.id, lesson);
+for (const lesson of LESSONS_PARTNERSHIP_B) RAW_AVAILABLE_MAP.set(lesson.id, lesson);
 
 /**
  * All currently active lessons ordered 1..18 per CURRICULUM_BLUEPRINT.

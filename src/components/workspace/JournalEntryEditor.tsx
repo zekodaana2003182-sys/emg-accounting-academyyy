@@ -523,7 +523,7 @@ export default function JournalEntryEditor({
         ? [
             makeLine("1030", grossMinor, 0, "تحصيل شامل الضريبة — عميل"),
             makeLine("4010", 0, netMinor, "إيراد مبيعات (صافي)"),
-            makeLine("2030", 0, taxMinor, "ضريبة مبيعات تدريبية"),
+            makeLine("2030", 0, taxMinor, "ضريبة قيمة مضافة تدريبية"),
           ]
         : [
             makeLine("1040", netMinor, 0, "مخزون بضاعة (صافي)"),

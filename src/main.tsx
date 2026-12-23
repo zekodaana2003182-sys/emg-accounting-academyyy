@@ -11,6 +11,8 @@ const EMG_STORAGE_KEYS = [
   "emg_question_variants_v1",
   "emg_skipped_unlocks_v1",
   "emg_mistakes_log_v1",
+  "emg_interview_attempts_v1",
+  "emg_first30_notes_v1",
 ] as const;
 
 interface RootErrorBoundaryState {

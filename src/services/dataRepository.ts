@@ -72,6 +72,7 @@ export function createInitialState(nowISO = new Date().toISOString()): AppStateV
     onboardingCompleted: false,
     learnerName: "",
     startingTrack: null,
+    selectedTrackId: "core",
     activeJourneyPathway: "pre_employment",
     diagnosticScore: null,
     recommendedStartLevel: 0,
