@@ -27,7 +27,7 @@ import { getFeedback } from "@/data/egyptianFeedback";
 import type { AppApi, ReferencesSection, TabId } from "@/types/ui";
 
 /* ==========================================================================
-   App shell — clean minimal top bar (desktop) aligned to max-w-5xl,
+   App shell — clean minimal top bar (desktop) full-width to 1920px,
    compact mobile top bar + EXACTLY 4 mobile bottom tabs.
    ========================================================================== */
 
@@ -190,7 +190,7 @@ export default function AppShell({
     <div className="emg-interactions min-h-dvh bg-[var(--emg-bg)]">
       {/* ---------------- Mobile top bar ---------------- */}
       <header className="app-mobile-topbar">
-        <div className="mx-auto flex h-14 max-w-5xl items-center gap-2 px-3 sm:px-4">
+        <div className="mx-auto flex h-14 w-full max-w-[1920px] items-center gap-2 px-4 sm:px-6 lg:px-10 xl:px-12">
           <button type="button" onClick={() => onTabChange("home")} aria-label={isEn ? "ZeroSum — My Journey" : "ZeroSum — رحلتي"} className="shrink-0 cursor-pointer rounded-xl transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--emg-secondary)]/40 active:scale-95">
             <span className="pointer-events-none block"><ZeroSumLogo size="sm" /></span>
           </button>
@@ -220,7 +220,7 @@ export default function AppShell({
       <div className="app-main">
         {/* ---------------- Minimal Clean Desktop Top Bar ---------------- */}
         <header className="app-desktop-topbar">
-          <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-4 px-4 sm:px-6">
+          <div className="mx-auto flex h-16 w-full max-w-[1920px] items-center justify-between gap-4 px-6 lg:px-10 xl:px-12">
             {/* Start (Right in RTL): Logo + Brand */}
             <button
               type="button"
@@ -281,7 +281,7 @@ export default function AppShell({
           </div>
         </header>
 
-        <main className="mx-auto w-full max-w-5xl px-4 pb-28 pt-5 sm:px-6 lg:pb-12 lg:pt-8">
+        <main className="mx-auto w-full max-w-[1920px] px-4 pb-28 pt-5 sm:px-6 lg:px-10 lg:pb-12 lg:pt-8 xl:px-12">
           <ErrorBoundary key={activeTab} scope={title}>
             <div key={activeTab} className="tab-enter">
               {activeTabNode}

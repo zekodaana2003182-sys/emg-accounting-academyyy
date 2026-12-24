@@ -11,9 +11,33 @@ import type { AppApi } from "@/types/ui";
    is recorded, and the classic beginner mistake when reviewing it.
    ========================================================================== */
 
+const OPEN_KEY = "zerosum_docs_open_v1";
+
 export default function DocumentsLibrary({ api }: { api: AppApi }) {
   const { isEn } = api;
-  const [openId, setOpenId] = useState<string | null>(EXPLAINED_DOCUMENTS[0]?.id ?? null);
+  const [openId, setOpenId] = useState<string | null>(() => {
+    try {
+      const stored = window.localStorage.getItem(OPEN_KEY);
+      return stored && EXPLAINED_DOCUMENTS.some((doc) => doc.id === stored)
+        ? stored
+        : null;
+    } catch {
+      return null;
+    }
+  });
+
+  const toggleDoc = (id: string) => {
+    setOpenId((previous) => {
+      const next = previous === id ? null : id;
+      try {
+        if (next) window.localStorage.setItem(OPEN_KEY, next);
+        else window.localStorage.removeItem(OPEN_KEY);
+      } catch {
+        // Storage unavailable — collapse still works for this session.
+      }
+      return next;
+    });
+  };
 
   return (
     <section className="space-y-3">
@@ -28,7 +52,7 @@ export default function DocumentsLibrary({ api }: { api: AppApi }) {
             <article key={doc.id} className="overflow-hidden rounded-2xl border border-[var(--emg-border)] bg-white">
               <button
                 type="button"
-                onClick={() => setOpenId(open ? null : doc.id)}
+                onClick={() => toggleDoc(doc.id)}
                 aria-expanded={open}
                 className="flex w-full cursor-pointer items-center justify-between gap-3 px-4 py-3.5 text-start transition hover:bg-[var(--emg-surface-alt)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40"
               >

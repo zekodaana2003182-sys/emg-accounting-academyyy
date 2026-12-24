@@ -220,7 +220,7 @@ export default function OnboardingFlow({ api, mode, onExit }: OnboardingFlowProp
 
   return (
     <div className="min-h-dvh w-full bg-[var(--emg-bg)]">
-      <div className="mx-auto flex min-h-dvh w-full max-w-3xl flex-col px-4 py-4 sm:px-6 sm:py-6">
+      <div className="mx-auto flex min-h-dvh w-full max-w-[1920px] flex-col px-4 py-4 sm:px-6 sm:py-6 lg:px-10 xl:px-12">
         {/* Header */}
         <div className="emg-card flex items-center gap-3 p-3">
           <ZeroSumLogo size="sm" />

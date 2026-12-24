@@ -26,7 +26,16 @@ export default function CareerLaunchPanel({
   onOpenLesson?: (lessonId: string) => void;
 }) {
   const { isEn } = api;
-  const [openWeek, setOpenWeek] = useState<number | null>(1);
+  const [openWeek, setOpenWeek] = useState<number | null>(() => {
+    try {
+      const stored = window.localStorage.getItem("zerosum_first30_open_v1");
+      if (stored === null) return null;
+      const parsed = Number(stored);
+      return Number.isFinite(parsed) ? parsed : null;
+    } catch {
+      return null;
+    }
+  });
   const [notes, setNotes] = useState<string>(() => {
     try {
       return window.localStorage.getItem(NOTES_KEY) ?? "";
@@ -79,7 +88,16 @@ export default function CareerLaunchPanel({
             <article key={week.week} className="overflow-hidden rounded-2xl border border-[var(--emg-border)] bg-white">
               <button
                 type="button"
-                onClick={() => setOpenWeek(open ? null : week.week)}
+                onClick={() => {
+                  const next = open ? null : week.week;
+                  setOpenWeek(next);
+                  try {
+                    if (next !== null) window.localStorage.setItem("zerosum_first30_open_v1", String(next));
+                    else window.localStorage.removeItem("zerosum_first30_open_v1");
+                  } catch {
+                    // Storage unavailable — collapse still works for this session.
+                  }
+                }}
                 aria-expanded={open}
                 className="flex w-full cursor-pointer items-center justify-between gap-3 px-4 py-3 text-start transition hover:bg-[var(--emg-surface-alt)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40"
               >

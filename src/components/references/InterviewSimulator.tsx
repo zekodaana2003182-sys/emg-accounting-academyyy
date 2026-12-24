@@ -255,7 +255,7 @@ export default function InterviewSimulator({
                 <span className="relative block">
                   <Search size={15} aria-hidden="true" className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-[var(--emg-muted)]" />
                   <input
-                    className="emg-input pe-9"
+                    className="emg-input ps-10"
                     value={roleQuery}
                     onChange={(event) => setRoleQuery(event.target.value)}
                     placeholder={isEn ? "Tax, AR, audit…" : "ضرائب، عملاء، مراجعة…"}
@@ -265,7 +265,8 @@ export default function InterviewSimulator({
               <label className="block">
                 <span className="emg-label">{isEn ? "Target role (A-F)" : "الوظيفة المستهدفة (A–F)"}</span>
                 <select
-                  className="emg-select"
+                  dir="auto"
+                  className="emg-select w-full max-w-full min-w-0"
                   value={role?.id ?? ""}
                   onChange={(event) => setRoleId(event.target.value)}
                   size={6}

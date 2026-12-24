@@ -17,6 +17,8 @@ export type TabId = "home" | "workspace" | "references" | "challenges" | "profil
 
 export type ReferencesSection =
   | "roles"
+  | "cycle"
+  | "calculators"
   | "glossary"
   | "roadmap"
   | "software"

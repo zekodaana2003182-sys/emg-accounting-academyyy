@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import {
   ArrowDownLeft,
   ArrowUpRight,
@@ -95,6 +95,16 @@ export default function WorkspaceTab({ api }: TabProps) {
   const [ledgerLaunchView, setLedgerLaunchView] = useState<"general" | "financial">("general");
   const [coaOpen, setCoaOpen] = useState(false);
   const [impactOpen, setImpactOpen] = useState(false);
+  /* Training-company card at the end of the lab — collapsed by default,
+     persisted in zerosum_company_open_v1 (independent from progress keys). */
+  const [companyOpen, setCompanyOpen] = useState<boolean>(() => {
+    try {
+      return window.localStorage.getItem("zerosum_company_open_v1") === "1";
+    } catch {
+      return false;
+    }
+  });
+  const ledgerContentRef = useRef<HTMLDivElement>(null);
 
   /* Debounced search (150ms) */
   useEffect(() => {
@@ -243,122 +253,27 @@ export default function WorkspaceTab({ api }: TabProps) {
             );
           })}
         </div>
-        <p className="mt-2 px-2 pb-1 max-w-[54ch] text-xs leading-relaxed text-slate-600 sm:text-[13px]">
+        <p className="mt-2 w-full max-w-none px-2 pb-1 text-right text-xs leading-relaxed text-slate-600 sm:text-[13px]">
           {isEn
-            ? "Solve each task step by step for EMG Trading and keep entries and trial balance balanced before moving on."
-            : "حل كل مهمة خطوة بخطوة على شركة EMG Trading وتأكد من توازن القيود والميزان قبل ما تنتقل للي بعدها."}
+            ? workspaceSection === "company"
+              ? "Chart of accounts and the EMG Trading training company — start here."
+              : workspaceSection === "journal"
+                ? "Write your daily entries and check they balance before posting."
+                : workspaceSection === "ledger"
+                  ? "Ledger, trial balance, and financial statements from your posted entries."
+                  : "EMG Trading simulation tasks step by step, plus the live impact sandbox."
+            : workspaceSection === "company"
+              ? "دليل الحسابات وشركة التدريب EMG Trading — ابدأ من هنا."
+              : workspaceSection === "journal"
+                ? "اكتب قيودك اليومية وتأكد من توازنها قبل الترحيل."
+                : workspaceSection === "ledger"
+                  ? "الأستاذ وميزان المراجعة والقوائم المالية من قيودك المرحّلة."
+                  : "مهام محاكاة EMG Trading خطوة بخطوة، مع محوّل الأثر اللحظي."}
         </p>
       </section>
 
-      {/* Financial statements — gathered at the very top for direct access */}
-      <button
-        type="button"
-        onClick={() => {
-          setLedgerLaunchView("financial");
-          setWorkspaceSection("ledger");
-        }}
-        className="flex w-full cursor-pointer items-center gap-3 rounded-2xl border border-[#047857]/35 bg-[#047857] p-4 text-start text-white transition hover:bg-[#065F46] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40 active:scale-[0.99]"
-      >
-        <span className="pointer-events-none flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/15 text-white" aria-hidden="true">
-          <BookOpen size={20} />
-        </span>
-        <span className="pointer-events-none min-w-0 flex-1">
-          <span className="block text-sm font-bold sm:text-base">
-            {isEn ? "Financial Statements" : "القوائم المالية"}
-          </span>
-          <span className="mt-0.5 block text-xs leading-relaxed text-white/85">
-            {isEn
-              ? "Income statement, financial position, and cash flows from your posted entries."
-              : "قائمة الدخل والمركز المالي والتدفقات النقدية من قيودك المرحّلة مباشرة."}
-          </span>
-        </span>
-        <span className="pointer-events-none shrink-0 rounded-full bg-white/15 px-2.5 py-1 text-[10px] font-bold">
-          {isEn ? "Open now" : "افتح دلوقتي"}
-        </span>
-      </button>
-
-      {/* Sub-tool inside the lab: live impact sandbox (single entry point) */}
-      <button
-        type="button"
-        onClick={() => setImpactOpen(true)}
-        className="flex w-full cursor-pointer items-center gap-3 rounded-2xl border border-[var(--emg-border)] bg-white p-3.5 text-start transition hover:border-[#047857]/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40 active:scale-[0.99]"
-      >
-        <span className="pointer-events-none flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--emg-surface-alt)] text-[var(--emg-brand)]" aria-hidden="true">
-          <Sparkles size={18} />
-        </span>
-        <span className="pointer-events-none min-w-0 flex-1">
-          <span className="block text-sm font-bold text-[var(--emg-ink)]">
-            {isEn ? "Live impact sandbox" : "محوّل الأثر اللحظي"}
-          </span>
-          <span className="mt-0.5 block text-xs leading-relaxed text-[var(--emg-muted)]">
-            {isEn
-              ? "Try real EMG Trading events and see how profit differs from cash."
-              : "جرّب مواقف حقيقية في EMG Trading وشوف إزاي الربح بيفرق عن الكاش."}
-          </span>
-        </span>
-      </button>
-
       {workspaceSection === "company" ? (
         <>
-      {/* ---------------- Company card ---------------- */}
-      <section className="overflow-hidden rounded-2xl border border-[var(--emg-border)] bg-[var(--emg-surface)] shadow-[0_1px_2px_rgba(23,43,44,0.04)]">
-        <div className="h-1.5 w-full" style={{ background: "linear-gradient(90deg,#047857,#10B981,#D6AD73)" }} />
-        <div className="emg-card-pad">
-          <div className="flex flex-wrap items-start justify-between gap-3">
-            <div className="flex min-w-0 items-start gap-3">
-              <span
-                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl"
-                style={{ background: "var(--emg-ink)", color: "var(--emg-gold)" }}
-                aria-hidden="true"
-              >
-                <Building2 size={22} />
-              </span>
-              <div className="min-w-0">
-                <div className="flex flex-wrap items-center gap-2">
-                  <h1 className="text-lg font-bold text-[var(--emg-ink)]">{COMPANY_CONFIG.name}</h1>
-                  <span className="num-tabular rounded-full border border-[var(--emg-border)] px-2 py-0.5 text-[10px] font-bold text-[var(--emg-muted)]" dir="ltr">
-                    {COMPANY_CONFIG.baseCurrency}
-                  </span>
-                </div>
-                <p className="mt-0.5 text-[11px] font-semibold text-[var(--emg-muted)]" dir="ltr">
-                  {COMPANY_CONFIG.subtitle}
-                </p>
-                <p className="mt-1.5 text-xs leading-relaxed text-[var(--emg-ink)]">
-                  {isEn ? COMPANY_CONFIG.activityEn : COMPANY_CONFIG.activityAr}
-                </p>
-                <div className="mt-2 flex flex-wrap gap-1.5">
-                  <span className="emg-badge">
-                    {isEn ? COMPANY_CONFIG.countryEn : COMPANY_CONFIG.countryAr}
-                  </span>
-                  <span className="emg-badge">
-                    <Layers size={11} aria-hidden="true" />
-                    {isEn ? "Perpetual inventory" : "الجرد المستمر"}
-                  </span>
-                  <span className="emg-badge">
-                    {isEn ? "Capital" : "رأس المال"}: <Money minor={COMPANY_CONFIG.initialCapitalMinor} />
-                  </span>
-                  <span
-                    className={cn(
-                      "emg-badge num-tabular",
-                      state.taxConfig.enabled ? "emg-badge-success" : "emg-badge-contra",
-                    )}
-                  >
-                    {state.taxConfig.enabled ? "✓" : "⚠"}
-                    {isEn
-                      ? `Training tax: ${state.taxConfig.enabled ? "ON" : "OFF"}${
-                          state.taxConfig.enabled ? ` · ${formatPercent(state.taxConfig.defaultRatePercent)}` : ""
-                        }`
-                      : `الضريبة التدريبية: ${state.taxConfig.enabled ? `مفعّلة · ${formatPercent(state.taxConfig.defaultRatePercent)}` : "مطفأة"}`}
-                  </span>
-                </div>
-              </div>
-            </div>
-            <span className="emg-badge emg-badge-gold">
-              {isEn ? "Demo company" : "شركة تجريبية"}
-            </span>
-          </div>
-        </div>
-      </section>
 
       {/* ---------------- Chart of accounts (collapsible, collapsed by default) ---------------- */}
       <section className="emg-card overflow-hidden">
@@ -674,6 +589,37 @@ export default function WorkspaceTab({ api }: TabProps) {
         <JournalLabView api={api} />
       ) : workspaceSection === "ledger" ? (
         <div className="space-y-3">
+          {/* Financial statements — inside the ledger tab only */}
+          <button
+            type="button"
+            onClick={() => {
+              setLedgerLaunchView("financial");
+              window.setTimeout(() => {
+                ledgerContentRef.current?.scrollIntoView({
+                  behavior: state.reducedMotion ? "auto" : "smooth",
+                  block: "start",
+                });
+              }, 60);
+            }}
+            className="flex w-full cursor-pointer items-center gap-3 rounded-2xl border border-[#047857]/35 bg-[#047857] p-4 text-start text-white transition hover:bg-[#065F46] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40 active:scale-[0.99]"
+          >
+            <span className="pointer-events-none flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/15 text-white" aria-hidden="true">
+              <BookOpen size={20} />
+            </span>
+            <span className="pointer-events-none min-w-0 flex-1">
+              <span className="block text-sm font-bold sm:text-base">
+                {isEn ? "Financial Statements" : "القوائم المالية"}
+              </span>
+              <span className="mt-0.5 block text-xs leading-relaxed text-white/85">
+                {isEn
+                  ? "Income statement, financial position, and cash flows from your posted entries."
+                  : "قائمة الدخل والمركز المالي والتدفقات النقدية من قيودك المرحّلة مباشرة."}
+              </span>
+            </span>
+            <span className="pointer-events-none shrink-0 rounded-full bg-white/15 px-2.5 py-1 text-[10px] font-bold">
+              {isEn ? "Show statements" : "عرض القوائم"}
+            </span>
+          </button>
           {/* Compact comparison: trial balance by totals vs by balances */}
           <section className="emg-card emg-card-pad space-y-2">
             <h3 className="text-sm font-bold text-[var(--emg-ink)]">
@@ -736,19 +682,43 @@ export default function WorkspaceTab({ api }: TabProps) {
             </ul>
           </section>
 
-          <LedgersAndTrialBalanceTab
-            key={`${ledgerLaunchView}-${ledgerAccountCode ?? "default"}`}
+          <div ref={ledgerContentRef} className="scroll-mt-24">
+            <LedgersAndTrialBalanceTab
+              key={`${ledgerLaunchView}-${ledgerAccountCode ?? "default"}`}
+              api={api}
+              initialAccountCode={ledgerAccountCode ?? undefined}
+              initialSubView={ledgerLaunchView}
+              onGoToJournal={() => setWorkspaceSection("journal")}
+            />
+          </div>
+        </div>
+      ) : (
+        <div className="space-y-3">
+          {/* Live impact sandbox — inside the simulator tab only */}
+          <button
+            type="button"
+            onClick={() => setImpactOpen(true)}
+            className="flex w-full cursor-pointer items-center gap-3 rounded-2xl border border-[var(--emg-border)] bg-white p-3.5 text-start transition hover:border-[#047857]/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40 active:scale-[0.99]"
+          >
+            <span className="pointer-events-none flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--emg-surface-alt)] text-[var(--emg-brand)]" aria-hidden="true">
+              <Sparkles size={18} />
+            </span>
+            <span className="pointer-events-none min-w-0 flex-1">
+              <span className="block text-sm font-bold text-[var(--emg-ink)]">
+                {isEn ? "Live impact sandbox" : "محوّل الأثر اللحظي"}
+              </span>
+              <span className="mt-0.5 block text-xs leading-relaxed text-[var(--emg-muted)]">
+                {isEn
+                  ? "Try 22 real EMG Trading situations across all 7 tracks and see each entry's impact on statements and cash."
+                  : "جرّب 22 موقفًا حقيقيًا في EMG Trading عبر المسارات السبعة وشوف أثر كل قيد على القوائم والكاش."}
+              </span>
+            </span>
+          </button>
+          <CompanySimulator
             api={api}
-            initialAccountCode={ledgerAccountCode ?? undefined}
-            initialSubView={ledgerLaunchView}
             onGoToJournal={() => setWorkspaceSection("journal")}
           />
         </div>
-      ) : (
-        <CompanySimulator
-          api={api}
-          onGoToJournal={() => setWorkspaceSection("journal")}
-        />
       )}
 
       {/* ---------------- Account detail drawer ---------------- */}
@@ -823,6 +793,97 @@ export default function WorkspaceTab({ api }: TabProps) {
           ...state.customAccounts.map((account) => account.code),
         ])}
       />
+      {/* ---------------- Training company card (end of the lab, collapsed) ---------------- */}
+      <section className="overflow-hidden rounded-2xl border border-[var(--emg-border)] bg-[var(--emg-surface)]">
+        <div className="h-1.5 w-full" style={{ background: "linear-gradient(90deg,#047857,#10B981,#D6AD73)" }} />
+        <button
+          type="button"
+          onClick={() => {
+            const next = !companyOpen;
+            setCompanyOpen(next);
+            try {
+              window.localStorage.setItem("zerosum_company_open_v1", next ? "1" : "0");
+            } catch {
+              // Storage unavailable — collapse still works for this session.
+            }
+          }}
+          aria-expanded={companyOpen}
+          className="flex w-full cursor-pointer items-center justify-between gap-3 px-4 py-3.5 text-start transition hover:bg-[var(--emg-surface-alt)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40"
+        >
+          <span className="flex min-w-0 items-center gap-3">
+            <span
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--emg-brand)] text-white"
+              aria-hidden="true"
+            >
+              <Building2 size={22} />
+            </span>
+            <span className="min-w-0">
+              <span className="flex flex-wrap items-center gap-2">
+                <span className="text-base font-bold text-[var(--emg-ink)]">
+                  {isEn ? "Training company data — EMG Trading" : "بيانات شركة التدريب EMG Trading"}
+                </span>
+                <span className="emg-badge emg-badge-gold">
+                  {isEn ? "Demo company" : "شركة تجريبية"}
+                </span>
+              </span>
+              <span className="mt-0.5 block text-[11px] font-semibold text-[var(--emg-muted)]">
+                {isEn ? "Show / hide details" : "عرض / إخفاء التفاصيل"}
+              </span>
+            </span>
+          </span>
+          <ChevronDown
+            size={18}
+            aria-hidden="true"
+            className={cn("shrink-0 text-[var(--emg-muted)] transition-transform", companyOpen ? "rotate-180" : "rotate-0")}
+          />
+        </button>
+        <div className="accordion-body" data-open={companyOpen}>
+          <div className="accordion-inner">
+            <div className="emg-card-pad border-t border-[var(--emg-border)]">
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h1 className="text-lg font-bold text-[var(--emg-ink)]">{COMPANY_CONFIG.name}</h1>
+                    <span className="num-tabular rounded-full border border-[var(--emg-border)] px-2 py-0.5 text-[10px] font-bold text-[var(--emg-muted)]" dir="ltr">
+                      {COMPANY_CONFIG.baseCurrency}
+                    </span>
+                  </div>
+                  <p className="mt-0.5 text-[11px] font-semibold text-[var(--emg-muted)]" dir="ltr">
+                    {COMPANY_CONFIG.subtitle}
+                  </p>
+                  <p className="mt-1.5 text-xs leading-relaxed text-[var(--emg-ink)]">
+                    {isEn ? COMPANY_CONFIG.activityEn : COMPANY_CONFIG.activityAr}
+                  </p>
+                  <div className="mt-2 flex flex-wrap gap-1.5">
+                    <span className="emg-badge">
+                      {isEn ? COMPANY_CONFIG.countryEn : COMPANY_CONFIG.countryAr}
+                    </span>
+                    <span className="emg-badge">
+                      <Layers size={11} aria-hidden="true" />
+                      {isEn ? "Perpetual inventory" : "الجرد المستمر"}
+                    </span>
+                    <span className="emg-badge">
+                      {isEn ? "Capital" : "رأس المال"}: <Money minor={COMPANY_CONFIG.initialCapitalMinor} />
+                    </span>
+                    <span
+                      className={cn(
+                        "emg-badge num-tabular",
+                        state.taxConfig.enabled ? "emg-badge-success" : "emg-badge-contra",
+                      )}
+                    >
+                      {state.taxConfig.enabled ? "✓" : "⚠"}
+                      {isEn
+                        ? `Training tax: ${state.taxConfig.enabled ? "ON" : "OFF"}${state.taxConfig.enabled ? ` · ${formatPercent(state.taxConfig.defaultRatePercent)}` : ""}`
+                        : `الضريبة التدريبية: ${state.taxConfig.enabled ? `مفعّلة · ${formatPercent(state.taxConfig.defaultRatePercent)}` : "مطفأة"}`}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <ImpactSandbox
         api={api}
         open={impactOpen}

@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
-import { AlertTriangle, Check, FileSearch, PenLine, ShieldAlert } from "lucide-react";
+import { Check, FileSearch, PenLine } from "lucide-react";
 import { ACCOUNTING_ROLES, ROLE_GROUP_LABELS, type RoleGroup } from "@/data/accountingRoles";
-import { CV_EXAMPLES, GROUP_KEYWORDS, RED_FLAGS } from "@/data/jobReadyData";
+import { CV_EXAMPLES, GROUP_KEYWORDS } from "@/data/jobReadyData";
 import { cn } from "@/utils/cn";
 import type { AppApi } from "@/types/ui";
 
@@ -30,7 +30,6 @@ export default function CvToolsPanel({ api }: { api: AppApi }) {
 
   const [cvText, setCvText] = useState("");
   const [adText, setAdText] = useState("");
-  const [checkedFlags, setCheckedFlags] = useState<string[]>([]);
 
   const analysis = useMemo(() => {
     if (!adText.trim()) return null;
@@ -57,11 +56,6 @@ export default function CvToolsPanel({ api }: { api: AppApi }) {
     if (suggestions.length === 0) suggestions.push("عدّل مسمى وظيفتك المستهدفة ليطابق مسمى الإعلان حرفيًا إن كان صادقًا لخبرتك.");
     return { adKeywords, found, missing, coverage, suggestions };
   }, [adText, cvText]);
-
-  const toggleFlag = (id: string) =>
-    setCheckedFlags((previous) =>
-      previous.includes(id) ? previous.filter((item) => item !== id) : [...previous, id],
-    );
 
   return (
     <section className="space-y-4">
@@ -122,7 +116,8 @@ export default function CvToolsPanel({ api }: { api: AppApi }) {
         <label className="mt-2 block">
           <span className="emg-label">{isEn ? "Role" : "الوظيفة"}</span>
           <select
-            className="emg-select"
+            dir="auto"
+            className="emg-select w-full max-w-full min-w-0"
             value={role?.id ?? ""}
             onChange={(event) => setRoleId(event.target.value)}
             aria-label={isEn ? "Choose role" : "اختار الوظيفة"}
@@ -233,52 +228,6 @@ export default function CvToolsPanel({ api }: { api: AppApi }) {
         )}
       </div>
 
-      {/* Red flags guide */}
-      <div className="rounded-2xl border border-[var(--emg-border)] bg-white p-4">
-        <p className="flex items-center gap-1.5 text-xs font-bold text-[var(--emg-ink)]">
-          <ShieldAlert size={14} aria-hidden="true" className="text-[#B42E2A]" />
-          {isEn ? "Red flags in job ads and companies" : "كشف علامات الخطر في إعلانات الوظائف والشركات"}
-        </p>
-        <p className="num-tabular mt-1 text-[11px] font-semibold text-[var(--emg-muted)]" dir="ltr">
-          {checkedFlags.length} / {RED_FLAGS.length}
-        </p>
-        <div className="mt-2 space-y-1.5">
-          {RED_FLAGS.map((flag) => {
-            const checked = checkedFlags.includes(flag.id);
-            return (
-              <label
-                key={flag.id}
-                className={cn(
-                  "flex cursor-pointer items-start gap-2 rounded-xl border px-3 py-2.5 text-[11px] leading-relaxed transition",
-                  checked ? "border-[#B42E2A]/40 bg-[#FFF5F5]" : "border-[var(--emg-border)] bg-white hover:border-[#047857]/30",
-                )}
-              >
-                <input
-                  type="checkbox"
-                  className="mt-0.5 h-4 w-4 shrink-0 accent-[#B42E2A]"
-                  checked={checked}
-                  onChange={() => toggleFlag(flag.id)}
-                />
-                <span className="min-w-0">
-                  <span className="block font-bold text-[var(--emg-ink)]">{flag.flagAr}</span>
-                  <span className="mt-0.5 block text-[var(--emg-muted)]">{flag.whyAr}</span>
-                  <span className="mt-0.5 block font-semibold text-[#B42E2A]">
-                    <AlertTriangle size={10} aria-hidden="true" className="me-0.5 inline-block" />
-                    {flag.actionAr}
-                  </span>
-                </span>
-              </label>
-            );
-          })}
-        </div>
-        {checkedFlags.length > 0 ? (
-          <p className="mt-2 rounded-lg border border-[#B42E2A]/30 bg-[#FFF5F5] px-3 py-2 text-[11px] font-bold leading-relaxed text-[#B42E2A]">
-            {isEn
-              ? "You marked real danger signs. Pause, verify the company, and never pay or sign blank papers."
-              : "علّمت على علامات خطر حقيقية. وقّف، اتحقق من الشركة، وممنوع تدفع أو توقّع على بياض."}
-          </p>
-        ) : null}
-      </div>
     </section>
   );
 }

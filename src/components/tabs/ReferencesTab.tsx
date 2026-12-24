@@ -2,13 +2,17 @@ import { useEffect, useState } from "react";
 import {
   BookOpen,
   Briefcase,
+  Calculator,
   ChevronDown,
   ExternalLink,
   FileText,
   GraduationCap,
   Layers,
   MonitorSmartphone,
+  PenLine,
   Play,
+  RefreshCcw,
+  ShieldAlert,
   Table2,
 } from "lucide-react";
 import { cn } from "@/utils/cn";
@@ -27,6 +31,7 @@ import ExcelForAccountantsGuide from "@/components/references/ExcelForAccountant
 import WorkplaceTemplatesView from "@/components/references/WorkplaceTemplatesView";
 import FirstMonthHub from "@/components/home/FirstMonthHub";
 import QuickCalculators from "@/components/references/QuickCalculators";
+import RedFlagsPanel from "@/components/references/RedFlagsPanel";
 import CvToolsPanel from "@/components/references/CvToolsPanel";
 import DocumentsLibrary from "@/components/references/DocumentsLibrary";
 import InterviewSimulator, { type InterviewAxis } from "@/components/references/InterviewSimulator";
@@ -57,34 +62,44 @@ const SECTIONS: {
   icon: typeof Briefcase;
 }[] = [
   {
-    id: "roles",
-    ar: "دليل الوظائف",
-    en: "Accounting Roles",
-    shortAr: "الوظائف",
-    shortEn: "Roles",
-    blurbAr: "استعرض 24 وظيفة محاسبية بمهامها اليومية وأدواتها وحدّد هدفك الوظيفي بوضوح.",
-    blurbEn: "Browse 24 accounting roles with daily duties, tools, and set your career target.",
-    icon: Briefcase,
+    id: "cycle",
+    ar: "الدورة المحاسبية",
+    en: "Accounting Cycle",
+    shortAr: "الدورة",
+    shortEn: "Cycle",
+    blurbAr: "الدورة المحاسبية في شاشة واحدة وفروع المحاسبة الـ 6 — مراجعة سريعة قبل المقابلات.",
+    blurbEn: "The accounting cycle on one screen plus the 6 branches — a fast pre-interview recap.",
+    icon: RefreshCcw,
+  },
+  {
+    id: "calculators",
+    ar: "الحاسبات السريعة",
+    en: "Quick Calculators",
+    shortAr: "الحاسبات",
+    shortEn: "Calculators",
+    blurbAr: "5 حاسبات فورية: ضريبة القيمة المضافة، هامش الربح والإضافة، سعر البيع المستهدف، الإهلاك، ونقطة التعادل.",
+    blurbEn: "5 instant calculators: VAT, margin vs markup, target price, depreciation, and break-even.",
+    icon: Calculator,
   },
   {
     id: "glossary",
-    ar: "القاموس ودليل الحسابات",
-    en: "Glossary",
+    ar: "المصطلحات الأساسية",
+    en: "Core Terms",
     shortAr: "المصطلحات",
     shortEn: "Terms",
-    blurbAr: "ابحث في المصطلحات المحاسبية بالعربي والإنجليزي واحفظ اللي عايز تراجعه.",
-    blurbEn: "Search bilingual accounting terms and bookmark items for quick review.",
+    blurbAr: "20 مصطلحًا ثنائي اللغة للمراجعة السريعة قبل الإنترفيو — ابحث واحفظ اللي عايز تراجعه.",
+    blurbEn: "20 bilingual terms for a fast pre-interview review — search and save what you want to revise.",
     icon: BookOpen,
   },
   {
-    id: "roadmap",
-    ar: "خريطة البرامج وExcel",
-    en: "Software & Excel",
-    shortAr: "خريطة Excel",
-    shortEn: "Roadmap",
-    blurbAr: "نظرة شاملة على مهارات البرامج المحاسبية وإكسيل المطلوبة في سوق العمل.",
-    blurbEn: "An overview of essential accounting software and Excel skills for the job market.",
-    icon: Layers,
+    id: "excel",
+    ar: "Excel العملي",
+    en: "Practical Excel",
+    shortAr: "Excel العملي",
+    shortEn: "Excel",
+    blurbAr: "أهم 12 دالة يومية للمحاسب مع أمثلة وأخطاء شائعة وتمرين اختيار الدالة الصح.",
+    blurbEn: "12 essential Excel formulas with examples, common errors, and practice drills.",
+    icon: Table2,
   },
   {
     id: "software",
@@ -97,6 +112,26 @@ const SECTIONS: {
     icon: MonitorSmartphone,
   },
   {
+    id: "roadmap",
+    ar: "خريطة Excel",
+    en: "Excel Roadmap",
+    shortAr: "خريطة Excel",
+    shortEn: "Roadmap",
+    blurbAr: "نظرة شاملة على مهارات البرامج المحاسبية وإكسيل المطلوبة في سوق العمل.",
+    blurbEn: "An overview of essential accounting software and Excel skills for the job market.",
+    icon: Layers,
+  },
+  {
+    id: "roles",
+    ar: "دليل الوظائف",
+    en: "Accounting Roles",
+    shortAr: "الوظائف",
+    shortEn: "Roles",
+    blurbAr: "استعرض 24 وظيفة محاسبية بمهامها اليومية وأدواتها وحدّد هدفك الوظيفي بوضوح.",
+    blurbEn: "Browse 24 accounting roles with daily duties, tools, and set your career target.",
+    icon: Briefcase,
+  },
+  {
     id: "postgrad",
     ar: "مسارات ما بعد التخرج وبنك الإنترفيو",
     en: "Post-Grad & Interviews",
@@ -105,16 +140,6 @@ const SECTIONS: {
     blurbAr: "اكتشف مسارات التطوير بعد التخرج وتدرّب على أهم أسئلة الإنترفيو بإجاباتها النموذجية.",
     blurbEn: "Explore post-graduation career tracks and practice key interview questions.",
     icon: GraduationCap,
-  },
-  {
-    id: "excel",
-    ar: "دليل Excel العملي",
-    en: "Practical Excel",
-    shortAr: "Excel العملي",
-    shortEn: "Excel",
-    blurbAr: "أهم 12 دالة يومية للمحاسب مع أمثلة وأخطاء شائعة وتمرين اختيار الدالة الصح.",
-    blurbEn: "12 essential Excel formulas with examples, common errors, and practice drills.",
-    icon: Table2,
   },
   {
     id: "templates",
@@ -173,6 +198,8 @@ const REFERENCE_GROUPS: { id: ReferenceGroup; ar: string; en: string; icon: type
 ];
 
 const SECTION_GROUP: Record<ReferencesSection, ReferenceGroup> = {
+  cycle: "technical",
+  calculators: "technical",
   glossary: "technical",
   roadmap: "technical",
   software: "technical",
@@ -215,10 +242,12 @@ export default function ReferencesTab({
   const [weakestAxis, setWeakestAxis] = useState<InterviewAxis | null>(null);
   const [interviewRoleId, setInterviewRoleId] = useState<string | null>(null);
   const [activeGroup, setActiveGroup] = useState<ReferenceGroup>(() => SECTION_GROUP[section]);
+  const [readyTab, setReadyTab] = useState<"cv" | "docs" | "guide">("cv");
 
   /* External jumps (for example from My Profile) always land in the right group. */
   useEffect(() => {
     setActiveGroup(SECTION_GROUP[section]);
+    if (section === "templates") setReadyTab("docs");
   }, [section]);
 
   const activeMeta = SECTIONS.find((item) => item.id === section) ?? SECTIONS[0];
@@ -324,7 +353,41 @@ export default function ReferencesTab({
           role="tablist"
           aria-label={isEn ? "Reference sections" : "أقسام المراجع"}
         >
-          {groupSections.map((item) => {
+          {activeGroup === "ready" ? (
+            (
+              [
+                { id: "cv" as const, ar: "تجهيز الـ CV والإنترفيو", en: "CV & Interview", shortAr: "CV والإنترفيو", shortEn: "CV & Interview", Icon: PenLine },
+                { id: "docs" as const, ar: "المستندات والنماذج", en: "Documents & Templates", shortAr: "المستندات", shortEn: "Documents", Icon: FileText },
+                { id: "guide" as const, ar: "دليل البداية والأمان", en: "Starter Guide & Safety", shortAr: "البداية والأمان", shortEn: "Guide & Safety", Icon: ShieldAlert },
+              ]
+            ).map((item) => {
+              const active = readyTab === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setReadyTab(item.id)}
+                  className={cn(
+                    "relative z-10 inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-full border px-3.5 text-xs font-bold transition-colors",
+                    active
+                      ? "border-[#047857] bg-[#047857] text-white"
+                      : "border-[var(--emg-border)] bg-[var(--emg-surface-alt)] text-[var(--emg-ink)] hover:border-[var(--emg-secondary)]",
+                  )}
+                >
+                  <item.Icon size={14} aria-hidden="true" className={cn("shrink-0", active && "emg-pop")} />
+                  <span className="hidden whitespace-nowrap sm:inline">
+                    {isEn ? item.en : item.ar}
+                  </span>
+                  <span className="whitespace-nowrap sm:hidden">
+                    {isEn ? item.shortEn : item.shortAr}
+                  </span>
+                </button>
+              );
+            })
+          ) : (
+            groupSections.map((item) => {
             const Icon = item.icon;
             const active = item.id === section;
             return (
@@ -350,50 +413,57 @@ export default function ReferencesTab({
                 </span>
               </button>
             );
-          })}
+          })
+          )}
         </div>
       </header>
 
-      {/* Job-ready group: practical desk tools + explained-documents library placeholder */}
-      {activeGroup === "ready" ? (
+      {/* Job-ready group: exactly ONE sub-tab is visible at a time */}
+      {activeGroup === "ready" && readyTab === "cv" ? (
         <>
-      <section className="emg-card emg-card-pad space-y-3">
-        <div>
-          <h2 className="text-base font-bold text-[var(--emg-ink)]">
-            {isEn ? "Practical desk tools" : "قسم عملي على المكتب"}
-          </h2>
-          <p className="mt-1 max-w-[52ch] text-xs leading-relaxed text-[var(--emg-muted)]">
-            {isEn
-              ? "What to do with the paper in your hand, and how theory maps to desk work."
-              : "أعمل إيه في الورقة اللي في إيدي؟ وإزاي اللي درسته بيتحول لشغل فعلي على المكتب."}
-          </p>
-        </div>
-        <FirstMonthHub api={api} cardIds={["documents", "translator"]} embedded />
-      </section>
-
-      <CvToolsPanel api={api} />
-
-      <DocumentsLibrary api={api} />
-
-      <InterviewSimulator
-        api={api}
-        onWeakestKnown={(axis, roleId) => {
-          setWeakestAxis(axis);
-          setInterviewRoleId(roleId);
-        }}
-      />
-
-      <CareerLaunchPanel
-        api={api}
-        weakestAxis={weakestAxis}
-        interviewRoleId={interviewRoleId}
-        onOpenLesson={onOpenLesson}
-      />
+          <CvToolsPanel api={api} />
+          <InterviewSimulator
+            api={api}
+            onWeakestKnown={(axis, roleId) => {
+              setWeakestAxis(axis);
+              setInterviewRoleId(roleId);
+            }}
+          />
+        </>
+      ) : null}
+      {activeGroup === "ready" && readyTab === "docs" ? (
+        <>
+          <section className="emg-card emg-card-pad space-y-3">
+            <div>
+              <h2 className="text-base font-bold text-[var(--emg-ink)]">
+                {isEn ? "Practical desk tools" : "قسم عملي على المكتب"}
+              </h2>
+              <p className="mt-1 max-w-[52ch] text-xs leading-relaxed text-[var(--emg-muted)]">
+                {isEn
+                  ? "What to do with the paper in your hand, and how theory maps to desk work."
+                  : "أعمل إيه في الورقة اللي في إيدي؟ وإزاي اللي درسته بيتحول لشغل فعلي على المكتب."}
+              </p>
+            </div>
+            <FirstMonthHub api={api} cardIds={["documents", "translator"]} embedded />
+          </section>
+          <DocumentsLibrary api={api} />
+          <WorkplaceTemplatesView api={api} />
+        </>
+      ) : null}
+      {activeGroup === "ready" && readyTab === "guide" ? (
+        <>
+          <CareerLaunchPanel
+            api={api}
+            weakestAxis={weakestAxis}
+            interviewRoleId={interviewRoleId}
+            onOpenLesson={onOpenLesson}
+          />
+          <RedFlagsPanel api={api} />
         </>
       ) : null}
 
-      {/* Technical group: accounting cycle at a glance, branches, calculators, videos */}
-      {activeGroup === "technical" ? (
+      {/* Technical group: exactly ONE sub-tab is visible at a time */}
+      {activeGroup === "technical" && section === "cycle" ? (
         <>
       <section className="emg-card emg-card-pad space-y-2.5">
         <h2 className="text-base font-bold text-[var(--emg-ink)]">
@@ -470,9 +540,7 @@ export default function ReferencesTab({
         </div>
       </section>
 
-      <QuickCalculators api={api} />
-
-      {/* Collapsed: verified video links grouped by level */}
+      {/* Collapsed: verified video links grouped by level (cycle tab only) */}
       <section className="emg-card overflow-hidden">
         <button
           type="button"
@@ -528,6 +596,23 @@ export default function ReferencesTab({
         </>
       ) : null}
 
+      {/* Technical sub-tabs: exactly one panel under the sub-tab bar */}
+      {activeGroup === "technical" && section === "calculators" ? (
+        <QuickCalculators api={api} />
+      ) : null}
+      {activeGroup === "technical" && section === "glossary" ? (
+        <GlossaryView api={api} />
+      ) : null}
+      {activeGroup === "technical" && section === "excel" ? (
+        <ExcelForAccountantsGuide api={api} />
+      ) : null}
+      {activeGroup === "technical" && section === "software" ? (
+        <AccountingSoftwareGuide api={api} />
+      ) : null}
+      {activeGroup === "technical" && section === "roadmap" ? (
+        <RoadmapIndexView api={api} />
+      ) : null}
+
       {/* Active section concise 1-line intro (unboxed, airy) */}
       <div className="px-1">
         <h2 className="text-base font-bold text-[var(--emg-ink)]">
@@ -540,19 +625,9 @@ export default function ReferencesTab({
 
       {section === "roles" ? (
         <RolesDirectoryView api={api} onOpenLesson={onOpenLesson} />
-      ) : section === "glossary" ? (
-        <GlossaryView api={api} />
-      ) : section === "roadmap" ? (
-        <RoadmapIndexView api={api} />
-      ) : section === "software" ? (
-        <AccountingSoftwareGuide api={api} />
       ) : section === "postgrad" ? (
         <PostGradTracksView api={api} onOpenLesson={onOpenLesson} />
-      ) : section === "excel" ? (
-        <ExcelForAccountantsGuide api={api} />
-      ) : (
-        <WorkplaceTemplatesView api={api} />
-      )}
+      ) : null}
     </div>
   );
 }

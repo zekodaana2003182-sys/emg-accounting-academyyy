@@ -12,6 +12,7 @@ import {
   Play,
   Receipt,
   RotateCcw,
+  Search,
   Sparkles,
   TrendingUp,
   Wallet,
@@ -21,9 +22,12 @@ import { Money } from "@/components/common/Amount";
 import {
   EXPECTED_CUMULATIVE,
   IMPACT_EVENTS,
+  IMPACT_EVENT_META,
   type ImpactBucketDeltas,
   type ImpactEvent,
 } from "@/data/impactEvents";
+import { ACADEMY_TRACKS, ACADEMY_TRACK_BY_ID, type TrackId } from "@/data/tracks";
+import { ALL_AVAILABLE_LESSON_BY_ID } from "@/data/curriculumIndex";
 import { toneText } from "@/data/onboardingContent";
 import { formatMoneyMinor } from "@/utils/money";
 import { cn } from "@/utils/cn";
@@ -144,6 +148,10 @@ function ProofRow({
   );
 }
 
+/* The cumulative story always replays the original 8-event sequence so the
+   EXPECTED_CUMULATIVE proof stays exact; new situations live in event mode. */
+const STORY_EVENTS = IMPACT_EVENTS.slice(0, 8);
+
 export default function ImpactSandbox({ api, open, onClose }: ImpactSandboxProps) {
   const { state, isEn } = api;
   const [mode, setMode] = useState<"event" | "story">("event");
@@ -151,14 +159,45 @@ export default function ImpactSandbox({ api, open, onClose }: ImpactSandboxProps
   const [storyStep, setStoryStep] = useState(0);
   const [storyPlaying, setStoryPlaying] = useState(false);
   const [showJournal, setShowJournal] = useState(false);
+  const [trackFilter, setTrackFilter] = useState<"all" | TrackId>("all");
+  const [query, setQuery] = useState("");
+
+  const filteredEvents = useMemo(() => {
+    const normalized = query.trim().toLowerCase();
+    return IMPACT_EVENTS.filter((event) => {
+      const meta = IMPACT_EVENT_META[event.id];
+      if (trackFilter !== "all" && meta?.trackId !== trackFilter) return false;
+      if (!normalized) return true;
+      const lesson = meta?.lessonId
+        ? ALL_AVAILABLE_LESSON_BY_ID.get(meta.lessonId)
+        : undefined;
+      const haystack = [
+        event.titleAr,
+        event.titleEn,
+        event.descriptionAr,
+        event.descriptionEn,
+        lesson?.titleAr ?? "",
+        lesson?.titleEn ?? "",
+      ]
+        .join(" ")
+        .toLowerCase();
+      return haystack.includes(normalized);
+    });
+  }, [trackFilter, query]);
+
+  useEffect(() => {
+    setEventIndex(0);
+  }, [trackFilter, query]);
+
+  const eventList = mode === "event" ? filteredEvents : STORY_EVENTS;
 
   const currentEvent: ImpactEvent =
     mode === "event"
-      ? IMPACT_EVENTS[eventIndex]
-      : IMPACT_EVENTS[Math.max(0, storyStep - 1)];
+      ? (filteredEvents[eventIndex] ?? filteredEvents[0] ?? IMPACT_EVENTS[0])
+      : STORY_EVENTS[Math.max(0, storyStep - 1)];
 
   const cumulativeEvents = useMemo(
-    () => IMPACT_EVENTS.slice(0, storyStep),
+    () => STORY_EVENTS.slice(0, storyStep),
     [storyStep],
   );
 
@@ -216,13 +255,13 @@ export default function ImpactSandbox({ api, open, onClose }: ImpactSandboxProps
 
   useEffect(() => {
     if (!storyPlaying) return;
-    if (storyStep >= IMPACT_EVENTS.length) {
+    if (storyStep >= STORY_EVENTS.length) {
       setStoryPlaying(false);
       return;
     }
     const interval = state.reducedMotion ? 250 : 900;
     const timer = window.setTimeout(() => {
-      setStoryStep((step) => Math.min(step + 1, IMPACT_EVENTS.length));
+      setStoryStep((step) => Math.min(step + 1, STORY_EVENTS.length));
     }, interval);
     return () => window.clearTimeout(timer);
   }, [storyPlaying, storyStep, state.reducedMotion]);
@@ -239,9 +278,9 @@ export default function ImpactSandbox({ api, open, onClose }: ImpactSandboxProps
   const goNext = () => {
     setStoryPlaying(false);
     if (mode === "event") {
-      setEventIndex((index) => Math.min(IMPACT_EVENTS.length - 1, index + 1));
+      setEventIndex((index) => Math.min(Math.max(eventList.length - 1, 0), index + 1));
     } else {
-      setStoryStep((step) => Math.min(IMPACT_EVENTS.length, step + 1));
+      setStoryStep((step) => Math.min(STORY_EVENTS.length, step + 1));
     }
   };
 
@@ -295,6 +334,73 @@ export default function ImpactSandbox({ api, open, onClose }: ImpactSandboxProps
           </button>
         </div>
 
+        {/* Track filter + search (event mode only) */}
+        {mode === "event" ? (
+          <div className="space-y-2">
+            <div
+              className="flex gap-1.5 overflow-x-auto pb-1"
+              role="group"
+              aria-label={isEn ? "Filter by track" : "فلتر حسب المسار"}
+            >
+              <button
+                type="button"
+                aria-pressed={trackFilter === "all"}
+                onClick={() => setTrackFilter("all")}
+                className={cn(
+                  "relative z-10 inline-flex min-h-9 shrink-0 cursor-pointer items-center whitespace-nowrap rounded-full border px-3 text-[11px] font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40 active:scale-[0.98]",
+                  trackFilter === "all"
+                    ? "border-[#047857] bg-[#047857] text-white"
+                    : "border-[var(--emg-border)] bg-white text-[var(--emg-ink)] hover:border-[#047857]/40",
+                )}
+              >
+                {isEn ? "All tracks" : "كل المسارات"}
+                <span className="num-tabular ms-1" dir="ltr">
+                  ({IMPACT_EVENTS.length})
+                </span>
+              </button>
+              {ACADEMY_TRACKS.map((track) => {
+                const count = IMPACT_EVENTS.filter(
+                  (event) => IMPACT_EVENT_META[event.id]?.trackId === track.id,
+                ).length;
+                const active = trackFilter === track.id;
+                return (
+                  <button
+                    key={track.id}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => setTrackFilter(track.id)}
+                    className={cn(
+                      "relative z-10 inline-flex min-h-9 shrink-0 cursor-pointer items-center whitespace-nowrap rounded-full border px-3 text-[11px] font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40 active:scale-[0.98]",
+                      active
+                        ? "border-[#047857] bg-[#047857] text-white"
+                        : "border-[var(--emg-border)] bg-white text-[var(--emg-ink)] hover:border-[#047857]/40",
+                    )}
+                  >
+                    {isEn ? track.titleEn : track.titleAr}
+                    <span className="num-tabular ms-1" dir="ltr">
+                      ({count})
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+            <div className="relative">
+              <Search
+                size={15}
+                aria-hidden="true"
+                className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-[var(--emg-muted)]"
+              />
+              <input
+                className="emg-input ps-10"
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                placeholder={isEn ? "Search a situation or lesson…" : "ابحث بالموقف أو الدرس…"}
+                aria-label={isEn ? "Search situations" : "بحث في المواقف"}
+              />
+            </div>
+          </div>
+        ) : null}
+
         {/* Event strip + navigation */}
         <div className="flex items-center gap-2">
           <button
@@ -306,7 +412,12 @@ export default function ImpactSandbox({ api, open, onClose }: ImpactSandboxProps
             <ChevronRight size={16} aria-hidden="true" />
           </button>
           <div className="flex flex-1 gap-1.5 overflow-x-auto pb-1">
-            {IMPACT_EVENTS.map((event, index) => {
+            {eventList.length === 0 ? (
+              <p className="px-2 py-2 text-[11px] font-semibold text-[var(--emg-muted)]">
+                {isEn ? "No situations match this filter." : "مفيش مواقف مطابقة للفلتر ده."}
+              </p>
+            ) : null}
+            {eventList.map((event, index) => {
               const applied =
                 mode === "event" ? index === eventIndex : index < storyStep;
               const active =
@@ -355,7 +466,7 @@ export default function ImpactSandbox({ api, open, onClose }: ImpactSandboxProps
               type="button"
               className="emg-btn emg-btn-primary min-h-11"
               onClick={() => {
-                if (storyStep >= IMPACT_EVENTS.length) setStoryStep(0);
+                if (storyStep >= STORY_EVENTS.length) setStoryStep(0);
                 setStoryPlaying(true);
               }}
             >
@@ -374,7 +485,7 @@ export default function ImpactSandbox({ api, open, onClose }: ImpactSandboxProps
               {isEn ? "Reset story" : "إعادة ضبط القصة"}
             </button>
             <span className="num-tabular emg-badge" dir="ltr">
-              {storyStep} / {IMPACT_EVENTS.length}
+              {storyStep} / {STORY_EVENTS.length}
             </span>
           </div>
         ) : null}
@@ -389,9 +500,74 @@ export default function ImpactSandbox({ api, open, onClose }: ImpactSandboxProps
               {isEn ? currentEvent.titleEn : currentEvent.titleAr}
             </p>
           </div>
+          {(() => {
+            const meta = IMPACT_EVENT_META[currentEvent.id];
+            const track = meta ? ACADEMY_TRACK_BY_ID.get(meta.trackId) : undefined;
+            const lesson = meta?.lessonId
+              ? ALL_AVAILABLE_LESSON_BY_ID.get(meta.lessonId)
+              : undefined;
+            if (!track) return null;
+            return (
+              <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                <span className="emg-badge">
+                  {isEn ? track.titleEn : track.titleAr}
+                </span>
+                {lesson ? (
+                  <span className="text-[11px] font-semibold text-[var(--emg-brand)]">
+                    {isEn ? lesson.titleEn : lesson.titleAr}
+                  </span>
+                ) : null}
+              </div>
+            );
+          })()}
           <p className="mt-1 text-xs leading-relaxed text-[var(--emg-muted)]">
             {isEn ? currentEvent.descriptionEn : currentEvent.descriptionAr}
           </p>
+        </div>
+
+        {/* Instant impact on the three statements */}
+        <div className="space-y-1.5">
+          <p className="emg-label">
+            {isEn ? "Instant impact on the statements" : "الأثر اللحظي على القوائم"}
+          </p>
+          <div className="rounded-xl border border-[var(--emg-border)] bg-[var(--emg-surface)] p-3 text-[11px]">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+              <span className="font-bold text-[var(--emg-ink)]">
+                {isEn ? "Income statement" : "قائمة الدخل"}:
+              </span>
+              <span className="text-[var(--emg-muted)]">
+                {isEn ? "Revenue" : "الإيرادات"} <DeltaPill delta={currentDeltaFor("revenue")} isEn={isEn} />
+              </span>
+              <span className="text-[var(--emg-muted)]">
+                {isEn ? "Expenses" : "المصروفات"} <DeltaPill delta={currentDeltaFor("expenses")} isEn={isEn} />
+              </span>
+              <span className="text-[var(--emg-muted)]">
+                {isEn ? "Net profit" : "صافي الربح"} <DeltaPill delta={currentDeltaFor("netProfit")} isEn={isEn} />
+              </span>
+            </div>
+            <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-[var(--emg-border)] pt-1.5">
+              <span className="font-bold text-[var(--emg-ink)]">
+                {isEn ? "Financial position" : "المركز المالي"}:
+              </span>
+              <span className="text-[var(--emg-muted)]">
+                {isEn ? "Assets" : "الأصول"} <DeltaPill delta={currentDeltaFor("assets")} isEn={isEn} />
+              </span>
+              <span className="text-[var(--emg-muted)]">
+                {isEn ? "Liabilities" : "الخصوم"} <DeltaPill delta={currentDeltaFor("liabilities")} isEn={isEn} />
+              </span>
+              <span className="text-[var(--emg-muted)]">
+                {isEn ? "Equity" : "حقوق الملكية"} <DeltaPill delta={currentDeltaFor("equity")} isEn={isEn} />
+              </span>
+            </div>
+            <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-[var(--emg-border)] pt-1.5">
+              <span className="font-bold text-[var(--emg-ink)]">
+                {isEn ? "Cash flows" : "التدفقات النقدية"}:
+              </span>
+              <span className="text-[var(--emg-muted)]">
+                {isEn ? "Actual cash" : "الكاش الفعلي"} <DeltaPill delta={currentDeltaFor("actualCash")} isEn={isEn} />
+              </span>
+            </div>
+          </div>
         </div>
 
         {/* Seven impact cards */}
@@ -600,7 +776,7 @@ export default function ImpactSandbox({ api, open, onClose }: ImpactSandboxProps
               <Money minor={equationDifference} currency={false} />
               {equationDifference === 0 ? " ✓" : " ⚠"}
             </div>
-            {storyStep === IMPACT_EVENTS.length ? (
+            {storyStep === STORY_EVENTS.length ? (
               <div className="mt-2 rounded-lg border border-[var(--emg-warning)] bg-[var(--emg-warning-bg)] p-2 text-[11px] font-bold text-[var(--emg-warning)]">
                 {isEn ? "Net Profit" : "صافي الربح"}:{" "}
                 <Money minor={netProfit} currency={false} /> ·{" "}

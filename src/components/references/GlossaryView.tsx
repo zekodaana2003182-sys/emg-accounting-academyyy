@@ -80,7 +80,7 @@ export default function GlossaryView({ api }: { api: AppApi }) {
             className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-[var(--emg-muted)]"
           />
           <input
-            className="emg-input pe-10"
+            className="emg-input ps-10"
             value={queryInput}
             onChange={(event) => setQueryInput(event.target.value)}
             placeholder={isEn ? "Search AR / EN / synonyms…" : "ابحث بالعربي أو الإنجليزي أو المرادفات…"}

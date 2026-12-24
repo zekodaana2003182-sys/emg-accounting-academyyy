@@ -140,7 +140,8 @@ export default function SevenDayPlan({
         <label className="block">
           <span className="emg-label">{isEn ? "Target role" : "الوظيفة المستهدفة"}</span>
           <select
-            className="emg-select"
+            dir="auto"
+            className="emg-select w-full max-w-full min-w-0"
             value={roleId}
             onChange={(event) => {
               setRoleId(event.target.value);

@@ -7,13 +7,12 @@ import {
   ChevronDown,
   Clock,
   Compass,
+  FlaskConical,
+  Map,
   Play,
   Sparkles,
+  UserRound,
 } from "lucide-react";
-import sectionRoadmapImg from "@/assets/section-roadmap.jpg";
-import sectionSimulatorImg from "@/assets/section-simulator.jpg";
-import sectionReferencesImg from "@/assets/section-references.jpg";
-import sectionProfileImg from "@/assets/section-profile.jpg";
 import FirstMonthHub from "@/components/home/FirstMonthHub";
 import QuickReviewModal from "@/components/learning/QuickReviewModal";
 import CurriculumPathView from "@/components/learning/CurriculumPathView";
@@ -199,32 +198,28 @@ export default function HomeTab({
       id: "roadmap",
       title: isEn ? "Curriculum Map" : "خريطة المنهج",
       line: isEn ? "From zero to closing" : "من الصفر إلى الإقفال",
-      img: sectionRoadmapImg,
-      alt: isEn ? "Curriculum roadmap illustration" : "رسم توضيحي لخريطة المنهج",
+      Icon: Map,
       onClick: openCurriculum,
     },
     {
       id: "simulator",
       title: isEn ? "Simulation Lab" : "معمل المحاكاة",
       line: `${simCompletedTasks} / 18 ${isEn ? "tasks" : "مهمة"}`,
-      img: sectionSimulatorImg,
-      alt: isEn ? "Simulation lab illustration" : "رسم توضيحي لمعمل المحاكاة",
+      Icon: FlaskConical,
       onClick: () => openTab("workspace"),
     },
     {
       id: "references",
       title: isEn ? "References & Tools" : "المراجع والأدوات",
       line: isEn ? "Excel · Software · Interviews" : "إكسيل · برامج · إنترفيو",
-      img: sectionReferencesImg,
-      alt: isEn ? "References illustration" : "رسم توضيحي للمراجع والأدوات",
+      Icon: BookOpen,
       onClick: () => openTab("references"),
     },
     {
       id: "profile",
       title: isEn ? "Profile & Quiz" : "ملفي والاختبار",
       line: isEn ? "Final quiz · Backup" : "اختبار شامل · نسخة احتياطية",
-      img: sectionProfileImg,
-      alt: isEn ? "Profile and quiz illustration" : "رسم توضيحي لملفي والاختبار",
+      Icon: UserRound,
       onClick: () => openTab("profile"),
     },
   ];
@@ -232,7 +227,7 @@ export default function HomeTab({
   /* ---------------- Standalone full-curriculum screen ---------------- */
   if (showFullCurriculum) {
     return (
-      <div className="w-full max-w-4xl mx-auto space-y-4">
+      <div className="w-full space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <button
             type="button"
@@ -270,7 +265,7 @@ export default function HomeTab({
 
   /* ---------------- Main simplified hub ---------------- */
   return (
-    <div className="w-full max-w-5xl mx-auto space-y-5 sm:space-y-6">
+    <div className="w-full space-y-5 sm:space-y-6">
       {/* Row 1 — Hero + your current step */}
       <div className="grid grid-cols-1 gap-3 lg:grid-cols-12 lg:gap-4 items-stretch">
         <section className="flex flex-col justify-center py-1 lg:col-span-7">
@@ -412,12 +407,12 @@ export default function HomeTab({
                 "emg-card-group flex flex-col items-start gap-2 rounded-2xl border border-[var(--emg-border)] bg-white p-4",
               )}
             >
-              <img
-                src={card.img}
-                alt={card.alt}
-                className="emg-card-art pointer-events-none h-14 w-14 object-contain active:scale-95 sm:h-16 sm:w-16"
-                loading="eager"
-              />
+              <span
+                aria-hidden="true"
+                className="emg-card-art pointer-events-none flex h-14 w-14 items-center justify-center rounded-2xl border border-[var(--emg-border)] bg-[var(--emg-success-bg)] text-[var(--emg-brand)] active:scale-95 sm:h-16 sm:w-16"
+              >
+                <card.Icon size={26} strokeWidth={1.9} />
+              </span>
               <span className="pointer-events-none text-sm font-bold leading-snug text-[var(--emg-ink)]">
                 {card.title}
               </span>
@@ -540,7 +535,7 @@ export default function HomeTab({
               </p>
             </div>
           ) : (
-            <div className="mt-4 grid gap-3 sm:grid-cols-2">
+            <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
               {trackLessons.map((lesson) => {
                 const access = getLessonUnlock(lesson.id, state);
                 const mastered = isLessonMastered(lesson, state);

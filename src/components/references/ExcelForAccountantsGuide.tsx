@@ -205,7 +205,7 @@ export default function ExcelForAccountantsGuide({ api }: { api: AppApi }) {
                 className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-[var(--emg-muted)]"
               />
               <input
-                className="emg-input pe-10"
+                className="emg-input ps-10"
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder={

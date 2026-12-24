@@ -69,9 +69,16 @@ function categoryBadge(category: TemplateCategory, isEn: boolean): string {
 export default function WorkplaceTemplatesView({ api }: { api: AppApi }) {
   const { isEn } = api;
   const [category, setCategory] = useState<TemplateFilter>("all");
-  const [expandedId, setExpandedId] = useState<string | null>(
-    WORKPLACE_TEMPLATES[0]?.id ?? null,
-  );
+  const [expandedId, setExpandedId] = useState<string | null>(() => {
+    try {
+      const stored = window.localStorage.getItem("zerosum_templates_open_v1");
+      return stored && WORKPLACE_TEMPLATES.some((item) => item.id === stored)
+        ? stored
+        : null;
+    } catch {
+      return null;
+    }
+  });
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [checks, setChecks] = useState<ChecklistStore>(() => loadChecklists());
 
@@ -214,9 +221,16 @@ export default function WorkplaceTemplatesView({ api }: { api: AppApi }) {
               <button
                 type="button"
                 onClick={() =>
-                  setExpandedId((prev) =>
-                    prev === template.id ? null : template.id,
-                  )
+                  setExpandedId((prev) => {
+                    const next = prev === template.id ? null : template.id;
+                    try {
+                      if (next) window.localStorage.setItem("zerosum_templates_open_v1", next);
+                      else window.localStorage.removeItem("zerosum_templates_open_v1");
+                    } catch {
+                      // Storage unavailable — collapse still works for this session.
+                    }
+                    return next;
+                  })
                 }
                 aria-expanded={open}
                 className="flex min-h-11 w-full items-start justify-between gap-3 px-4 py-3.5 text-start transition-colors hover:bg-[var(--emg-surface-alt)]"

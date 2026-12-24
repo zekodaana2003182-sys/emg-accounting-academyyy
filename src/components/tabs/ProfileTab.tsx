@@ -6,6 +6,7 @@ import {
 import {
   ArrowLeftRight,
   BookOpen,
+  Briefcase,
   CalendarRange,
   Check,
   CheckCircle2,
@@ -46,7 +47,6 @@ import {
   TAX_TREATMENT_LABELS,
   type RolePermissions,
 } from "@/config/emgConfig";
-import sectionCareerImg from "@/assets/section-career.jpg";
 import { setTargetCareerRole } from "@/utils/careerChecklist";
 import {
   DAILY_TIME_OPTIONS,
@@ -728,12 +728,12 @@ function PreferencesSection({ api }: { api: AppApi }) {
         <div>
           <div className="flex flex-wrap items-center justify-between gap-2">
             <p className="emg-label mb-0 flex items-center gap-2">
-              <img
-                src={sectionCareerImg}
-                alt={isEn ? "Career path illustration" : "رسم توضيحي للمسار الوظيفي"}
-                className="emg-card-art pointer-events-none h-14 w-14 object-contain active:scale-95"
-                loading="lazy"
-              />
+              <span
+                aria-hidden="true"
+                className="emg-card-art pointer-events-none flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-[var(--emg-border)] bg-[var(--emg-success-bg)] text-[var(--emg-brand)] active:scale-95"
+              >
+                <Briefcase size={26} strokeWidth={1.9} />
+              </span>
               {isEn ? "Your career path" : "مسارك الوظيفي"}
             </p>
             <button

@@ -5,8 +5,9 @@ import type { AppApi } from "@/types/ui";
 
 /* ==========================================================================
    QuickCalculators — الحاسبات السريعة (المرجع الفني)
-   Four instant local calculators (no server): VAT inclusive/exclusive,
-   Margin vs Markup, straight-line depreciation (SLN), and break-even.
+   Five instant local calculators (no server) behind a top switcher, one
+   visible at a time: VAT inclusive/exclusive, Margin vs Markup, target
+   selling price, straight-line depreciation (SLN), and break-even.
    All amounts in EGP with Latin tabular numerals.
    ========================================================================== */
 
@@ -42,17 +43,17 @@ function Field({
   return (
     <label className="block">
       <span className="emg-label">{label}</span>
-      <span className="relative block">
+      <span className="flex items-stretch gap-1.5">
         <input
           dir="ltr"
           inputMode="decimal"
-          className="emg-input num-tabular pe-12"
+          className="emg-input num-tabular min-w-0 flex-1"
           value={value}
           onChange={(event) => onChange(event.target.value)}
           placeholder="0.00"
         />
         {suffix ? (
-          <span className="num-tabular pointer-events-none absolute end-3 top-1/2 -translate-y-1/2 text-[10px] font-bold text-[var(--emg-muted)]">
+          <span className="num-tabular flex shrink-0 items-center rounded-xl border border-[var(--emg-border)] bg-[var(--emg-surface-alt)] px-2.5 text-[11px] font-bold text-[var(--emg-muted)]">
             {suffix}
           </span>
         ) : null}
@@ -141,24 +142,12 @@ function VatCalculator({ isEn }: { isEn: boolean }) {
 function MarginMarkupCalculator({ isEn }: { isEn: boolean }) {
   const [cost, setCost] = useState("7000");
   const [price, setPrice] = useState("10000");
-  const [targetCost, setTargetCost] = useState("7000");
-  const [targetPercent, setTargetPercent] = useState("30");
-  const [targetMode, setTargetMode] = useState<"margin" | "markup">("margin");
 
   const costValue = parseNum(cost);
   const priceValue = parseNum(price);
   const profit = priceValue - costValue;
   const margin = priceValue > 0 ? (profit / priceValue) * 100 : 0;
   const markup = costValue > 0 ? (profit / costValue) * 100 : 0;
-
-  const targetCostValue = parseNum(targetCost);
-  const targetValue = parseNum(targetPercent);
-  const targetPrice =
-    targetMode === "margin"
-      ? targetValue >= 100
-        ? 0
-        : targetCostValue / (1 - targetValue / 100)
-      : targetCostValue * (1 + targetValue / 100);
 
   return (
     <CalcCard title={isEn ? "Margin vs Markup" : "حاسبة هامش الربح مقابل الإضافة على التكلفة"}>
@@ -171,43 +160,65 @@ function MarginMarkupCalculator({ isEn }: { isEn: boolean }) {
         <ResultRow label={isEn ? "Margin (profit ÷ price)" : "هامش الربح (الربح ÷ سعر البيع)"} value={`${percentFmt.format(margin)}%`} strong />
         <ResultRow label={isEn ? "Markup (profit ÷ cost)" : "الإضافة (الربح ÷ التكلفة)"} value={`${percentFmt.format(markup)}%`} strong />
       </div>
-      <div className="border-t border-[#EAE8E1] pt-3">
-        <p className="emg-label">{isEn ? "Price from a target percent" : "سعر البيع من نسبة مستهدفة"}</p>
-        <div className="grid grid-cols-2 gap-1.5" role="group" aria-label={isEn ? "Target mode" : "نوع النسبة المستهدفة"}>
-          {(
-            [
-              { id: "margin" as const, ar: "هامش على السعر", en: "Margin" },
-              { id: "markup" as const, ar: "إضافة على التكلفة", en: "Markup" },
-            ]
-          ).map((option) => (
-            <button
-              key={option.id}
-              type="button"
-              aria-pressed={targetMode === option.id}
-              onClick={() => setTargetMode(option.id)}
-              className={cn(
-                "min-h-9 cursor-pointer rounded-full border px-2 text-[11px] font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40",
-                targetMode === option.id
-                  ? "relative z-10 border-[#047857] bg-[#047857] text-white"
-                  : "border-[var(--emg-border)] bg-white text-[var(--emg-ink)] hover:border-[#047857]/40",
-              )}
-            >
-              {isEn ? option.en : option.ar}
-            </button>
-          ))}
-        </div>
-        <div className="mt-2 grid grid-cols-2 gap-2">
-          <Field label={isEn ? "Cost" : "التكلفة"} value={targetCost} onChange={setTargetCost} suffix="EGP" />
-          <Field label={isEn ? "Target" : "النسبة المستهدفة"} value={targetPercent} onChange={setTargetPercent} suffix="%" />
-        </div>
-        <div className="mt-2">
-          <ResultRow label={isEn ? "Required selling price" : "سعر البيع المطلوب"} value={money(targetPrice)} strong />
-        </div>
-      </div>
       <p className="text-[10px] leading-relaxed text-[var(--emg-muted)]">
         {isEn
           ? "Same profit, two different denominators: margin is measured on price, markup on cost — never mix them in negotiations."
           : "نفس الربح بمقامين مختلفين: الهامش على سعر البيع والإضافة على التكلفة — ما تخلطهمش في التفاوض."}
+      </p>
+    </CalcCard>
+  );
+}
+
+function TargetPriceCalculator({ isEn }: { isEn: boolean }) {
+  const [targetCost, setTargetCost] = useState("7000");
+  const [targetPercent, setTargetPercent] = useState("30");
+  const [targetMode, setTargetMode] = useState<"margin" | "markup">("margin");
+
+  const targetCostValue = parseNum(targetCost);
+  const targetValue = parseNum(targetPercent);
+  const targetPrice =
+    targetMode === "margin"
+      ? targetValue >= 100
+        ? 0
+        : targetCostValue / (1 - targetValue / 100)
+      : targetCostValue * (1 + targetValue / 100);
+
+  return (
+    <CalcCard title={isEn ? "Selling price from a target percent" : "حاسبة سعر البيع من نسبة مستهدفة"}>
+      <div className="grid grid-cols-2 gap-1.5" role="group" aria-label={isEn ? "Target mode" : "نوع النسبة المستهدفة"}>
+        {(
+          [
+            { id: "margin" as const, ar: "هامش على السعر", en: "Margin" },
+            { id: "markup" as const, ar: "إضافة على التكلفة", en: "Markup" },
+          ]
+        ).map((option) => (
+          <button
+            key={option.id}
+            type="button"
+            aria-pressed={targetMode === option.id}
+            onClick={() => setTargetMode(option.id)}
+            className={cn(
+              "min-h-9 cursor-pointer rounded-full border px-2 text-[11px] font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40",
+              targetMode === option.id
+                ? "relative z-10 border-[#047857] bg-[#047857] text-white"
+                : "border-[var(--emg-border)] bg-white text-[var(--emg-ink)] hover:border-[#047857]/40",
+            )}
+          >
+            {isEn ? option.en : option.ar}
+          </button>
+        ))}
+      </div>
+      <div className="grid grid-cols-2 gap-2">
+        <Field label={isEn ? "Cost" : "التكلفة"} value={targetCost} onChange={setTargetCost} suffix="EGP" />
+        <Field label={isEn ? "Target" : "النسبة المستهدفة"} value={targetPercent} onChange={setTargetPercent} suffix="%" />
+      </div>
+      <div>
+        <ResultRow label={isEn ? "Required selling price" : "سعر البيع المطلوب"} value={money(targetPrice)} strong />
+      </div>
+      <p className="text-[10px] leading-relaxed text-[var(--emg-muted)]">
+        {isEn
+          ? "Margin targets divide by (1 − margin); markup targets multiply by (1 + markup)."
+          : "نسبة الهامش تقسم على (1 − الهامش)، ونسبة الإضافة تضرب في (1 + الإضافة)."}
       </p>
     </CalcCard>
   );
@@ -285,18 +296,65 @@ function BreakEvenCalculator({ isEn }: { isEn: boolean }) {
   );
 }
 
+type CalcId = "vat" | "margin" | "target" | "depreciation" | "breakeven";
+
+const CALC_TABS: { id: CalcId; ar: string; en: string }[] = [
+  { id: "vat", ar: "ضريبة VAT", en: "VAT" },
+  { id: "margin", ar: "الهامش والإضافة", en: "Margin vs Markup" },
+  { id: "target", ar: "سعر البيع المستهدف", en: "Target price" },
+  { id: "depreciation", ar: "الإهلاك", en: "Depreciation" },
+  { id: "breakeven", ar: "نقطة التعادل", en: "Break-even" },
+];
+
 export default function QuickCalculators({ api }: { api: AppApi }) {
   const { isEn } = api;
+  const [activeCalc, setActiveCalc] = useState<CalcId>("vat");
+
   return (
     <section className="space-y-3">
       <h2 className="flex items-center gap-2 text-base font-bold text-[var(--emg-ink)]">
         <Calculator size={17} aria-hidden="true" className="text-[var(--emg-brand)]" />
         {isEn ? "Quick calculators" : "الحاسبات السريعة"}
       </h2>
-      <div className="grid gap-3 lg:grid-cols-2">
+      <div
+        className="flex gap-1.5 overflow-x-auto pb-1"
+        role="tablist"
+        aria-label={isEn ? "Choose a calculator" : "اختار الحاسبة"}
+      >
+        {CALC_TABS.map((tab) => {
+          const active = activeCalc === tab.id;
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              role="tab"
+              aria-selected={active}
+              onClick={() => setActiveCalc(tab.id)}
+              className={cn(
+                "relative z-10 inline-flex min-h-10 shrink-0 cursor-pointer items-center whitespace-nowrap rounded-full border px-3.5 text-xs font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40 active:scale-[0.98]",
+                active
+                  ? "border-[#047857] bg-[#047857] text-white"
+                  : "border-[var(--emg-border)] bg-white text-[var(--emg-ink)] hover:border-[#047857]/40",
+              )}
+            >
+              {isEn ? tab.en : tab.ar}
+            </button>
+          );
+        })}
+      </div>
+      <div className={cn(activeCalc !== "vat" && "hidden")}>
         <VatCalculator isEn={isEn} />
+      </div>
+      <div className={cn(activeCalc !== "margin" && "hidden")}>
         <MarginMarkupCalculator isEn={isEn} />
+      </div>
+      <div className={cn(activeCalc !== "target" && "hidden")}>
+        <TargetPriceCalculator isEn={isEn} />
+      </div>
+      <div className={cn(activeCalc !== "depreciation" && "hidden")}>
         <DepreciationCalculator isEn={isEn} />
+      </div>
+      <div className={cn(activeCalc !== "breakeven" && "hidden")}>
         <BreakEvenCalculator isEn={isEn} />
       </div>
     </section>
