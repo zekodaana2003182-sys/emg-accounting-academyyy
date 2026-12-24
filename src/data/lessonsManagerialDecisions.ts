@@ -14,7 +14,7 @@ export const LESSONS_MANAGERIAL_DECISIONS: LessonDefinition[] = [
   /* --------------------- 01 · Introduction & quality --------------------- */
   {
     id: "lesson_man_01_introduction",
-    level: 1,
+    level: 6,
     order: 35,
     skillId: "skill_man_01_introduction",
     skillTitleAr: "مدخل المحاسبة الإدارية وجودة معلوماتها",
@@ -150,7 +150,7 @@ export const LESSONS_MANAGERIAL_DECISIONS: LessonDefinition[] = [
   /* --------------------- 02 · Advanced CVP additions --------------------- */
   {
     id: "lesson_man_02_advanced_cvp",
-    level: 2,
+    level: 6,
     order: 36,
     skillId: "skill_man_02_advanced_cvp",
     skillTitleAr: "إضافات متقدمة في تحليل التكلفة والحجم والربح",

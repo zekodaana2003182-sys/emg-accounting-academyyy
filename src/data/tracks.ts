@@ -168,14 +168,14 @@ export function isTrackId(value: unknown): value is TrackId {
 
 export type LessonLevelBadge = "تأسيسي" | "متوسط" | "متقدم";
 
-export function levelBadgeAr(level: 0 | 1 | 2 | 3): LessonLevelBadge {
+export function levelBadgeAr(level: number): LessonLevelBadge {
   if (level <= 1) return "تأسيسي";
-  if (level === 2) return "متوسط";
+  if (level <= 4) return "متوسط";
   return "متقدم";
 }
 
-export function levelBadgeEn(level: 0 | 1 | 2 | 3): string {
+export function levelBadgeEn(level: number): string {
   if (level <= 1) return "Foundations";
-  if (level === 2) return "Intermediate";
+  if (level <= 4) return "Intermediate";
   return "Advanced";
 }

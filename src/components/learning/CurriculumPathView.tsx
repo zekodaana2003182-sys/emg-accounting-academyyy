@@ -19,10 +19,48 @@ import {
 import { REQUIRED_DISTINCT_CONTEXTS } from "@/engine/masteryEngine";
 import LockedLessonActions from "@/components/learning/LockedLessonActions";
 import { getFeedback, pickEgyptianFeedback } from "@/data/egyptianFeedback";
+import { getTrackIdForLesson } from "@/data/tracks";
 import { resolveTrackMode } from "@/utils/trackMode";
 import { getCurrentJourneyLesson, getLessonUnlock, isLessonMastered, wasLessonSkipped } from "@/utils/lessonUnlock";
 import { cn } from "@/utils/cn";
 import type { AppApi } from "@/types/ui";
+
+/* Wraps Latin runs (IFRS 15, IAS 7, VAT, 3-Way Match…) in <bdi dir="ltr"> so
+   Arabic titles never flip English terms (BiDi-safe). */
+export function ArabicWithLatin({ text }: { text: string }) {
+  const parts = text.split(/([A-Za-z0-9]+(?:[\s\-&\/]+[A-Za-z0-9]+)*)/g);
+  return (
+    <>
+      {parts.map((part, index) =>
+        /[A-Za-z]/.test(part) ? (
+          <bdi key={index} dir="ltr">
+            {part}
+          </bdi>
+        ) : (
+          <span key={index}>{part}</span>
+        ),
+      )}
+    </>
+  );
+}
+
+/* Arabic pluralization for minutes: 1 دقيقة واحدة، 2 دقيقتان، 3–10 دقائق، 11+ دقيقة. */
+export function formatMinutesAr(minutes: number): string {
+  if (minutes === 1) return "دقيقة واحدة";
+  if (minutes === 2) return "دقيقتان";
+  if (minutes >= 3 && minutes <= 10) return `${minutes} دقائق`;
+  return `${minutes} دقيقة`;
+}
+
+const TRACK_BADGE_SHORT: Record<string, { ar: string; en: string }> = {
+  core: { ar: "أساسيات", en: "Core" },
+  financial: { ar: "مالية", en: "Financial" },
+  cost: { ar: "تكاليف", en: "Cost" },
+  tax: { ar: "ضرائب", en: "Tax" },
+  payroll: { ar: "رواتب", en: "Payroll" },
+  managerial: { ar: "إدارية", en: "Managerial" },
+  corporate: { ar: "شركات", en: "Corporate" },
+};
 
 /* ==========================================================================
    CurriculumPathView — Flattened 18-Lesson Curriculum Map (Levels 0–3)
@@ -57,14 +95,26 @@ export default function CurriculumPathView({
     Record<CurriculumLevelId, boolean>
   >(() => {
     const currentLevel = (getCurrentJourneyLesson(state)?.level ?? 0) as CurriculumLevelId;
-    return { 0: currentLevel === 0, 1: currentLevel === 1, 2: currentLevel === 2, 3: currentLevel === 3 };
+    return {
+      0: currentLevel === 0,
+      1: currentLevel === 1,
+      2: currentLevel === 2,
+      3: currentLevel === 3,
+      4: currentLevel === 4,
+      5: currentLevel === 5,
+      6: currentLevel === 6,
+      7: currentLevel === 7,
+      8: currentLevel === 8,
+    };
   });
   const [shakeLessonId, setShakeLessonId] = useState<string | null>(null);
   useEffect(() => {
     if (!levelSignal) return;
     setFilter(levelSignal.level);
     if (levelSignal.level === "all") {
-      setExpandedLevels({ 0: true, 1: true, 2: true, 3: true });
+      setExpandedLevels({
+        0: true, 1: true, 2: true, 3: true, 4: true, 5: true, 6: true, 7: true, 8: true,
+      });
     } else {
       setExpandedLevels((prev) => ({ ...prev, [levelSignal.level]: true }));
     }
@@ -115,6 +165,21 @@ export default function CurriculumPathView({
     onOpenLesson(item.id);
   };
 
+  /* Jump straight to the required previous lesson (expands its level). */
+  const goToLesson = (lessonId: string) => {
+    const target = CURRICULUM_BLUEPRINT.find((item) => item.id === lessonId);
+    if (!target) return;
+    setFilter("all");
+    setExpandedLevels((prev) => ({ ...prev, [target.level]: true }));
+    window.setTimeout(() => {
+      document
+        .getElementById(`lesson-${lessonId}`)
+        ?.scrollIntoView({ behavior: state.reducedMotion ? "auto" : "smooth", block: "center" });
+    }, 60);
+    const access = getLessonUnlock(lessonId, state);
+    if (access.unlocked) onOpenLesson(lessonId);
+  };
+
   return (
     <section id="curriculum-map" className="scroll-mt-24 space-y-4">
       {/* Header — clean unboxed heading on ivory background */}
@@ -127,19 +192,16 @@ export default function CurriculumPathView({
             </h2>
             <p className="mt-1 max-w-[46ch] text-xs leading-relaxed text-slate-600 sm:text-[13px]">
               {isEn
-                ? "Follow the 18 structured lessons from foundations to financial reporting, with practice and a mastery check in each lesson."
-                : "امشِ في 18 درسًا مرتبة من التأسيس لحد الإقفال والقوائم، بمثال عملي وتمرين تقييمي لكل درس."}
+                ? `Follow the ${totalAvailable} structured lessons from foundations to corporate accounting, with practice and a mastery check in each lesson.`
+                : `امشِ في ${totalAvailable} درسًا مرتبة من التأسيس لحد محاسبة الشركات، بمثال عملي وتمرين تقييمي لكل درس.`}
             </p>
             <p className="mt-1 text-xs text-[var(--emg-muted)]">{state.explanationTone === "colleague" && !isEn ? encouragement : getFeedback("journeyProgress", state.explanationTone, isEn)}</p>
           </div>
-          <span
-            className="num-tabular shrink-0 text-xs font-bold text-[var(--emg-ink)]"
-            dir="ltr"
-          >
-            {masteredAvailableCount} / {totalAvailable}{" "}
-            <span className="font-semibold text-[var(--emg-muted)]">
-              {isEn ? "mastered" : "متقن"}
-            </span>
+          <span className="shrink-0 text-xs font-bold text-[var(--emg-ink)]">
+            {isEn ? "mastered" : "متقن"}{" "}
+            <bdi dir="ltr" className="num-tabular">
+              {masteredAvailableCount} / {totalAvailable}
+            </bdi>
           </span>
         </div>
 
@@ -151,9 +213,9 @@ export default function CurriculumPathView({
           />
         </div>
 
-        {/* Level filter pills */}
+        {/* Level filter pills — single scrollable row, no page overflow */}
         <div
-          className="flex flex-nowrap gap-1.5 overflow-x-auto pb-1 pt-0.5"
+          className="flex flex-nowrap gap-1.5 overflow-x-auto whitespace-nowrap pb-1 pt-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           role="tablist"
           aria-label={isEn ? "Filter curriculum levels" : "تصفية مستويات المنهج"}
         >
@@ -164,6 +226,11 @@ export default function CurriculumPathView({
               { value: 1 as const, ar: "L1", en: "L1" },
               { value: 2 as const, ar: "L2", en: "L2" },
               { value: 3 as const, ar: "L3", en: "L3" },
+              { value: 4 as const, ar: "L4", en: "L4" },
+              { value: 5 as const, ar: "L5", en: "L5" },
+              { value: 6 as const, ar: "L6", en: "L6" },
+              { value: 7 as const, ar: "L7", en: "L7" },
+              { value: 8 as const, ar: "L8", en: "L8" },
             ] as const
           ).map((pill) => {
             const active = filter === pill.value;
@@ -317,9 +384,12 @@ export default function CurriculumPathView({
                         statusTone = "text-[#6E4E1F]";
                       }
 
+                      const trackId = getTrackIdForLesson(item.id);
+                      const trackBadge = trackId ? TRACK_BADGE_SHORT[trackId] : undefined;
                       return (
                         <li
                           key={item.id}
+                          id={`lesson-${item.id}`}
                           className="flex flex-col gap-3 px-4 py-3.5 transition-colors hover:bg-[var(--emg-bg)] sm:flex-row sm:items-center sm:justify-between sm:px-5"
                         >
                           <button
@@ -345,19 +415,23 @@ export default function CurriculumPathView({
                             </span>
                             <span className="pointer-events-none block min-w-0 flex-1 text-start">
                               <span className="block text-[13px] font-bold leading-snug text-[var(--emg-ink)] sm:text-sm">
-                                {isEn ? item.titleEn : item.titleAr}
+                                {isEn ? item.titleEn : <ArabicWithLatin text={item.titleAr} />}
                               </span>
                               <span
                                 className="mt-0.5 block text-[11px] leading-snug text-[var(--emg-muted)]"
                                 dir={isEn ? "rtl" : "ltr"}
                               >
-                                {isEn ? item.titleAr : item.titleEn}
+                                {isEn ? <ArabicWithLatin text={item.titleAr} /> : item.titleEn}
                               </span>
                               <span className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-[var(--emg-muted)]">
+                                {trackBadge ? (
+                                  <span className="rounded-full bg-[var(--emg-surface-alt)] px-2 py-0.5 text-[10px] font-bold text-[var(--emg-brand)]">
+                                    {isEn ? trackBadge.en : trackBadge.ar}
+                                  </span>
+                                ) : null}
                                 <span className="num-tabular inline-flex items-center gap-1">
                                   <Clock size={11} aria-hidden="true" />
-                                  {item.estimatedMinutes}{" "}
-                                  {isEn ? "min" : "دقيقة"}
+                                  {isEn ? `${item.estimatedMinutes} min` : formatMinutesAr(item.estimatedMinutes)}
                                 </span>
                                 {statusText ? (
                                   <span
@@ -376,10 +450,21 @@ export default function CurriculumPathView({
                                 ) : null}
                                 {wasLessonSkipped(item.id) && !mastered ? <span className="font-semibold text-[#6E4E1F]">{isEn ? "Skipped by challenge · not mastered" : "تم التخطي بالاختبار · لم يُسجّل إتقان"}</span> : null}
                                 {!access.unlocked ? (
-                                  <span className="inline-flex items-start gap-1 font-medium text-[var(--emg-muted)]">
-                                    <Lock size={12} className={cn("mt-0.5 shrink-0", shakeLessonId === item.id && "emg-lock-shake")} aria-hidden="true" />
-                                    {isEn ? access.reasonEn : access.reasonAr}
-                                  </span>
+                                  access.previousLesson ? (
+                                    <button
+                                      type="button"
+                                      onClick={() => goToLesson(access.previousLesson!.id)}
+                                      className="inline-flex cursor-pointer items-start gap-1 rounded-md font-medium text-[var(--emg-muted)] underline decoration-[var(--emg-border)] underline-offset-4 transition hover:text-[var(--emg-brand)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40"
+                                    >
+                                      <Lock size={12} className={cn("mt-0.5 shrink-0", shakeLessonId === item.id && "emg-lock-shake")} aria-hidden="true" />
+                                      {isEn ? access.reasonEn : access.reasonAr}
+                                    </button>
+                                  ) : (
+                                    <span className="inline-flex items-start gap-1 font-medium text-[var(--emg-muted)]">
+                                      <Lock size={12} className={cn("mt-0.5 shrink-0", shakeLessonId === item.id && "emg-lock-shake")} aria-hidden="true" />
+                                      {isEn ? access.reasonEn : access.reasonAr}
+                                    </span>
+                                  )
                                 ) : null}
                               </span>
                             </span>

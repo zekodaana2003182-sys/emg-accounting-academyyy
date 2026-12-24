@@ -14,7 +14,7 @@ export const LESSONS_COST_OPERATIONS: LessonDefinition[] = [
   /* --------------------- 04 · Materials cost & control --------------------- */
   {
     id: "lesson_cost_04_materials",
-    level: 2,
+    level: 5,
     order: 32,
     skillId: "skill_cost_04_materials",
     skillTitleAr: "تكلفة المواد والرقابة عليها وتسعير المنصرف",
@@ -150,7 +150,7 @@ export const LESSONS_COST_OPERATIONS: LessonDefinition[] = [
   /* --------------------- 05 · Labor cost (costing angle) --------------------- */
   {
     id: "lesson_cost_05_labor",
-    level: 2,
+    level: 5,
     order: 33,
     skillId: "skill_cost_05_labor",
     skillTitleAr: "تكلفة العمل البشري والأجور من زاوية التكاليف",

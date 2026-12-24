@@ -15,7 +15,7 @@ export const LESSONS_TAX_PART_B: LessonDefinition[] = [
   /* --------------------- 04 · Integrated return & e-system --------------------- */
   {
     id: "lesson_tax_04_return_esystem",
-    level: 2,
+    level: 7,
     order: 43,
     skillId: "skill_tax_04_return_esystem",
     skillTitleAr: "الإقرار الضريبي المتكامل والمنظومة الإلكترونية المصرية",
@@ -151,7 +151,7 @@ export const LESSONS_TAX_PART_B: LessonDefinition[] = [
   /* --------------------- 05 · Imports, exports, deemed --------------------- */
   {
     id: "lesson_tax_05_imports_exports",
-    level: 2,
+    level: 7,
     order: 44,
     skillId: "skill_tax_05_imports_exports",
     skillTitleAr: "الاستيراد والتصدير والتوريد المفترض والتالف",

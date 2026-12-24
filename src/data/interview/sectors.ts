@@ -1,48 +1,373 @@
-import {
-  Briefcase,
-  Building2,
-  Car,
-  GraduationCap,
-  HardHat,
-  HeartPulse,
-  Hotel,
-  Landmark,
-  Laptop,
-  Package,
-  ShoppingCart,
-  Store,
-  Truck,
-  UtensilsCrossed,
-} from "lucide-react";
-
 /* ==========================================================================
-   ZeroSum — Interview sectors (14 options, 13 with specific questions)
+   ZeroSum — Interview sectors (14) + sector-specific question banks.
+   Changing the sector for the same role changes the sector questions
+   inside the session (verified: restaurant vs construction differ).
    ========================================================================== */
+
+import type { EvalStrategy } from "./evaluators";
+
+export interface SectorQuestion {
+  id: string;
+  sectorId: string;
+  questionAr: string;
+  strategy: EvalStrategy;
+  concepts?: string[];
+  steps?: string[];
+  expectedValue?: number;
+  modelAr: string;
+  mistakeAr: string;
+  tipAr: string;
+  lessonId?: string;
+}
 
 export interface InterviewSector {
   id: string;
   titleAr: string;
   titleEn: string;
-  icon: typeof Briefcase;
+  shortAr: string;
+  shortEn: string;
 }
 
 export const INTERVIEW_SECTORS: InterviewSector[] = [
-  { id: "general", titleAr: "عام / أي شركة", titleEn: "General", icon: Briefcase },
-  { id: "fnb", titleAr: "مطعم / كافيه", titleEn: "F&B", icon: UtensilsCrossed },
-  { id: "trading", titleAr: "شركة تجارية وتوزيع", titleEn: "Trading & Distribution", icon: Store },
-  { id: "manufacturing", titleAr: "مصنع / شركة صناعية", titleEn: "Manufacturing", icon: Building2 },
-  { id: "construction", titleAr: "مقاولات وإنشاءات", titleEn: "Construction", icon: HardHat },
-  { id: "realestate", titleAr: "تطوير وإدارة عقارية", titleEn: "Real Estate", icon: Car },
-  { id: "hotel", titleAr: "فندق / سياحة", titleEn: "Hotel & Tourism", icon: Hotel },
-  { id: "retail", titleAr: "ريتيل / سوبرماركت وفروع", titleEn: "Retail", icon: ShoppingCart },
-  { id: "ecommerce", titleAr: "متجر إلكتروني", titleEn: "E-Commerce", icon: Package },
-  { id: "healthcare", titleAr: "مستشفى / مركز طبي / صيدلية", titleEn: "Healthcare", icon: HeartPulse },
-  { id: "logistics", titleAr: "شحن ولوجستيات", titleEn: "Logistics", icon: Truck },
-  { id: "accounting_office", titleAr: "مكتب محاسبة ومراجعة", titleEn: "Accounting Office", icon: GraduationCap },
-  { id: "tech", titleAr: "شركة تقنية / ستارت أب", titleEn: "Tech / Startup", icon: Laptop },
-  { id: "bank", titleAr: "بنك / خدمات مالية", titleEn: "Banking", icon: Landmark },
+  { id: "general", titleAr: "عام / أي شركة", titleEn: "General / Any company", shortAr: "عام", shortEn: "General" },
+  { id: "restaurant", titleAr: "مطعم / كافيه (F&B)", titleEn: "Restaurant / Café (F&B)", shortAr: "مطعم", shortEn: "F&B" },
+  { id: "trading", titleAr: "شركة تجارية وتوزيع", titleEn: "Trading & Distribution", shortAr: "تجاري", shortEn: "Trading" },
+  { id: "manufacturing", titleAr: "مصنع / شركة صناعية", titleEn: "Manufacturing", shortAr: "صناعي", shortEn: "Manufacturing" },
+  { id: "construction", titleAr: "مقاولات وإنشاءات", titleEn: "Construction", shortAr: "مقاولات", shortEn: "Construction" },
+  { id: "realestate", titleAr: "تطوير وإدارة عقارية", titleEn: "Real Estate Development", shortAr: "عقاري", shortEn: "Real Estate" },
+  { id: "hotel", titleAr: "فندق / سياحة", titleEn: "Hotel / Tourism", shortAr: "فندق", shortEn: "Hotel" },
+  { id: "retail", titleAr: "ريتيل / سوبرماركت وفروع", titleEn: "Retail / Supermarkets", shortAr: "ريتيل", shortEn: "Retail" },
+  { id: "ecommerce", titleAr: "متجر إلكتروني", titleEn: "E-Commerce", shortAr: "إلكتروني", shortEn: "E-Commerce" },
+  { id: "healthcare", titleAr: "مستشفى / مركز طبي / صيدلية", titleEn: "Healthcare / Pharmacy", shortAr: "طبي", shortEn: "Healthcare" },
+  { id: "logistics", titleAr: "شحن ولوجستيات", titleEn: "Logistics & Freight", shortAr: "شحن", shortEn: "Logistics" },
+  { id: "accounting_office", titleAr: "مكتب محاسبة ومراجعة", titleEn: "Accounting & Audit Office", shortAr: "مكتب محاسبة", shortEn: "Office" },
+  { id: "tech", titleAr: "شركة تقنية / ستارت أب", titleEn: "Tech / Startup", shortAr: "تقني", shortEn: "Tech" },
+  { id: "bank", titleAr: "بنك / خدمات مالية", titleEn: "Bank / Financial Services", shortAr: "بنك", shortEn: "Bank" },
 ];
 
 export const INTERVIEW_SECTOR_BY_ID = new Map<string, InterviewSector>(
   INTERVIEW_SECTORS.map((sector) => [sector.id, sector]),
 );
+
+export const SECTOR_QUESTIONS: SectorQuestion[] = [
+  /* ------------------------------ Restaurant ------------------------------ */
+  {
+    id: "sec_rest_foodcost",
+    sectorId: "restaurant",
+    questionAr: "في مطعم، تكلفة الطبق (Food Cost) طلعت 38% والمدير عايزها 30%. أول تحليل تعمله إيه؟",
+    strategy: "concept_checklist",
+    concepts: ["وصفة معيارية", "هالك", "جرد", "أسعار شراء"],
+    modelAr: "أقارن الوصفة المعيارية بالفعلي: كمية الخامة في الطبق وسعر الشراء الحالي، وأراجع الهالك والجرد الأسبوعي للمخزون سريع التلف. غالبًا الفرق بين سعر شراء وهالك غير مسجل، مش الطبق نفسه.",
+    mistakeAr: "رفع سعر الطبق فورًا دون معرفة هل الفرق سعر ولا كمية ولا هالك.",
+    tipAr: "Food Cost = تكلفة الخامات ÷ سعر البيع — فكّكها لسعر وكمية قبل أي قرار.",
+    lessonId: "lesson_cost_04_materials",
+  },
+  {
+    id: "sec_rest_pos",
+    sectorId: "restaurant",
+    questionAr: "كاشير POS في وردية المطعم بيقفل بفرق عجز 450 جنيه. خطواتك إيه؟",
+    strategy: "ordered_steps",
+    steps: ["تجميد الإغلاق", "مطابقة تقرير POS", "مراجعة الخصومات والمرتجعات", "محضر فرق"],
+    modelAr: "أجمّد إغلاق الوردية، وأطابق تقرير الـ POS بالكاش الفعلي، وأراجع الخصومات والمرتجعات المصرح بها، وأوثّق الفرق في محضر موقع قبل أي تسوية.",
+    mistakeAr: "تسوية العجز من جيب الكاشير أو من الإيراد دون محضر وسبب موثق.",
+    tipAr: "العجز المتكرر الصغير غالبًا خصومات غير مصرح بها — راجع صلاحيات الـ POS.",
+  },
+  {
+    id: "sec_rest_shrinkage",
+    sectorId: "restaurant",
+    questionAr: "جرد أسبوعي لخامات المطعم بيظهر نقص مستمر في الجبن واللحوم (Shrinkage). هتتصرف إزاي؟",
+    strategy: "star_behavioral",
+    concepts: ["جرد", "هالك", "صلاحيات", "توثيق"],
+    modelAr: "أعيد الجرد بعينة من الأصناف الأعلى قيمة، وأراجع صرف المطبخ مقابل الطلبات، وأقترح صلاحيات صرف بحدود وتوثيق كل حركة. النقص المتكرر غالبًا صرف غير مسجل مش سرقة بالضرورة.",
+    mistakeAr: "اتهام فريق المطبخ دون دليل أو تسوية الفرق بقيد فوري.",
+    tipAr: "Shrinkage = الفرق بين الدفتري والفعلي — صنّفه قبل ما تسوّيه.",
+  },
+  /* ----------------------------- Construction ----------------------------- */
+  {
+    id: "sec_cons_mostakhlas",
+    sectorId: "construction",
+    questionAr: "مقاول بيقدم مستخلص شهري. إيه المستندات اللي لازم تطلبها قبل الاعتماد؟",
+    strategy: "concept_checklist",
+    concepts: ["عقد", "كميات منفذة", "مستخلص", "اعتماد"],
+    modelAr: "أطلب العقد وبنود الأعمال، وكشف الكميات المنفذة المعتمد من الاستشاري، والمستخلص السابق للتراكم، وأطابق الكميات بالموقع قبل أي اعتماد. لا مستخلص بدون مستندات.",
+    mistakeAr: "اعتماد المستخلص من جدول Excel مقدم من المقاول دون مطابقة بالعقد والكميات.",
+    tipAr: "المستخلص = كميات منفذة معتمدة × أسعار العقد — لا اعتماد بدون الثلاثة.",
+    lessonId: "lesson_2_ar_ap",
+  },
+  {
+    id: "sec_cons_retention",
+    sectorId: "construction",
+    questionAr: "شرط العقد بيحجز 10% ضمان (Retention) من كل مستخلص. محاسبيًا بتسجله إزاي؟",
+    strategy: "journal_entry",
+    concepts: ["ضمان", "مستحق", "مستخلص", "التزام"],
+    modelAr: "أثبت المستخلص كاملًا، وأحجز الـ 10% التزامًا (ضمان محتجزة) لا مصروفًا، وأدفع الصافي. الضمان يُفرج عنه بعد الاستلام النهائي أو يُخصم منه الغرامات.",
+    mistakeAr: "اعتبار الضمان مصروفًا أو خصمًا نهائيًا من التكلفة.",
+    tipAr: "Retention التزام مؤقت — يظهر في الخصوم لحد الإفراج عنه.",
+  },
+  /* ------------------------------ Trading ------------------------------ */
+  {
+    id: "sec_trade_threeway",
+    sectorId: "trading",
+    questionAr: "في شركة توزيع، إيه أهم ضابط قبل دفع فاتورة مورد؟",
+    strategy: "concept_checklist",
+    concepts: ["مطابقة ثلاثية", "أمر شراء", "استلام", "فاتورة"],
+    modelAr: "المطابقة الثلاثية: أمر الشراء والاستلام الفعلي وفاتورة المورد — لا دفع إلا للأقل المتفق عليه، والفرق يُطلب به إشعار دائن.",
+    mistakeAr: "الدفع من الفاتورة وحدها دون مطابقة بالاستلام.",
+    tipAr: "ثلاث مصادر قبل أي صرف: طلبنا كام، استلمنا كام، بيطالب بكام.",
+    lessonId: "lesson_1_coa_documents",
+  },
+  {
+    id: "sec_trade_aging",
+    sectorId: "trading",
+    questionAr: "عملاء التوزيع متأخرين 90 يومًا. هتعرض إيه على الإدارة؟",
+    strategy: "star_behavioral",
+    concepts: ["أعمار ديون", "مخصص", "حد ائتمان", "تحصيل"],
+    modelAr: "أعرض كشف أعمار الدين ونسبة الشريحة فوق 90 يومًا وتاريخ التعثر، وأقترح حد ائتمان أو دفعًا مقدمًا جزئيًا، وأوثّق القرار لصاحب الصلاحية.",
+    mistakeAr: "الموافقة على بيع آجل جديد دون عرض المخاطر بالأرقام.",
+    tipAr: "دور المحاسب يعرض المخاطر بالأرقام لا يتشاجر مع المبيعات.",
+  },
+  /* --------------------------- Manufacturing --------------------------- */
+  {
+    id: "sec_mfg_variance",
+    sectorId: "manufacturing",
+    questionAr: "مصنع، انحراف تكلفة خامات طلع سالب كبير. أول تحليل تعمله إيه؟",
+    strategy: "concept_checklist",
+    concepts: ["انحراف سعر", "انحراف كمية", "معياري", "سبب"],
+    modelAr: "أفصل الانحراف لعنصر سعر (اشترينا أغلى من المعياري) وعنصر كمية (استهلكنا أكتر من المعياري)، لأن مسؤولية الأول مشتريات والتاني تشغيل.",
+    mistakeAr: "نسبة الانحراف كله للمشتريات أو للإنتاج دون فصله.",
+    tipAr: "الرقم الإجمالي وحده لا يوجّه أي قرار تصحيحي.",
+    lessonId: "lesson_cost_04_materials",
+  },
+  {
+    id: "sec_mfg_wip",
+    sectorId: "manufacturing",
+    questionAr: "في نهاية الشهر فيه إنتاج تحت التشغيل (WIP). بتعالجه محاسبيًا إزاي؟",
+    strategy: "journal_entry",
+    concepts: ["إنتاج تحت التشغيل", "مخزون", "تكلفة", "قيد"],
+    modelAr: "أثبت المواد والعمل والتحميل المنصرفة للإنتاج في حساب إنتاج تحت التشغيل، ولا أنقلها لتكلفة البضاعة المباعة إلا عند اكتمال الوحدات وبيعها. التكلفة تتبع الوحدات المكتملة.",
+    mistakeAr: "تحميل كل مصروفات الشهر على تكلفة البضاعة المباعة مرة واحدة.",
+    tipAr: "WIP أصل — يظهر في المخزون لحد ما الوحدات تكتمل.",
+  },
+  /* ---------------------------- Real estate ---------------------------- */
+  {
+    id: "sec_re_units",
+    sectorId: "realestate",
+    questionAr: "شركة تطوير عقاري باعت وحدات على دفعات مقدمة. بتسجل المقدمات إزاي؟",
+    strategy: "journal_entry",
+    concepts: ["مقدمات عملاء", "التزام", "إيراد مؤجل", "تسليم"],
+    modelAr: "المقدمات التزام (إيراد مؤجل) لا إيرادًا، وتُعترف إيرادًا مع التسليم أو بنسب الإنجاز حسب السياسة. الكاش زاد والالتزام زاد، والدخل لم يتأثر.",
+    mistakeAr: "اعتبار المقدمات إيرادًا كاملًا في سنة التحصيل.",
+    tipAr: "المقدم التزام حتى يتحقق الإيراد بالتسليم أو الإنجاز.",
+  },
+  {
+    id: "sec_re_costs",
+    sectorId: "realestate",
+    questionAr: "تكلفة مشروع عقاري بتتوزع على الوحدات. على أي أساس توزعها؟",
+    strategy: "concept_checklist",
+    concepts: ["توزيع تكلفة", "مساحة", "وحدات", "أرض"],
+    modelAr: "أوزع التكلفة المشتركة (الأرض والمرافق) على الوحدات بأساس ثابت موثق مثل المساحة القابلة للبيع، وأطبقه بثبات بين المشروعات.",
+    mistakeAr: "توزيع اعتباطي يخفي مشروعًا خاسرًا داخل مشروع رابح.",
+    tipAr: "أساس التوزيع الموثق الثابت هو ما يجعل تكلفة الوحدة قابلة للمراجعة.",
+  },
+  /* ------------------------------- Hotel ------------------------------- */
+  {
+    id: "sec_hotel_night",
+    sectorId: "hotel",
+    questionAr: "مدقق ليلي في فندق: إيه أهم مطابقة بيعملها قبل إغلاق اليوم؟",
+    strategy: "ordered_steps",
+    steps: ["مطابقة إشغال", "مراجعة خصومات", "مطابقة كاش", "إغلاق يومي"],
+    modelAr: "أطابق تقرير الإشغال والغرف المباعة بالفواتير، وأراجع الخصومات والغرف المجانية المصرح بها، وأطابق الكاش والبطاقات بالتقارير، ثم أغلق اليوم بتوقيع.",
+    mistakeAr: "إغلاق اليوم بفرق غير موثق على أمل تسويته بكرة.",
+    tipAr: "المدقق الليلي هو آخر عين على إيراد اليوم قبل ما يترحّل.",
+  },
+  {
+    id: "sec_hotel_minibar",
+    sectorId: "hotel",
+    questionAr: "ميني بار الغرف بيظهر نقص متكرر. هتتصرف إزاي؟",
+    strategy: "star_behavioral",
+    concepts: ["جرد", "استهلاك", "فوترة", "توثيق"],
+    modelAr: "أراجع فوترة استهلاك الغرف مقابل الجرد، وأقترح جردًا دوريًا للميني بار وتوثيق أي استهلاك غير مفوتر. النقص المتكرر غالبًا استهلاك غير مسجل.",
+    mistakeAr: "تحميل النقص على الغرفة دون دليل أو تجاهله تمامًا.",
+    tipAr: "كل استهلاك في الغرفة لازم يتحول لفاتورة أو يوثق كفاقد.",
+  },
+  /* ------------------------------- Retail ------------------------------- */
+  {
+    id: "sec_retail_pos",
+    sectorId: "retail",
+    questionAr: "فرع ريتيل بيقفل بفرق POS متكرر. خطواتك إيه؟",
+    strategy: "ordered_steps",
+    steps: ["تجميد الإغلاق", "مطابقة POS", "مراجعة المرتجعات", "محضر فرق"],
+    modelAr: "أجمّد إغلاق الفرع، وأطابق تقرير الـ POS بالكاش والبطاقات، وأراجع المرتجعات والخصومات المصرح بها، وأوثّق الفرق في محضر قبل أي تسوية.",
+    mistakeAr: "تسوية الفرق من الإيراد أو من الكاشير دون محضر.",
+    tipAr: "الفرق المتكرر الصغير غالبًا مرتجعات غير مصرح بها.",
+  },
+  {
+    id: "sec_retail_shrinkage",
+    sectorId: "retail",
+    questionAr: "جرد فرع ريتيل بيظهر نقص في أصناف سريعة البيع. هتحلله إزاي؟",
+    strategy: "concept_checklist",
+    concepts: ["جرد", "هالك", "سرقة", "تسوية"],
+    modelAr: "أعيد الجرد بعينة من الأصناف الأعلى قيمة، وأراجع حركة الصرف والمرتجعات حول تاريخ الجرد، وأصنّف الفرق: خطأ إدخال أو فقد فعلي، ثم تسوية معتمدة بعد معرفة السبب.",
+    mistakeAr: "تسوية الفرق بقيد فوري دون تحقيق في السبب.",
+    tipAr: "التسوية بعد معرفة السبب لا قبله.",
+  },
+  /* ----------------------------- E-commerce ----------------------------- */
+  {
+    id: "sec_ecom_gateway",
+    sectorId: "ecommerce",
+    questionAr: "متجر إلكتروني: بوابة الدفع بتسوي يوميًا وبيظهر فرق بين تقارير البوابة والبنك. هتعمل إيه؟",
+    strategy: "ordered_steps",
+    steps: ["مطابقة بوابة", "مراجعة رسوم", "تتبع المرتجعات", "تسوية"],
+    modelAr: "أطابق تقرير البوابة بالبنك يوميًا، وأفصل الرسوم والمرتجعات والمدفوعات المعلقة، وأتتبع أي مبلغ ناقص برقم العملية. الفرق غالبًا رسوم أو مرتجع لم يُسجل.",
+    mistakeAr: "اعتبار تقرير البوابة إيرادًا كاملًا دون خصم الرسوم والمرتجعات.",
+    tipAr: "الإيراد الصافي = مبيعات البوابة − الرسوم − المرتجعات.",
+  },
+  {
+    id: "sec_ecom_returns",
+    sectorId: "ecommerce",
+    questionAr: "مرتجعات الشحن المرتجع (COD) بتزيد. أثرها المحاسبي إيه؟",
+    strategy: "journal_entry",
+    concepts: ["مرتجع", "مخزون", "عميل", "قيد"],
+    modelAr: "أعكس الإيراد والعميل عند المرتجع، وأعيد البضاعة للمخزون بتكلفتها، وأثبت تكلفة الشحن المرتجع كمصروف. المرتجع ينقص الربح بقدر الهامش لا بقيمة البيع كاملة.",
+    mistakeAr: "عكس الإيراد فقط دون إعادة المخزون بتكلفته.",
+    tipAr: "المرتجع = عكس البيع + إعادة المخزون + مصروف شحن.",
+  },
+  /* ----------------------------- Healthcare ----------------------------- */
+  {
+    id: "sec_health_claims",
+    sectorId: "healthcare",
+    questionAr: "مستشفى بيحاسب شركات تأمين (Claims). إيه أهم مطابقة قبل إثبات الإيراد؟",
+    strategy: "concept_checklist",
+    concepts: ["مطالبات", "تأمين", "مستندات", "مطابقة"],
+    modelAr: "أطابق المطالبة المقدمة بمستندات العلاج والفاتورة المعتمدة، وأتابع القبول والرفض لكل شركة تأمين. لا إيراد نهائي قبل قبول المطالبة أو توثيق سبب الرفض.",
+    mistakeAr: "إثبات الإيراد كاملًا عند تقديم المطالبة دون متابعة القبول.",
+    tipAr: "إيراد التأمين يتحقق بالقبول لا بالتقديم.",
+  },
+  {
+    id: "sec_health_pharmacy",
+    sectorId: "healthcare",
+    questionAr: "صيدلية: أدوية قريبة الانتهاء بتظهر في الجرد. بتعالجها إزاي؟",
+    strategy: "journal_entry",
+    concepts: ["انتهاء", "مخصص", "مخزون", "إعدام"],
+    modelAr: "أكون مخصصًا للأدوية قريبة الانتهاء، وأوثّق الإعدام بمحضر معتمد عند الانتهاء الفعلي. لا أبقيها في المخزون بقيمتها الكاملة.",
+    mistakeAr: "إبقاء الأدوية المنتهية في المخزون بقيمتها الدفترية.",
+    tipAr: "المخزون يُقاس بالقيمة القابلة للتحقق لا بالتكلفة التاريخية.",
+  },
+  /* ------------------------------ Logistics ------------------------------ */
+  {
+    id: "sec_log_freight",
+    sectorId: "logistics",
+    questionAr: "شركة شحن: عميل طلب شحنة مستعجلة بتكلفة أعلى من السعر المتفق عليه. هتعمل إيه؟",
+    strategy: "star_behavioral",
+    concepts: ["هامش", "تكلفة", "تسعير", "توثيق"],
+    modelAr: "أحسب هامش الشحنة بالتكلفة الفعلية وأعرضه على صاحب الصلاحية قبل التنفيذ، وأقترح رسمًا إضافيًا للاستعجال. القرار يبقى موثقًا لا شفهيًا.",
+    mistakeAr: "تنفيذ الشحنة الخاسرة ثم اكتشاف الخسارة في نهاية الشهر.",
+    tipAr: "كل شحنة لها هامشها — احسبه قبل التنفيذ لا بعده.",
+  },
+  {
+    id: "sec_log_lc",
+    sectorId: "logistics",
+    questionAr: "شحنة استيراد باعتماد مستندي: إمتى تثبت المخزون والالتزام؟",
+    strategy: "journal_entry",
+    concepts: ["اعتماد مستندي", "مخزون", "التزام", "مستندات شحن"],
+    modelAr: "أثبت المخزون والالتزام عند وصول مستندات الشحن والبضاعة المطابقة، لا عند فتح الاعتماد. الاعتماد تعهد بنكي يتحول لالتزام فعلي بالمستندات.",
+    mistakeAr: "إثبات المخزون من لحظة فتح الاعتماد دون وصول بضاعة.",
+    tipAr: "المستندات المطابقة هي لحظة الاعتراف بالمخزون.",
+  },
+  /* ------------------------- Accounting office ------------------------- */
+  {
+    id: "sec_office_multi",
+    sectorId: "accounting_office",
+    questionAr: "مكتب محاسبة بيدير حسابات 10 شركات. إزاي تضمن إن قيود كل شركة صح؟",
+    strategy: "concept_checklist",
+    concepts: ["فصل حسابات", "دليل حسابات", "مراجعة", "توثيق"],
+    modelAr: "أفصل حسابات كل شركة بدليل حسابات مستقل وملفات منفصلة، وأراجع كل قيد بمستنده قبل الترحيل، وأعمل مطابقة شهرية لكل عميل. الخلط بين حسابات العملاء أخطر أخطاء المكاتب.",
+    mistakeAr: "حساب واحد مشترك لكل العملاء أو ترحيل دون مراجعة.",
+    tipAr: "كل عميل له ملف ودليل ومطابقة — لا خلط أبدًا.",
+  },
+  {
+    id: "sec_office_deadlines",
+    sectorId: "accounting_office",
+    questionAr: "عميل متأخر في إرسال مستنداته وموعد الإقرار قرب. هتتصرف إزاي؟",
+    strategy: "star_behavioral",
+    concepts: ["مواعيد", "تواصل", "توثيق", "مخاطر"],
+    modelAr: "أرسل تنبيهًا كتابيًا بموعد الإقرار والمخاطر، وأطلب المستندات الناقصة بقائمة محددة، وأوثّق أي تأخير من العميل. لو لم تصل، أُعدّ الإقرار على المتاح مع إفصاح كتابي.",
+    mistakeAr: "تأخير الإقرار بصمت أو تقديمه على بيانات ناقصة دون إفصاح.",
+    tipAr: "التنبيه الكتابي المبكر يحمي المكتب والعميل معًا.",
+  },
+  /* --------------------------------- Tech --------------------------------- */
+  {
+    id: "sec_tech_saas",
+    sectorId: "tech",
+    questionAr: "ستارت أب اشتراكات شهرية (SaaS): عميل دفع سنة مقدمًا. بتسجلها إزاي؟",
+    strategy: "journal_entry",
+    concepts: ["إيراد مؤجل", "اشتراك", "التزام", "اعتراف"],
+    modelAr: "أثبت الكاش كاملًا، وأعترف بالإيراد شهريًا على مدى الاشتراك، والباقي إيراد مؤجل (التزام). الكاش مقدمًا لا يعني إيرادًا مقدمًا.",
+    mistakeAr: "اعتبار الاشتراك السنوي إيرادًا كاملًا في شهر التحصيل.",
+    tipAr: "الإيراد يتبع الخدمة المقدمة لا تاريخ التحصيل.",
+  },
+  {
+    id: "sec_tech_burn",
+    sectorId: "tech",
+    questionAr: "ستارت أب: معدل الحرق الشهري (Burn Rate) بيزيد. هتعرض إيه على المؤسسين؟",
+    strategy: "concept_checklist",
+    concepts: ["حرق", "كاش", "مدرج", "قرار"],
+    modelAr: "أعرض الكاش الحالي ومعدل الحرق وعدد الشهور المتبقية قبل النفاد، مع أكبر 3 مصروفات وأثر كل قرار تخفيض. القرار يبقى مبنيًا على أرقام لا انطباعات.",
+    mistakeAr: "عرض الكاش دون معدل الحرق أو الشهور المتبقية.",
+    tipAr: "Runway = الكاش ÷ الحرق الشهري — الرقم الذي يهم المؤسسين.",
+  },
+  /* --------------------------------- Bank --------------------------------- */
+  {
+    id: "sec_bank_kyc",
+    sectorId: "bank",
+    questionAr: "بنك: عميل بيطلب فتح حساب وبياناته ناقصة. إيه أهم ضابط قبل الفتح؟",
+    strategy: "concept_checklist",
+    concepts: ["اعرف عميلك", "مستندات", "امتثال", "توثيق"],
+    modelAr: "أتحقق من مستندات اعرف عميلك (KYC) كاملة وسارية قبل الفتح، وأوثّق التحقق. لا حساب بدون هوية موثقة — ده ضابط امتثال مش إجراء شكلي.",
+    mistakeAr: "فتح الحساب ثم استكمال المستندات لاحقًا.",
+    tipAr: "KYC قبل الفتح لا بعده — الامتثال بوابة لا إجراء لاحق.",
+  },
+  {
+    id: "sec_bank_recon",
+    sectorId: "bank",
+    questionAr: "فرع بنك: مطابقة حسابات المراسلين بيظهر فرق متكرر صغير. خطواتك؟",
+    strategy: "ordered_steps",
+    steps: ["مطابقة مراسل", "تتبع الفرق", "مراجعة رسوم", "تصعيد"],
+    modelAr: "أطابق حساب المراسل بالكشوف الخارجية، وأتتبع الفرق المتكرر برقم العملية، وأراجع الرسوم والعمولات المطبقة، وأصعّد النمط المتكرر فورًا. الفرق الصغير المتكرر غالبًا رسم غير مطبق صح.",
+    mistakeAr: "تسوية الفرق بقيد إجمالي دون معرفة مصدره.",
+    tipAr: "الفرق المتكرر نمط — تتبعه برقم العملية لا بالمبلغ.",
+  },
+  /* ------------------------------- General ------------------------------- */
+  {
+    id: "sec_gen_close",
+    sectorId: "general",
+    questionAr: "شركة عامة: إقفال شهري، إيه أهم 3 تسويات قبل القوائم؟",
+    strategy: "ordered_steps",
+    steps: ["مستحقات", "مقدمات", "إهلاك", "مخصصات"],
+    modelAr: "أثبت المصروفات المستحقة والمقدمات، وأحسب الإهلاك، وأكوّن المخصصات اللازمة. التسويات هي ما يجعل القوائم صحيحة لا مجرد ميزان متوازن.",
+    mistakeAr: "إصدار القوائم بميزان متوازن دون أي تسويات.",
+    tipAr: "الميزان المتوازن لا يعني قوائم صحيحة — التسويات هي الفرق.",
+    lessonId: "lesson_2_adjustments",
+  },
+  {
+    id: "sec_gen_cash",
+    sectorId: "general",
+    questionAr: "شركة عامة: الربح كويس بس الكاش بيقل. هتشخّص إيه؟",
+    strategy: "concept_checklist",
+    concepts: ["عملاء", "مخزون", "موردون", "تدفقات"],
+    modelAr: "أراجع أعمار العملاء والمخزون والموردين: غالبًا ربح محبوس في عملاء متأخرين ومخزون زايد. الربح رأي والكاش حقيقة — الفرق في رأس المال العامل.",
+    mistakeAr: "الاحتفال بالربح دون النظر لتدفقات الكاش.",
+    tipAr: "الربح ≠ الكاش — الفرق دائمًا في رأس المال العامل.",
+    lessonId: "lesson_0_profit_cash",
+  },
+];
+
+export const SECTOR_QUESTIONS_BY_SECTOR: Record<string, SectorQuestion[]> = (() => {
+  const map: Record<string, SectorQuestion[]> = {};
+  for (const question of SECTOR_QUESTIONS) {
+    const list = map[question.sectorId] ?? [];
+    list.push(question);
+    map[question.sectorId] = list;
+  }
+  return map;
+})();

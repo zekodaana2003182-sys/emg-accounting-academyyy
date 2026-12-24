@@ -14,7 +14,7 @@ export const LESSONS_MANAGERIAL_PLANNING: LessonDefinition[] = [
   /* --------------------------- 04 · Pricing --------------------------- */
   {
     id: "lesson_man_04_pricing",
-    level: 2,
+    level: 6,
     order: 38,
     skillId: "skill_man_04_pricing",
     skillTitleAr: "قرارات التسعير: إضافة وهامش وتكلفة مستهدفة",

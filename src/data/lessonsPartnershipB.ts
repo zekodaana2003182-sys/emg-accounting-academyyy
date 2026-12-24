@@ -15,7 +15,7 @@ export const LESSONS_PARTNERSHIP_B: LessonDefinition[] = [
   /* --------------------------- 05 · Capital adjustment --------------------------- */
   {
     id: "lesson_corp_05_capital_adjustment",
-    level: 2,
+    level: 8,
     order: 50,
     skillId: "skill_corp_05_capital_adjustment",
     skillTitleAr: "تعديل رأس مال شركة التضامن وإعادة التقدير",
@@ -151,7 +151,7 @@ export const LESSONS_PARTNERSHIP_B: LessonDefinition[] = [
   /* --------------------- 06 · Admission, retirement, death --------------------- */
   {
     id: "lesson_corp_06_admission_retirement",
-    level: 2,
+    level: 8,
     order: 51,
     skillId: "skill_corp_06_admission_retirement",
     skillTitleAr: "انضمام وانفصال ووفاة شريك وتسوية الحقوق",

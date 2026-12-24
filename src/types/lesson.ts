@@ -71,7 +71,7 @@ export interface SoloTask {
 
 export interface LessonDefinition {
   id: string;
-  level: 0 | 1 | 2 | 3;
+  level: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
   order: number;
   skillId: string;
   skillTitleAr: string;

@@ -19,7 +19,7 @@ export const LESSONS_LEVEL_2_AND_3_FINAL: LessonDefinition[] = [
      ------------------------------------------------------------------------ */
   {
     id: "lesson_2_inventory",
-    level: 2,
+    level: 3,
     order: 13,
     skillId: "skill_l2_inventory",
     skillTitleAr: "الجرد المستمر والدوري وتكلفة البضاعة المباعة",
@@ -316,7 +316,7 @@ export const LESSONS_LEVEL_2_AND_3_FINAL: LessonDefinition[] = [
      ------------------------------------------------------------------------ */
   {
     id: "lesson_2_adjustments",
-    level: 2,
+    level: 3,
     order: 14,
     skillId: "skill_l2_adjustments",
     skillTitleAr: "التسويات الجردية (المستحق والمقدم)",
@@ -611,7 +611,7 @@ export const LESSONS_LEVEL_2_AND_3_FINAL: LessonDefinition[] = [
      ------------------------------------------------------------------------ */
   {
     id: "lesson_2_depreciation",
-    level: 2,
+    level: 3,
     order: 15,
     skillId: "skill_l2_depreciation",
     skillTitleAr: "الإهلاك الشهري والمخصصات واستبعاد الأصول",
@@ -1200,7 +1200,7 @@ export const LESSONS_LEVEL_2_AND_3_FINAL: LessonDefinition[] = [
      ------------------------------------------------------------------------ */
   {
     id: "lesson_3_statements",
-    level: 3,
+    level: 4,
     order: 17,
     skillId: "skill_l3_statements",
     skillTitleAr: "إعداد وقراءة القوائم المالية الأساسية",

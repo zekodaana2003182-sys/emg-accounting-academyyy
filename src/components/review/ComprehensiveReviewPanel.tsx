@@ -63,7 +63,7 @@ interface QuizQuestion {
   key: string;
   lessonId: string;
   lessonOrder: number;
-  lessonLevel: 0 | 1 | 2 | 3;
+  lessonLevel: number;
   lessonTitleAr: string;
   skillTitleAr: string;
   scenarioAr: string;
@@ -104,7 +104,7 @@ function buildDynamicQuiz(
   type ScoredLesson = {
     lessonId: string;
     order: number;
-    level: 0 | 1 | 2 | 3;
+    level: number;
     titleAr: string;
     skillTitleAr: string;
     priority: number;

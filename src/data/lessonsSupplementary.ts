@@ -151,7 +151,7 @@ export const LESSONS_SUPPLEMENTARY: LessonDefinition[] = [
   /* ------------------- Applied trading statements (COGS) ------------------ */
   {
     id: "lesson_2_trading_cogs",
-    level: 2,
+    level: 3,
     order: 20,
     skillId: "skill_l2_trading_cogs",
     skillTitleAr: "قوائم المنشآت التجارية وتكلفة البضاعة المباعة",

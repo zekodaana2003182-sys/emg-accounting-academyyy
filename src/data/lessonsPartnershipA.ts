@@ -15,7 +15,7 @@ export const LESSONS_PARTNERSHIP_A: LessonDefinition[] = [
   /* --------------------------- 01 · Introduction --------------------------- */
   {
     id: "lesson_corp_01_introduction",
-    level: 1,
+    level: 8,
     order: 46,
     skillId: "skill_corp_01_introduction",
     skillTitleAr: "مدخل شركات الأشخاص وأنواعها ومقارنتها بشركات الأموال",
@@ -151,7 +151,7 @@ export const LESSONS_PARTNERSHIP_A: LessonDefinition[] = [
   /* --------------------------- 02 · Formation --------------------------- */
   {
     id: "lesson_corp_02_formation",
-    level: 2,
+    level: 8,
     order: 47,
     skillId: "skill_corp_02_formation",
     skillTitleAr: "تكوين رأسمال شركة التضامن والمركز الافتتاحي",
@@ -287,7 +287,7 @@ export const LESSONS_PARTNERSHIP_A: LessonDefinition[] = [
   /* --------------------- 03 · Current accounts & distributions --------------------- */
   {
     id: "lesson_corp_03_current_distributions",
-    level: 2,
+    level: 8,
     order: 48,
     skillId: "skill_corp_03_current_distributions",
     skillTitleAr: "الحسابات الجارية للشركاء وفوائدها وقواعد التوزيع",

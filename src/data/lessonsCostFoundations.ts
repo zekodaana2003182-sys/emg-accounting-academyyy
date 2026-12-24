@@ -15,7 +15,7 @@ export const LESSONS_COST_FOUNDATIONS: LessonDefinition[] = [
   /* --------------------- 01 · Nature & system design --------------------- */
   {
     id: "lesson_cost_01_foundations",
-    level: 1,
+    level: 5,
     order: 29,
     skillId: "skill_cost_01_foundations",
     skillTitleAr: "ماهية محاسبة التكاليف وتصميم نظامها",
@@ -151,7 +151,7 @@ export const LESSONS_COST_FOUNDATIONS: LessonDefinition[] = [
   /* --------------------- 02 · Classification & behavior --------------------- */
   {
     id: "lesson_cost_02_classification",
-    level: 1,
+    level: 5,
     order: 30,
     skillId: "skill_cost_02_classification",
     skillTitleAr: "تبويب عناصر التكاليف وسلوكها مع حجم النشاط",

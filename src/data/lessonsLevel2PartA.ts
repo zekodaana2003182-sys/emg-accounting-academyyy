@@ -1221,7 +1221,7 @@ export const LESSONS_LEVEL_2_PART_A: LessonDefinition[] = [
      ------------------------------------------------------------------------ */
   {
     id: "lesson_2_checks",
-    level: 2,
+    level: 3,
     order: 11,
     skillId: "skill_l2_checks",
     skillTitleAr: "الشيكات وأوراق القبض والدفع والشيك المرتد",

@@ -15,7 +15,7 @@ export const LESSONS_ADVANCED_STANDARDS: LessonDefinition[] = [
   /* ------------------------------ IFRS 15 ------------------------------ */
   {
     id: "lesson_3_ifrs15_revenue",
-    level: 3,
+    level: 4,
     order: 23,
     skillId: "skill_l3_ifrs15_revenue",
     skillTitleAr: "الاعتراف بالإيراد وفق IFRS 15",
@@ -151,7 +151,7 @@ export const LESSONS_ADVANCED_STANDARDS: LessonDefinition[] = [
   /* ------------------------------ IFRS 16 ------------------------------ */
   {
     id: "lesson_3_ifrs16_leases",
-    level: 3,
+    level: 4,
     order: 24,
     skillId: "skill_l3_ifrs16_leases",
     skillTitleAr: "عقود الإيجار من منظور المستأجر IFRS 16",
@@ -287,7 +287,7 @@ export const LESSONS_ADVANCED_STANDARDS: LessonDefinition[] = [
   /* ------------------------------- FX ------------------------------- */
   {
     id: "lesson_3_fx_differences",
-    level: 3,
+    level: 4,
     order: 25,
     skillId: "skill_l3_fx_differences",
     skillTitleAr: "معالجة فروق أسعار الصرف والاستيراد",
@@ -423,7 +423,7 @@ export const LESSONS_ADVANCED_STANDARDS: LessonDefinition[] = [
   /* --------------------------- IAS 1 / IFRS 18 --------------------------- */
   {
     id: "lesson_3_ias1_presentation",
-    level: 3,
+    level: 4,
     order: 26,
     skillId: "skill_l3_ias1_presentation",
     skillTitleAr: "العرض المالي وفق IAS 1 والاستعداد لـ IFRS 18",
@@ -559,7 +559,7 @@ export const LESSONS_ADVANCED_STANDARDS: LessonDefinition[] = [
   /* ---------------------------- Deferred tax ---------------------------- */
   {
     id: "lesson_3_deferred_tax",
-    level: 3,
+    level: 4,
     order: 27,
     skillId: "skill_l3_deferred_tax",
     skillTitleAr: "الضريبة المؤجلة: أصول والتزامات ضريبية مؤجلة",

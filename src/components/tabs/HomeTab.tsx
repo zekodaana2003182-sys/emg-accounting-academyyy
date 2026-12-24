@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 import FirstMonthHub from "@/components/home/FirstMonthHub";
 import QuickReviewModal from "@/components/learning/QuickReviewModal";
-import CurriculumPathView from "@/components/learning/CurriculumPathView";
+import CurriculumPathView, { ArabicWithLatin } from "@/components/learning/CurriculumPathView";
 import { ALL_AVAILABLE_LESSONS, ALL_AVAILABLE_LESSON_BY_ID } from "@/data/curriculumIndex";
 import {
   ACADEMY_TRACKS,
@@ -244,8 +244,11 @@ export default function HomeTab({
         </div>
 
         <div className="flex items-center gap-3">
-          <span dir="ltr" className="num-tabular shrink-0 text-sm font-bold text-[var(--emg-ink)]">
-            {masteredLessonsCount} / {totalLessonsCount}
+          <span className="shrink-0 text-sm font-bold text-[var(--emg-ink)]">
+            {isEn ? "mastered" : "متقن"}{" "}
+            <bdi dir="ltr" className="num-tabular">
+              {masteredLessonsCount} / {totalLessonsCount}
+            </bdi>
           </span>
           <div className="emg-progress-track h-1.5 flex-1" dir="ltr">
             <span
@@ -253,9 +256,6 @@ export default function HomeTab({
               style={{ transform: `scaleX(${masteredRatio})` }}
             />
           </div>
-          <span className="shrink-0 text-xs font-semibold text-[var(--emg-muted)]">
-            {isEn ? "mastered" : "متقن"}
-          </span>
         </div>
 
         <CurriculumPathView api={api} onOpenLesson={openLesson} />
@@ -282,11 +282,11 @@ export default function HomeTab({
           </p>
 
           <div className="mt-4 flex items-center gap-2">
-            <span dir="ltr" className="num-tabular text-base font-bold text-[var(--emg-ink)]">
-              {masteredLessonsCount} / {totalLessonsCount}
-            </span>
-            <span className="text-xs font-semibold text-[var(--emg-muted)]">
-              {isEn ? "mastered" : "متقن"}
+            <span className="text-base font-bold text-[var(--emg-ink)]">
+              {isEn ? "mastered" : "متقن"}{" "}
+              <bdi dir="ltr" className="num-tabular">
+                {masteredLessonsCount} / {totalLessonsCount}
+              </bdi>
             </span>
           </div>
           <div className="emg-progress-track mt-2 h-1.5 max-w-md">
@@ -329,7 +329,7 @@ export default function HomeTab({
                 </span>
                 <span className="pointer-events-none min-w-0 flex-1">
                   <span className="block text-sm font-bold leading-snug text-[var(--emg-ink)]">
-                    {isEn ? "All 18 lessons mastered" : "أتقنت الـ 18 درسًا كاملة"}
+                    {isEn ? `All ${totalLessonsCount} lessons mastered` : `أتقنت الـ ${totalLessonsCount} درسًا كاملة`}
                   </span>
                   <span className="mt-0.5 block text-xs leading-relaxed text-[var(--emg-muted)]">
                     {isEn ? "Keep practicing in the simulation lab." : "كمّل التدريب العملي في معمل المحاكاة."}
@@ -361,10 +361,10 @@ export default function HomeTab({
                     {String(nextLesson.order).padStart(2, "0")} · L{nextLesson.level}
                   </span>
                   <span className="mt-0.5 block text-sm font-bold leading-snug text-[var(--emg-ink)]">
-                    {isEn ? nextLesson.titleEn : nextLesson.titleAr}
+                    {isEn ? nextLesson.titleEn : <ArabicWithLatin text={nextLesson.titleAr} />}
                   </span>
                   <span className="mt-0.5 block text-xs leading-relaxed text-[var(--emg-muted)]" dir={isEn ? "rtl" : "ltr"}>
-                    {isEn ? nextLesson.titleAr : nextLesson.titleEn}
+                    {isEn ? <ArabicWithLatin text={nextLesson.titleAr} /> : nextLesson.titleEn}
                   </span>
                 </span>
               </button>
@@ -383,7 +383,7 @@ export default function HomeTab({
                   onClick={openCurriculum}
                   className="inline-flex min-h-11 cursor-pointer items-center px-2 text-xs font-bold text-[var(--emg-brand)] underline decoration-[var(--emg-border)] underline-offset-4 transition hover:decoration-[var(--emg-brand)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40"
                 >
-                  {isEn ? "View all 18 lessons" : "عرض الـ 18 درس"}
+                  {isEn ? `View all ${totalLessonsCount} lessons` : `عرض الـ ${totalLessonsCount} درس`}
                 </button>
               </div>
             </>
@@ -480,11 +480,11 @@ export default function HomeTab({
                 {isEn ? selectedTrack.taglineEn : selectedTrack.taglineAr}
               </span>
               {trackLessons.length > 0 ? (
-                <span className="num-tabular mt-1.5 block text-sm font-bold text-[var(--emg-ink)]" dir="ltr">
-                  {trackMasteredCount} / {trackLessons.length}
-                  <span className="ms-1 text-[11px] font-semibold text-[var(--emg-muted)]">
-                    {isEn ? "lessons completed" : "دروس مكتملة"}
-                  </span>
+                <span className="mt-1.5 block text-sm font-bold text-[var(--emg-ink)]">
+                  {isEn ? "lessons completed" : "دروس مكتملة"}{" "}
+                  <bdi dir="ltr" className="num-tabular">
+                    {trackMasteredCount} / {trackLessons.length}
+                  </bdi>
                 </span>
               ) : null}
             </span>
@@ -586,7 +586,7 @@ export default function HomeTab({
                       aria-label={isEn ? lesson.titleEn : lesson.titleAr}
                     >
                       <span className="block text-sm font-bold leading-snug text-[var(--emg-ink)]">
-                        {isEn ? lesson.titleEn : lesson.titleAr}
+                        {isEn ? lesson.titleEn : <ArabicWithLatin text={lesson.titleAr} />}
                       </span>
                       <span className="mt-1 block text-[11px] leading-relaxed text-[var(--emg-muted)]">
                         <span className="font-bold text-[var(--emg-brand)]">{isEn ? "You will learn: " : "ستتعلم: "}</span>
@@ -669,7 +669,7 @@ export default function HomeTab({
       {allLessonsDone ? (
         <div className="flex items-center gap-2 text-xs font-semibold text-[var(--emg-success)]">
           <CheckCircle2 size={15} aria-hidden="true" />
-          <span>{isEn ? "All 18 lessons mastered — great work!" : "مبروك! أتقنت الـ 18 درسًا كاملة."}</span>
+          <span>{isEn ? `All ${totalLessonsCount} lessons mastered — great work!` : `مبروك! أتقنت الـ ${totalLessonsCount} درسًا كاملة.`}</span>
         </div>
       ) : null}
 

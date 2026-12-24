@@ -428,6 +428,7 @@ export default function ReferencesTab({
               setWeakestAxis(axis);
               setInterviewRoleId(roleId);
             }}
+            onOpenLesson={onOpenLesson}
           />
         </>
       ) : null}

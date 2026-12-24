@@ -16,7 +16,7 @@ export const LESSONS_TAX_PART_A: LessonDefinition[] = [
   /* --------------------------- 01 · VAT basics --------------------------- */
   {
     id: "lesson_tax_01_vat_basics",
-    level: 1,
+    level: 7,
     order: 40,
     skillId: "skill_tax_01_vat_basics",
     skillTitleAr: "أساسيات ضريبة القيمة المضافة وقيودها",
@@ -152,7 +152,7 @@ export const LESSONS_TAX_PART_A: LessonDefinition[] = [
   /* ------------------------ 02 · Registration ------------------------ */
   {
     id: "lesson_tax_02_registration",
-    level: 1,
+    level: 7,
     order: 41,
     skillId: "skill_tax_02_registration",
     skillTitleAr: "التسجيل الضريبي وملف الامتثال في مصر",
