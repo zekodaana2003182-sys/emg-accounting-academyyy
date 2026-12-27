@@ -37,6 +37,8 @@ import {
 import Drawer from "@/components/common/Drawer";
 import ConfirmModal from "@/components/common/ConfirmModal";
 import ComprehensiveReviewPanel from "@/components/review/ComprehensiveReviewPanel";
+import FinalExamPanel from "@/components/review/FinalExamPanel";
+import PortfolioExportButton from "@/components/profile/PortfolioExportButton";
 import MistakeLogPanel from "@/components/profile/MistakeLogPanel";
 import DailyReviewCard from "@/components/learning/DailyReviewCard";
 import BackupAndSafetyPanel from "@/components/profile/BackupAndSafetyPanel";
@@ -194,6 +196,7 @@ export default function ProfileTab({
           >
             {isEn ? "Go to Challenges tab" : "روح لتبويب التحديات"}
           </button>
+          <PortfolioExportButton api={api} />
         </div>
 
         {/* Compact segmented switch safe on 360px mobile */}
@@ -300,7 +303,7 @@ export default function ProfileTab({
           </div>
           <DailyReviewCard api={api} />
           <MistakeLogPanel api={api} onOpenLesson={onOpenLesson} />
-          <ComprehensiveReviewPanel api={api} onOpenLesson={onOpenLesson} />
+          <ComprehensiveReviewPanel api={api} onOpenLesson={onOpenLesson} finalAssessment={<FinalExamPanel api={api} onOpenLesson={onOpenLesson} />} />
         </div>
       ) : (
         <div className="space-y-4">

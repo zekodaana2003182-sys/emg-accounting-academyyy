@@ -15,6 +15,9 @@ import {
   ExternalLink,
 } from "lucide-react";
 import RichText from "@/components/learning/RichText";
+import AdditionalGuidedPractice from "@/components/learning/AdditionalGuidedPractice";
+import PracticeEntryEditor from "@/components/learning/PracticeEntryEditor";
+import PracticeFeedback, { PracticeCorrectAnswer } from "@/components/learning/PracticeFeedback";
 import SmartReminderBanner from "@/components/common/SmartReminderBanner";
 import ConfusingTwinCard from "@/components/learning/ConfusingTwinCard";
 import { CONFUSING_TWIN_BY_LESSON } from "@/data/confusingTwins";
@@ -51,6 +54,7 @@ import type {
 } from "@/types/lesson";
 import type { Misconception } from "@/data/misconceptions";
 import type { ExplanationTone } from "@/types/domain";
+import { practiceQuestionType, PRACTICE_TYPE_LABELS } from "@/utils/practiceGrading";
 
 /* ==========================================================================
    LessonPlayer — reusable Worked → Faded → Solo → Summary player.
@@ -170,6 +174,8 @@ export default function LessonPlayer({
   const [hintMessage, setHintMessage] = useState("");
   const [pickedQuestion, setPickedQuestion] = useState<PickedQuestion | null>(null);
   const [soloTextAnswer, setSoloTextAnswer] = useState("");
+  const [soloSpecificFeedback, setSoloSpecificFeedback] = useState("");
+  const attemptSubmitting = useRef(false);
   const [summaryNotice, setSummaryNotice] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [objectivesOpen, setObjectivesOpen] = useState(false);
@@ -243,6 +249,8 @@ export default function LessonPlayer({
     setSoloPersonality("");
     setHintMessage("");
     setSoloTextAnswer("");
+    setSoloSpecificFeedback("");
+    attemptSubmitting.current = false;
     setSummaryNotice(false);
     setPickedQuestion(pickQuestion(lesson, initialSlot));
   }, [lesson]);
@@ -293,9 +301,12 @@ export default function LessonPlayer({
     setSoloPersonality("");
     setHintMessage("");
     setSoloTextAnswer("");
+    setSoloSpecificFeedback("");
+    attemptSubmitting.current = false;
   };
 
   const selectSoloTask = (index: number) => {
+    if (index === soloTaskIndex && pickedQuestion) return;
     setSoloTaskIndex(index);
     setPickedQuestion(pickQuestion(lesson, index));
     resetSoloAttempt();
@@ -306,14 +317,17 @@ export default function LessonPlayer({
     resetSoloAttempt();
   };
 
-  const recordSoloAnswer = (correct: boolean, option?: LessonOption) => {
+  const recordSoloAnswer = (correct: boolean, option?: LessonOption, specificFeedback = "") => {
     if (soloCorrect !== null || !pickedQuestion) return;
+    if (attemptSubmitting.current) return;
+    attemptSubmitting.current = true;
     const assisted = soloUsedHint || soloRevealed;
     const feedback = correct
       ? toneText(tone, currentTask.praise)
-      : option?.customNoteAr ?? currentTask.verificationLines.join(" ") ?? GENERIC_WRONG.colleague;
+      : specificFeedback || option?.customNoteAr || currentTask.verificationLines.join(" ") || GENERIC_WRONG.colleague;
     const input = {
       contextId: slotTask.contextId,
+      type: practiceQuestionType(currentTask),
       correct,
       usedHint: soloUsedHint,
       usedGuidedSolution: false,
@@ -333,6 +347,7 @@ export default function LessonPlayer({
     setSoloOptionId(option?.id ?? null);
     setSoloResult(result);
     setSoloCorrect(correct);
+    setSoloSpecificFeedback(specificFeedback);
     setSoloAssisted(assisted);
     setSoloExplanation(correct ? currentTask.praise : GENERIC_WRONG);
     const personality = getFeedback(result.justMastered ? "mastery" : correct ? "correct" : "wrong", tone, isEn);
@@ -773,6 +788,8 @@ export default function LessonPlayer({
         {/* Stage 3: Faded guided practice */}
         {stage === 3 ? (
           <div className="space-y-3">
+            <section data-testid="guided-practice" data-type="guided" className="space-y-3">
+            <h3 className="text-sm font-bold text-[var(--emg-ink)]">التدريب الموجّه 1 من 2</h3>
             <div className="emg-banner-warning flex items-start gap-2">
               <AlertTriangle size={15} aria-hidden="true" className="mt-0.5 shrink-0" />
               <p>
@@ -854,12 +871,16 @@ export default function LessonPlayer({
                 )}
               </div>
             ) : null}
+            {fadedFeedback && !fadedFeedback.correct ? <PracticeFeedback api={api} correct={false} detail={fadedFeedback.option.customNoteAr} showReasoning={!fadedMisconception} question={{ id: `guided-original-${lesson.id}`, type: "mcq", titleAr: lesson.titleAr, scenarioAr: lesson.fadedExample.promptAr, hintAr: lesson.fadedExample.givenSummaryLines.join(" "), options: lesson.fadedExample.options, verificationLines: [toneText(tone, lesson.fadedExample.solutionExplain)], praise: lesson.fadedExample.solutionExplain }} /> : null}
+            </section>
+            {lesson.guidedTasks?.[1] ? <AdditionalGuidedPractice key={lesson.guidedTasks[1].contextId} api={api} task={lesson.guidedTasks[1]} /> : null}
           </div>
         ) : null}
 
         {/* Stage 4: Solo 2/2 */}
         {stage === 4 ? (
           <div className="space-y-3">
+            <p data-testid="independent-question-count" className="text-xs leading-relaxed text-[var(--emg-muted)]">عندك <bdi dir="ltr" className="num-tabular">{lesson.soloTasks.length}</bdi> أسئلة مستقلة متنوعة. الإتقان يفضل بعد سياقين مختلفين صح بدون تلميح أو كشف إجابة؛ وباقي الأسئلة تدريب إضافي بيتسجل في محاولاتك ومراجعتك.</p>
             <div className="rounded-xl border border-[var(--emg-border)] bg-[var(--emg-surface-alt)] p-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <p className="text-xs font-bold text-[var(--emg-ink)]">
@@ -900,6 +921,10 @@ export default function LessonPlayer({
                 <button
                   key={task.contextId}
                   type="button"
+                  data-testid="solo-task-tab"
+                  data-question-type={task.type ?? "theory"}
+                  aria-label={isEn ? `Task ${index + 1}` : `المهمة ${index + 1}`}
+                  aria-pressed={soloTaskIndex === index}
                   onClick={() => selectSoloTask(index)}
                   className={cn(
                     "relative z-10 min-h-11 rounded-full border px-3 text-[11px] font-bold transition-colors",
@@ -909,15 +934,17 @@ export default function LessonPlayer({
                   )}
                 >
                   {isEn ? `Task ${index + 1}` : `المهمة ${index + 1}`}
+                  <span className="ms-1 text-[10px] opacity-85">· {PRACTICE_TYPE_LABELS[task.type ?? "theory"]}</span>
                 </button>
               ))}
             </div>
 
-            <div data-testid="solo-question" className="rounded-xl border border-[var(--emg-border)] bg-[var(--emg-surface)] p-3">
+            <div data-testid="solo-question" data-question-type={practiceQuestionType(currentTask)} data-context-id={slotTask.contextId} data-question-id={currentTask.id} className="min-w-0 rounded-xl border border-[var(--emg-border)] bg-[var(--emg-surface)] p-3">
               <p className="num-tabular mb-2 text-[11px] font-semibold text-[#6E4E1F]">
                 {isEn ? `Rotating question · Attempt ${pickedQuestion?.attempt ?? 1}` : `سؤال متجدد · المحاولة ${pickedQuestion?.attempt ?? 1}`}
               </p>
               <p className="text-xs font-bold text-[var(--emg-ink)]">{currentTask.titleAr}</p>
+              <p className="mt-1 text-[11px] font-bold text-[var(--emg-brand)]">{PRACTICE_TYPE_LABELS[practiceQuestionType(currentTask)]}</p>
               <p className="mt-1 whitespace-pre-line text-xs leading-relaxed text-[var(--emg-muted)]"><RichText api={api} text={currentTask.scenarioAr} /></p>
 
               {currentTask.type === "mcq" ? <div className="mt-3 space-y-1.5">
@@ -950,7 +977,9 @@ export default function LessonPlayer({
                     </button>
                   );
                 })}
-              </div> : (
+              </div> : currentTask.type === "journal" && slotTask.type === "entry" ? (
+                <PracticeEntryEditor key={`${lesson.id}:${slotTask.contextId}:${pickedQuestion?.attempt ?? 0}`} api={api} question={currentTask} disabled={soloCorrect !== null || !pickedQuestion} onSubmit={(correct, reason) => recordSoloAnswer(correct, undefined, reason)} />
+              ) : (
                 <div className="mt-3 space-y-2">
                   <label htmlFor="solo-typed-answer" className="block text-xs font-bold text-[var(--emg-ink)]">
                     {currentTask.type === "numeric" ? (isEn ? "Your numeric answer" : "إجابتك الرقمية") : (isEn ? "Journal lines" : "سطور القيد")}
@@ -1001,6 +1030,7 @@ export default function LessonPlayer({
                   {currentTask.type === "journal" ? ` ${currentTask.correctLines.map((line) => `${line.account} | ${line.side} | ${line.amount}`).join("; ")}` : null}
                 </p>
               ) : null}
+              {soloRevealed ? <div className="mt-3 rounded-xl border border-[var(--emg-border)] bg-[var(--emg-surface-alt)] p-3 text-xs text-[var(--emg-ink)]"><PracticeCorrectAnswer api={api} question={currentTask} /></div> : null}
             </div>
 
             {soloResult && soloExplanation ? (
@@ -1061,13 +1091,16 @@ export default function LessonPlayer({
                     {currentTask.verificationLines.map((line, index) => <p key={index} className="mt-1">{line}</p>)}
                   </div>
                 ) : null}
+                <PracticeFeedback api={api} question={currentTask} correct={soloCorrect === true} detail={soloSpecificFeedback || soloOption?.customNoteAr} showReasoning={!soloMisconception} />
                 {!soloCorrect || soloAssisted ? (
                   <button
                     type="button"
                     className="emg-btn emg-btn-secondary w-full"
                     onClick={tryAnotherQuestion}
+                    aria-label={!soloCorrect ? "حاول تاني" : undefined}
                   >
                     <RotateCcw size={15} aria-hidden="true" />
+                    {!soloCorrect && !isEn ? <span>حاول تاني: </span> : null}
                     {!soloCorrect
                       ? (isEn ? "Try a different question on the same idea" : "جرّب سؤال تاني بنفس الفكرة")
                       : (isEn ? "Solve a new question without a hint to prove mastery" : "حل سؤال جديد بدون تلميح لإثبات الإتقان")}
@@ -1078,6 +1111,7 @@ export default function LessonPlayer({
                     {isEn ? "Continue to the other question" : "انتقل للسؤال الآخر"}
                   </button>
                 ) : null}
+                {soloCorrect && mastered && soloTaskIndex < lesson.soloTasks.length - 1 ? <button type="button" data-testid="continue-extra-practice" className="emg-btn emg-btn-secondary min-h-11 w-full" onClick={() => selectSoloTask(soloTaskIndex + 1)}>كمّل التدريب الإضافي: السؤال التالي</button> : null}
               </div>
             ) : null}
 

@@ -18,6 +18,7 @@ import type {
 } from "../types/domain";
 import type { JournalEntry } from "../types/accounting";
 import type { Task15Decision } from "../types/simulator";
+import { normalizeExamResults } from "../utils/examResults";
 
 export const STORAGE_KEY = "emg_academy_v1";
 export const SCHEMA_VERSION = 1;
@@ -100,6 +101,8 @@ export function createInitialState(nowISO = new Date().toISOString()): AppStateV
     closedPeriods: [],
     nextEntrySeq: 1,
     completedLessonIds: [],
+    examResults: [],
+    examLastQuestionIds: [],
     experienceLog: [],
     auditLog: [],
     savedAtISO: nowISO,
@@ -396,6 +399,8 @@ export function normalizeAppState(state: AppStateV1): AppStateV1 {
     closedPeriods: state.closedPeriods ?? [],
     nextEntrySeq: state.nextEntrySeq ?? 1,
     completedLessonIds: state.completedLessonIds ?? [],
+    examResults: normalizeExamResults(state.examResults),
+    examLastQuestionIds: Array.isArray(state.examLastQuestionIds) ? [...new Set(state.examLastQuestionIds.filter((id): id is string => typeof id === "string"))] : [],
     simulatorState: rawSim
       ? {
           ...rawSim,

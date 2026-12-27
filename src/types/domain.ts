@@ -4,6 +4,8 @@
 
 import type { JournalEntry } from "./accounting";
 import type { SimulatorState } from "./simulator";
+import type { IndependentQuestionType } from "./lesson";
+import type { ExamResult } from "./exam";
 
 export type AccountCategory = 1 | 2 | 3 | 4 | 5;
 
@@ -75,6 +77,8 @@ export interface SkillAttempt {
   id: string;
   skillId: string;
   contextId: string;
+  /** Optional on legacy saves; every new independent attempt records its type. */
+  type?: IndependentQuestionType;
   correct: boolean;
   usedHint: boolean;
   usedGuidedSolution: boolean;
@@ -100,6 +104,7 @@ export interface SkillProgress {
 
 export interface SkillAttemptInput {
   contextId: string;
+  type?: IndependentQuestionType;
   correct: boolean;
   usedHint: boolean;
   usedGuidedSolution: boolean;
@@ -221,6 +226,9 @@ export interface AppStateV1 {
   completedLessonIds?: string[];
   /** Isolated simulator slice — optional for backward compatibility. */
   simulatorState?: SimulatorState;
+  /** Local final-assessment history; optional for pre-exam v1 backups. */
+  examResults?: ExamResult[];
+  examLastQuestionIds?: string[];
   experienceLog: ExperienceLogEntry[];
   auditLog: AuditLogEntry[];
   savedAtISO: string;

@@ -12,6 +12,7 @@ import type { EvalStrategy } from "./evaluators";
 import { INTERVIEW_ROLE_BY_ID } from "./roles";
 import { INTERVIEW_SECTOR_BY_ID, SECTOR_QUESTIONS_BY_SECTOR } from "./sectors";
 import { normalizeArabic } from "./textNormalizer";
+import { appendSupplementalInterviewQuestions } from "./supplementalBank";
 
 export type RoundType = "full" | "technical" | "hr";
 export type ExperienceLevel = "student" | "fresh" | "mid" | "senior";
@@ -142,7 +143,7 @@ function toSessionQuestion(item: InterviewBankQuestion): SessionQuestion {
   };
 }
 
-export function buildSession(profile: SessionProfile): SessionQuestion[] {
+export function buildOriginalSession(profile: SessionProfile): SessionQuestion[] {
   const role = INTERVIEW_ROLE_BY_ID.get(profile.roleId);
   const sector = INTERVIEW_SECTOR_BY_ID.get(profile.sectorId);
   const group = role?.group ?? "A";
@@ -195,6 +196,10 @@ export function buildSession(profile: SessionProfile): SessionQuestion[] {
     return [intro, ...roleQuestions.slice(0, 3), ...sectorQuestions.slice(0, 1)];
   }
   return [intro, ...roleQuestions.slice(0, 4), ...sectorQuestions.slice(0, 1)];
+}
+
+export function buildSession(profile: SessionProfile, random: () => number = Math.random): SessionQuestion[] {
+  return appendSupplementalInterviewQuestions(profile, buildOriginalSession(profile), random);
 }
 
 /** Three smart questions the candidate should ask the interviewer. */

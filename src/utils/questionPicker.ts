@@ -2,6 +2,7 @@ import type { LessonDefinition, LessonOption, SoloTask } from "@/types/lesson";
 import type { JournalAnswerLine, PickedQuestion, QuestionBank, QuestionHistory, QuestionVariant } from "@/utils/questionBankTypes";
 import { QUESTION_BANK_L0L1 } from "@/data/questionBankL0L1";
 import { QUESTION_BANK_L2L3 } from "@/data/questionBankL2L3";
+import { normalizeDigits } from "@/utils/money";
 
 export const QUESTION_VARIANTS_STORAGE_KEY = "emg_question_variants_v1";
 
@@ -10,6 +11,15 @@ let memoryHistory: QuestionHistory = Object.create(null);
 let storageUnavailable = false;
 
 export function legacyQuestion(task: SoloTask): QuestionVariant {
+  if (task.type === "entry" && task.correctLines) {
+    return { ...task, id: "0", type: "journal", practiceType: "entry", correctLines: task.correctLines };
+  }
+  if (task.type === "numeric" && task.correctValue !== undefined) {
+    return { ...task, id: "0", type: "numeric", practiceType: "numeric", correctValue: task.correctValue, tolerance: task.tolerance ?? 0.01 };
+  }
+  if (task.type === "scenario") {
+    return { ...task, id: "0", type: "mcq", practiceType: "scenario", options: [...task.options] };
+  }
   return { ...task, id: "0", type: "mcq", options: [...task.options] };
 }
 
@@ -126,8 +136,8 @@ export function checkMcqAnswer(question: QuestionVariant, optionId: string): boo
 
 export function checkNumericAnswer(question: QuestionVariant, value: string): boolean {
   if (question.type !== "numeric" || !value.trim()) return false;
-  const parsed = Number(value.trim().replace(/,/g, ""));
-  return Number.isFinite(parsed) && Math.abs(parsed - question.correctValue) <= (question.tolerance ?? 0.000001);
+  const parsed = Number(normalizeDigits(value).trim().replace(/,/g, ""));
+  return Number.isFinite(parsed) && Math.abs(parsed - question.correctValue) <= (question.tolerance ?? 0.000001) + 1e-9;
 }
 
 export function checkJournalAnswer(question: QuestionVariant, lines: JournalAnswerLine[]): boolean {

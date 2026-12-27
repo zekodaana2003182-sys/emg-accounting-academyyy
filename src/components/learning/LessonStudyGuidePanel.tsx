@@ -168,6 +168,7 @@ export default function LessonStudyGuidePanel({
   onGoToWorked?: () => void;
 }) {
   const { isEn, showToast } = api;
+  const videoSearchQuery = `شرح ${lessonTitleAr}${lessonTitleAr.includes("محاسب") ? "" : " محاسبة"}`;
   const [open, setOpen] = useState(defaultOpen);
   const [tab, setTab] = useState<StudyGuideTab>(initialTab);
   /* Only the first section is open at first (the first section of the requested tab). */
@@ -614,7 +615,7 @@ export default function LessonStudyGuidePanel({
                     <p className="text-[11px] font-bold text-[var(--emg-ink)]">
                       روابط بحث مباشرة لهذا الدرس فقط (تفتح بحثًا خارجيًا — ليست روابط PDF ثابتة)
                     </p>
-                    <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+                    <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                       <a
                         href={buildSearchUrl("web", guide.tailoredResources.searchQueryAr)}
                         target="_blank"
@@ -633,16 +634,6 @@ export default function LessonStudyGuidePanel({
                       >
                         <Search size={13} aria-hidden="true" />
                         بحث OpenStax / EN
-                        <ExternalLink size={11} aria-hidden="true" />
-                      </a>
-                      <a
-                        href={buildSearchUrl("video", guide.tailoredResources.videoSearchQueryAr)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-xl border border-[var(--emg-border)] bg-[var(--emg-surface)] px-2.5 text-[11px] font-bold text-[var(--emg-brand)] transition-colors hover:border-[var(--emg-secondary)]"
-                      >
-                        <Video size={13} aria-hidden="true" />
-                        بحث فيديو للدرس
                         <ExternalLink size={11} aria-hidden="true" />
                       </a>
                     </div>
@@ -681,35 +672,25 @@ export default function LessonStudyGuidePanel({
                     </div>
                   </div>
 
-                  {/* Slot for future verified direct links */}
-                  {guide.tailoredResources.verifiedDirectLinks.length > 0 ? (
-                    <div className="space-y-1.5">
-                      <p className="text-xs font-bold text-[var(--emg-ink)]">
-                        روابط مباشرة موثّقة
-                      </p>
-                      <div className="space-y-1.5">
-                        {guide.tailoredResources.verifiedDirectLinks.map((link, idx) => (
-                          <a
-                            key={idx}
-                            href={link.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="flex min-h-10 items-start justify-between gap-2 rounded-xl border border-[var(--emg-border)] bg-[var(--emg-surface)] px-3 py-2 transition hover:border-[#047857]/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40"
-                          >
-                            <span className="min-w-0">
-                              <span className="block text-[11px] font-bold leading-relaxed text-[var(--emg-brand)]">
-                                {link.labelAr}
-                              </span>
-                              <span className="block text-[10px] leading-relaxed text-[var(--emg-muted)]">
-                                {isEn ? "Verified external video — opens in a new tab." : "فيديو خارجي موثّق على YouTube — يفتح في تبويب جديد."}
-                              </span>
-                            </span>
-                            <ExternalLink size={12} aria-hidden="true" className="mt-0.5 shrink-0 text-[var(--emg-brand)]" />
-                          </a>
-                        ))}
-                      </div>
-                    </div>
-                  ) : null}
+                  {/* Keep one title-based YouTube action here, next to the worked example. */}
+                  <div data-testid="lesson-youtube-search" className="space-y-2 rounded-xl border border-[var(--emg-border)] bg-[var(--emg-surface-alt)] p-3">
+                    <h3 className="flex items-start gap-1.5 text-xs font-bold text-[var(--emg-ink)]">
+                      <Video size={14} aria-hidden="true" className="mt-0.5 shrink-0 text-[var(--emg-brand)]" />
+                      <span>فيديوهات إضافية مقترحة (بحث YouTube)</span>
+                    </h3>
+                    <a
+                      data-testid="lesson-youtube-search-link"
+                      href={buildSearchUrl("video", videoSearchQuery)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="relative z-10 inline-flex min-h-11 w-full items-center justify-center gap-2 whitespace-normal rounded-xl border border-[#047857] bg-[#047857] px-3 py-2 text-center text-xs font-bold text-white transition-colors hover:bg-[#065F46] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--emg-secondary)] sm:w-auto"
+                    >
+                      <span>ابحث عن شرح هذا الدرس على YouTube</span>
+                      <ExternalLink size={15} aria-hidden="true" className="shrink-0" />
+                    </a>
+                    <p data-testid="lesson-youtube-search-title" className="break-words text-[11px] leading-relaxed text-[var(--emg-muted)]" dir="rtl">بحث بعنوان: {lessonTitleAr}</p>
+                    <p className="text-[10px] leading-relaxed text-[var(--emg-muted)]">يفتح نتائج بحث YouTube في تبويب جديد — ليست فيديوهات موثّقة أو معتمدة من الأكاديمية.</p>
+                  </div>
                   {onGoToWorked ? <button type="button" onClick={onGoToWorked} className="relative z-10 emg-btn emg-btn-primary text-white">{isEn ? "Continue to worked example" : "انتقل للمثال المحلول ←"}</button> : null}
                 </div>
               </GuideSection>

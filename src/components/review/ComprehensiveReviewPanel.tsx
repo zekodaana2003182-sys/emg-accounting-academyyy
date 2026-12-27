@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import {
   AlertTriangle,
   BookOpen,
@@ -240,9 +240,11 @@ function getReadinessTierAr(score: number, total: number): {
 export default function ComprehensiveReviewPanel({
   api,
   onOpenLesson,
+  finalAssessment,
 }: {
   api: AppApi;
   onOpenLesson?: (lessonId: string) => void;
+  finalAssessment?: ReactNode;
 }) {
   const { state, isEn } = api;
   const [seed, setSeed] = useState(1);
@@ -619,6 +621,7 @@ export default function ComprehensiveReviewPanel({
       </section>
 
       {/* ---------------- Dynamic 10-Question Review Quiz ---------------- */}
+      {finalAssessment ?? (
       <section className="emg-card emg-card-pad space-y-3">
         <div className="flex flex-wrap items-start justify-between gap-2">
           <div className="min-w-0 flex-1">
@@ -825,6 +828,7 @@ export default function ComprehensiveReviewPanel({
           })}
         </div>
       </section>
+      )}
     </div>
   );
 }

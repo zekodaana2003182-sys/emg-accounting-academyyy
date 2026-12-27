@@ -1,4 +1,4 @@
-import type { LessonOption, ToneCopy } from "@/types/lesson";
+import type { IndependentQuestionType, LessonOption, ToneCopy } from "@/types/lesson";
 
 export interface QuestionVariantBase {
   id: string;
@@ -8,6 +8,8 @@ export interface QuestionVariantBase {
   verificationLines: string[];
   praise: ToneCopy;
   audit?: QuestionAudit;
+  practiceType?: IndependentQuestionType;
+  whyCommonAr?: string;
 }
 
 export interface QuestionAudit {

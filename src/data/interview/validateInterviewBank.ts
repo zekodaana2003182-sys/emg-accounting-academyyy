@@ -8,6 +8,9 @@ import { INTERVIEW_BANK } from "../interviewBank";
 import { INTERVIEW_ROLES } from "./roles";
 import { INTERVIEW_SECTORS, SECTOR_QUESTIONS } from "./sectors";
 import { buildIntroQuestion, type SessionProfile } from "./sessionGenerator";
+import { INTERVIEW_INTEGRATION, SUPPLEMENTAL_INTERVIEW_QUESTIONS } from "./supplementalBank";
+import { evaluateAnswerSmart } from "./evaluators";
+import { EVAL_CONFIG } from "./evalConfig";
 
 const VALID_STRATEGIES = new Set([
   "intro_rubric",
@@ -98,6 +101,30 @@ export function validateInterviewBank(): string[] {
   }
   if (intro.strategy !== "intro_rubric") errors.push("intro: strategy must be intro_rubric");
   if (!intro.questionAr.includes("إسلام")) errors.push("intro: must greet by first name");
+
+  const combinedIds = new Set<string>();
+  for (const question of [...INTERVIEW_BANK, ...SECTOR_QUESTIONS, ...SUPPLEMENTAL_INTERVIEW_QUESTIONS.map(item => item.question)]) {
+    if (combinedIds.has(question.id)) errors.push(`combined: duplicate id ${question.id}`);
+    combinedIds.add(question.id);
+  }
+  for (const item of SUPPLEMENTAL_INTERVIEW_QUESTIONS) {
+    const question = item.question;
+    if (item.sourceId !== question.id) errors.push(`supplement ${question.id}: source ID changed`);
+    if (item.roleId && !roleIds.has(item.roleId)) errors.push(`supplement ${question.id}: unknown role`);
+    if (item.sectorId && !sectorIds.has(item.sectorId)) errors.push(`supplement ${question.id}: unknown sector`);
+    if (!VALID_STRATEGIES.has(question.strategy)) errors.push(`supplement ${question.id}: unknown strategy`);
+    if (!question.questionAr.trim() || !question.modelAr.trim() || !question.mistakeAr.trim() || !question.tipAr.trim()) errors.push(`supplement ${question.id}: missing content or feedback`);
+    if (question.strategy === "concept_checklist" && !question.concepts.length) errors.push(`supplement ${question.id}: missing concepts`);
+    if (question.strategy === "ordered_steps" && (!question.steps || question.steps.length < 2)) errors.push(`supplement ${question.id}: missing ordered steps`);
+    if (question.strategy === "calculation" && !Number.isFinite(question.expectedValue)) errors.push(`supplement ${question.id}: missing numeric expectation`);
+    if (question.strategy === "journal_entry" && !question.journalAccounts?.length) errors.push(`supplement ${question.id}: missing journal expectations`);
+    if (evaluateAnswerSmart({ ...question, answer: question.modelAr }).score < EVAL_CONFIG.bands.developing) errors.push(`supplement ${question.id}: model incompatible with unchanged evaluator`);
+    for (const phrase of FORBIDDEN) if (question.questionAr.includes(phrase) || question.modelAr.includes(phrase)) errors.push(`supplement ${question.id}: forbidden phrase "${phrase}"`);
+  }
+  for (const [source, total] of Object.entries(INTERVIEW_INTEGRATION.sourceTotals)) {
+    const count = INTERVIEW_INTEGRATION.accepted.filter(item => item.sourceFile === source).length + INTERVIEW_INTEGRATION.excluded.filter(item => item.sourceFile === source).length;
+    if (count !== total) errors.push(`supplement ${source}: an input question is unaccounted for`);
+  }
 
   return errors;
 }

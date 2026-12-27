@@ -571,6 +571,9 @@ export default function App() {
       stateRef.current = {
         ...stateRef.current,
         skillProgress: { ...stateRef.current.skillProgress, [skillMeta.skillId]: result.updated },
+        reviewQueueIds: input.type
+          ? [...new Set([...stateRef.current.reviewQueueIds, input.contextId])]
+          : stateRef.current.reviewQueueIds,
       };
       setState((previous) => ({
         ...previous,
@@ -578,6 +581,9 @@ export default function App() {
           ...previous.skillProgress,
           [skillMeta.skillId]: result.updated,
         },
+        reviewQueueIds: input.type
+          ? [...new Set([...previous.reviewQueueIds, input.contextId])]
+          : previous.reviewQueueIds,
         savedAtISO: new Date().toISOString(),
       }));
       addAudit({

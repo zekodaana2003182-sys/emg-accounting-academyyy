@@ -67,6 +67,7 @@ export function recordSkillAttempt(
     id: attemptId,
     skillId: skillMeta.skillId,
     contextId: input.contextId,
+    type: input.type ?? "theory",
     correct: input.correct,
     usedHint: input.usedHint,
     usedGuidedSolution: input.usedGuidedSolution,

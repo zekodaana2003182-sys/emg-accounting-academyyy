@@ -59,6 +59,13 @@ export interface FadedQuestion {
   solutionExplain: ToneCopy;
 }
 
+export type IndependentQuestionType = "theory" | "entry" | "numeric" | "scenario";
+
+export interface GuidedTask extends FadedQuestion {
+  type: "guided";
+  contextId: string;
+}
+
 export interface SoloTask {
   contextId: string;
   titleAr: string;
@@ -67,6 +74,11 @@ export interface SoloTask {
   options: LessonOption[];
   verificationLines: string[];
   praise: ToneCopy;
+  type?: IndependentQuestionType;
+  correctLines?: { account: string; side: "debit" | "credit"; amount: number }[];
+  correctValue?: number;
+  tolerance?: number;
+  whyCommonAr?: string;
 }
 
 export interface LessonDefinition {
@@ -100,6 +112,7 @@ export interface LessonDefinition {
   };
   fadedExample: FadedQuestion;
   soloTasks: SoloTask[];
+  guidedTasks?: GuidedTask[];
   summary: ToneCopy;
   relatedCoaCodes: string[];
   relatedGlossaryIds: string[];

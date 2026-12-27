@@ -1,0 +1,1001 @@
+{
+  "description": "Local pre-addition integrity baseline. No GitHub access is needed.",
+  "protectedFiles": {
+    "index.html": "6c8b7a9bafec536a28f5d7c8cc83cf3e33c56021edbee412189abba191714f75",
+    "package-lock.json": "e979af97f62bf6c8768f0d59ab3774bf80f91409e5ebd575c32b732c75d61382",
+    "package.json": "1a4f9ec7bed99be456473d3cc8f83d6d66dc4561505692c46268403d3b0c8046",
+    "src/assets/section-career.jpg": "110323556510abf90d3e20e63040b7274362d68badf9c0e09d683e20aa2064b0",
+    "src/assets/section-career.png": "5cd2a2402721b58e8082d27bd95384903e1525bcf6ba3f4692b7634b489a0a63",
+    "src/assets/section-profile.jpg": "a7dcdd12f0bc04378e289c2110fbac780a3b5f39c31ae22746d1dbb400e6264b",
+    "src/assets/section-profile.png": "7e2adb6fd3eca8d7d6b064b346b1756fce585daaa1aa0767855a8650b3b9b5f4",
+    "src/assets/section-references.jpg": "d3ef67cce05b985968d9f904fb4b1fb75f0ae85f4bd63954710079ac0ec4a338",
+    "src/assets/section-references.png": "d7bf96f4fed33f516e1bf37d284095084359c3edb55423a4a44fc5a6e24f975d",
+    "src/assets/section-roadmap.jpg": "d03766522b5062c48ac268ee86f3ce0c18866e4b9187c27a722a85b30dd2f770",
+    "src/assets/section-roadmap.png": "441c53fd3555ace0cfed1f33bffac3481b3267e3824f5adf3e36c30905302ed6",
+    "src/assets/section-simulator.jpg": "6f833652675fd0f94fcffbb31fb952d2d61a8078d43363f95cb6ce3d5a948b02",
+    "src/assets/section-simulator.png": "17097ca89c78b4d8baf9911af1af87a71796c60881a0d99559de67db62267238",
+    "src/components/challenges/ChallengesHub.tsx": "a3c5655f95067f7d105ecbf8078638a4f4f88728bc904cdb6c9f7c069ffc4331",
+    "src/components/challenges/MillionaireGame.tsx": "0ba4ac8f051a18ee75b99c5647a0e7411bdb4eab18dc7f84c82623251cdb26ef",
+    "src/components/challenges/TrapGame.tsx": "fea6c818b2d895a3e6975a5e243bdf805a55c92118a6e50290383e8a20db5335",
+    "src/components/challenges/UnitReviewQuiz.tsx": "71f7cec1868c738e7d80775f2d9665fe0579880906845f8fc2d6178fa77c010e",
+    "src/components/common/Amount.tsx": "8dd40be72089d10910c0c3598f481ba3d501bbac24e903bf697001679c557074",
+    "src/components/common/ConfirmModal.tsx": "cd5946aa10e19c7487df839c13350c85748f1214bd1a48ccbe98943bf7263e20",
+    "src/components/common/Drawer.tsx": "43f3de250a587c779c76688f2e597fcbf28083b26de57b9faf0a242cf3ecb327",
+    "src/components/common/EmgLogo.tsx": "3dda5892de044fa684a46b7dd565fbe3ba8471a1c2c4c0727f07ae8e69f2af89",
+    "src/components/common/ErrorBoundary.tsx": "5f73b1964db618d3f2e171f9e984c47e077cec1fe213ac7d29ae72c3176533d9",
+    "src/components/common/SmartReminderBanner.tsx": "43a6b5da22076bf69a36ae8e481f086d3c2aaeb3852973b61598557e804ba5f0",
+    "src/components/common/ZeroSumLogo.tsx": "47c6b36f3ba4822132d615a19072ffe4114abcac6037966abca37dbd0a3e3bf6",
+    "src/components/home/DailyGoalCard.tsx": "74feabbb22f0c6da880c498c16f1d4c8fc102dad3f55e7f4f5f56318be5573e8",
+    "src/components/home/FirstMonthHub.tsx": "52a3963e846f3fd416ba6fbef08a066980902e3b192f81a7a9f9aff9d5fd4e01",
+    "src/components/layout/AppShell.tsx": "aa6a1efe7d0c76dc2ec82a9bd6cfeee2a0f0a8a196f9444e5a7ab559be96ad87",
+    "src/components/layout/GlobalSearch.tsx": "04c1a0c0862d2f97a56bcf7651444cecb2e08cd15cb734907916cd37d04faa8c",
+    "src/components/learning/ConfusingTwinCard.tsx": "f741a4a82a958ba4b4628d4012cee88a3d50ba780049f2aab3765e4a5ebc8fa2",
+    "src/components/learning/CurriculumPathView.tsx": "841aecbaa745c134acb7498f6aa0587b5e6e872710ab9a66da72509dbe01ef6f",
+    "src/components/learning/DailyReviewCard.tsx": "d1159744935852b92a6a340104ca6cfcb5984eec064f752e8cbc96ac4f81ac35",
+    "src/components/learning/ExplainAnotherWayPanel.tsx": "15d9dea11ddf84966e5be034fc6167c055e10ab91b3515a755096083222588fd",
+    "src/components/learning/ImpactSandbox.tsx": "7a050d19fd22513bf657476df25231eea8ba20c2d4938701e3e14cff3d4503f1",
+    "src/components/learning/InlineGlossaryText.tsx": "53950a5a6be1e35eb499cf0f6851cb177597a4079584e19cae77f7366e4faa84",
+    "src/components/learning/LessonAccessButton.tsx": "636910a134fa59d4a05a797a01686495f21576c9c53a00ab02e451b575b76c39",
+    "src/components/learning/LessonStudyGuidePanel.tsx": "9c0eab125be82776ae40a541d33daf2fb6d30504b6346e07e6151714b55b725e",
+    "src/components/learning/LockedLessonActions.tsx": "c369462d24b9a3474588730cbd515f9670fb79009073911f39b37c1776b95d36",
+    "src/components/learning/LockedLessonPreviewCard.tsx": "68e1f41a3b01b3aadfef1f0e284da544c7103bd9250fa3d2769dc10e40689a65",
+    "src/components/learning/MasterySandboxDrawer.tsx": "80175b20744a568f8e1aede2d8482978cfcd61aeae062faf8508c5afa91ba39c",
+    "src/components/learning/QuickReviewModal.tsx": "33ae7acf2e94d59e986e57e69fcec3b3f5fcb0da9c184bb7a4064524914efb12",
+    "src/components/learning/RichText.tsx": "b1a0e21c4f3446e676bc0ac8951464515dec8a54d1beb081e561f3d55356d84c",
+    "src/components/learning/SkipLessonChallengeModal.tsx": "97c872ee426877fb022ec862b95ddfeadb07e2a5fde6b6fcd347d9b1c4cea2a9",
+    "src/components/learning/StarterLessonsStrip.tsx": "90213a466fab077de621254e183e472648d49c221b25007b48f1ab20758bd65b",
+    "src/components/onboarding/OnboardingFlow.tsx": "7407afbe7b2a35a95b62c75ca745091412bb340df787398c03b469a610220837",
+    "src/components/onboarding/PreviewLessonDrawer.tsx": "a011979a2fe461fdc08b39159a7a731e3d221e31240df06fade9764416706d38",
+    "src/components/profile/AppUserGuidePanel.tsx": "13d712e2ec9e1d725626482029073fbe16036f066c88f5a0085dfdfc11d3dcf1",
+    "src/components/profile/BackupAndSafetyPanel.tsx": "9e390fa0dc43fb994b282374ac645438afc9e01b37e495e335f4df169392b1f9",
+    "src/components/profile/MistakeLogPanel.tsx": "0d310651ac0ac92c1da012751e0efbb9b65f5cc1d31847a170505eb0b8dee03e",
+    "src/components/references/AccountingSoftwareGuide.tsx": "9fe66a4e93b6762d96cc561531dca94cd7f633e67b260783ff4291443612d279",
+    "src/components/references/CareerDossierPanel.tsx": "5f3404532297bf34d262d269acccabce85f9c16e7f75474f10b403f1fd7d1fc1",
+    "src/components/references/CareerLaunchPanel.tsx": "de46037d4a8f2dd6b266ecb8f0644c26399af435115378f4cf81282f7002b744",
+    "src/components/references/CvToolsPanel.tsx": "e9f2c06990d6476d9816f918208454eabf3f1bfbd818715d49d1193dd7f8638c",
+    "src/components/references/DocumentsLibrary.tsx": "e3a1fc1ad47a5e42563e97612e6965ca95a4ac112654abd7487f682518d7705b",
+    "src/components/references/ExcelForAccountantsGuide.tsx": "efedd283627792c5186e3cda88aedeb5db3c56dfe2144ca4e06d88d835064e0c",
+    "src/components/references/GlossaryView.tsx": "0271f6cb6bbf84c545d6a0483b679fa37743dd504a90e75459111fa4c6582cec",
+    "src/components/references/InterviewSimulator.tsx": "be21103bee68bcddafada9d583b8b8d2f3262961c65c628778dfba251035c648",
+    "src/components/references/PostGradTracksView.tsx": "96b9e6ba583143605026b37867c9d8986317f7bb68747184bc1e075126f86485",
+    "src/components/references/QuickCalculators.tsx": "9a7373dd33639c16be313b0ec3d8905ea3d8ad73d9e842eb4457dd6e0314e267",
+    "src/components/references/RedFlagsPanel.tsx": "b7d38e484e261497ff4186c85dbd3cbb8de01163aac4d2e942399f5f4d698d7b",
+    "src/components/references/RoadmapIndexView.tsx": "1dbc96ca6f3a9926dcfca1ebe30dff311a49d63994db4082d372bb48737efe19",
+    "src/components/references/RolesDirectoryView.tsx": "c1ec51f106e55189def65b6067615b3989d410fd8c05142624f5026269feb7d4",
+    "src/components/references/SevenDayPlan.tsx": "0017ad9f70c3a524cc0ac214f54a4bf43d4138eb99bfc3121593894f36383eac",
+    "src/components/references/WorkplaceTemplatesView.tsx": "a7ea703dec90226300da06d1a6b3fc11ecb383c6c043f4fbe6890c363e309595",
+    "src/components/review/ComprehensiveReviewPanel.tsx": "8fadb009a3cd7a8bb0eec2faa4f9ba9cd4246f03625ddf87cb0229d92f0079c8",
+    "src/components/simulator/BankRecLab.tsx": "59fd8dc3c3894af014d2393d36905add05a699708e65393b896b5dd7142498ca",
+    "src/components/simulator/BusinessDocumentCard.tsx": "7e3ed49b10887fffeba06ba891eb3976fcc54fefaf9c648a2bdc4243383703cb",
+    "src/components/simulator/CompanySimulator.tsx": "739f85efd448fccc771f74ea83400949b71308a79885a79f4e2f507e1df5fa90",
+    "src/components/simulator/DocumentTrailStrip.tsx": "a7eafd3928c854c13b6e1eecf55063f41efbf6df5f213b9656c016a4e571ebad",
+    "src/components/simulator/MessyInboxLab.tsx": "911aea24c681278d4c52b9d1bc2104261c56d1c6a5b03b30d3074c3adcc04439",
+    "src/components/simulator/MonthEndCloseTask.tsx": "ba21012fd72a14ba5363611d00474849c6ee16bb3f5778d9f3e6ed6784d3e843",
+    "src/components/simulator/SimulatorEntryComposer.tsx": "7414659ad67505c75571ab465b21c966fa5719ba5d2738abbd605e5c8426ecb4",
+    "src/components/simulator/SubsidiaryCheckTask.tsx": "b17813c7ca295eae1e3a0dad5364e4fe791c9150d0afff4e0d286967f7d602a4",
+    "src/components/simulator/TrialBalanceDebugTask.tsx": "0808394350ad6ce37aae3b4192616d06997d8afe58232ed897ef5862e0f6a0e5",
+    "src/components/tabs/HomeTab.tsx": "afdef4b1ac0190d4d79e97aef69a8e18a5a5a4685ca247eab2096da2960e9b18",
+    "src/components/tabs/ProfileTab.tsx": "ea0a4916c3824103bea66c6677d0d600cea915f7d283d66aa163b047d82b71e2",
+    "src/components/tabs/ReferencesTab.tsx": "35cd2bd150f86146b01e5d08812e416015e1237a0cac3485dce4c0deed983fa4",
+    "src/components/tabs/WorkspaceTab.tsx": "93fa0164b1ef77d7ae1fdc51ff6c00181f382953599e1292641a1f03b6012428",
+    "src/components/workspace/AccountPicker.tsx": "6d577181af5212858d6043af46d69b08e851f3e7186732cb7ca31716e0540c3e",
+    "src/components/workspace/FinancialStatementsView.tsx": "8ce89b7f0fc239e589bb124c5803aef8f0868bf2f7e01f271158542fa0b26aff",
+    "src/components/workspace/GeneralLedgerView.tsx": "1623dc05e6135986dacc6a4df6e05efedd939098f5b3aaf6452e6cef8cd80846",
+    "src/components/workspace/JournalEntriesList.tsx": "3f08dfd868a61cc5c893089d67a6687e7eedaf27d66b0a03cf3937126abf49aa",
+    "src/components/workspace/JournalEntryEditor.tsx": "0d07e2825a9f82272bf09757b58fd404d54684467018900f4fec046814d1aaf0",
+    "src/components/workspace/JournalLabView.tsx": "5f3e41cd77227441be0926a9de26d652d3f2a881d14c033c77df2064180fc984",
+    "src/components/workspace/LedgerSourceBar.tsx": "fdc167aa351b1bd610f01d429ef401ae04dbe7451922145e1db8741c7ea85cff",
+    "src/components/workspace/LedgersAndTrialBalanceTab.tsx": "2130d59169d9b91a77a41b0504dc1ae20a848214c65e8a06b7e22329cf183b6b",
+    "src/components/workspace/PeriodCloseView.tsx": "746aef77a20b0aee7dee47b644ecc3aeee3064831a8a6dbae05804efd49c3d4a",
+    "src/components/workspace/PrintReportHeader.tsx": "5a7a800ecd843d1a42ed0ce678bc3b398d55f16e75422ba6eb0762a10645a562",
+    "src/components/workspace/StatementDrillDownDrawer.tsx": "50804d1c5002c6143554ffffdbcd0ca4705b2f4e06d8b6f7486be91b1250f9d8",
+    "src/components/workspace/SubsidiaryLedgerView.tsx": "dd42d8b42116a8c0a04888f5f60f9eae76b95bafd96110eeac25502b45da9656",
+    "src/components/workspace/TrialBalanceView.tsx": "2ebfb3372e704793c66d3cbde98e61a6259de06f59951cc983e9b925d5b4417f",
+    "src/config/emgConfig.ts": "550c9b80ca45f374826e080b6302de72893c5c1704a7972578d47424664e16d5",
+    "src/config/taxPayrollConfig.ts": "6dbfc4c03d626cf71d7b10ae6650a4f4513f544caf501d92b54f38c087659abb",
+    "src/data/accountingRoles.ts": "2dfc4e476f1be48b9462ad1215831ffdb44928c1089521caf95bf1e1e3c01173",
+    "src/data/accountingSoftware.ts": "ef231e3100ab49f49e82924490140b901a6bcc5dcf9fd1c17567252ae44d1d38",
+    "src/data/careerDossiers.ts": "ef510e09abe182b9c65fd7ef43bdae1a64f2d92ced70628126922799df79e3b3",
+    "src/data/confusingTwins.ts": "7f87d17261050274866ce0a3ee9bef34a7d3acf0bf913137c380f1129e869bc5",
+    "src/data/documentsLibrary.ts": "9922dd14a4df20e938fe879074689f686c1be2f367402d59d254d95136c5cc25",
+    "src/data/egyptianFeedback.ts": "f7214f51a0347f3dc14c1de068d4dfe77e09b874e367f5cc81bb3eb8fb473597",
+    "src/data/excelAccountingData.ts": "ae42f654afd164f72cfed1c025e114d607fd9ca93209842e35e99adb9d26632e",
+    "src/data/firstMonthGuide.ts": "6118dff3185bc2ca58acfaaed8f3fe06d8c50353d856567c5ed6c05a24739431",
+    "src/data/glossaryTerms.ts": "7c13501213878da87705a795cb42ffde1668a9ed6957b366aca3367864806201",
+    "src/data/impactEvents.ts": "e5b3177f2cf8f51a4969c32a8d9474c8e10a140568e77b79bc25fe5a3832f24d",
+    "src/data/interview/behavioralQuestions.ts": "65279d56093743d64e12ae271b59224eb6d7fff21c95385713e85497a5e63996",
+    "src/data/interview/evalConfig.ts": "c3069b120be1a221732ece4dce0294fce3ad6d566e3944c936c714e58666db1b",
+    "src/data/interview/evaluators.ts": "ae4d0e65f9f533a01f1460f4b62873e03653c1635dcd4647953bdc59c402867c",
+    "src/data/interview/roleQuestions.ts": "ed4c319603a72e0752876271f05a43a1b6139e31ed45e662a63ddfec4dbb444b",
+    "src/data/interview/roles.ts": "b0e1c5e9f4e70c117af4856d2ce5e4e3cf4652fd77ccfaee7423776d551ad683",
+    "src/data/interview/sectorQuestions.ts": "777309c3d610e79fd4fff46a43fa863519cf13657bc99e30fcca3fd6e3cd8505",
+    "src/data/interview/sectors.ts": "b58f7998a91261a55cec9671ce84273a95fb6c5667cd144ee1bde712f9ce5fc2",
+    "src/data/interview/sessionGenerator.ts": "0eb090639cd49129eca08f66dfd8d830623aeec0941c13dcf140d110c86e7c1b",
+    "src/data/interview/synonymDictionary.ts": "3a90e01bb45b49d0f9ea037f119e4526453f28f5b344cb7e8f282ec61201c240",
+    "src/data/interview/textNormalizer.ts": "35854e8fc7b7d68e76bef3732e26d0d41fa2f55e3fc8b2c83bd9b75c32153366",
+    "src/data/interview/validateInterviewBank.ts": "f68f8d673be904b11bf0db17bb5de36d3e8658a1155b588fb5acedd3ce5724a1",
+    "src/data/interviewBank.ts": "56db350773e5c5bc4c84615d7644fcfdea59b6bd9da4709a5622463837be6b7a",
+    "src/data/jobReadyData.ts": "6c1ab10490f018f9ff2806acb2a18aa0811ef6a716fdda28e12be1d9260fcecc",
+    "src/data/lessonProvisions.ts": "e3ef3d13c7c6eb20a67acb31ae1e99417f9c0eefc64913008bc4f3ca1324f270",
+    "src/data/lessonTrackFocus.ts": "8239721bd309c66ee0c9ae2de7267f0a5e8ee72675b0b5ee5d403d343e8d7745",
+    "src/data/lessonsAdvancedStandards.ts": "ff9c91a2a6e57ed7d0b38e4a6748115d03e61701a5f9981eeaa6b00cf496a9aa",
+    "src/data/lessonsCostFoundations.ts": "422dfc7e4cef5c44ca641006b424cd8d5ec3dc8742432f34396895fa26438af7",
+    "src/data/lessonsCostOperations.ts": "c4486250fbec15e2aeafbf31fe58efeaf557dbfb2ac39c67efb47472484d558b",
+    "src/data/lessonsLevel0And1.ts": "381fc29bd9e4a549beb5311ad977c6de1ef650235f26d733fc14ec6f34659668",
+    "src/data/lessonsLevel2And3Final.ts": "98af156353f9814cf6b4ab0f372f8e7360b321753c9132d7c8084b9e6f33bdaf",
+    "src/data/lessonsLevel2PartA.ts": "f74dba9174ce4d89afc4c33f397af40974bfa5c37e2ffb13883a6f33ad3b4dfe",
+    "src/data/lessonsManagerialDecisions.ts": "33bdd28cb4e1acb2429dcc24f6b47669e33a6a204954c15708caedbc7424a0de",
+    "src/data/lessonsManagerialPlanning.ts": "ac2d35b0db2b9e4dbe2f3cec2b17d7ce07a6748d33f0848535103e5f77374726",
+    "src/data/lessonsPartnershipA.ts": "0d0bb99290491c8d001e45393b6dce8bd6150688e1de3cac1448d6da5b7a9250",
+    "src/data/lessonsPartnershipB.ts": "9c3bb8c673eb2af9a2e7606df7e8e24b253258cdb846cb6a3cf632f67d4bcfd0",
+    "src/data/lessonsSupplementary.ts": "c308d9fcab86528535828a05e440b7e0635ba0f9ab7454534965dfd9bf6535c4",
+    "src/data/lessonsTaxPartA.ts": "199cbf58121df4c39885810ade22a6e2d790a7536264da17cf34070b116201c7",
+    "src/data/lessonsTaxPartB.ts": "c06a16b21bda572ae62f4c7a0dcb8d207b71979d09cbd4d6fd012037e9e47116",
+    "src/data/masteryDemoSkills.ts": "70ade814a2b03a80b164c52c00c709e89c01afc9c851fd2f5437ac1146700f1a",
+    "src/data/millionaireBank.ts": "d8f1014495924af5a92934222c57f87690e609158d2b48eb267f996878fab674",
+    "src/data/misconceptions.ts": "ec433df12b67df5e259146f478177743db28607547ffbd1d9ee04f129192db95",
+    "src/data/onboardingContent.ts": "2d1fa8c2656ec2b733e2d33d937b37ced20d2070b88109434d07a038ca444296",
+    "src/data/postGradTracks.ts": "84f8f167636aaf3ba2308e60f607d1b89cd80056e2f48e3071824e8c7c8b4a82",
+    "src/data/questionBankGenerators.ts": "9214ea6c6375b8cf7f8677b2c15232caa69624e37a4636c5bed126cdbe89c57b",
+    "src/data/questionBankL0L1.ts": "f7acda70b7cd45e1b861af5f586829bf530219131a9e8d9947803c5ec3afdad0",
+    "src/data/questionBankL2L3.ts": "a3112e3810d68721bb13d8db03b99c1554282ef3932621825139fbf7ac1f588b",
+    "src/data/roadmapIndex.ts": "862de8ba65d6e26c8107c0588755035b60baa0732bc19f9df8c5b20e912f3edd",
+    "src/data/simulatorTasksPart1.ts": "330d72aa223ed1edd1bceffc7f09baf2aa7ae331d1506149425f9dc9736a65c7",
+    "src/data/simulatorTasksPart2.ts": "43668fdee0aedcebebb1e728021bef95a08778b783c2d21088342b715f240e2d",
+    "src/data/starterLessons.ts": "b2d52b769278dd2600be046e4c060073f48140f4ae842ce6551684a4a5f9a39c",
+    "src/data/studyGuideProvisions.ts": "2c17c5bb4e306d17b68336468b2595f660bf2111f369afa19f8357d545073a2b",
+    "src/data/studyGuidesCost.ts": "b48167ac5b99cd357edfcea9a1aed79e82f2b2b55ded12175c986cabf601fbe4",
+    "src/data/studyGuidesIndex.ts": "c60f77d63c21adfd24706773b12c99220b464a18d9a14bd1354b3fbd9315088f",
+    "src/data/studyGuidesManagerial.ts": "79d103493b8561c7fa9a21d59a00be41716019b1fd1afddee7a835204aa2eee6",
+    "src/data/studyGuidesNewLessons.ts": "c89b090a56d8203e4b41eede346b1850e17be971e610952a115f1ae297c9449f",
+    "src/data/studyGuidesPart1.ts": "5eb59822494ff9953621e6bed21c1ed9b88502293583b4444d8b784b58d102c5",
+    "src/data/studyGuidesPart2.ts": "2c28915f2a82f08b6286ed9b39244c00a6f4c73676e5fb5558ebacb61d0eaec4",
+    "src/data/studyGuidesPart3.ts": "852b0fa7cf6b9c2b1586f25c18f7445c1b263e9996384f057747ef0823cfe2d0",
+    "src/data/studyGuidesPartnership.ts": "64e508d60cf057d7fc155efb0ce9974ae0c45dca79f1745bb126caf1b1c3f0f1",
+    "src/data/studyGuidesTax.ts": "6acbf4353dad330f1ad6cb5d2c8f3ea0228ee80b93a617469c7977a951b4a338",
+    "src/data/tracks.ts": "a38cc31ce246987ce73268e453c91eb16ad83c4c276415d73d8979f58f95d9c4",
+    "src/data/trapBank.ts": "78e5c2c6a2a8fb02780414bcb1b2bf66184b44601f788d3ed77557d1b7b86297",
+    "src/data/workplaceTemplates.ts": "d8b71f7b21e23b7a71f65a1b1fbfd9bf48fa56aacc4d5c7782b1641d798d2125",
+    "src/engine/accountingEngine.ts": "b51ebf80ffb6556d0b086af132250dc3a933f37ad575322f15bd26c145839f49",
+    "src/engine/financialStatements.ts": "c94c57e4b60c04a68b25ccd79f6dad9400e42fa71cb6da85e41ba77456b7b8a5",
+    "src/engine/openingEntry.ts": "be2ff9c3bf4cbea42dfc73f869b46fee68f62f86b07e395ceb915a10178766d7",
+    "src/engine/simulatorGrader.ts": "47d46d7e3229e3295aa046db3dbc7c08bf277069974c1832b66257dce32392e0",
+    "src/index.css": "c34222f47f0bcbda937156d7dc9d2c1a9c56b9908e6528eb829dfa1ec4b9f0a5",
+    "src/main.tsx": "21fe017d0579305c941a896419e197535bc8c96e4f214cc6cc80f546aaac2ae6",
+    "src/services/backupService.ts": "9be42bfbb30720a3a662404e99352d5e30212578d952e415b2ac8567af790bae",
+    "src/services/dataRepository.ts": "2aa1d67503a5502b8c494556e2bc262583110e5d4d2a0e34e19839a1dbc227a2",
+    "src/styles/motion.css": "c510169e27b42b9cae4ada54b5017f597721f61b262aa3e1cc2debad370b4a4f",
+    "src/styles/tokens.css": "15e3e57a94a16d1b9b24eda6e766a58cacf654fafad9289f20148af1eee03934",
+    "src/types/accounting.ts": "9a4b200d258cba6c50fb88c7feb62a770cff5cc342f4e15d1790bda3bb80fb8a",
+    "src/types/simulator.ts": "2954612648415314e80d7182268f72ed5a363bc07642b9f840313b102a360b81",
+    "src/types/statements.ts": "2c7c573a6f62e8ce833021d4d2ea3d473f2897f76e3335e95acd25d931a59808",
+    "src/types/studyGuide.ts": "30bf64a298dd0e0c8d26e2926f8af207441ee0342bd0092b497ac64a2f8cdebc",
+    "src/types/ui.ts": "65eb0f1f51e9a3d83282097175fb37a0053b975a3ab0db2f35e6120f3c39f8e9",
+    "src/utils/careerChecklist.ts": "e462304bfe44e374fce7243ac909bcd5d41b7c380e44c1dea0f932c189e68918",
+    "src/utils/cn.ts": "d1f1e0d62cb8d8d1e04c26e14de842d8a151f75812d81b046c65b5d1fe8e4b27",
+    "src/utils/csvExport.ts": "6b7856fe4cbbfc27c3810521b49cd09e512f6568ff80a53fcb7f9be03c5036ce",
+    "src/utils/dailyProgress.ts": "741cddf1d49e60e914807ab000f9a91410e6e7c7daf258a1729d764fc331f0e2",
+    "src/utils/dailyReview.ts": "e34b9b507c9aab089cb8ea07908d799bb85d1e3a51d4d393adf2cdef30d6e3b8",
+    "src/utils/globalSearch.ts": "157f0ef94348d876d464200782959305f3cd9055a23ce429647395dce97c717a",
+    "src/utils/helpers.ts": "d6c06e72d31b72181853b501f09180389cdb882baaba8e4a17c95810da923fd6",
+    "src/utils/lessonCoverage.ts": "0f057a8f1b901e0056aaf57bb779ce2490d35dd8dfb633b439046705bd5a9a07",
+    "src/utils/lessonRoute.ts": "a7674bb3d8c959bd686ba93c5e5fb14ec02f2fe3c973b40817b66b879f541d28",
+    "src/utils/lessonUnlock.ts": "22513f4fc1031aa7f9ab94b34302cfe41b1a1dcedd2d7863f503f2f3914e07b3",
+    "src/utils/mistakeLog.ts": "07f12037ce68a0f51affe01493b875dbe0f38e78df00bc4fc4f84294e683667d",
+    "src/utils/money.ts": "2ec4f8a6609f39f68595191d7aa09e20457970d5c9660333e95831c8d92d350f",
+    "src/utils/previewText.ts": "0d57935bed244c18416c323af687eaafa1c8baf876799a639fffbfde164f6c35",
+    "src/utils/routeHash.ts": "83eda066e6a48df5a9c3da8ada4bd31795ff4349c3f19012323f3438552aab9b",
+    "src/utils/skipUnlockStorage.ts": "98a3ada1a167d10ea9ea2c7c3d19b6a0c04625300f06c4cdd5fc9bd307bc17c0",
+    "src/utils/theme.ts": "e2cd845ff2dd44fe2468fdc9c918de4ba8bf50a3aabadefff84405f7872e41f3",
+    "src/utils/trackMode.ts": "3863378010494bc897b47f9bcc627fbc9d8303d01a527d830e47fd6158e8bf3e",
+    "src/utils/useActivityMinutes.ts": "a3bb564f8972d755f3aed510bcdae317b79216f96ff49a6620f022a3d98afa3d",
+    "src/vite-env.d.ts": "65996936fbb042915f7b74a200fcdde7e410f32a669b1ab9597cfaa4b0faddb5",
+    "tests/lesson-flow.mjs": "4e6f06ff3c514fe8c02bf35d5c1ca0aee064fde4c930361b1d6b4b27e2746bb7",
+    "tests/question-bank-audit.mjs": "b9388da8361d986e0fde31300ff996190a4d7fc6706eb90027c2aa59890b3151",
+    "tests/skip-challenge.mjs": "e8d8742c451dde7e89e2bb9d5f5522ece74b66ca0c78d477374602c84794e659",
+    "tsconfig.json": "2a760f56fa49b96935783a2c3b4ce63d67e4547fdace88c4f4361a0c4fc10848",
+    "vite.config.ts": "18dd184b9091357fe23797ee047138e6af7663b59697ac45d6c3c219522db9fa"
+  },
+  "legacyLessons": {
+    "lesson_0_profit_cash": {
+      "tasks": [
+        {
+          "contextId": "ctx_l0_pc_credit_sale",
+          "sha256": "3c8d8690dca4474a13facfcd3df43f014ad76c4bf5e25f286e7b800a85a2f084"
+        },
+        {
+          "contextId": "ctx_l0_pc_unpaid_expense",
+          "sha256": "b62c6cada11d100b0247f0649f6bb146e7fbc89f65484461d7f140832ee556ec"
+        }
+      ],
+      "fadedSha256": "222146115f8b6a98d98fe7a8990f59d6cc3589f23bb69c0bdb2126fc9fc0437b",
+      "workedSha256": "51c996a21702ec47c35aa66784d234db6a70e7d9f2c6307d267f96ad16e54865",
+      "coreSha256": "2a3e81241271d951d127c7cbfbdda9ff7235b5aad197721de6377a641a09d098"
+    },
+    "lesson_0_daily_math": {
+      "tasks": [
+        {
+          "contextId": "ctx_l0_dm_discount_vat",
+          "sha256": "d15321976d1a2891c67e787bbc36dbd42f90de84d98ebd8fb8a909785226f9ed"
+        },
+        {
+          "contextId": "ctx_l0_dm_gross_to_net_margin",
+          "sha256": "6c1e483ddce772c6695b8343e8180be4b55cb8c6774abe4038b4739befee4197"
+        }
+      ],
+      "fadedSha256": "48d926490b2a1559d1556944f6b217341fa079aa1250c094dffc6fa5351cc603",
+      "workedSha256": "b697dde2af32948c690c3e1ff1fb15c403d98b841bbf0bf9001e164b2531ec9a",
+      "coreSha256": "1dcb3a7a444874f9fda35e54774bd01471c6c4772329b2c76ed1c64b1858c8f1"
+    },
+    "lesson_1_equation": {
+      "tasks": [
+        {
+          "contextId": "ctx_l1_eq_asset_swap",
+          "sha256": "e279d207663c537c91108e4f4d6d8cb885e34f1209ad516d2e77b483e17a4dea"
+        },
+        {
+          "contextId": "ctx_l1_eq_pay_debt_and_accrue",
+          "sha256": "586c7c7713b2c16564e4e52503c106e82f352ce15fe9921e3fed6efcc1681d9d"
+        }
+      ],
+      "fadedSha256": "aaec8e20ee511dc91325864c607d9110c50d4425254298c3eccc7d519cea14b3",
+      "workedSha256": "babbf6b0ee38b67e291099e6f00c08fce08b7abcecb21e71fb13e834935eb98a",
+      "coreSha256": "608c820ae1543f201f1941f7704c63374c5144825a36d4ec06d964596a1c1df6"
+    },
+    "lesson_1_debit_credit": {
+      "tasks": [
+        {
+          "contextId": "ctx_l1_dc_return_entry",
+          "sha256": "946514d5dd7e7e728d02adef9c08c28de3cbb002f59d8a5b1786802ac3f99725"
+        },
+        {
+          "contextId": "ctx_l1_dc_bank_and_depreciation",
+          "sha256": "554d4c8dbefa9116c2de3f985f1d8800514984478e1157f67c610d7aa6a1a4de"
+        }
+      ],
+      "fadedSha256": "24b430d59a5ae6eeab92f209b492fc0ceb551d4edc2bf269fcae302fea623d2c",
+      "workedSha256": "ed75c11e35554495a1e6dc99cb0dc7695caf4f5a84d9a7b320cbb65f60aff7cd",
+      "coreSha256": "3a5bfd265cc6b640d0354088087933dce569eb903fad54982cf3799ad2d0beae"
+    },
+    "lesson_1_coa_documents": {
+      "tasks": [
+        {
+          "contextId": "ctx_l1_coa_3way_match",
+          "sha256": "d88d4e16c3970f276752b0690c0b35fde89022db80341d5c465bb3c2e870d98a"
+        },
+        {
+          "contextId": "ctx_l1_coa_classification",
+          "sha256": "2ecafa2c52f25d330f081ec9a99c0b3649c36a79b5edd8b174462ba9859135ed"
+        }
+      ],
+      "fadedSha256": "96103837412743688d853cd388c19e15a0d635658d1e787436e7b448a38c6cc4",
+      "workedSha256": "7aa32e250a0644fa6e96b98ab92beae904e0013d68c5667601c0866229ba9710",
+      "coreSha256": "f688b2bdfc7d4241a2589c731043a84c8a47693701dce9e72657236919cb6e6c"
+    },
+    "lesson_1_principles": {
+      "tasks": [
+        {
+          "contextId": "ctx_l1_pr_matching_accrual",
+          "sha256": "9a9de11504f4e0739b8f0dfcc6976ff5e0b8d10632667c14fff1a4ac4c887796"
+        },
+        {
+          "contextId": "ctx_l1_pr_entity_materiality",
+          "sha256": "5e8084567bb947a96ed35f52caf165a99262ba3b6191c6864eaab7969d3fb2e0"
+        }
+      ],
+      "fadedSha256": "4db50cf038d5914ec93d6217a57e0a9d1af14e4451bd6b28de39cea85b07d667",
+      "workedSha256": "b50be26020b85eddabdf8cb3efe446c984c5dc660dc03475d9af9efba838f054",
+      "coreSha256": "665335e073a01b8dd594766cb1f3183feec0dbbcf87dbe9937ad5eff579ec7dd"
+    },
+    "lesson_2_financing_ops": {
+      "tasks": [
+        {
+          "contextId": "ctx_fin_capital_mix",
+          "sha256": "349099a2ec7e6793206a41c1eb366f173dbfc796351514d34797c5c550b08c94"
+        },
+        {
+          "contextId": "ctx_fin_loan_interest",
+          "sha256": "a70bacbe475cf80d2ac199cecad4c0b19eb760e0201e5e75ba8be76aa3739f89"
+        }
+      ],
+      "fadedSha256": "a1d9febd34bcccf536f2f6219fd3d26e2a3b4f1d482b7283e7b3d9578460d44d",
+      "workedSha256": "38fbfda11cd091a533610c4c9e73b1f71fa587f9f85858a2657300f53d67dd04",
+      "coreSha256": "347cc06ecfc98a2680a927b6fc32b221a7e981b52ac4e1364fd7295675259c7c"
+    },
+    "lesson_2_journal_entries": {
+      "tasks": [
+        {
+          "contextId": "ctx_l2_je_compound_sale",
+          "sha256": "2be5c505081d8af8ace377799dfbe4b0f642ac1d8404bbb50d95c6f16c859238"
+        },
+        {
+          "contextId": "ctx_l2_je_reversal",
+          "sha256": "1fc19678e94b4e61f6767b0b246f301061fc46937018021373a8df0928e8b6b9"
+        }
+      ],
+      "fadedSha256": "3ddd3616c3f3403d3ecbdd79748ab11996a86c1187e124868926f889fb220bef",
+      "workedSha256": "f4ef43fd5dfb559707d2c700de042fccbc147293aca574c8b191fd1e882beee2",
+      "coreSha256": "32e27800387a1698c3f39b455342a670093e6b712b9e0733d5f28ac3629a215b"
+    },
+    "lesson_2_ledgers_tb": {
+      "tasks": [
+        {
+          "contextId": "ctx_l2_tb_subledger_diff",
+          "sha256": "5f7164106f123b9a7e95cdfbb0e10f886e253dfeec8bcc23b3c6e014e14d2e7b"
+        },
+        {
+          "contextId": "ctx_l2_tb_error_not_caught",
+          "sha256": "b2be90e8344c3b4d5f58d5c8200b3c7ef37fee54c80a7b98a7933dda0a4ca0e5"
+        }
+      ],
+      "fadedSha256": "0a55f43c838402c82ae7c7afe6ad727e3d5a90e3839f41f065e5bfcaeafa41d3",
+      "workedSha256": "d790122287e8865e4c4a9c42a5733a9e55b430061f1490623ae6ff4116017e72",
+      "coreSha256": "f92ceeb1318d22ff5fe47ee59551e739656432f64ffedfa1baa6e0d47834d04f"
+    },
+    "lesson_2_errors_correction": {
+      "tasks": [
+        {
+          "contextId": "ctx_err_classify_balanced",
+          "sha256": "cb3af5b311164ab9f3ddc78c02efd8e8ab44821a0a66feaafb7d96cbeddbb045"
+        },
+        {
+          "contextId": "ctx_err_correction_method",
+          "sha256": "79a8762aa75a5d98459ffa5dc141ba07e8bc231aa2fc3a4b21efa5726abad8af"
+        }
+      ],
+      "fadedSha256": "b1ae87ea2b430838288c4e841cb17530ec010f0b220d6be83d4b5706316a473a",
+      "workedSha256": "fe4a98f4677d2bd70e7befddab23303296a8fbccd54f75f82cb0bbfaa42f58f7",
+      "coreSha256": "92702395c6c4d08a55e4b5b696a1243e30b7c64dee76466190a0c01f8c4971b4"
+    },
+    "lesson_2_cash_petty": {
+      "tasks": [
+        {
+          "contextId": "ctx_l2_cash_imprest_settle",
+          "sha256": "b72399ea09a96deac12f1bc5b2a38b7411fb8797bb9cddb93ef807e56aa9f101"
+        },
+        {
+          "contextId": "ctx_l2_cash_count_short",
+          "sha256": "e98ac2016e56521c5b1ab8090f94a11c83fcbe65fc6901269a117181d5d4ab6f"
+        }
+      ],
+      "fadedSha256": "18dcc1847da1eb01cf6873488dcf2be0220fce7d4990b96825c443b361782f98",
+      "workedSha256": "e66619e4ff304f951b22c0a93863c2700a2079749b8b870dbfee17fb16594ac0",
+      "coreSha256": "842e733343074ecdd81dc4758bc7fd43a2d323e66d65003a7d19af2f39540e00"
+    },
+    "lesson_2_ar_ap": {
+      "tasks": [
+        {
+          "contextId": "ctx_l2_ar_cash_discount",
+          "sha256": "a73a3764fd401751510a5752ebd65fcc4cd64855e768f85b820eb2e356b23685"
+        },
+        {
+          "contextId": "ctx_l2_ap_purchase_return",
+          "sha256": "8a453ac5a824fd86629fa88f0e865cdfa330f90f200ce6dc4f57514fb9ba190e"
+        }
+      ],
+      "fadedSha256": "7a10b80a8a24b5f95da20caac0debf23ce5e55c9eba698f7d59c6ad64de77b31",
+      "workedSha256": "f3a5889c1a80d1944bfc87d054768938765b55b4dac25c902f16729e6dbef68f",
+      "coreSha256": "cea2eb618bc3f92caed092ff3042b8a2837d43c59b127ee759d2eeb56df543e6"
+    },
+    "lesson_2_bank_rec": {
+      "tasks": [
+        {
+          "contextId": "ctx_l2_br_two_sides",
+          "sha256": "91274227b83fbf383405b1e54b87027014c315ea39817e43bd4e3464468d6514"
+        },
+        {
+          "contextId": "ctx_l2_br_timing_trap",
+          "sha256": "e10233263c934f123f0cd1ff478ad93fdfe69b4525db4b48ba05dbf74ee5f182"
+        }
+      ],
+      "fadedSha256": "d4b5ddf4b5ddd7590794a32909d1dd1815fd373416a9d9d3b9717c90874d2a2c",
+      "workedSha256": "57fbd2962017d11459a01ea4b9fe9c63fdebfd0257f32441331bd6415764423a",
+      "coreSha256": "656982ce09415186959b1269afe69a932660dfbd27b933252c67ce28d9d653ec"
+    },
+    "lesson_2_checks": {
+      "tasks": [
+        {
+          "contextId": "ctx_l2_chk_bounced",
+          "sha256": "d98b00b7be9670e8b15aa3b348449c05855bd5fdaf6d54667f534d3e14e00a8c"
+        },
+        {
+          "contextId": "ctx_l2_chk_np_clear",
+          "sha256": "7732e771d3987c23ab882e140a8829da8918b0d7e94974190a283aea1d57f304"
+        }
+      ],
+      "fadedSha256": "237b25b469ccfacc1f9b03c4d9c17fd0092eb38cf15816fc3f61309e514ae257",
+      "workedSha256": "fe8bb01c832448c61765e5ab0d9dfc41ebc37d9b6c5e1a876cb3958ee3a18185",
+      "coreSha256": "a7dd6d8f187d26b30b682e220a4c623b1e467067714add68950b82d4c9c1c66e"
+    },
+    "lesson_2_inventory": {
+      "tasks": [
+        {
+          "contextId": "ctx_l2_inv_fifo_cogs",
+          "sha256": "b9185eda475e1d6395f11d8dc2fd517e2faa14bbb18e887a13020ddf054f7d1f"
+        },
+        {
+          "contextId": "ctx_l2_inv_perpetual_sale",
+          "sha256": "f5d6e3e2568c8db2bcb0fd67c104ce12ad91fe6efd0d31a19a5176ce7f2615e0"
+        }
+      ],
+      "fadedSha256": "f4938c155be9740b682ed7fcd9125d0c403b89c3c89025ac6a045ebd90826f61",
+      "workedSha256": "3d06838ab60a46e718f3a707164d0b85fd4efdefe6aaea423ba84e01a31d99a8",
+      "coreSha256": "ff76f210b8d5492c60287badfbc9859114325eed62e2bd29445cb03dc097d8f8"
+    },
+    "lesson_2_adjustments": {
+      "tasks": [
+        {
+          "contextId": "ctx_l2_adj_unearned_rev",
+          "sha256": "04a1801b2f7fd892d7f9d494d180e76ae8a59aeac2af32fddf03090bc226bd4d"
+        },
+        {
+          "contextId": "ctx_l2_adj_pay_accrued",
+          "sha256": "34afae70a4191b7042fbe5c19535496c6a8286e01a9a0d14964f61eb20162daf"
+        }
+      ],
+      "fadedSha256": "dc2bb94924159aa806150dc833f26e6b1a6ae6cc805fbba792b9b5579b7b8bae",
+      "workedSha256": "66c63ea96f7e27484708bdff84bb087506639c1d9186c65cac0330a685d558d2",
+      "coreSha256": "312856c661574422d766d3a4274807fb5e3861d24dc1e0acb9b59ae60163b82c"
+    },
+    "lesson_2_depreciation": {
+      "tasks": [
+        {
+          "contextId": "ctx_l2_dep_salvage_nbv",
+          "sha256": "43193e5e79674542a402e12c0be04ca7ebbbdef03b4e7faad84beb466704a9ce"
+        },
+        {
+          "contextId": "ctx_l2_dep_disposal_gain",
+          "sha256": "79855d70672fe6e26e988cb4ef2f7f9a6431f838fad2e0ec628fa7e7cce60b17"
+        }
+      ],
+      "fadedSha256": "a981581c86430df20f3bcf90dcd8880d5ad91570b781f65af8a82359fba581dd",
+      "workedSha256": "df2c7702437ce1d8f41797554291c669ded739affdde3301939eed0b9b2b5977",
+      "coreSha256": "dded67ce0319d00592dcf75e73ed75785fd527a4150614090d6dee0815a6a849"
+    },
+    "lesson_2_provisions": {
+      "tasks": [
+        {
+          "contextId": "ctx_l2_prov_allowance_build",
+          "sha256": "f6dfa11a44a69f81b728345631f150d72caf81a7817d91712d33c88479909820"
+        },
+        {
+          "contextId": "ctx_l2_prov_writeoff",
+          "sha256": "034ff16774795d2ce7220aaad7e323ee8b8480e670191e2c83adeb017c7fe270"
+        }
+      ],
+      "fadedSha256": "87a06d7593eba730870afec4288b6f531687478c1b8bd3e5ea0241cdf8c4a1fa",
+      "workedSha256": "034db7fb8a9c07c59f1fdd700c3284dd74cb6f1393849e99693b25875b18d65f",
+      "coreSha256": "3e02dba5ef524de9ac94d8ce182569dee059d013eced6dc536ab2bcc439075f1"
+    },
+    "lesson_3_closing": {
+      "tasks": [
+        {
+          "contextId": "ctx_l3_cl_which_accounts",
+          "sha256": "2d08aaa985558164f12e20be38f9eee787376c842bcb6ee4aecacbaf2a93e3b0"
+        },
+        {
+          "contextId": "ctx_l3_cl_net_loss_equity",
+          "sha256": "cde63f119235af35d9bed413aed1ff553a2f49e01f279576f3d3c9bea9c5814e"
+        }
+      ],
+      "fadedSha256": "116d9cf96a9288781b21713bad33f5dbaddbc8e110e46157520c62494e9c978c",
+      "workedSha256": "3297d70ccd81e48356ed82b654251663f0b1e8def788a01883faee0d07f1ad17",
+      "coreSha256": "c1cd9b3c9902174e80dffde5933040f6c911234cbe85474846fbc34efdca693e"
+    },
+    "lesson_2_trading_cogs": {
+      "tasks": [
+        {
+          "contextId": "ctx_cogs_net_purchases",
+          "sha256": "e289683938231b54cf8f9899d8b11b92db062bb61063d9097d995a347d233a2c"
+        },
+        {
+          "contextId": "ctx_cogs_full_chain",
+          "sha256": "fbfcf89976639662d99d8523638c56f21c0b42a295106b6496731c497ef94ece"
+        }
+      ],
+      "fadedSha256": "a0395034f6468fc317d2f8e5241dc7c7aab97c003f2a51acb9fa7a8fb0f26a4c",
+      "workedSha256": "43d18cc77986b2c21a93de652dd1b48616a19b5e5f262198dbbb4af5f1e479db",
+      "coreSha256": "5cf2844d7b7178a7e671fcc8935e0ed09063e186405c0054d1153513eb837b72"
+    },
+    "lesson_3_statements": {
+      "tasks": [
+        {
+          "contextId": "ctx_l3_fs_gross_vs_net",
+          "sha256": "930a9b12bcd94d82667316bef7101bb16a549e3c326e9c06834a547a5582246e"
+        },
+        {
+          "contextId": "ctx_l3_fs_bs_link",
+          "sha256": "92d38de7de9ca694e1329ca5d4e7cd7a4c0c69caeb0c999afd91ded5cd3a0539"
+        }
+      ],
+      "fadedSha256": "6ac40002614d910b6513a9b70fc9f9cd5df9f2587f7dcc996f14a29b6d8a3f90",
+      "workedSha256": "dbe142bd77d00b685e68578916227e09e3361186992e851671d857e6f5ff3392",
+      "coreSha256": "457a2d233454fb21055da5407134db0e9c7b993b11edeee0e1db1287daf6d5b0"
+    },
+    "lesson_3_cashflow_ratios": {
+      "tasks": [
+        {
+          "contextId": "ctx_l3_cf_indirect",
+          "sha256": "39c0b6dcab8ddecd666e3ee4b5cb2554bd176f1ad1d2c745712e079e17329a73"
+        },
+        {
+          "contextId": "ctx_l3_ratios_liq_margin",
+          "sha256": "0bbf6fd2482cfeb154a28bb56ab45a1c434e33f485187987a255a17fc0d4aacb"
+        }
+      ],
+      "fadedSha256": "4d9a833cfb5ee24f32cc6fb348fea057ce5d3f688ef5293a1f79c604c3053981",
+      "workedSha256": "fa6b77511a8b5490985ce03ae1b7064c6b69b69949dcbc9e874cba2639122fd7",
+      "coreSha256": "e70746911ebe98a565ea4c87ddd2ecc6a27af9be8f253d819dea0c47085ce96f"
+    },
+    "lesson_3_ifrs15_revenue": {
+      "tasks": [
+        {
+          "contextId": "ctx_ifrs15_unbilled",
+          "sha256": "6d56a4109a0976c70753245f69c63d1d457dcb7a1213c398ac5d441dc6826969"
+        },
+        {
+          "contextId": "ctx_ifrs15_quote",
+          "sha256": "eb98ece60b65c73304117fa6dfd5bebb48639316a56c6209b5bd51472066409b"
+        }
+      ],
+      "fadedSha256": "2a814d902217c5184427802249213a4a62fc0112578d22580308bfc683f9a7f9",
+      "workedSha256": "98f93d7643f532b132e72b9c7a7a3a7f80c43b8e2c6c15ef84ec89ad7b692840",
+      "coreSha256": "803c1fd444114547706513927cd6417d544360dd98b3810b4b4f9709c988989e"
+    },
+    "lesson_3_ifrs16_leases": {
+      "tasks": [
+        {
+          "contextId": "ctx_ifrs16_capitalize",
+          "sha256": "343493f7c8bfde6421b8e78fb334fbf1f51742b14931a01ff89fb13bbcce38fd"
+        },
+        {
+          "contextId": "ctx_ifrs16_schedule",
+          "sha256": "e1912d44c83d860cbbbb82ad0733bfded78e22b0f7550c04aa7cf53f2d2e52ff"
+        }
+      ],
+      "fadedSha256": "42ee76bb86de0052fd0d4cdf0f062b53f37fdae01ee051b54e69e7fee232b08f",
+      "workedSha256": "80e3c4f6eaf8761af5f875355ed7e75f1f8621670ea8b00537f88c039682d25e",
+      "coreSha256": "a80a886b9b20e194bd512db6cb1fd262138dd89b7342c6f826029f6e5cda6025"
+    },
+    "lesson_3_fx_differences": {
+      "tasks": [
+        {
+          "contextId": "ctx_fx_settlement",
+          "sha256": "81be9ee3be6cae419d5a73c11298dd4f7cb1226b5de15e9b2270cd2e54871bd8"
+        },
+        {
+          "contextId": "ctx_fx_nonmonetary",
+          "sha256": "db744dc1d36b58a21101680ea35413c7d4a4b03f49cd552af6d66492ea665647"
+        }
+      ],
+      "fadedSha256": "5a877fc5603c21662f2874258a9d7f700225baa7809be20a517987a30be61d2b",
+      "workedSha256": "69092df04e149ca1da4fb3bd048d39202b5a3fddaea06654c7930a19ee3df05e",
+      "coreSha256": "dcd1f140889780d659f21c66b0d57c1b5e9f68fdfd1a89d101e5bb89f756bccd"
+    },
+    "lesson_3_ias1_presentation": {
+      "tasks": [
+        {
+          "contextId": "ctx_ias1_classify",
+          "sha256": "cbcb653b82a4ff4e4ac0d1d83b63202252d72bb6f00610822b78d9575c9b1ed8"
+        },
+        {
+          "contextId": "ctx_ias1_aggregation",
+          "sha256": "73d37ac3beab11fcec54d272aa6f6e047ba81bf83e014636985f9f6ccbb2208e"
+        }
+      ],
+      "fadedSha256": "626e815aa91f9dfe1175a361a298cc44a09dc9b44f0c90fb8aa5788062270662",
+      "workedSha256": "79fde907eb0bac747074eeb0cb25613976fb2714fa34663c4ad4df57ed797d76",
+      "coreSha256": "e68fc31fd628568eaa6fdcc59b938144a8c7d55c5f91023f03637bbd4acee5f8"
+    },
+    "lesson_3_deferred_tax": {
+      "tasks": [
+        {
+          "contextId": "ctx_dtax_direction",
+          "sha256": "345052d71c9d99feba62e418df6d6cfb0015711c77ea30d47e1cf8b0b4bd7a08"
+        },
+        {
+          "contextId": "ctx_dtax_expense",
+          "sha256": "a02ee086f3bec580333f36a6b0898174bf5ce32e6ad134275823ccf5572c42d4"
+        }
+      ],
+      "fadedSha256": "7b61e38e709c0e517b8c91093e19eeefc1924b35943c8e9a4efdf2b36d13c54c",
+      "workedSha256": "25b7178c3c8535ef8c6ea78e0167e3de3a14cd755008dc30ebeb7359982530fa",
+      "coreSha256": "6b63cab83b102d081db72d350a64d202650f5cc40358dd1ed138389f1ea95ea2"
+    },
+    "lesson_3_ias7_analysis": {
+      "tasks": [
+        {
+          "contextId": "ctx_ias7_signs",
+          "sha256": "e4acbdbe72a98f9d5d99bceddecd41b9e722cdbc08e529ee4b968a1606c24dc4"
+        },
+        {
+          "contextId": "ctx_ias7_loan_cash",
+          "sha256": "f86eb54250065ba16857667c743b550ff8538c7aed4837542ecc34f1d6cc8e3c"
+        }
+      ],
+      "fadedSha256": "e1b6a456b01fac38cf9b6fc9f60fd42df49e31edd489a4becb8121c913a00541",
+      "workedSha256": "b57f0f5651790e00ab41081049933c6d05385e1e1cf5303ba1d8fdfd5cf016cc",
+      "coreSha256": "21624a5b4041ed9207f8bb7b5a40d04c05f3de1e76333ede0fdc93948be26347"
+    },
+    "lesson_cost_01_foundations": {
+      "tasks": [
+        {
+          "contextId": "ctx_cost01_cost_asset_expense",
+          "sha256": "4b1cda0b05386d888f6e888389b33b062325e2cd17291d19a13587cb631b06ab"
+        },
+        {
+          "contextId": "ctx_cost01_system_design",
+          "sha256": "51064dd64f95545c5bcecce8ff867441da736b19fd4458f3bead25124fb89126"
+        }
+      ],
+      "fadedSha256": "2fd0acf2d991464cf026be0c60114c06449f76f4fae072d62e6d75ebcae2d11a",
+      "workedSha256": "d0cb19c4e02b03ff924aa7617edd949a21394cbaa83a740aaebf4977e122c0fa",
+      "coreSha256": "a2915025442b2ebe347f26e111a136dffd8a17e3e95102bb6a2cd58c790f4ce0"
+    },
+    "lesson_cost_02_classification": {
+      "tasks": [
+        {
+          "contextId": "ctx_cost02_behavior_unit",
+          "sha256": "b59d55acbfa7847d83bbc0e1ddb0318818633a7892966ee8b9c12d71735bbe72"
+        },
+        {
+          "contextId": "ctx_cost02_direct_relative",
+          "sha256": "08cd5b5cfbf93b8d2bf5983c4cf2c0af5965180687a1d46e89dc3b74a7ba0b21"
+        }
+      ],
+      "fadedSha256": "5e91fc7de764843202d28a47e3ebc84d6547c382184c1ef2b4f0f40db095f552",
+      "workedSha256": "aefe030f2ab41cf3e9c0b2fe7180df68e8fd22a8cc60179df8ddfdfe92d5c583",
+      "coreSha256": "d5466320182758abe6649083ded9d2abe913185a613f0a230379f00244e073cd"
+    },
+    "lesson_cost_03_flow_theories": {
+      "tasks": [
+        {
+          "contextId": "ctx_cost03_flow_chain",
+          "sha256": "1f99908c9cd79a47326d99696d644f76593865977c68d579ee3b4179b94fb94d"
+        },
+        {
+          "contextId": "ctx_cost03_inventory_profit",
+          "sha256": "b53cbe349c9dba61ed641e8bba338e0903821f7ed2ca4d6e74f0c32dbc07192d"
+        }
+      ],
+      "fadedSha256": "b9a46b436ada14b986ceccb8f6faac6fcf63818992bf736af4b484eb12703dd3",
+      "workedSha256": "cde36283e075795dba8f46f44b311e9711c06b5984e0a7a7ed80be34bc637524",
+      "coreSha256": "a59ca20c3adb94ecd9218d5586032ec09ee86f198337fb46b2c894490d586c53"
+    },
+    "lesson_cost_04_materials": {
+      "tasks": [
+        {
+          "contextId": "ctx_cost04_landed_cost",
+          "sha256": "84c08e565a80aede78b8a3eb808105e265a4c9b812300d4738c0df9c1204f6b6"
+        },
+        {
+          "contextId": "ctx_cost04_returns_entry",
+          "sha256": "8960af0a55f30b91ffe8da56cefb91d24e393cf95d951f20e6a79dfdadb34a00"
+        }
+      ],
+      "fadedSha256": "dbb735ade08cf43d1e73b6659b54487192356f204930c5545042f5a5cc818e39",
+      "workedSha256": "01e957017256411e86c0751496682616061a1f370658883c9c84569b60369d4b",
+      "coreSha256": "92b450f66d2911f735fc880089e559ebb245d0d78277e8e61673a76e797453c0"
+    },
+    "lesson_cost_05_labor": {
+      "tasks": [
+        {
+          "contextId": "ctx_cost05_idle_classify",
+          "sha256": "e09f16768e96df9b21d25c5d587f363a454e920892d6d38a552274cf99a1bfe5"
+        },
+        {
+          "contextId": "ctx_cost05_wage_entries",
+          "sha256": "d180c1f2c927cf5621c6c82db7c251e55001df2d5636c5d1b4dc649df305c0ac"
+        }
+      ],
+      "fadedSha256": "688eaeb75c6e5718ae31b4e2aea5052c5e9801d117d1cb68ac1ddda92fd097cc",
+      "workedSha256": "479e17ee06e0a1ac1995007ff6b2b8323e5f239dfb8ffed00f53eb3f2f101c06",
+      "coreSha256": "efd31a996c7090405d37f2f772368309df469105e71b3dc48c5ded8f2e305b94"
+    },
+    "lesson_cost_06_overhead": {
+      "tasks": [
+        {
+          "contextId": "ctx_cost06_primary_basis",
+          "sha256": "0272639c41cba9a2e81c8b8d5a0b41bed5eed45afb5c70d10f6fa1bcce4015b0"
+        },
+        {
+          "contextId": "ctx_cost06_reciprocal_logic",
+          "sha256": "9fa53709f059d56e757e2882081f02a62b4c8b98b4cbceb675f51930b375fea2"
+        }
+      ],
+      "fadedSha256": "3825b5407271f7cefe919b630ef9e24011535c5f0676f473736f299321c2bacb",
+      "workedSha256": "80b1e5345bbf758b4aab6c5039c9adc72e920ad1261f89c03c9ad4408439e8db",
+      "coreSha256": "59e4507b012e0133aa9215705866f0c972afacdf54083a39270c10498a4faa64"
+    },
+    "lesson_man_01_introduction": {
+      "tasks": [
+        {
+          "contextId": "ctx_man01_fin_vs_man",
+          "sha256": "657b34bf0c69df475bfda67b8c16f9f105e61cc6a2d399fd141951bbf5dea02d"
+        },
+        {
+          "contextId": "ctx_man01_ethics",
+          "sha256": "5a4daeac2e029c5f5a459fe057cca1a871aa51075fcc971a0c49a25bb3e302bb"
+        }
+      ],
+      "fadedSha256": "1883a8df5431a20be0b9cb32c9d993025fb021a1733235949583d5aad5588336",
+      "workedSha256": "4057c62054dce25a506d9989a7fa10e2efc9e140084d9f24fb0905775ac710e7",
+      "coreSha256": "6f0f94f3db1f237ab1e822e0cb78e46454fd9455af21e3298cb0fb3fb0d9ea50"
+    },
+    "lesson_man_02_advanced_cvp": {
+      "tasks": [
+        {
+          "contextId": "ctx_man02_leverage_risk",
+          "sha256": "6b3744ee860043bfb506cc7c6733bd8719eaeffb146ca7c52a602f547a3e5b1c"
+        },
+        {
+          "contextId": "ctx_man02_mix_shift",
+          "sha256": "26f47fd12609f2266c193d8ec34e693cc74d4a6d7b39ade05a0ea4702027ff77"
+        }
+      ],
+      "fadedSha256": "c44c04e5323184546e87d7d523d06db23fcdbedb8c2c26ff4f2a20ce903acfc5",
+      "workedSha256": "9138a45828c65ee47a0c9556309316f8dfa6d8485bac597b345807e7e0aee67e",
+      "coreSha256": "70f774c652772708c75859e23c91f831d3732ffbec5b5f61530b49c8896e6986"
+    },
+    "lesson_man_03_decisions": {
+      "tasks": [
+        {
+          "contextId": "ctx_man03_full_capacity_order",
+          "sha256": "9e51ef51dc11f4340778a52d6b2514fdb3aa79b291105603e7ceff187248ee7a"
+        },
+        {
+          "contextId": "ctx_man03_process_further",
+          "sha256": "1f274fbc964f209f9ccdc8c3dc1ee526fc098d8646ab852af2540f484ec2002b"
+        }
+      ],
+      "fadedSha256": "357c6d9c21d69490c90bfefb550d7d8d2db269728e4f5bbb0242d87250221e60",
+      "workedSha256": "c43846329e0fff8c5427e0b70cbbffb05b7b046090cb994b6466b2e5547ba6e0",
+      "coreSha256": "6406ad8081dcf709648ab9bbe9c0f627e778e565d68d459f1522d144415d3104"
+    },
+    "lesson_man_04_pricing": {
+      "tasks": [
+        {
+          "contextId": "ctx_man04_convert_rates",
+          "sha256": "e43c0bcbe08f946b2525db35d172b8165dda7a68704196fab110195c125368a0"
+        },
+        {
+          "contextId": "ctx_man04_target_cost",
+          "sha256": "2225c3382edc128c5273a82d888f27d9f7bf3f678195adb06addd206f9e322e5"
+        }
+      ],
+      "fadedSha256": "2a069ed200bb65d7e8b6670993d8a603760463ea437ceeb43936fb07650adacc",
+      "workedSha256": "1b6b0c3a1ff344f16f3e662ce15444a0a40640321308d20ed86265928b8cdd08",
+      "coreSha256": "d66ea6417fe58869ef6baac0ae7a2deb89a5a88839ba52ef3ef5159bf3eb5c9d"
+    },
+    "lesson_man_05_inventory": {
+      "tasks": [
+        {
+          "contextId": "ctx_man05_eoq_compute",
+          "sha256": "07a7935642f5ae361aa172e531a21411061e1af96e59696fd7f5da40b4b67e39"
+        },
+        {
+          "contextId": "ctx_man05_reorder_safety",
+          "sha256": "ca38cab3813ace709bd1681f8fd685ffecd7662e1ea08c56c48ac4fb361164e2"
+        }
+      ],
+      "fadedSha256": "a2349e1afd3b13633e9110fa3bbfeb331187d7494f854b43907d4107d4532a20",
+      "workedSha256": "799be1d50c10b96c77a904e8de7d174e42973aa51bbca4e231233c3c472dcd14",
+      "coreSha256": "22c807ff34038bcc1474a8fa6cc8adf021c7df3c401490d3e5f805b3683fc32e"
+    },
+    "lesson_tax_01_vat_basics": {
+      "tasks": [
+        {
+          "contextId": "ctx_tax01_input_credit_position",
+          "sha256": "f11a40d24d586c740143814a8402fd8affc2c8b79a9dcf713dd5700bdb573a64"
+        },
+        {
+          "contextId": "ctx_tax01_exempt_input",
+          "sha256": "8d5bf21681e459304d84790c5ee2ae10dcf7404b01db67b6d8c908d89812f297"
+        }
+      ],
+      "fadedSha256": "abd9a9c1b1f3fde6e978138cdcbb82787b5098d2eb6d10b008e347ac231ee126",
+      "workedSha256": "2ec4339b5c237e03bf263b12afb7b372f13744876d02748325f1e7c33713876e",
+      "coreSha256": "902c526c833e9cbbb25f86c28b1029de918e6236f318cae964ddf81fc0ac187f"
+    },
+    "lesson_tax_02_registration": {
+      "tasks": [
+        {
+          "contextId": "ctx_tax02_threshold_timing",
+          "sha256": "d6ff52e216325240fc7bb4c3b676327304e9cffd08838ecd557b650b874b0b3a"
+        },
+        {
+          "contextId": "ctx_tax02_voluntary_decision",
+          "sha256": "b2ceda008067a889c0528592b990b46f8315ae121ca8fdd12a67979bfa6afa0d"
+        }
+      ],
+      "fadedSha256": "c0a8a07ffac81315ad5400b86eb9365d0e180ae5f1b43e3321f94a28f9f8442e",
+      "workedSha256": "4e22a91e1e8f22b846404882bf234e969a1bdef98e74abc8389a93b58716d31d",
+      "coreSha256": "a1b7594df191eeb7450b421ac6a793977674c43a2a2ffea97c1a729e08408497"
+    },
+    "lesson_tax_03_timing_place": {
+      "tasks": [
+        {
+          "contextId": "ctx_tax03_advance_vs_ifrs15",
+          "sha256": "9ce02222c77ff0379fbfb2fe3e900d5bd3c87818cd1e5e9b857904ec0511f86c"
+        },
+        {
+          "contextId": "ctx_tax03_service_export",
+          "sha256": "c2146c38911ce9d0eaa48b440187dd49e7dfe8898a301885d32c9396307486df"
+        }
+      ],
+      "fadedSha256": "a9646e72af6b8be44c06dcd020d31767bc8d43183776fe8ab1d19d7204a4c18a",
+      "workedSha256": "7e233750380ae1ea747b05e39e3e31a0ac626ba598f4135b313ef964617ff240",
+      "coreSha256": "90596aa9b80aa4b015a17df3031f3d60bc404af0be6f7c9fe8831569465b9bfb"
+    },
+    "lesson_tax_04_return_esystem": {
+      "tasks": [
+        {
+          "contextId": "ctx_tax04_mixed_apportion",
+          "sha256": "df9a968462d076f642bd66e1708a581399cc1fe65a051cc8eccecfbba247c237"
+        },
+        {
+          "contextId": "ctx_tax04_ereceipt_vs_invoice",
+          "sha256": "2e209997f84371e5db918e9f6ca8625002b0d1792ab5ee95acc038a2b3c2a106"
+        }
+      ],
+      "fadedSha256": "25fd8f9527592d1e4f70dad29c00d109fd5b5c7a2f3f68fac34a428eee978850",
+      "workedSha256": "555134cd3aa19ed39b45bc35311ff3866f27ad6006401e60375753a356cee944",
+      "coreSha256": "4eaa145a72b10f757cd23a90d01dc9722a58e823b194b8ea98926726f9f6c119"
+    },
+    "lesson_tax_05_imports_exports": {
+      "tasks": [
+        {
+          "contextId": "ctx_tax05_reverse_charge",
+          "sha256": "48f7840f7fc57b616f15ba4cd2d5a74994a99e1af95f4604006a6f240fd50451"
+        },
+        {
+          "contextId": "ctx_tax05_export_zero",
+          "sha256": "6dd76708adfd0efffd61544b035807a43c0cd3812bbee25bd75fa59998a2e49b"
+        }
+      ],
+      "fadedSha256": "c770c8767e458da0403d6a28f5b6a39b1644304d4e35d0f630b178a11f6b4116",
+      "workedSha256": "915e686da32264ba0bdbb9f7644627aa22e6c71f47e82960d1b173a0c5bcf62c",
+      "coreSha256": "55608f3caf08d2f7fcbe8a4cade5b94c88a8563db6299bb82476e9e3e5a94817"
+    },
+    "lesson_tax_06_income_withholding": {
+      "tasks": [
+        {
+          "contextId": "ctx_tax06_withholding_entries",
+          "sha256": "3c9eae93468c655c2f73e07c37505f0a6d2c1a0f8fa0ff0455a4b2dd14f38fd4"
+        },
+        {
+          "contextId": "ctx_tax06_rent_vs_disposal",
+          "sha256": "4c9a18558a3907b8c3229bea5a7c8407285c09d6f8f487c24307b9af408e91b5"
+        }
+      ],
+      "fadedSha256": "0668ad90562d54af8a97d2279b4bcfcac37fb126b238a739bd353822c2effa83",
+      "workedSha256": "bc0eb1ac943377b87328cd67c1a98e12b8b2b6105a8845409276f828fca21a89",
+      "coreSha256": "b311bf2772d7048cea29c8ca1831feaff0bbc91634946421fa9ab35b4bce71ed"
+    },
+    "lesson_corp_01_introduction": {
+      "tasks": [
+        {
+          "contextId": "ctx_corp01_liability_compare",
+          "sha256": "f5dbf56c916e56ade410ea7e43c97073d5fae0cba5ac4f1a69a328038665d0ce"
+        },
+        {
+          "contextId": "ctx_corp01_personal_vs_capital",
+          "sha256": "ad1a648bba21c57bd3b9582cb526dcee3b42dfaabb4fec59fd713c63f1d529e7"
+        }
+      ],
+      "fadedSha256": "3f50f1309e89ac41e07d8ea57985c04a3b06715a358e2df255321618328c4923",
+      "workedSha256": "54d6c8a3734574d6142e18b9fea604c9a1722e29ec1a49c499956ddaeb17c1f4",
+      "coreSha256": "aef6355b3cd1c95652ca34dae4d0d68346b66fa8a31296be482a255f1a5b6a33"
+    },
+    "lesson_corp_02_formation": {
+      "tasks": [
+        {
+          "contextId": "ctx_corp02_cheque_bounce",
+          "sha256": "0d6931362ccfa400e36d52298c1ae316d075806ac54bfb23dcbd7df70304885d"
+        },
+        {
+          "contextId": "ctx_corp02_revalue_owner",
+          "sha256": "745cfeae82e6026cfa66bb2e3f3dd294b606d5533ae096aeb51af177d39a8a64"
+        }
+      ],
+      "fadedSha256": "8789335b040e25f676e36dcff0a345fefe44889d9ff37bfae4c6f6b8536ab6c9",
+      "workedSha256": "8394ed4be4d49851965a0aa286b6577034a45f6f46f1a5d5954cb97f685bede2",
+      "coreSha256": "f29c0b09cc36d66b349a3be48e0d44fd3edf2f31c195aa1fb74ac1cc760b7714"
+    },
+    "lesson_corp_03_current_distributions": {
+      "tasks": [
+        {
+          "contextId": "ctx_corp03_profit_vs_distribution",
+          "sha256": "a1be7bd4b3000ab1d79d332fffd78b74f59876e01c6c263d7bcc6975f9b2f4af"
+        },
+        {
+          "contextId": "ctx_corp03_partner_loan_rank",
+          "sha256": "e55c32c98f5e4a2bf5187fdce99cfc07a023b562750c5736625fd1f67441ddc9"
+        }
+      ],
+      "fadedSha256": "e78b1a06f1ca1e66e15153d8cb07629ecd689461f3561ea3857b001e48f6ff7a",
+      "workedSha256": "dc754afedc5948b1f696b70b419d8e4599acc588c76e265d9882e415b18ed61f",
+      "coreSha256": "24a5247dd609044f3285effdbd064d68d8e405403a82f7f2117c802a670154f5"
+    },
+    "lesson_corp_04_closing_final": {
+      "tasks": [
+        {
+          "contextId": "ctx_corp04_trading_vs_cogs",
+          "sha256": "b2e643b4e372bf9557ea176a1c738bc98dcd7fabea05e50ed4410321c6e39fc6"
+        },
+        {
+          "contextId": "ctx_corp04_adjust_before_distribute",
+          "sha256": "768fce745cd198801b39db30319c11fb240d1d986623096e3c352452ff6eae30"
+        }
+      ],
+      "fadedSha256": "cfe457219888f34272edf94f57cced29ca05929fc49bbbc4b1735db6f70ff717",
+      "workedSha256": "6ce32a237d255272f73bb1287b6369666772a8f97c30b7d32ab77e5d51c818d3",
+      "coreSha256": "03f771074767bef14a2ac9a059047b0cc673c40f16d71d6fe925898ce1b8a612"
+    },
+    "lesson_corp_05_capital_adjustment": {
+      "tasks": [
+        {
+          "contextId": "ctx_corp05_capitalize_reserve",
+          "sha256": "20f96b7fc847d1802e20e41f9cfaecf083f8ac3b11be4b934f3cd579f1c43632"
+        },
+        {
+          "contextId": "ctx_corp05_refund_vs_absorb",
+          "sha256": "da805840484fb1c949342eadd768eaeab2fad9c387b9bc93074e743e5ca4fc29"
+        }
+      ],
+      "fadedSha256": "e4c696d2c84dbbef1d6b302a6f439a9bdb1d186b56257f93836a1aaf6250e143",
+      "workedSha256": "7af85246dd3e9c9d69c2c16f560ab927b1c805728d3636f3c6e5a0306b30feba",
+      "coreSha256": "e77d376eb82e6968d8a6f41e1ff14d73c5671804716cfaa7e46b348efac8e798"
+    },
+    "lesson_corp_06_admission_retirement": {
+      "tasks": [
+        {
+          "contextId": "ctx_corp06_reserve_old_partners",
+          "sha256": "e2893e823e4f3d8d04dc3dbc647d71382604a986eb90805a9dccbf9bbc23c3d9"
+        },
+        {
+          "contextId": "ctx_corp06_death_settlement",
+          "sha256": "4bd423d979f8c8004177f2453b2d8278f1e124339aeb14048a1b7f15473adc87"
+        }
+      ],
+      "fadedSha256": "4a9a4cbaf9a67a1912d95fe9996ee6d4a9782ba06ffe25a99f640205290effd6",
+      "workedSha256": "f45e39c1c81767a775168d3ad17468ab883a8efc386249adc45deb6f8685eb85",
+      "coreSha256": "9dd910041a6476f0d256949e60fe106021c4a0c4caaa0bfac2799b1f53e4407e"
+    },
+    "lesson_corp_07_liquidation": {
+      "tasks": [
+        {
+          "contextId": "ctx_corp07_waterfall_order",
+          "sha256": "af97c8d6b81c5b2c690b8d439678f88e1309d931d530f01960bb469e2176b1ba"
+        },
+        {
+          "contextId": "ctx_corp07_insolvency_absorb",
+          "sha256": "60c7528ddd555313451643800b5be9f0423868eaeba40505a548c105f42c2234"
+        }
+      ],
+      "fadedSha256": "046eb2b99f7485eccfc476fb51036df953df1417dad52993b47b266931f09d91",
+      "workedSha256": "d0b1913dc1b260ade086670f0fa3a0770092280be22f21573858eaf43f414864",
+      "coreSha256": "692538423ca9ab51b41da97e20bff3d7043e0a1aaafe8670ef305ba326de9705"
+    }
+  },
+  "authorizedIntegrationUpdates": [
+    {
+      "file": "src/components/review/ComprehensiveReviewPanel.tsx",
+      "previousSha256": "dc63c4ff81d5a2d931935972470c728fb5f9e62b94652ffe3f8c259fc8997293",
+      "updatedSha256": "8fadb009a3cd7a8bb0eec2faa4f9ba9cd4246f03625ddf87cb0229d92f0079c8",
+      "reason": "Authorized final exam and local print portfolio integration; lesson and question data remain untouched."
+    },
+    {
+      "file": "src/components/tabs/ProfileTab.tsx",
+      "previousSha256": "743ab4cd8d3eb67e22c7dafc526e981b047f3c3c7850f4c999fcd2162725b72a",
+      "updatedSha256": "ea0a4916c3824103bea66c6677d0d600cea915f7d283d66aa163b047d82b71e2",
+      "reason": "Authorized final exam and local print portfolio integration; lesson and question data remain untouched."
+    },
+    {
+      "file": "src/services/dataRepository.ts",
+      "previousSha256": "a1f8805a1d7299fb5b82fe28d947502b02934397594510a03f832b6cff3e3f79",
+      "updatedSha256": "2aa1d67503a5502b8c494556e2bc262583110e5d4d2a0e34e19839a1dbc227a2",
+      "reason": "Authorized final exam and local print portfolio integration; lesson and question data remain untouched."
+    }
+  ]
+}

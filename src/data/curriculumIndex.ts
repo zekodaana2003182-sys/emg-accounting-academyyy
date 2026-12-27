@@ -22,6 +22,7 @@ import { LESSONS_PARTNERSHIP_A } from "./lessonsPartnershipA";
 import { LESSONS_PARTNERSHIP_B } from "./lessonsPartnershipB";
 import type { SkillProgress } from "../types/domain";
 import type { LessonDefinition } from "../types/lesson";
+import { withLessonPractice } from "./lessonPracticeAdditions";
 
 export type CurriculumLevelId = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
 export type CurriculumBatch = "6A" | "6B" | "6C";
@@ -699,7 +700,8 @@ export const ALL_AVAILABLE_LESSONS: LessonDefinition[] = CURRICULUM_BLUEPRINT
       level: item.level,
     };
   })
-  .sort((a, b) => a.order - b.order);
+  .sort((a, b) => a.order - b.order)
+  .map(withLessonPractice);
 
 export const ALL_AVAILABLE_LESSON_BY_ID = new Map<string, LessonDefinition>(
   ALL_AVAILABLE_LESSONS.map((lesson) => [lesson.id, lesson]),
