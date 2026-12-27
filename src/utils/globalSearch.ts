@@ -12,10 +12,11 @@ import { GLOSSARY_TERMS } from "@/data/glossaryTerms";
 import { ACCOUNTING_ROLES } from "@/data/accountingRoles";
 import { INTERVIEW_QUESTIONS } from "@/data/postGradTracks";
 import { EXCEL_FORMULAS } from "@/data/excelAccountingData";
+import { JOB_AD_TERMS } from "@/data/jobAdTerms";
 import { ACADEMY_TRACK_BY_ID, getTrackIdForLesson } from "@/data/tracks";
 import { cleanPreviewText } from "@/utils/previewText";
 
-export type SearchKind = "lesson" | "term" | "role" | "interview" | "excel";
+export type SearchKind = "lesson" | "term" | "role" | "interview" | "excel" | "jobterm";
 
 export interface SearchItem {
   kind: SearchKind;
@@ -36,6 +37,7 @@ const KIND_ORDER: { kind: SearchKind; labelAr: string }[] = [
   { kind: "role", labelAr: "الوظائف" },
   { kind: "interview", labelAr: "أسئلة الإنترفيو" },
   { kind: "excel", labelAr: "دوال Excel" },
+  { kind: "jobterm", labelAr: "مصطلحات إعلانات التوظيف" },
 ];
 
 /** Arabic-aware normalisation (see header). */
@@ -86,6 +88,9 @@ function buildIndex(): SearchItem[] {
   }
   for (const formula of EXCEL_FORMULAS) {
     items.push({ kind: "excel", id: formula.id, title: `${formula.name} — ${formula.titleAr}`, context: "دالة Excel", titleNorm: norm(formula.name, formula.titleAr), keyNorm: norm(formula.formulaSyntaxLtr), descNorm: norm(formula.whenToUseAr, formula.egExampleAr) });
+  }
+  for (const term of JOB_AD_TERMS) {
+    items.push({ kind: "jobterm", id: term.id, title: `${term.termEn} — ${term.termAr}`, context: "مصطلح إعلانات توظيف", titleNorm: norm(term.termEn, term.termAr), keyNorm: norm(...term.keywordsAr), descNorm: norm(term.plainAr, term.actionAr) });
   }
   return items;
 }

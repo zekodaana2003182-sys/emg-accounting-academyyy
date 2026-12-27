@@ -314,7 +314,7 @@ export default function LessonStudyGuidePanel({
           onClick={handleCopyNote}
           aria-label={isEn ? "Copy lesson note" : "نسخ مذكرة الدرس"}
           title={isEn ? "Copy lesson note" : "نسخ مذكرة الدرس"}
-          className="relative z-10 inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-[#047857]/30 bg-white text-[#047857] transition hover:bg-[#F2F7F6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40 active:scale-95"
+          className="relative z-10 inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-[#047857]/30 bg-transparent text-[#047857] transition hover:bg-[var(--emg-surface)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40 active:scale-95"
         >
           {copiedNote ? (
             <Check size={15} aria-hidden="true" className="emg-badge-pop text-[var(--emg-success)]" />

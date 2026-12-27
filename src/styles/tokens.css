@@ -264,6 +264,23 @@
 :root[data-theme="dark"] .hover\:bg-white:hover {
   background-color: var(--emg-surface-alt) !important;
 }
+/* Dark-mode hover overrides for hardcoded light hover backgrounds.
+   Without these, the light hover bg stays while text turns light → invisible. */
+:root[data-theme="dark"] .hover\:bg-\[\#e4eceb\]:hover {
+  background-color: rgba(16, 185, 129, 0.12) !important;
+}
+:root[data-theme="dark"] .hover\:bg-\[\#EAE8E1\]:hover {
+  background-color: var(--emg-surface-alt) !important;
+}
+:root[data-theme="dark"] .hover\:bg-\[\#FAD6D6\]:hover {
+  background-color: #3a1d1d !important;
+}
+:root[data-theme="dark"] .hover\:bg-\[\#FDECEC\]:hover {
+  background-color: #3a1d1d !important;
+}
+:root[data-theme="dark"] .hover\:bg-\[\#FDF3F2\]:hover {
+  background-color: #2a1e1e !important;
+}
 :root[data-theme="dark"] .app-desktop-topbar {
   background: rgba(10, 26, 23, 0.96);
 }

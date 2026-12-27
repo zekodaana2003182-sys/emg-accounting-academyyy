@@ -23,6 +23,7 @@ import { INTERVIEW_QUESTIONS } from "@/data/postGradTracks";
 import { EXCEL_FORMULAS } from "@/data/excelAccountingData";
 import { WORKPLACE_TEMPLATES } from "@/data/workplaceTemplates";
 import RolesDirectoryView from "@/components/references/RolesDirectoryView";
+import JobAdTermsView from "@/components/references/JobAdTermsView";
 import GlossaryView from "@/components/references/GlossaryView";
 import RoadmapIndexView from "@/components/references/RoadmapIndexView";
 import AccountingSoftwareGuide from "@/components/references/AccountingSoftwareGuide";
@@ -627,7 +628,10 @@ export default function ReferencesTab({
       ) : null}
 
       {section === "roles" ? (
-        <RolesDirectoryView api={api} onOpenLesson={onOpenLesson} />
+        <>
+          <JobAdTermsView api={api} />
+          <RolesDirectoryView api={api} onOpenLesson={onOpenLesson} />
+        </>
       ) : section === "postgrad" ? (
         <PostGradTracksView api={api} onOpenLesson={onOpenLesson} />
       ) : null}

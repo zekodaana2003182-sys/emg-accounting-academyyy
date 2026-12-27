@@ -127,6 +127,7 @@ export default function GlobalSearch({ api, onOpenLesson, variant }: { api: AppA
     if (item.kind === "term") { setTarget("glossary", item.id); api.openReferencesSection("glossary"); return; }
     if (item.kind === "role") { setTarget("role", item.id); api.openReferencesSection("roles"); return; }
     if (item.kind === "excel") { setTarget("excel", item.id); api.openReferencesSection("excel"); return; }
+    if (item.kind === "jobterm") { setTarget("jobterm", item.id); api.openReferencesSection("roles"); return; }
     api.openReferencesSection("postgrad");
     void revealInterviewQuestion(item.title);
   };
