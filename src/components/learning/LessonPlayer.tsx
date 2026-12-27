@@ -30,7 +30,6 @@ import { LESSON_TRACK_FOCUS } from "@/data/lessonTrackFocus";
 import { INTERVIEW_QUESTIONS } from "@/data/postGradTracks";
 import {
   getDefaultLessonMode,
-  getSuggestedToneForLessonMode,
   resolveTrackMode,
   type LessonViewMode,
 } from "@/utils/trackMode";
@@ -38,7 +37,7 @@ import {
   ALL_AVAILABLE_LESSONS,
   ALL_AVAILABLE_LESSON_BY_ID,
 } from "@/data/curriculumIndex";
-import { TONE_OPTIONS, toneText } from "@/data/onboardingContent";
+import { toneText } from "@/data/onboardingContent";
 import { REQUIRED_DISTINCT_CONTEXTS } from "@/engine/masteryEngine";
 import { cn } from "@/utils/cn";
 import { getFeedback } from "@/data/egyptianFeedback";
@@ -177,8 +176,9 @@ export default function LessonPlayer({
   const [soloSpecificFeedback, setSoloSpecificFeedback] = useState("");
   const attemptSubmitting = useRef(false);
   const [summaryNotice, setSummaryNotice] = useState(false);
-  const [settingsOpen, setSettingsOpen] = useState(false);
   const [objectivesOpen, setObjectivesOpen] = useState(false);
+  const [analogyOpen, setAnalogyOpen] = useState(false);
+  const [workAngleOpen, setWorkAngleOpen] = useState(false);
   const initializedLesson = useRef<string | null>(null);
 
   const slotTask = lesson.soloTasks[soloTaskIndex];
@@ -256,27 +256,12 @@ export default function LessonPlayer({
   }, [lesson]);
 
   const activeMode: LessonViewMode = modeOverride ?? defaultLessonMode;
-  const suggestedTone = getSuggestedToneForLessonMode(activeMode);
-  const suggestedToneMeta = TONE_OPTIONS.find((item) => item.value === suggestedTone);
 
   useEffect(() => {
     if (stage === 5 && mastered) {
       api.markLessonCompleted(lesson.id);
     }
   }, [stage, mastered, lesson.id, api.markLessonCompleted]);
-
-  const setTone = (next: ExplanationTone) => {
-    if (state.explanationTone === next) return;
-    if (soloCorrect !== null) setSoloPersonality(getFeedback(soloResult?.justMastered ? "mastery" : soloCorrect ? "correct" : "wrong", next, isEn));
-    if (soloUsedHint || soloRevealed) setHintMessage(getFeedback("hint", next, isEn));
-    api.patchState({ explanationTone: next });
-    api.addAudit({
-      actionType: "tone_changed",
-      summaryAr: "تم تغيير روح الشرح من داخل الدرس",
-      beforeValue: state.explanationTone,
-      afterValue: next,
-    });
-  };
 
   const selectFadedOption = (option: LessonOption) => {
     if (fadedFeedback) return;
@@ -434,247 +419,10 @@ export default function LessonPlayer({
       <main className="mx-auto w-full max-w-3xl px-4 py-5 sm:px-6 sm:py-8">
       <div className="lesson-content space-y-4">
         {summaryNotice ? <p role="status" className="rounded-xl border border-[#EAE8E1] bg-white px-4 py-3 text-sm text-[#047857]">{isEn ? "Solve both test questions unassisted (2/2) to unlock the summary and next lesson." : "حل سؤالي الاختبار (2/2 بدون تلميح) أولاً لفتح الملخص والدرس التالي."}</p> : null}
-        {/* Single collapsible settings bar: lesson mode + the 3 tones */}
-        <div className="overflow-hidden rounded-2xl border border-[var(--emg-border)] bg-white">
-          <button
-            type="button"
-            onClick={() => setSettingsOpen((open) => !open)}
-            aria-expanded={settingsOpen}
-            className="flex min-h-12 w-full cursor-pointer items-center justify-between gap-2 px-3.5 py-2.5 text-start transition hover:bg-[var(--emg-surface-alt)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40"
-          >
-            <span className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
-              <span className="emg-badge emg-badge-gold shrink-0">
-                <Sparkles size={11} aria-hidden="true" />
-                {isEn ? `Level ${lesson.level}` : `المستوى ${lesson.level}`}
-              </span>
-              <span className="truncate text-xs font-bold text-[var(--emg-ink)]">
-                {activeMode === "fast"
-                  ? isEn
-                    ? "Fast mode"
-                    : "الوضع السريع"
-                  : isEn
-                    ? "Beginner mode"
-                    : "وضع المبتدئ"}
-                {" · "}
-                {isEn
-                  ? (TONE_OPTIONS.find((option) => option.value === tone)?.labelEn ?? "")
-                  : (TONE_OPTIONS.find((option) => option.value === tone)?.labelAr ?? "")}
-              </span>
-            </span>
-            <ChevronDown
-              size={17}
-              aria-hidden="true"
-              className={cn(
-                "shrink-0 text-[var(--emg-brand)] transition-transform",
-                settingsOpen ? "rotate-180" : "rotate-0",
-              )}
-            />
-          </button>
-
-          <div className="accordion-body" data-open={settingsOpen}>
-            <div className="accordion-inner">
-              <div className="space-y-3 border-t border-[var(--emg-border)] p-3.5">
-                <div
-                  className="grid grid-cols-2 gap-1.5 rounded-full border border-[var(--emg-border)] bg-[var(--emg-surface-alt)] p-1"
-                  role="group"
-                  aria-label={isEn ? "Lesson presentation mode" : "وضع عرض الدرس"}
-                >
-                  {(
-                    [
-                      { id: "beginner" as const, ar: "وضع المبتدئ", en: "Beginner mode" },
-                      { id: "fast" as const, ar: "الوضع السريع", en: "Fast mode" },
-                    ] as const
-                  ).map((item) => {
-                    const active = activeMode === item.id;
-                    return (
-                      <button
-                        key={item.id}
-                        type="button"
-                        aria-pressed={active}
-                        onClick={() => {
-                          setModeOverride(item.id);
-                          setWarmupOpen(false);
-                          setChallengeOpen(false);
-                        }}
-                        className={cn(
-                          "relative z-10 inline-flex min-h-10 items-center justify-center gap-1 rounded-full px-2 text-[11px] font-bold transition-colors",
-                          active
-                            ? "bg-[#047857] text-white"
-                            : "text-[var(--emg-ink)] hover:bg-[var(--emg-surface)]",
-                        )}
-                      >
-                        {item.id === "fast" ? (
-                          <Zap size={12} aria-hidden="true" className="shrink-0" />
-                        ) : (
-                          <Lightbulb size={12} aria-hidden="true" className="shrink-0" />
-                        )}
-                        <span className="truncate">{isEn ? item.en : item.ar}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-
-                <div className="flex flex-wrap items-center gap-1.5">
-                  {TONE_OPTIONS.map((option) => (
-                    <button
-                      key={option.value}
-                      type="button"
-                      onClick={() => setTone(option.value)}
-                      aria-pressed={tone === option.value}
-                      className={cn(
-                        "relative z-10 min-h-11 rounded-full border px-2.5 text-[10px] font-bold transition-colors",
-                        tone === option.value
-                          ? "border-[var(--emg-brand)] bg-[var(--emg-brand)] text-white"
-                          : "border-[var(--emg-border)] bg-[var(--emg-surface)] text-[var(--emg-muted)]",
-                      )}
-                    >
-                      {isEn ? option.labelEn : option.labelAr}
-                    </button>
-                  ))}
-                  {tone !== suggestedTone && suggestedToneMeta ? (
-                    <button
-                      type="button"
-                      onClick={() => setTone(suggestedTone)}
-                      className="inline-flex min-h-9 items-center gap-1 rounded-full border border-[var(--emg-border)] bg-[var(--emg-surface-alt)] px-2.5 text-[10px] font-semibold text-[var(--emg-brand)] transition-colors hover:border-[var(--emg-secondary)]"
-                    >
-                      {isEn
-                        ? `Suggested tone: ${suggestedToneMeta.labelEn}`
-                        : `نبرة مقترحة لهذا الوضع: ${suggestedToneMeta.labelAr}`}
-                    </button>
-                  ) : null}
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
         {/* Smart reminder for unresolved mistakes tied to this lesson */}
         <SmartReminderBanner api={api} lessonId={lesson.id} />
 
-        {/* Stage 1 station 2 — lesson objectives first, compact and foldable */}
-        {stage === 1 ? (
-          <section className="rounded-2xl border border-[var(--emg-border)] bg-white p-3.5">
-            <p className="emg-label mb-2">{isEn ? "Lesson objectives" : "أهداف الدرس"}</p>
-            <ul className="space-y-1.5">
-              {(isEn ? lesson.objectivesEn : lesson.objectivesAr)
-                .slice(0, objectivesOpen ? undefined : 3)
-                .map((objective, index) => (
-                  <li key={index} className="flex items-start gap-2 text-xs leading-relaxed text-[var(--emg-ink)]">
-                    <Check size={13} aria-hidden="true" className="mt-0.5 shrink-0 text-[var(--emg-success)]" />
-                    <RichText api={api} text={objective} />
-                  </li>
-                ))}
-            </ul>
-            {(isEn ? lesson.objectivesEn : lesson.objectivesAr).length > 3 ? (
-              <button
-                type="button"
-                onClick={() => setObjectivesOpen((open) => !open)}
-                aria-expanded={objectivesOpen}
-                className="mt-2 inline-flex min-h-9 cursor-pointer items-center gap-1 text-[11px] font-bold text-[var(--emg-brand)] underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40"
-              >
-                {objectivesOpen
-                  ? isEn
-                    ? "Show fewer objectives"
-                    : "عرض أهداف أقل"
-                  : isEn
-                    ? "Show all objectives"
-                    : "عرض كل الأهداف"}
-                <ChevronDown
-                  size={13}
-                  aria-hidden="true"
-                  className={cn("transition-transform", objectivesOpen ? "rotate-180" : "rotate-0")}
-                />
-              </button>
-            ) : null}
-          </section>
-        ) : null}
-
-        {/* Beginner analogy only — the warm-up question moved below the guide */}
-        {trackFocus && activeMode === "beginner" && stage === 1 ? (
-          <section className="space-y-2 rounded-2xl border border-[#047857]/30 bg-[var(--emg-surface-alt)] p-3.5">
-            <div className="flex items-center gap-1.5 text-xs font-bold text-[var(--emg-brand)]">
-              <Lightbulb size={15} aria-hidden="true" />
-              <span>التشبيه البسيط</span>
-            </div>
-            <p className="text-xs leading-relaxed text-[var(--emg-ink)]">
-              {trackFocus.beginnerAnalogyAr}
-            </p>
-            <p className="text-[10px] text-[var(--emg-muted)]">
-              نصيحة هذا الوضع: امشِ بالترتيب (المثال المحلول ← شبه المحلول ← التمرين العملي) بهدوء.
-            </p>
-          </section>
-        ) : null}
-
-        {trackFocus && activeMode === "fast" && stage === 1 ? (
-          <section className="space-y-2.5 rounded-2xl border border-[#065F46]/40 bg-[#0F2A26]/5 p-3.5">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-1.5 text-xs font-bold text-[#065F46]">
-                <Zap size={15} aria-hidden="true" />
-                <span>زاوية الشغل والفخ + تحدّي سريع للتنشيط</span>
-              </div>
-              {linkedInterviewQuestions.length > 0 ? (
-                <button
-                  type="button"
-                  onClick={() => {
-                    onClose();
-                    api.openReferencesSection("postgrad");
-                  }}
-                  className="inline-flex min-h-8 items-center gap-1 rounded-full border border-[#047857]/40 bg-white px-2.5 text-[10px] font-bold text-[#047857] hover:bg-[var(--emg-surface-alt)]"
-                >
-                  <Target size={11} aria-hidden="true" />
-                  <span className="num-tabular">
-                    سؤال إنترفيو مرتبط ({linkedInterviewQuestions.length})
-                  </span>
-                </button>
-              ) : null}
-            </div>
-            <p className="text-xs leading-relaxed text-[var(--emg-ink)]">
-              {trackFocus.experiencedAngleAr}
-            </p>
-            <div className="overflow-hidden rounded-xl border border-[var(--emg-border)] bg-white">
-              <button
-                type="button"
-                aria-expanded={challengeOpen}
-                onClick={() => setChallengeOpen((prev) => !prev)}
-                className="flex min-h-10 w-full items-center justify-between gap-2 px-3 py-2 text-start text-[11px] font-bold text-[var(--emg-ink)] hover:bg-[var(--emg-surface-alt)]"
-              >
-                <span>تحدّي تنشيط سريع: {trackFocus.experiencedChallengeAr}</span>
-                <ChevronDown
-                  size={15}
-                  aria-hidden="true"
-                  className={cn(
-                    "shrink-0 text-[#065F46] transition-transform",
-                    challengeOpen ? "rotate-180" : "rotate-0",
-                  )}
-                />
-              </button>
-              {challengeOpen ? (
-                <p className="border-t border-[var(--emg-border)] bg-[var(--emg-surface-alt)] px-3 py-2 text-[11px] leading-relaxed text-[var(--emg-ink)]">
-                  <span className="font-bold text-[#065F46]">
-                    مفتاح الحل المختصر:{" "}
-                  </span>
-                  {trackFocus.experiencedHintAr}
-                </p>
-              ) : null}
-            </div>
-            <p className="text-[11px] font-semibold text-[var(--emg-muted)]">
-              {trackFocus.fastCheckCriteriaAr}
-            </p>
-            {stage < 4 ? (
-              <button
-                type="button"
-                onClick={() => goToStage(4)}
-                className="relative z-10 inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-xl border border-[#047857] bg-[#047857] px-4 text-xs font-bold text-white transition-colors hover:bg-[#065F46]"
-              >
-                <Zap size={14} aria-hidden="true" />
-                جاهز؟ ادخل على التمرين العملي مباشرة
-                <ArrowLeft size={14} aria-hidden="true" className="rtl:rotate-180" />
-              </button>
-            ) : null}
-          </section>
-        ) : null}
-
-        {/* Self-contained In-Lesson Study Guide (18 / 18 lessons active) */}
+        {/* Stage 1 — الشرح أولًا: مذكرة الشرح الكاملة مباشرةً تحت التبويبات */}
         {studyGuide ? (
           <LessonStudyGuidePanel
             key={lesson.id}
@@ -695,10 +443,9 @@ export default function LessonPlayer({
           </p>
         )}
 
-        {/* Stage 1: Understand — stations 5 to 7 (objectives, analogy and guide are above) */}
+        {/* Stage 1 — محتوى الشرح التكميلي (من النظرية للمكتب + تبسيط + فكّر ثانية) */}
         {stage === 1 ? (
           <div className="space-y-4">
-            {/* Station 5 — theory to desk, then the optional simpler explanation */}
             <div className="rounded-xl border border-[var(--emg-secondary)] bg-[var(--emg-surface-alt)] p-3">
               <p className="text-xs font-bold text-[var(--emg-brand)]">
                 {isEn ? "From study to the office" : "اللي درسته ↔ في المكتب فعليًا"}
@@ -717,7 +464,6 @@ export default function LessonPlayer({
 
             <ExplainAnotherWayPanel api={api} data={lesson.explainAnotherWay} />
 
-            {/* Station 6 — think-first bridge, asked only after the explanation */}
             {trackFocus ? (
               <section className="overflow-hidden rounded-2xl border border-[#047857]/30 bg-[var(--emg-surface-alt)]">
                 <button
@@ -747,6 +493,174 @@ export default function LessonPlayer({
               </section>
             ) : null}
           </div>
+        ) : null}
+
+        {/* Stage 1 — أهداف الدرس (أكورديون مطوي افتراضيًا أسفل الشرح) */}
+        {stage === 1 ? (
+          <section className="overflow-hidden rounded-2xl border border-[var(--emg-border)] bg-[var(--emg-surface)]">
+            <button
+              type="button"
+              onClick={() => setObjectivesOpen((open) => !open)}
+              aria-expanded={objectivesOpen}
+              aria-label={isEn ? "Toggle lesson objectives" : "طي أو فتح أهداف الدرس"}
+              className="flex min-h-12 w-full cursor-pointer items-center justify-between gap-2 px-3.5 py-2.5 text-start transition hover:bg-[var(--emg-surface-alt)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40"
+            >
+              <span className="flex min-w-0 items-center gap-2 text-xs font-bold text-[var(--emg-ink)]">
+                <Check size={15} aria-hidden="true" className="shrink-0 text-[var(--emg-success)]" />
+                {isEn ? "Lesson objectives" : "أهداف الدرس"}
+              </span>
+              <span className="flex shrink-0 items-center gap-1.5 text-[11px] font-bold text-[var(--emg-brand)]">
+                {objectivesOpen ? (isEn ? "Hide" : "إخفاء") : (isEn ? "Show" : "عرض")}
+                <ChevronDown
+                  size={16}
+                  aria-hidden="true"
+                  className={cn("transition-transform", objectivesOpen ? "rotate-180" : "rotate-0")}
+                />
+              </span>
+            </button>
+            <div className="accordion-body" data-open={objectivesOpen}>
+              <div className="accordion-inner">
+                <ul className="space-y-1.5 border-t border-[var(--emg-border)] p-3.5">
+                  {(isEn ? lesson.objectivesEn : lesson.objectivesAr).map((objective, index) => (
+                    <li key={index} className="flex items-start gap-2 text-xs leading-relaxed text-[var(--emg-ink)]">
+                      <Check size={13} aria-hidden="true" className="mt-0.5 shrink-0 text-[var(--emg-success)]" />
+                      <RichText api={api} text={objective} />
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </section>
+        ) : null}
+
+        {/* Stage 1 — التشبيه البسيط (وضع المبتدئ) في آخر الصفحة، أكورديون مطوي */}
+        {trackFocus && activeMode === "beginner" && stage === 1 ? (
+          <section className="overflow-hidden rounded-2xl border border-[#047857]/30 bg-[var(--emg-surface-alt)]">
+            <button
+              type="button"
+              onClick={() => setAnalogyOpen((open) => !open)}
+              aria-expanded={analogyOpen}
+              aria-label={isEn ? "Toggle simple analogy" : "طي أو فتح التشبيه البسيط"}
+              className="flex min-h-12 w-full cursor-pointer items-center justify-between gap-2 px-3.5 py-2.5 text-start transition hover:bg-[var(--emg-surface)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40"
+            >
+              <span className="flex min-w-0 items-center gap-1.5 text-xs font-bold text-[var(--emg-brand)]">
+                <Lightbulb size={15} aria-hidden="true" className="shrink-0" />
+                <span>التشبيه البسيط</span>
+              </span>
+              <span className="flex shrink-0 items-center gap-1.5 text-[11px] font-bold text-[var(--emg-brand)]">
+                {analogyOpen ? (isEn ? "Hide" : "إخفاء") : (isEn ? "Show" : "عرض")}
+                <ChevronDown
+                  size={16}
+                  aria-hidden="true"
+                  className={cn("transition-transform", analogyOpen ? "rotate-180" : "rotate-0")}
+                />
+              </span>
+            </button>
+            <div className="accordion-body" data-open={analogyOpen}>
+              <div className="accordion-inner">
+                <div className="space-y-2 border-t border-[var(--emg-border)] p-3.5">
+                  <p className="text-xs leading-relaxed text-[var(--emg-ink)]">
+                    {trackFocus.beginnerAnalogyAr}
+                  </p>
+                  <p className="text-[10px] text-[var(--emg-muted)]">
+                    نصيحة هذا الوضع: امشِ بالترتيب (المثال المحلول ← شبه المحلول ← التمرين العملي) بهدوء.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+        ) : null}
+
+        {/* Stage 1 — زاوية الشغل والفخ (وضع سريع) في آخر الصفحة، أكورديون مطوي */}
+        {trackFocus && activeMode === "fast" && stage === 1 ? (
+          <section className="overflow-hidden rounded-2xl border border-[#065F46]/40 bg-[#0F2A26]/5">
+            <div className="flex items-center gap-2 px-3.5 py-2.5">
+              <button
+                type="button"
+                onClick={() => setWorkAngleOpen((open) => !open)}
+                aria-expanded={workAngleOpen}
+                aria-label={isEn ? "Toggle work angle and quick challenge" : "طي أو فتح زاوية الشغل والفخ وتحدي سريع للتنشيط"}
+                className="flex min-h-11 min-w-0 flex-1 cursor-pointer items-center justify-between gap-2 rounded-lg text-start transition hover:bg-[var(--emg-surface-alt)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40"
+              >
+                <span className="flex min-w-0 items-center gap-1.5 text-xs font-bold text-[#065F46]">
+                  <Zap size={15} aria-hidden="true" className="shrink-0" />
+                  <span>زاوية الشغل والفخ + تحدّي سريع للتنشيط</span>
+                </span>
+                <span className="flex shrink-0 items-center gap-1.5 text-[11px] font-bold text-[#065F46]">
+                  {workAngleOpen ? (isEn ? "Hide" : "إخفاء") : (isEn ? "Show" : "عرض")}
+                  <ChevronDown
+                    size={16}
+                    aria-hidden="true"
+                    className={cn("transition-transform", workAngleOpen ? "rotate-180" : "rotate-0")}
+                  />
+                </span>
+              </button>
+              {linkedInterviewQuestions.length > 0 ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    onClose();
+                    api.openReferencesSection("postgrad");
+                  }}
+                  className="inline-flex min-h-8 shrink-0 items-center gap-1 rounded-full border border-[#047857]/40 bg-white px-2.5 text-[10px] font-bold text-[#047857] hover:bg-[var(--emg-surface-alt)]"
+                >
+                  <Target size={11} aria-hidden="true" />
+                  <span className="num-tabular">
+                    سؤال إنترفيو مرتبط ({linkedInterviewQuestions.length})
+                  </span>
+                </button>
+              ) : null}
+            </div>
+            <div className="accordion-body" data-open={workAngleOpen}>
+              <div className="accordion-inner">
+                <div className="space-y-2.5 border-t border-[var(--emg-border)] p-3.5">
+                  <p className="text-xs leading-relaxed text-[var(--emg-ink)]">
+                    {trackFocus.experiencedAngleAr}
+                  </p>
+                  <div className="overflow-hidden rounded-xl border border-[var(--emg-border)] bg-white">
+                    <button
+                      type="button"
+                      aria-expanded={challengeOpen}
+                      onClick={() => setChallengeOpen((prev) => !prev)}
+                      className="flex min-h-10 w-full items-center justify-between gap-2 px-3 py-2 text-start text-[11px] font-bold text-[var(--emg-ink)] hover:bg-[var(--emg-surface-alt)]"
+                    >
+                      <span>تحدّي تنشيط سريع: {trackFocus.experiencedChallengeAr}</span>
+                      <ChevronDown
+                        size={15}
+                        aria-hidden="true"
+                        className={cn(
+                          "shrink-0 text-[#065F46] transition-transform",
+                          challengeOpen ? "rotate-180" : "rotate-0",
+                        )}
+                      />
+                    </button>
+                    {challengeOpen ? (
+                      <p className="border-t border-[var(--emg-border)] bg-[var(--emg-surface-alt)] px-3 py-2 text-[11px] leading-relaxed text-[var(--emg-ink)]">
+                        <span className="font-bold text-[#065F46]">
+                          مفتاح الحل المختصر:{" "}
+                        </span>
+                        {trackFocus.experiencedHintAr}
+                      </p>
+                    ) : null}
+                  </div>
+                  <p className="text-[11px] font-semibold text-[var(--emg-muted)]">
+                    {trackFocus.fastCheckCriteriaAr}
+                  </p>
+                  {stage < 4 ? (
+                    <button
+                      type="button"
+                      onClick={() => goToStage(4)}
+                      className="relative z-10 inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-xl border border-[#047857] bg-[#047857] px-4 text-xs font-bold text-white transition-colors hover:bg-[#065F46]"
+                    >
+                      <Zap size={14} aria-hidden="true" />
+                      جاهز؟ ادخل على التمرين العملي مباشرة
+                      <ArrowLeft size={14} aria-hidden="true" className="rtl:rotate-180" />
+                    </button>
+                  ) : null}
+                </div>
+              </div>
+            </div>
+          </section>
         ) : null}
 
         {/* Stage 2: Worked */}
