@@ -599,7 +599,7 @@ export default function ReferencesTab({
 
       {/* Technical sub-tabs: exactly one panel under the sub-tab bar */}
       {activeGroup === "technical" && section === "calculators" ? (
-        <QuickCalculators api={api} />
+        <QuickCalculators api={api} description={isEn ? activeMeta.blurbEn : activeMeta.blurbAr} />
       ) : null}
       {activeGroup === "technical" && section === "glossary" ? (
         <GlossaryView api={api} />
@@ -615,14 +615,16 @@ export default function ReferencesTab({
       ) : null}
 
       {/* Active section concise 1-line intro (unboxed, airy) */}
-      <div className="px-1">
-        <h2 className="text-base font-bold text-[var(--emg-ink)]">
-          {isEn ? activeMeta.en : activeMeta.ar}
-        </h2>
-        <p className="mt-1 max-w-[46ch] text-xs leading-relaxed text-slate-600 sm:text-[13px]">
-          {isEn ? activeMeta.blurbEn : activeMeta.blurbAr}
-        </p>
-      </div>
+      {!(activeGroup === "technical" && section === "calculators") ? (
+        <div className="px-1">
+          <h2 className="text-base font-bold text-[var(--emg-ink)]">
+            {isEn ? activeMeta.en : activeMeta.ar}
+          </h2>
+          <p className="mt-1 max-w-[46ch] text-xs leading-relaxed text-slate-600 sm:text-[13px]">
+            {isEn ? activeMeta.blurbEn : activeMeta.blurbAr}
+          </p>
+        </div>
+      ) : null}
 
       {section === "roles" ? (
         <RolesDirectoryView api={api} onOpenLesson={onOpenLesson} />

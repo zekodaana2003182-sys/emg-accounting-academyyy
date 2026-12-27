@@ -165,7 +165,7 @@ export default function LockedLessonPreviewCard({ api, lessonId, onClose, onNavi
           </p>
 
           {previous ? (
-            <p data-testid="preview-prereq" className="flex items-start gap-1.5 rounded-xl border border-[var(--emg-border)] bg-[var(--emg-surface-alt)] p-3 text-xs font-bold leading-relaxed text-[var(--emg-ink)]">
+            <p data-testid="preview-prereq" data-prerequisite-id={previous.id} className="flex items-start gap-1.5 rounded-xl border border-[var(--emg-border)] bg-[var(--emg-surface-alt)] p-3 text-xs font-bold leading-relaxed text-[var(--emg-ink)]">
               <Lock size={14} aria-hidden="true" className="mt-0.5 shrink-0" />
               <span>مقفول — يتطلب إنهاء درس <span className="num-tabular">{previous.order}</span> — {previous.titleAr} قبله</span>
             </p>

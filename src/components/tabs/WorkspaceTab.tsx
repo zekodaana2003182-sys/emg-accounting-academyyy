@@ -19,6 +19,7 @@ import ImpactSandbox from "@/components/learning/ImpactSandbox";
 import JournalLabView from "@/components/workspace/JournalLabView";
 import LedgersAndTrialBalanceTab from "@/components/workspace/LedgersAndTrialBalanceTab";
 import CompanySimulator from "@/components/simulator/CompanySimulator";
+import TrainingTaxStatus from "@/components/common/TrainingTaxStatus";
 import {
   BASELINE_ACCOUNTS,
   CATEGORY_META,
@@ -766,6 +767,9 @@ export default function WorkspaceTab({ api, routeSub, onRouteSubChange }: TabPro
                 {isEn
                   ? "Try 22 real EMG Trading situations across all 7 tracks and see each entry's impact on statements and cash."
                   : "جرّب 22 موقفًا حقيقيًا في EMG Trading عبر المسارات السبعة وشوف أثر كل قيد على القوائم والكاش."}
+              </span>
+              <span data-testid="impact-tax-status" data-enabled={state.taxConfig.enabled} data-rate={state.taxConfig.defaultRatePercent} className={cn("emg-badge mt-2", state.taxConfig.enabled ? "emg-badge-success" : "emg-badge-contra")}>
+                {isEn ? "Training tax: " : "الضريبة التدريبية: "}<TrainingTaxStatus taxConfig={state.taxConfig} isEn={isEn} />
               </span>
             </span>
           </button>

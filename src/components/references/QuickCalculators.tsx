@@ -171,18 +171,19 @@ function MarginMarkupCalculator({ isEn }: { isEn: boolean }) {
       </div>
       {!priceValid ? (
         <CalcError>{isEn ? "Selling price must be greater than zero." : "سعر البيع لازم يكون أكبر من صفر"}</CalcError>
-      ) : null}
-      <div>
-        <ResultRow label={isEn ? "Profit" : "الربح"} value={money(profit)} />
-        {priceValid ? (
-          <ResultRow label={isEn ? "Margin (profit ÷ price)" : "هامش الربح (الربح ÷ سعر البيع)"} value={`${percentFmt.format(margin)}%`} strong />
-        ) : null}
-        <ResultRow
-          label={isEn ? "Markup (profit ÷ cost)" : "الإضافة (الربح ÷ التكلفة)"}
-          value={costValid ? `${percentFmt.format(markup)}%` : isEn ? "N/A" : "غير متاحة"}
-          strong
-        />
-      </div>
+      ) : (
+        <div data-testid="margin-markup-results">
+          <ResultRow label={isEn ? "Profit" : "الربح"} value={money(profit)} />
+          {priceValid ? (
+            <ResultRow label={isEn ? "Margin (profit ÷ price)" : "هامش الربح (الربح ÷ سعر البيع)"} value={`${percentFmt.format(margin)}%`} strong />
+          ) : null}
+          <ResultRow
+            label={isEn ? "Markup (profit ÷ cost)" : "الإضافة (الربح ÷ التكلفة)"}
+            value={costValid ? `${percentFmt.format(markup)}%` : isEn ? "N/A" : "غير متاحة"}
+            strong
+          />
+        </div>
+      )}
       <p className="text-[10px] leading-relaxed text-[var(--emg-muted)]">
         {isEn
           ? "Same profit, two different denominators: margin is measured on price, markup on cost — never mix them in negotiations."
@@ -362,16 +363,19 @@ const CALC_TABS: { id: CalcId; ar: string; en: string }[] = [
   { id: "breakeven", ar: "نقطة التعادل", en: "Break-even" },
 ];
 
-export default function QuickCalculators({ api }: { api: AppApi }) {
+export default function QuickCalculators({ api, description }: { api: AppApi; description?: string }) {
   const { isEn } = api;
   const [activeCalc, setActiveCalc] = useState<CalcId>("vat");
 
   return (
-    <section className="space-y-3">
-      <h2 className="flex items-center gap-2 text-base font-bold text-[var(--emg-ink)]">
-        <Calculator size={17} aria-hidden="true" className="text-[var(--emg-brand)]" />
-        {isEn ? "Quick calculators" : "الحاسبات السريعة"}
-      </h2>
+    <section data-testid="quick-calculators" className="space-y-3">
+      <header data-testid="quick-calculators-header">
+        <h2 className="flex items-center gap-2 text-base font-bold text-[var(--emg-ink)]">
+          <Calculator size={17} aria-hidden="true" className="text-[var(--emg-brand)]" />
+          {isEn ? "Quick calculators" : "الحاسبات السريعة"}
+        </h2>
+        {description ? <p className="mt-1 max-w-[46ch] text-xs leading-relaxed text-slate-600 sm:text-[13px]">{description}</p> : null}
+      </header>
       <div
         className="flex gap-1.5 overflow-x-auto pb-1"
         role="tablist"

@@ -21,6 +21,17 @@ export interface LessonUnlockResult {
   reasonEn: string;
 }
 
+/** Stored prerequisite fields describe the curriculum graph. Sequential access
+ * always uses the immediately preceding lesson in the active ordered sequence. */
+export function getLessonPrerequisite(
+  lesson: Pick<LessonDefinition, "id">,
+  allLessons: readonly LessonDefinition[] = ALL_AVAILABLE_LESSONS,
+): LessonDefinition | null {
+  const ordered = [...allLessons].sort((a, b) => a.order - b.order);
+  const index = ordered.findIndex(item => item.id === lesson.id);
+  return index > 0 ? ordered[index - 1] : null;
+}
+
 export function getLessonUnlock(lessonId: string, state: AppStateV1): LessonUnlockResult {
   const lesson = ALL_AVAILABLE_LESSONS.find((item) => item.id === lessonId) ?? null;
   if (!lesson) {
@@ -30,19 +41,19 @@ export function getLessonUnlock(lessonId: string, state: AppStateV1): LessonUnlo
   const mode = resolveTrackMode(state);
   const refresher = mode === "refresher" || mode === "practitioner";
   const sequence = refresher ? ALL_AVAILABLE_LESSONS.filter((item) => item.level >= 1) : ALL_AVAILABLE_LESSONS;
+  const previousLesson = getLessonPrerequisite(lesson, sequence);
   if ((refresher && lesson.level === 0) || isLessonMastered(lesson, state)) {
-    return { unlocked: true, lesson, previousLesson: null, reasonAr: "", reasonEn: "" };
+    return { unlocked: true, lesson, previousLesson, reasonAr: "", reasonEn: "" };
   }
   const index = sequence.findIndex((item) => item.id === lesson.id);
-  const previousLesson = index > 0 ? sequence[index - 1] : null;
   const skipUnlock = readSkipUnlocks()[lesson.id];
   const unlocked = index >= 0 && (!previousLesson || isLessonMastered(previousLesson, state) || (skipUnlock?.testedLessonId === previousLesson.id && skipUnlock.passed !== false));
   return {
     unlocked,
     lesson,
     previousLesson,
-    reasonAr: previousLesson ? `مقفول: حل أسئلة درس ${previousLesson.order} لفتحه` : "الدرس غير متاح.",
-    reasonEn: previousLesson ? `Locked: solve the questions of lesson ${previousLesson.order} to unlock it.` : "Lesson unavailable.",
+    reasonAr: previousLesson ? `مقفول: حل أسئلة درس ${previousLesson.order}: ${previousLesson.titleAr} لفتحه` : "الدرس غير متاح.",
+    reasonEn: previousLesson ? `Locked: solve lesson ${previousLesson.order}: ${previousLesson.titleEn} to unlock it.` : "Lesson unavailable.",
   };
 }
 

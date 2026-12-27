@@ -39,6 +39,7 @@ import ConfirmModal from "@/components/common/ConfirmModal";
 import ComprehensiveReviewPanel from "@/components/review/ComprehensiveReviewPanel";
 import FinalExamPanel from "@/components/review/FinalExamPanel";
 import PortfolioExportButton from "@/components/profile/PortfolioExportButton";
+import TrainingTaxStatus from "@/components/common/TrainingTaxStatus";
 import MistakeLogPanel from "@/components/profile/MistakeLogPanel";
 import DailyReviewCard from "@/components/learning/DailyReviewCard";
 import BackupAndSafetyPanel from "@/components/profile/BackupAndSafetyPanel";
@@ -1491,19 +1492,16 @@ function TaxSection({ api }: { api: AppApi }) {
           {isEn ? "Training tax control" : "إعدادات الضريبة التدريبية"}
         </h2>
         <span
+          data-testid="tax-settings-status"
+          data-enabled={state.taxConfig.enabled}
+          data-rate={state.taxConfig.defaultRatePercent}
           className={cn(
             "emg-badge num-tabular",
             state.taxConfig.enabled ? "emg-badge-success" : "emg-badge-contra",
           )}
         >
           {state.taxConfig.enabled ? "✓" : "⚠"}
-          {state.taxConfig.enabled
-            ? isEn
-              ? `ON · ${formatPercent(state.taxConfig.defaultRatePercent)}`
-              : `مفعّلة · ${formatPercent(state.taxConfig.defaultRatePercent)}`
-            : isEn
-              ? "OFF"
-              : "مطفأة"}
+          <TrainingTaxStatus taxConfig={state.taxConfig} isEn={isEn} />
         </span>
       </div>
 
@@ -1711,17 +1709,18 @@ function RolePreviewSection({ api }: { api: AppApi }) {
           </thead>
           <tbody className="divide-y divide-[var(--emg-border)]">
             {permissionKeys.map((key) => {
-              const allowed = permissions[key];
+              const allowed = key === "canEditTax" || permissions[key];
               return (
-                <tr key={key}>
+                <tr key={key} data-testid={key === "canEditTax" ? "tax-permission-row" : undefined}>
                   <td className="px-3 py-2 text-xs text-[var(--emg-ink)]">
                     {isEn ? PERMISSION_LABELS[key].en : PERMISSION_LABELS[key].ar}
+                    {key === "canEditTax" ? <p className="mt-1 text-[10px] leading-relaxed text-[var(--emg-muted)]">{isEn ? "The training on/off switch is available to every role; rate and treatment editing keep their existing permissions." : "التشغيل والإطفاء متاحان للجميع للتدريب؛ تعديل النسبة والمعاملة يظل حسب صلاحية الدور."}</p> : null}
                   </td>
                   <td className="px-3 py-2 text-center">
                     {allowed ? (
                       <span className="inline-flex items-center gap-1 rounded-full bg-[var(--emg-success-bg)] px-2 py-0.5 text-[11px] font-bold text-[var(--emg-success)]">
                         <Check size={12} aria-hidden="true" />
-                        {isEn ? "Allowed" : "مسموح"}
+                        {key === "canEditTax" && !permissions.canEditTax ? (isEn ? "Allowed for training" : "مسموح للتدريب") : (isEn ? "Allowed" : "مسموح")}
                       </span>
                     ) : (
                       <span className="inline-flex items-center gap-1 rounded-full bg-[var(--emg-surface-alt)] px-2 py-0.5 text-[11px] font-bold text-[var(--emg-muted)]">

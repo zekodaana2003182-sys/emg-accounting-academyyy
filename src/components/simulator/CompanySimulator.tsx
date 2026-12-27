@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import Drawer from "@/components/common/Drawer";
 import ConfirmModal from "@/components/common/ConfirmModal";
+import TrainingTaxStatus from "@/components/common/TrainingTaxStatus";
 import { Money } from "@/components/common/Amount";
 import ZeroSumLogo from "@/components/common/ZeroSumLogo";
 import DocumentTrailStrip from "@/components/simulator/DocumentTrailStrip";
@@ -71,6 +72,8 @@ export default function CompanySimulator({
   useActivityMinutes(state.dailyMinutes);
   const sim = state.simulatorState;
   const started = sim?.started ?? false;
+  // Keep the transaction snapshot for existing simulator accounting only;
+  // current status badges read the central taxConfig directly.
   const taxSnapshot = sim?.taxSnapshot ?? {
     enabled: state.taxConfig.enabled,
     ratePercent: state.taxConfig.defaultRatePercent,
@@ -174,15 +177,9 @@ export default function CompanySimulator({
         <div className="p-4 sm:p-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <ZeroSumLogo variant="dark" size="md" />
-            <span className="relative z-10 emg-badge border border-[var(--emg-gold)] bg-[var(--emg-ink)] text-[var(--emg-gold)]">
+            <span data-testid="simulator-tax-status" data-enabled={state.taxConfig.enabled} data-rate={state.taxConfig.defaultRatePercent} className="relative z-10 emg-badge border border-[var(--emg-gold)] bg-[var(--emg-ink)] text-[var(--emg-gold)]">
               <Lock size={11} aria-hidden="true" />
-              {taxSnapshot.enabled
-                ? isEn
-                  ? `Tax ON · ${taxSnapshot.ratePercent}%`
-                  : `ضريبة مفعّلة · ${taxSnapshot.ratePercent}%`
-                : isEn
-                  ? "Tax OFF"
-                  : "ضريبة مطفأة"}
+              <TrainingTaxStatus taxConfig={state.taxConfig} isEn={isEn} />
             </span>
           </div>
           <h1 className="mt-4 text-lg font-bold text-white">
@@ -257,19 +254,16 @@ export default function CompanySimulator({
             </p>
           </div>
           <span
+            data-testid="simulator-tax-status"
+            data-enabled={state.taxConfig.enabled}
+            data-rate={state.taxConfig.defaultRatePercent}
             className={cn(
               "emg-badge",
-              taxSnapshot.enabled ? "emg-badge-success" : "emg-badge-contra",
+              state.taxConfig.enabled ? "emg-badge-success" : "emg-badge-contra",
             )}
           >
             <Lock size={11} aria-hidden="true" />
-            {taxSnapshot.enabled
-              ? isEn
-                ? `Tax locked · ${taxSnapshot.ratePercent}%`
-                : `ضريبة مقفولة · ${taxSnapshot.ratePercent}%`
-              : isEn
-                ? "Tax locked OFF"
-                : "ضريبة مقفولة OFF"}
+            <TrainingTaxStatus taxConfig={state.taxConfig} isEn={isEn} />
           </span>
         </div>
 

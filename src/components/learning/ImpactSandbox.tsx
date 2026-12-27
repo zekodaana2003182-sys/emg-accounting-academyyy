@@ -18,6 +18,7 @@ import {
   Wallet,
 } from "lucide-react";
 import Drawer from "@/components/common/Drawer";
+import TrainingTaxStatus from "@/components/common/TrainingTaxStatus";
 import { Money } from "@/components/common/Amount";
 import {
   EXPECTED_CUMULATIVE,
@@ -304,6 +305,9 @@ export default function ImpactSandbox({ api, open, onClose }: ImpactSandboxProps
       }
     >
       <div className="space-y-3">
+        <span data-testid="impact-drawer-tax-status" data-enabled={state.taxConfig.enabled} data-rate={state.taxConfig.defaultRatePercent} className={cn("emg-badge", state.taxConfig.enabled ? "emg-badge-success" : "emg-badge-contra")}>
+          {isEn ? "Training tax: " : "الضريبة التدريبية: "}<TrainingTaxStatus taxConfig={state.taxConfig} isEn={isEn} />
+        </span>
         {/* Mode toggle — explicit white text + z-10 on the active dark pill */}
         <div className="grid grid-cols-2 gap-1 rounded-full border border-[var(--emg-border)] bg-[var(--emg-surface-alt)] p-1">
           <button

@@ -540,13 +540,11 @@ export default function HomeTab({
               {trackLessons.map((lesson) => {
                 const access = getLessonUnlock(lesson.id, state);
                 const mastered = isLessonMastered(lesson, state);
-                const prereqTitles = lesson.prerequisites
-                  .map((id) => ALL_AVAILABLE_LESSON_BY_ID.get(id))
-                  .filter((item): item is NonNullable<typeof item> => Boolean(item))
-                  .map((item) => (isEn ? item.titleEn : item.titleAr));
+                const prerequisite = access.previousLesson;
                 return (
                   <article
                     key={lesson.id}
+                    data-track-lesson-id={lesson.id}
                     className="flex flex-col gap-2 rounded-2xl border border-[var(--emg-border)] bg-white p-3.5"
                   >
                     <div className="flex flex-wrap items-center gap-1.5">
@@ -593,10 +591,10 @@ export default function HomeTab({
                         <span className="font-bold text-[var(--emg-brand)]">{isEn ? "You will learn: " : "ستتعلم: "}</span>
                         {stripGlossaryMarkup((isEn ? lesson.objectivesEn : lesson.objectivesAr)[0] ?? "")}
                       </span>
-                      <span className="mt-0.5 block text-[11px] leading-relaxed text-[var(--emg-muted)]">
+                      <span data-testid="track-lesson-prerequisite" data-prerequisite-id={prerequisite?.id} className="mt-0.5 block text-[11px] leading-relaxed text-[var(--emg-muted)]">
                         <span className="font-bold text-[var(--emg-brand)]">{isEn ? "Before you start: " : "قبل البدء: "}</span>
-                        {prereqTitles.length > 0
-                          ? prereqTitles.join(isEn ? ", " : "، ")
+                        {prerequisite
+                          ? `${isEn ? "Lesson" : "درس"} ${prerequisite.order}: ${isEn ? prerequisite.titleEn : prerequisite.titleAr}`
                           : isEn
                             ? "Nothing — start here."
                             : "لا شيء — ابدأ من هنا."}

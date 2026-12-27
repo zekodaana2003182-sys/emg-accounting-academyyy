@@ -142,7 +142,7 @@ export default function SkipLessonChallengeModal({ api, target, previous, onClos
   };
 
   return (
-    <div className="emg-interactions modal-scrim emg-skip-scrim" data-testid="skip-challenge" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
+    <div className="emg-interactions modal-scrim emg-skip-scrim" data-testid="skip-challenge" data-source-lesson-id={previous.id} data-source-lesson-order={previous.order} onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
       <div ref={panelRef} tabIndex={-1} role="dialog" aria-modal="true" aria-labelledby="skip-challenge-title" className="modal-panel overflow-y-auto outline-none">
         {status === "failed" ? (
           <div className="overflow-clip rounded-2xl border-2 border-[#B42E2A] bg-[#FFF5F5]">
@@ -192,7 +192,7 @@ export default function SkipLessonChallengeModal({ api, target, previous, onClos
               <div><p className="num-tabular text-xs font-bold text-[#6E4E1F]">{api.isEn ? `Unlock challenge · ${index + 1}/${total}` : `تحدّي فتح الدرس · ${index + 1}/${total}`}</p><h2 id="skip-challenge-title" className="mt-1 text-lg font-bold text-[#0F2A26]">{api.isEn ? "Prove your understanding" : "اختبر فهمك وافتح الدرس"}</h2></div>
               <button type="button" onClick={onClose} aria-label={api.isEn ? "Close" : "إغلاق"} className="emg-icon-btn"><X size={18} /></button>
             </div>
-            <p data-testid="skip-intro" className="text-sm leading-relaxed text-[#4B6364]">{api.isEn ? `${total} unassisted questions from: ${previous.titleEn}. Pass mark: ${passScore} of ${total}.` : `${questionsCountAr(total)} من الدرس السابق: ${previous.titleAr}. النجاح بـ ${passScore} من ${total} بدون تلميح عشان يتفتح الدرس.`}</p>
+            <p data-testid="skip-intro" className="text-sm leading-relaxed text-[#4B6364]">{api.isEn ? `${total} unassisted questions from lesson ${previous.order}: ${previous.titleEn}. Pass mark: ${passScore} of ${total}.` : `${questionsCountAr(total)} من الدرس السابق، درس ${previous.order}: ${previous.titleAr}. النجاح بـ ${passScore} من ${total} بدون تلميح عشان يتفتح الدرس.`}</p>
             {question ? <div data-testid="skip-question" className="space-y-3 border-t border-[#EAE8E1] pt-4">
               <p className="font-bold text-[#0F2A26]">{question.titleAr}</p>
               <p className="num-tabular whitespace-pre-line text-sm leading-relaxed text-[#0F2A26]">{question.scenarioAr}</p>

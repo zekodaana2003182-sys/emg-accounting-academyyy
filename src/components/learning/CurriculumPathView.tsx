@@ -366,10 +366,7 @@ export default function CurriculumPathView({
                         REQUIRED_DISTINCT_CONTEXTS,
                       );
                       const access = getLessonUnlock(item.id, state);
-                      // One unified reason for every locked lesson: "مقفول: حل أسئلة درس <N-1> لفتحه".
-                      const lockReasonText = access.previousLesson
-                        ? `مقفول: حل أسئلة درس ${access.previousLesson.order} لفتحه`
-                        : "مقفول";
+                      const lockReasonText = isEn ? access.reasonEn : access.reasonAr;
 
                       let statusText: string | null = null;
                       let statusTone = "text-[var(--emg-muted)]";
@@ -462,6 +459,7 @@ export default function CurriculumPathView({
                                     <button
                                       type="button"
                                       data-testid="lock-reason"
+                                      data-prerequisite-id={access.previousLesson.id}
                                       onClick={() => goToLesson(access.previousLesson!.id)}
                                       className="flex w-full cursor-pointer items-start gap-1 rounded-md font-medium text-[var(--emg-muted)] underline decoration-[var(--emg-border)] underline-offset-4 transition hover:text-[var(--emg-brand)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40"
                                     >

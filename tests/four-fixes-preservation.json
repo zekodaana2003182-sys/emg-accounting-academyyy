@@ -1,0 +1,1560 @@
+{
+  "description": "Only the four requested UI consistency fixes may change these existing source files. All data, onboarding, routeHash, interview, exams, portfolio, financial engines and storage remain protected.",
+  "allowedSourceChanges": [
+    "src/components/tabs/WorkspaceTab.tsx",
+    "src/components/simulator/CompanySimulator.tsx",
+    "src/components/learning/ImpactSandbox.tsx",
+    "src/components/tabs/ProfileTab.tsx",
+    "src/utils/lessonUnlock.ts",
+    "src/components/learning/CurriculumPathView.tsx",
+    "src/components/learning/LockedLessonPreviewCard.tsx",
+    "src/components/learning/SkipLessonChallengeModal.tsx",
+    "src/components/references/QuickCalculators.tsx",
+    "src/components/tabs/ReferencesTab.tsx",
+    "src/components/tabs/HomeTab.tsx"
+  ],
+  "protectedFiles": {
+    "docs/interview-integration-report.md": "3e65e0922421a12e5f1b954b3d457acd3ed9f6ba182ae914d88cd553df94d472",
+    "index.html": "6c8b7a9bafec536a28f5d7c8cc83cf3e33c56021edbee412189abba191714f75",
+    "package-lock.json": "e979af97f62bf6c8768f0d59ab3774bf80f91409e5ebd575c32b732c75d61382",
+    "package.json": "1a4f9ec7bed99be456473d3cc8f83d6d66dc4561505692c46268403d3b0c8046",
+    "public/brand/trimmed/zerosum-color-2048-trimmed.png": "e54ee45cd4c928eb15bc1be6e976d0eb05638c21e54e6ba60e89997cdd3253cf",
+    "public/brand/trimmed/zerosum-inverse-2048-trimmed.png": "6fc3ad6dd4af1a32a2c39854dedce40a716d90bb1a6ad978ceb334816742eef0",
+    "public/brand/trimmed/zerosum-mono-2048-trimmed.png": "1f1d306bc8ebe9dd500266c6ab993067a9fdcac5183adbdfe423f01935ebbb36",
+    "public/brand/trimmed/zerosum-reversed-2048-trimmed.png": "3dda61c0c04386b926440c544c03c03f5063203a04e1fbde85891a988a6fe49a",
+    "public/brand/zerosum-color-2048.png": "a2b82fb9719cd7f7021d585aa010b7cd400f46030623e54d33f81e92abbdec48",
+    "public/brand/zerosum-inverse-2048.png": "d08fed9c832b42cc4322a816e193d6793262c14a8184b729be48087bbc5293a0",
+    "public/brand/zerosum-mono-2048.png": "7e73a9533c4a0691bd9ba0e281364e8ff83f5a0b33bc7b9b21c10bee3a002e66",
+    "public/brand/zerosum-reversed-2048.png": "a3024302a5d121fd82d99169dc1a04179e9a2eb1a1c969dc00aee0dbbc3d78ee",
+    "public/favicon.svg": "deba66de962b427795135f446fac9e9af9d63641c97c3a3ee517eeca306295c4",
+    "public/manifest.json": "53e4328fe0369f7d1d66dab7d4ce12a12ef9169fd32cb1b429efc8374e9a8664",
+    "src/App.tsx": "8e47af36bb5b83ca763013576b32ea958d5a55a995630f09e12b1cd42387f28a",
+    "src/assets/fonts/OFL-IBM-Plex.txt": "be753f044cc3a2fb0a62b7dfda9691a8a1f57521f2c11cdaf06763adfa32e137",
+    "src/assets/fonts/ibm-plex-sans-arabic-bold.ttf": "05616a64c5dca137a327b30b1fe7f4fcd1e16892a332e1665b49d52038858044",
+    "src/assets/fonts/ibm-plex-sans-arabic-regular.ttf": "02609c5ef845ef511676c8badb24d1fc8b4aed3dc3b9d8bbdab22c14431b7c16",
+    "src/assets/section-career.jpg": "110323556510abf90d3e20e63040b7274362d68badf9c0e09d683e20aa2064b0",
+    "src/assets/section-career.png": "5cd2a2402721b58e8082d27bd95384903e1525bcf6ba3f4692b7634b489a0a63",
+    "src/assets/section-profile.jpg": "a7dcdd12f0bc04378e289c2110fbac780a3b5f39c31ae22746d1dbb400e6264b",
+    "src/assets/section-profile.png": "7e2adb6fd3eca8d7d6b064b346b1756fce585daaa1aa0767855a8650b3b9b5f4",
+    "src/assets/section-references.jpg": "d3ef67cce05b985968d9f904fb4b1fb75f0ae85f4bd63954710079ac0ec4a338",
+    "src/assets/section-references.png": "d7bf96f4fed33f516e1bf37d284095084359c3edb55423a4a44fc5a6e24f975d",
+    "src/assets/section-roadmap.jpg": "d03766522b5062c48ac268ee86f3ce0c18866e4b9187c27a722a85b30dd2f770",
+    "src/assets/section-roadmap.png": "441c53fd3555ace0cfed1f33bffac3481b3267e3824f5adf3e36c30905302ed6",
+    "src/assets/section-simulator.jpg": "6f833652675fd0f94fcffbb31fb952d2d61a8078d43363f95cb6ce3d5a948b02",
+    "src/assets/section-simulator.png": "17097ca89c78b4d8baf9911af1af87a71796c60881a0d99559de67db62267238",
+    "src/components/challenges/ChallengesHub.tsx": "a3c5655f95067f7d105ecbf8078638a4f4f88728bc904cdb6c9f7c069ffc4331",
+    "src/components/challenges/MillionaireGame.tsx": "0ba4ac8f051a18ee75b99c5647a0e7411bdb4eab18dc7f84c82623251cdb26ef",
+    "src/components/challenges/TrapGame.tsx": "fea6c818b2d895a3e6975a5e243bdf805a55c92118a6e50290383e8a20db5335",
+    "src/components/challenges/UnitReviewQuiz.tsx": "71f7cec1868c738e7d80775f2d9665fe0579880906845f8fc2d6178fa77c010e",
+    "src/components/common/Amount.tsx": "8dd40be72089d10910c0c3598f481ba3d501bbac24e903bf697001679c557074",
+    "src/components/common/ConfirmModal.tsx": "cd5946aa10e19c7487df839c13350c85748f1214bd1a48ccbe98943bf7263e20",
+    "src/components/common/Drawer.tsx": "43f3de250a587c779c76688f2e597fcbf28083b26de57b9faf0a242cf3ecb327",
+    "src/components/common/EmgLogo.tsx": "3dda5892de044fa684a46b7dd565fbe3ba8471a1c2c4c0727f07ae8e69f2af89",
+    "src/components/common/ErrorBoundary.tsx": "5f73b1964db618d3f2e171f9e984c47e077cec1fe213ac7d29ae72c3176533d9",
+    "src/components/common/SmartReminderBanner.tsx": "43a6b5da22076bf69a36ae8e481f086d3c2aaeb3852973b61598557e804ba5f0",
+    "src/components/common/ZeroSumLogo.tsx": "47c6b36f3ba4822132d615a19072ffe4114abcac6037966abca37dbd0a3e3bf6",
+    "src/components/home/DailyGoalCard.tsx": "74feabbb22f0c6da880c498c16f1d4c8fc102dad3f55e7f4f5f56318be5573e8",
+    "src/components/home/FirstMonthHub.tsx": "52a3963e846f3fd416ba6fbef08a066980902e3b192f81a7a9f9aff9d5fd4e01",
+    "src/components/layout/AppShell.tsx": "aa6a1efe7d0c76dc2ec82a9bd6cfeee2a0f0a8a196f9444e5a7ab559be96ad87",
+    "src/components/layout/GlobalSearch.tsx": "04c1a0c0862d2f97a56bcf7651444cecb2e08cd15cb734907916cd37d04faa8c",
+    "src/components/learning/AdditionalGuidedPractice.tsx": "929d1c4a4f8ee1caa364585d52a2b0dffeec00d9ed60771ad38c6673ae3c4f97",
+    "src/components/learning/ConfusingTwinCard.tsx": "f741a4a82a958ba4b4628d4012cee88a3d50ba780049f2aab3765e4a5ebc8fa2",
+    "src/components/learning/DailyReviewCard.tsx": "d1159744935852b92a6a340104ca6cfcb5984eec064f752e8cbc96ac4f81ac35",
+    "src/components/learning/ExplainAnotherWayPanel.tsx": "15d9dea11ddf84966e5be034fc6167c055e10ab91b3515a755096083222588fd",
+    "src/components/learning/InlineGlossaryText.tsx": "53950a5a6be1e35eb499cf0f6851cb177597a4079584e19cae77f7366e4faa84",
+    "src/components/learning/LessonAccessButton.tsx": "636910a134fa59d4a05a797a01686495f21576c9c53a00ab02e451b575b76c39",
+    "src/components/learning/LessonPlayer.tsx": "5db7ba88a26c7b5df35e510c901ff38433608a1b7b9cb8072839a4312366352c",
+    "src/components/learning/LessonStudyGuidePanel.tsx": "48cfe9b552412e2b0d9add99f6e8a918779d42ee4142c24473bc60c209f85c28",
+    "src/components/learning/LockedLessonActions.tsx": "c369462d24b9a3474588730cbd515f9670fb79009073911f39b37c1776b95d36",
+    "src/components/learning/MasterySandboxDrawer.tsx": "80175b20744a568f8e1aede2d8482978cfcd61aeae062faf8508c5afa91ba39c",
+    "src/components/learning/PracticeEntryEditor.tsx": "24d8709ecf8f67466c5d1a32df5747ce35d6b707f8338d5b4f38a1f3633c2a52",
+    "src/components/learning/PracticeFeedback.tsx": "ca3fed80dceaa40bea7d750731585616548849e6266442fd99bf12f3ea212ceb",
+    "src/components/learning/QuickReviewModal.tsx": "33ae7acf2e94d59e986e57e69fcec3b3f5fcb0da9c184bb7a4064524914efb12",
+    "src/components/learning/RichText.tsx": "b1a0e21c4f3446e676bc0ac8951464515dec8a54d1beb081e561f3d55356d84c",
+    "src/components/learning/StarterLessonsStrip.tsx": "90213a466fab077de621254e183e472648d49c221b25007b48f1ab20758bd65b",
+    "src/components/onboarding/OnboardingFlow.tsx": "7407afbe7b2a35a95b62c75ca745091412bb340df787398c03b469a610220837",
+    "src/components/onboarding/PreviewLessonDrawer.tsx": "a011979a2fe461fdc08b39159a7a731e3d221e31240df06fade9764416706d38",
+    "src/components/profile/AppUserGuidePanel.tsx": "13d712e2ec9e1d725626482029073fbe16036f066c88f5a0085dfdfc11d3dcf1",
+    "src/components/profile/BackupAndSafetyPanel.tsx": "9e390fa0dc43fb994b282374ac645438afc9e01b37e495e335f4df169392b1f9",
+    "src/components/profile/MistakeLogPanel.tsx": "0d310651ac0ac92c1da012751e0efbb9b65f5cc1d31847a170505eb0b8dee03e",
+    "src/components/profile/PortfolioExportButton.tsx": "7df43dde7419ab7783de87a032a4ef442e9bd373eff505f6ac26571b0168ebc0",
+    "src/components/references/AccountingSoftwareGuide.tsx": "9fe66a4e93b6762d96cc561531dca94cd7f633e67b260783ff4291443612d279",
+    "src/components/references/CareerDossierPanel.tsx": "5f3404532297bf34d262d269acccabce85f9c16e7f75474f10b403f1fd7d1fc1",
+    "src/components/references/CareerLaunchPanel.tsx": "de46037d4a8f2dd6b266ecb8f0644c26399af435115378f4cf81282f7002b744",
+    "src/components/references/CvToolsPanel.tsx": "e9f2c06990d6476d9816f918208454eabf3f1bfbd818715d49d1193dd7f8638c",
+    "src/components/references/DocumentsLibrary.tsx": "e3a1fc1ad47a5e42563e97612e6965ca95a4ac112654abd7487f682518d7705b",
+    "src/components/references/ExcelForAccountantsGuide.tsx": "efedd283627792c5186e3cda88aedeb5db3c56dfe2144ca4e06d88d835064e0c",
+    "src/components/references/GlossaryView.tsx": "0271f6cb6bbf84c545d6a0483b679fa37743dd504a90e75459111fa4c6582cec",
+    "src/components/references/InterviewSimulator.tsx": "be21103bee68bcddafada9d583b8b8d2f3262961c65c628778dfba251035c648",
+    "src/components/references/PostGradTracksView.tsx": "96b9e6ba583143605026b37867c9d8986317f7bb68747184bc1e075126f86485",
+    "src/components/references/RedFlagsPanel.tsx": "b7d38e484e261497ff4186c85dbd3cbb8de01163aac4d2e942399f5f4d698d7b",
+    "src/components/references/RoadmapIndexView.tsx": "1dbc96ca6f3a9926dcfca1ebe30dff311a49d63994db4082d372bb48737efe19",
+    "src/components/references/RolesDirectoryView.tsx": "c1ec51f106e55189def65b6067615b3989d410fd8c05142624f5026269feb7d4",
+    "src/components/references/SevenDayPlan.tsx": "0017ad9f70c3a524cc0ac214f54a4bf43d4138eb99bfc3121593894f36383eac",
+    "src/components/references/WorkplaceTemplatesView.tsx": "a7ea703dec90226300da06d1a6b3fc11ecb383c6c043f4fbe6890c363e309595",
+    "src/components/review/ComprehensiveReviewPanel.tsx": "8fadb009a3cd7a8bb0eec2faa4f9ba9cd4246f03625ddf87cb0229d92f0079c8",
+    "src/components/review/FinalExamPanel.tsx": "0fe456b7d7ec9e776f739ad8013647d404f5e3b157e8ffd010f36cdb644d4de8",
+    "src/components/review/FinalExamSession.tsx": "211d8f7e49bc71f3e0ba588a1eb0b638deab59bfa2e8c4240cf0dc3b003aa98b",
+    "src/components/simulator/BankRecLab.tsx": "59fd8dc3c3894af014d2393d36905add05a699708e65393b896b5dd7142498ca",
+    "src/components/simulator/BusinessDocumentCard.tsx": "7e3ed49b10887fffeba06ba891eb3976fcc54fefaf9c648a2bdc4243383703cb",
+    "src/components/simulator/DocumentTrailStrip.tsx": "a7eafd3928c854c13b6e1eecf55063f41efbf6df5f213b9656c016a4e571ebad",
+    "src/components/simulator/MessyInboxLab.tsx": "911aea24c681278d4c52b9d1bc2104261c56d1c6a5b03b30d3074c3adcc04439",
+    "src/components/simulator/MonthEndCloseTask.tsx": "ba21012fd72a14ba5363611d00474849c6ee16bb3f5778d9f3e6ed6784d3e843",
+    "src/components/simulator/SimulatorEntryComposer.tsx": "7414659ad67505c75571ab465b21c966fa5719ba5d2738abbd605e5c8426ecb4",
+    "src/components/simulator/SubsidiaryCheckTask.tsx": "b17813c7ca295eae1e3a0dad5364e4fe791c9150d0afff4e0d286967f7d602a4",
+    "src/components/simulator/TrialBalanceDebugTask.tsx": "0808394350ad6ce37aae3b4192616d06997d8afe58232ed897ef5862e0f6a0e5",
+    "src/components/workspace/AccountPicker.tsx": "6d577181af5212858d6043af46d69b08e851f3e7186732cb7ca31716e0540c3e",
+    "src/components/workspace/FinancialStatementsView.tsx": "8ce89b7f0fc239e589bb124c5803aef8f0868bf2f7e01f271158542fa0b26aff",
+    "src/components/workspace/GeneralLedgerView.tsx": "1623dc05e6135986dacc6a4df6e05efedd939098f5b3aaf6452e6cef8cd80846",
+    "src/components/workspace/JournalEntriesList.tsx": "3f08dfd868a61cc5c893089d67a6687e7eedaf27d66b0a03cf3937126abf49aa",
+    "src/components/workspace/JournalEntryEditor.tsx": "0d07e2825a9f82272bf09757b58fd404d54684467018900f4fec046814d1aaf0",
+    "src/components/workspace/JournalLabView.tsx": "5f3e41cd77227441be0926a9de26d652d3f2a881d14c033c77df2064180fc984",
+    "src/components/workspace/LedgerSourceBar.tsx": "fdc167aa351b1bd610f01d429ef401ae04dbe7451922145e1db8741c7ea85cff",
+    "src/components/workspace/LedgersAndTrialBalanceTab.tsx": "2130d59169d9b91a77a41b0504dc1ae20a848214c65e8a06b7e22329cf183b6b",
+    "src/components/workspace/PeriodCloseView.tsx": "746aef77a20b0aee7dee47b644ecc3aeee3064831a8a6dbae05804efd49c3d4a",
+    "src/components/workspace/PrintReportHeader.tsx": "5a7a800ecd843d1a42ed0ce678bc3b398d55f16e75422ba6eb0762a10645a562",
+    "src/components/workspace/StatementDrillDownDrawer.tsx": "50804d1c5002c6143554ffffdbcd0ca4705b2f4e06d8b6f7486be91b1250f9d8",
+    "src/components/workspace/SubsidiaryLedgerView.tsx": "dd42d8b42116a8c0a04888f5f60f9eae76b95bafd96110eeac25502b45da9656",
+    "src/components/workspace/TrialBalanceView.tsx": "2ebfb3372e704793c66d3cbde98e61a6259de06f59951cc983e9b925d5b4417f",
+    "src/config/emgConfig.ts": "550c9b80ca45f374826e080b6302de72893c5c1704a7972578d47424664e16d5",
+    "src/config/taxPayrollConfig.ts": "6dbfc4c03d626cf71d7b10ae6650a4f4513f544caf501d92b54f38c087659abb",
+    "src/data/accountingRoles.ts": "2dfc4e476f1be48b9462ad1215831ffdb44928c1089521caf95bf1e1e3c01173",
+    "src/data/accountingSoftware.ts": "ef231e3100ab49f49e82924490140b901a6bcc5dcf9fd1c17567252ae44d1d38",
+    "src/data/careerDossiers.ts": "ef510e09abe182b9c65fd7ef43bdae1a64f2d92ced70628126922799df79e3b3",
+    "src/data/confusingTwins.ts": "7f87d17261050274866ce0a3ee9bef34a7d3acf0bf913137c380f1129e869bc5",
+    "src/data/curriculumIndex.ts": "24c82b4b865df9c20594f8297290c947586fb9b1c68ef0a06aeeb3caa838ab88",
+    "src/data/documentsLibrary.ts": "9922dd14a4df20e938fe879074689f686c1be2f367402d59d254d95136c5cc25",
+    "src/data/egyptianFeedback.ts": "f7214f51a0347f3dc14c1de068d4dfe77e09b874e367f5cc81bb3eb8fb473597",
+    "src/data/exam-bank.ts": "0516411e50e9ed9495db65df96291f78046451d30cd7dc064507ac8588c90994",
+    "src/data/excelAccountingData.ts": "ae42f654afd164f72cfed1c025e114d607fd9ca93209842e35e99adb9d26632e",
+    "src/data/firstMonthGuide.ts": "6118dff3185bc2ca58acfaaed8f3fe06d8c50353d856567c5ed6c05a24739431",
+    "src/data/glossaryTerms.ts": "7c13501213878da87705a795cb42ffde1668a9ed6957b366aca3367864806201",
+    "src/data/impactEvents.ts": "e5b3177f2cf8f51a4969c32a8d9474c8e10a140568e77b79bc25fe5a3832f24d",
+    "src/data/interview/behavioralQuestions.ts": "65279d56093743d64e12ae271b59224eb6d7fff21c95385713e85497a5e63996",
+    "src/data/interview/evalConfig.ts": "c3069b120be1a221732ece4dce0294fce3ad6d566e3944c936c714e58666db1b",
+    "src/data/interview/evaluators.ts": "ae4d0e65f9f533a01f1460f4b62873e03653c1635dcd4647953bdc59c402867c",
+    "src/data/interview/roleQuestions.ts": "ed4c319603a72e0752876271f05a43a1b6139e31ed45e662a63ddfec4dbb444b",
+    "src/data/interview/roles.ts": "b0e1c5e9f4e70c117af4856d2ce5e4e3cf4652fd77ccfaee7423776d551ad683",
+    "src/data/interview/sectorQuestions.ts": "777309c3d610e79fd4fff46a43fa863519cf13657bc99e30fcca3fd6e3cd8505",
+    "src/data/interview/sectors.ts": "b58f7998a91261a55cec9671ce84273a95fb6c5667cd144ee1bde712f9ce5fc2",
+    "src/data/interview/sessionGenerator.ts": "5bf3b59faa05a947a202e7326aac7f2995619d3ff678427a26a520cc5688ed1b",
+    "src/data/interview/supplementalBank.ts": "06fb63d9ac1fb30afe8d73a982fb3c756a608ccaec50f8407099417927f16ae7",
+    "src/data/interview/synonymDictionary.ts": "3a90e01bb45b49d0f9ea037f119e4526453f28f5b344cb7e8f282ec61201c240",
+    "src/data/interview/textNormalizer.ts": "35854e8fc7b7d68e76bef3732e26d0d41fa2f55e3fc8b2c83bd9b75c32153366",
+    "src/data/interview/validateInterviewBank.ts": "8068f96ee4db01cdf91bade3ccf2830df2c882362e8d54fa15331e1ef6531a4c",
+    "src/data/interviewBank.ts": "56db350773e5c5bc4c84615d7644fcfdea59b6bd9da4709a5622463837be6b7a",
+    "src/data/jobReadyData.ts": "6c1ab10490f018f9ff2806acb2a18aa0811ef6a716fdda28e12be1d9260fcecc",
+    "src/data/lessonPracticeAdditions.ts": "7521d1fa90751c28d018e84724ccfe537cd22c56065a2c97543fe02a3762ee2e",
+    "src/data/lessonPracticeCatalog.ts": "711f1b66d910b949399a9cdc6a85633b0c3ee90854ed0e96fccaf654b8e7c03c",
+    "src/data/lessonProvisions.ts": "e3ef3d13c7c6eb20a67acb31ae1e99417f9c0eefc64913008bc4f3ca1324f270",
+    "src/data/lessonTrackFocus.ts": "8239721bd309c66ee0c9ae2de7267f0a5e8ee72675b0b5ee5d403d343e8d7745",
+    "src/data/lessonsAdvancedStandards.ts": "ff9c91a2a6e57ed7d0b38e4a6748115d03e61701a5f9981eeaa6b00cf496a9aa",
+    "src/data/lessonsCostFoundations.ts": "422dfc7e4cef5c44ca641006b424cd8d5ec3dc8742432f34396895fa26438af7",
+    "src/data/lessonsCostOperations.ts": "c4486250fbec15e2aeafbf31fe58efeaf557dbfb2ac39c67efb47472484d558b",
+    "src/data/lessonsLevel0And1.ts": "381fc29bd9e4a549beb5311ad977c6de1ef650235f26d733fc14ec6f34659668",
+    "src/data/lessonsLevel2And3Final.ts": "98af156353f9814cf6b4ab0f372f8e7360b321753c9132d7c8084b9e6f33bdaf",
+    "src/data/lessonsLevel2PartA.ts": "f74dba9174ce4d89afc4c33f397af40974bfa5c37e2ffb13883a6f33ad3b4dfe",
+    "src/data/lessonsManagerialDecisions.ts": "33bdd28cb4e1acb2429dcc24f6b47669e33a6a204954c15708caedbc7424a0de",
+    "src/data/lessonsManagerialPlanning.ts": "ac2d35b0db2b9e4dbe2f3cec2b17d7ce07a6748d33f0848535103e5f77374726",
+    "src/data/lessonsPartnershipA.ts": "0d0bb99290491c8d001e45393b6dce8bd6150688e1de3cac1448d6da5b7a9250",
+    "src/data/lessonsPartnershipB.ts": "9c3bb8c673eb2af9a2e7606df7e8e24b253258cdb846cb6a3cf632f67d4bcfd0",
+    "src/data/lessonsSupplementary.ts": "c308d9fcab86528535828a05e440b7e0635ba0f9ab7454534965dfd9bf6535c4",
+    "src/data/lessonsTaxPartA.ts": "199cbf58121df4c39885810ade22a6e2d790a7536264da17cf34070b116201c7",
+    "src/data/lessonsTaxPartB.ts": "c06a16b21bda572ae62f4c7a0dcb8d207b71979d09cbd4d6fd012037e9e47116",
+    "src/data/masteryDemoSkills.ts": "70ade814a2b03a80b164c52c00c709e89c01afc9c851fd2f5437ac1146700f1a",
+    "src/data/millionaireBank.ts": "d8f1014495924af5a92934222c57f87690e609158d2b48eb267f996878fab674",
+    "src/data/misconceptions.ts": "ec433df12b67df5e259146f478177743db28607547ffbd1d9ee04f129192db95",
+    "src/data/onboardingContent.ts": "2d1fa8c2656ec2b733e2d33d937b37ced20d2070b88109434d07a038ca444296",
+    "src/data/postGradTracks.ts": "84f8f167636aaf3ba2308e60f607d1b89cd80056e2f48e3071824e8c7c8b4a82",
+    "src/data/practiceAccounts.ts": "816ecdbae721cda84d98a55ca36b67e09fb54b2db7f4b872e576d6df9e355285",
+    "src/data/questionBankGenerators.ts": "9214ea6c6375b8cf7f8677b2c15232caa69624e37a4636c5bed126cdbe89c57b",
+    "src/data/questionBankL0L1.ts": "f7acda70b7cd45e1b861af5f586829bf530219131a9e8d9947803c5ec3afdad0",
+    "src/data/questionBankL2L3.ts": "a3112e3810d68721bb13d8db03b99c1554282ef3932621825139fbf7ac1f588b",
+    "src/data/roadmapIndex.ts": "862de8ba65d6e26c8107c0588755035b60baa0732bc19f9df8c5b20e912f3edd",
+    "src/data/simulatorTasksPart1.ts": "330d72aa223ed1edd1bceffc7f09baf2aa7ae331d1506149425f9dc9736a65c7",
+    "src/data/simulatorTasksPart2.ts": "43668fdee0aedcebebb1e728021bef95a08778b783c2d21088342b715f240e2d",
+    "src/data/starterLessons.ts": "b2d52b769278dd2600be046e4c060073f48140f4ae842ce6551684a4a5f9a39c",
+    "src/data/studyGuideProvisions.ts": "2c17c5bb4e306d17b68336468b2595f660bf2111f369afa19f8357d545073a2b",
+    "src/data/studyGuidesCost.ts": "b48167ac5b99cd357edfcea9a1aed79e82f2b2b55ded12175c986cabf601fbe4",
+    "src/data/studyGuidesIndex.ts": "c60f77d63c21adfd24706773b12c99220b464a18d9a14bd1354b3fbd9315088f",
+    "src/data/studyGuidesManagerial.ts": "79d103493b8561c7fa9a21d59a00be41716019b1fd1afddee7a835204aa2eee6",
+    "src/data/studyGuidesNewLessons.ts": "c89b090a56d8203e4b41eede346b1850e17be971e610952a115f1ae297c9449f",
+    "src/data/studyGuidesPart1.ts": "5eb59822494ff9953621e6bed21c1ed9b88502293583b4444d8b784b58d102c5",
+    "src/data/studyGuidesPart2.ts": "2c28915f2a82f08b6286ed9b39244c00a6f4c73676e5fb5558ebacb61d0eaec4",
+    "src/data/studyGuidesPart3.ts": "852b0fa7cf6b9c2b1586f25c18f7445c1b263e9996384f057747ef0823cfe2d0",
+    "src/data/studyGuidesPartnership.ts": "64e508d60cf057d7fc155efb0ce9974ae0c45dca79f1745bb126caf1b1c3f0f1",
+    "src/data/studyGuidesTax.ts": "6acbf4353dad330f1ad6cb5d2c8f3ea0228ee80b93a617469c7977a951b4a338",
+    "src/data/tracks.ts": "a38cc31ce246987ce73268e453c91eb16ad83c4c276415d73d8979f58f95d9c4",
+    "src/data/trapBank.ts": "78e5c2c6a2a8fb02780414bcb1b2bf66184b44601f788d3ed77557d1b7b86297",
+    "src/data/workplaceTemplates.ts": "d8b71f7b21e23b7a71f65a1b1fbfd9bf48fa56aacc4d5c7782b1641d798d2125",
+    "src/engine/accountingEngine.ts": "b51ebf80ffb6556d0b086af132250dc3a933f37ad575322f15bd26c145839f49",
+    "src/engine/finalExamEngine.ts": "e90549011f0dc66ebfc4889204a579153b7deda04180c0ba8aed8d178dd66cbc",
+    "src/engine/financialStatements.ts": "c94c57e4b60c04a68b25ccd79f6dad9400e42fa71cb6da85e41ba77456b7b8a5",
+    "src/engine/masteryEngine.ts": "f2f0dc274c70b30425dfac15e5db945166e12b163d58b56dbf85594bc82516d5",
+    "src/engine/openingEntry.ts": "be2ff9c3bf4cbea42dfc73f869b46fee68f62f86b07e395ceb915a10178766d7",
+    "src/engine/simulatorGrader.ts": "47d46d7e3229e3295aa046db3dbc7c08bf277069974c1832b66257dce32392e0",
+    "src/index.css": "c34222f47f0bcbda937156d7dc9d2c1a9c56b9908e6528eb829dfa1ec4b9f0a5",
+    "src/main.tsx": "21fe017d0579305c941a896419e197535bc8c96e4f214cc6cc80f546aaac2ae6",
+    "src/services/backupService.ts": "9be42bfbb30720a3a662404e99352d5e30212578d952e415b2ac8567af790bae",
+    "src/services/dataRepository.ts": "2aa1d67503a5502b8c494556e2bc262583110e5d4d2a0e34e19839a1dbc227a2",
+    "src/services/portfolioService.ts": "a64b7495b24394bad78c6f4fc8563450bfdb77eedfa1f721e4c6491f6d011c12",
+    "src/styles/motion.css": "c510169e27b42b9cae4ada54b5017f597721f61b262aa3e1cc2debad370b4a4f",
+    "src/styles/portfolio-print.css": "b17623a7092e8968db2b50642fbc7e5e6a81daae44e596499d835223cac0dc19",
+    "src/styles/tokens.css": "15e3e57a94a16d1b9b24eda6e766a58cacf654fafad9289f20148af1eee03934",
+    "src/types/accounting.ts": "9a4b200d258cba6c50fb88c7feb62a770cff5cc342f4e15d1790bda3bb80fb8a",
+    "src/types/domain.ts": "c5c1ce9ab8a6aef9b2ea3e23acdba0d71bc1fb8ee1acec68434611a29984f0f3",
+    "src/types/exam.ts": "2dbd8b68c5b870d49d72372e1e78d61e7b913a97eb9191b5d4f81a30919531e7",
+    "src/types/lesson.ts": "ac66163dec5bb7cfa999f1601bfb5c427103b8bc477bd62f4a00b062ac56a5c6",
+    "src/types/simulator.ts": "2954612648415314e80d7182268f72ed5a363bc07642b9f840313b102a360b81",
+    "src/types/statements.ts": "2c7c573a6f62e8ce833021d4d2ea3d473f2897f76e3335e95acd25d931a59808",
+    "src/types/studyGuide.ts": "30bf64a298dd0e0c8d26e2926f8af207441ee0342bd0092b497ac64a2f8cdebc",
+    "src/types/ui.ts": "65eb0f1f51e9a3d83282097175fb37a0053b975a3ab0db2f35e6120f3c39f8e9",
+    "src/utils/careerChecklist.ts": "e462304bfe44e374fce7243ac909bcd5d41b7c380e44c1dea0f932c189e68918",
+    "src/utils/cn.ts": "d1f1e0d62cb8d8d1e04c26e14de842d8a151f75812d81b046c65b5d1fe8e4b27",
+    "src/utils/csvExport.ts": "6b7856fe4cbbfc27c3810521b49cd09e512f6568ff80a53fcb7f9be03c5036ce",
+    "src/utils/dailyProgress.ts": "741cddf1d49e60e914807ab000f9a91410e6e7c7daf258a1729d764fc331f0e2",
+    "src/utils/dailyReview.ts": "e34b9b507c9aab089cb8ea07908d799bb85d1e3a51d4d393adf2cdef30d6e3b8",
+    "src/utils/examResults.ts": "885001928f16cf5a7e9efd40645a19184b9dc5f8b3dabf80893ace18a6e33cb6",
+    "src/utils/globalSearch.ts": "157f0ef94348d876d464200782959305f3cd9055a23ce429647395dce97c717a",
+    "src/utils/helpers.ts": "d6c06e72d31b72181853b501f09180389cdb882baaba8e4a17c95810da923fd6",
+    "src/utils/lessonCoverage.ts": "0f057a8f1b901e0056aaf57bb779ce2490d35dd8dfb633b439046705bd5a9a07",
+    "src/utils/lessonRoute.ts": "a7674bb3d8c959bd686ba93c5e5fb14ec02f2fe3c973b40817b66b879f541d28",
+    "src/utils/mistakeLog.ts": "07f12037ce68a0f51affe01493b875dbe0f38e78df00bc4fc4f84294e683667d",
+    "src/utils/money.ts": "2ec4f8a6609f39f68595191d7aa09e20457970d5c9660333e95831c8d92d350f",
+    "src/utils/practiceGrading.ts": "437c075db33ccef3d0a1dd5dc4f6719dbb48f0a79a1e33dbee1c60018d994e39",
+    "src/utils/previewText.ts": "0d57935bed244c18416c323af687eaafa1c8baf876799a639fffbfde164f6c35",
+    "src/utils/questionBankTypes.ts": "f7ebcdf21c14471f6c900ce696e8f7311a4dab21870dd40d6608d8e6bd29b559",
+    "src/utils/questionPicker.ts": "d07bc0fab9c93415b3d66f5045bf55345756af884750480036ccbf536dcde5fb",
+    "src/utils/routeHash.ts": "83eda066e6a48df5a9c3da8ada4bd31795ff4349c3f19012323f3438552aab9b",
+    "src/utils/skipUnlockStorage.ts": "98a3ada1a167d10ea9ea2c7c3d19b6a0c04625300f06c4cdd5fc9bd307bc17c0",
+    "src/utils/theme.ts": "e2cd845ff2dd44fe2468fdc9c918de4ba8bf50a3aabadefff84405f7872e41f3",
+    "src/utils/trackMode.ts": "3863378010494bc897b47f9bcc627fbc9d8303d01a527d830e47fd6158e8bf3e",
+    "src/utils/useActivityMinutes.ts": "a3bb564f8972d755f3aed510bcdae317b79216f96ff49a6620f022a3d98afa3d",
+    "src/vite-env.d.ts": "65996936fbb042915f7b74a200fcdde7e410f32a669b1ab9597cfaa4b0faddb5",
+    "tests/artifacts/portfolio-print-proof.png": "ffab8d2817212b3ebd751275da6d9664a9a2d37da5473bc9805868fb6501e329",
+    "tests/exam-portfolio-audit.mjs": "3358316f7d7a439ae9949e83598e4c51094e9f3e9242d8ebfcded734d4034db4",
+    "tests/exam-portfolio-fixtures.mjs": "4fbebc95f8d94caeab6450b36d364ccb360cd5307711bdd3187186cae0d12c56",
+    "tests/exam-portfolio-preservation.json": "4b84b5ec673cc90edb83a4ec08ef2eb5b6d22ec23a818d88f12133493e2d757a",
+    "tests/exam-portfolio-ui.mjs": "8d32b61fb15bb68317d424b34a1abd6917777c509577f58347a939b5dd526fa4",
+    "tests/interview-integration-audit.mjs": "4ddbd2b5c2f11c8fd1af060ea13bdb79dad4344e5ab69a8a65b66ea49cfa45c1",
+    "tests/interview-integration-preservation.json": "35c0c963882298ab9a0dce84fe1f450c3b083c31b458642eb1c4c98f6f44147f",
+    "tests/interview-integration-ui.mjs": "8238e450449fdf0e723f988c794fe30b385010181df0d1d56af9dad7b356a73c",
+    "tests/lesson-flow.mjs": "4e6f06ff3c514fe8c02bf35d5c1ca0aee064fde4c930361b1d6b4b27e2746bb7",
+    "tests/lesson-practice-audit.mjs": "8217641417fa3f1ec713e7f7e8be8ab3033209ba9fd1c08e3209c392cc04137d",
+    "tests/lesson-practice-preservation.json": "ad48c93779df5ebe6efae4040980b78de1f44444985d739a1988fe30d132a24e",
+    "tests/lesson-practice-ui.mjs": "7b9b95e844c00ed0aa1b8b42a6b9f0d049d89864da980ff12cbca1cf7a2b1a04",
+    "tests/lesson-video-search-preservation.json": "541a5a8ae7334b2aadf0f321cce30a46232e00ad1e231d2fd5e942811609965f",
+    "tests/lesson-video-search.mjs": "d43457be9f9f5f6239e399713fc4011d169d3bc3a15a14df654f771545e01084",
+    "tests/question-bank-audit.mjs": "b9388da8361d986e0fde31300ff996190a4d7fc6706eb90027c2aa59890b3151",
+    "tests/skip-challenge.mjs": "e8d8742c451dde7e89e2bb9d5f5522ece74b66ca0c78d477374602c84794e659",
+    "tsconfig.json": "2a760f56fa49b96935783a2c3b4ce63d67e4547fdace88c4f4361a0c4fc10848",
+    "vite.config.ts": "18dd184b9091357fe23797ee047138e6af7663b59697ac45d6c3c219522db9fa"
+  },
+  "protectedFunctions": {
+    "src/utils/lessonUnlock.ts": {
+      "isLessonMastered": {
+        "sha256": "d6bb1fe72c2a3c901d60587590794b9da53cebae37e5cc9fd1fcd0e5eed9cd73"
+      },
+      "wasLessonSkipped": {
+        "sha256": "6ffd7d9ed7afae37982ee9b14ea2ffc1bf0678c20f522f95bf117d38808a0e8f"
+      },
+      "getCurrentJourneyLesson": {
+        "sha256": "c9f54db03834f975455031ef2c726aeb4164c3a97fe5780939c388d7045257ba"
+      }
+    },
+    "src/components/references/QuickCalculators.tsx": {
+      "const:moneyFmt": {
+        "sha256": "15546b794864ed1eb3210e2bbe7cf6bb3195f20906aea3faa3170a403ed667b0"
+      },
+      "const:percentFmt": {
+        "sha256": "a3f2d6f0c0991a16bb0d7497f08a5338bfd395d7820212eb772c39a45973483b"
+      },
+      "parseNum": {
+        "sha256": "97d0a9fdd806d2153f278ce3f5017d30390e9f9428564145d31ccf4fe1cd9a18"
+      },
+      "money": {
+        "sha256": "85226c0905849ea657f52bf0e5580ef407df7f361f8a4ac174cdd216af9acb45"
+      },
+      "Field": {
+        "sha256": "b7523f61564103a4b0889b1a498944054ebaec8a54fed61a08472d6aa816f4d5"
+      },
+      "ResultRow": {
+        "sha256": "8cf917fe9063829b86153f6c4cf6ce770a5f49145d5a554a96c2d38465aef1f1"
+      },
+      "CalcError": {
+        "sha256": "9061020b48cd387514d25ac5dbd13c2a246d7ee2adf56d5b72e54f4170bf4207"
+      },
+      "CalcCard": {
+        "sha256": "77d2a0a729fc1060da9581d373d2f231baa6239f7f5dbeb4a2ac42f483d5bd36"
+      },
+      "VatCalculator": {
+        "sha256": "7e4d4f32895ace9ef33c349a3cb1b1289207575e548c58a0819dee67ac51f9cf"
+      },
+      "TargetPriceCalculator": {
+        "sha256": "32756bce039db4916432954462111f7611add47fa714efca0b9ac903b3d26034"
+      },
+      "DepreciationCalculator": {
+        "sha256": "6a7e48385c3e3aa6cc01865b3885a89a00542037cd253146a280d584fe9af5ed"
+      },
+      "BreakEvenCalculator": {
+        "sha256": "c3ee6393e1bc2cd9befc99f4a5c54e0d8f73d883f88f9d71dd3ab1d2d8aa909e"
+      },
+      "const:CALC_TABS": {
+        "sha256": "fc52c3dc2492a8b7458eff087e8b06673defb051ba34d39143ecd2dcf7f3a26c"
+      },
+      "MarginMarkupCalculator": {
+        "preReturn": [
+          "c7660c874b52a6f7697c51b6475cb4ba809e2100000af6802eee95ace4c2ee57",
+          "707d9c37dfa368e54c5d642c902b5f596341438e270887dcc244de802387e0a9",
+          "72aeac4e6dd014b15d3d9126e79a7c1aa482bb514e87e4e65cc0fb6e244f51e9",
+          "62b59d4746755f0aa39d1a690a5ca5e215e3ccb0abb76a1c751ae36eef8fa8a7",
+          "51f472d4dcf3d6ed93b48f0d5aa7f306c66adb4e494548353bf291554e36577f",
+          "408267da8906509cf8f030809ae5046fc19464e6236ec9fafc3ad115cbf6d75c",
+          "86449429c70023ef8dfa803a2ed37a23d331652a5da08a1c280e58c7061c5570",
+          "b1f200aca6bfe0c981791d2f0c625a878906c83b648a09da6598aa2b7626a1e0",
+          "9ca816f897d5aa242b59729a548019aa9418faf3a03a1494a4ec7d1d01946337"
+        ]
+      },
+      "QuickCalculators": {
+        "preReturn": [
+          "fc2690c79ced465adc646ea54b011452deefeab58975a31a13393afa7060540c",
+          "536cedd0d8408a088e4e7835234dfb19fecec7783dd84784590cc4bca586316c"
+        ]
+      }
+    },
+    "src/components/tabs/ProfileTab.tsx": {
+      "const:EXPERIENCE_TAGS": {
+        "sha256": "6f2a812b47ff9b1eef405ca7e448a62fed13580e6f619d733a631d24f6273531"
+      },
+      "const:EMPTY_EXPERIENCE": {
+        "sha256": "afed46acc60fd9b4f276a34acb6a9b01883adac57cec3265655808aeee2dab92"
+      },
+      "const:TONE_SUBTITLE_EN": {
+        "sha256": "a1faa0cc0427abfd2c20bb316482e74b607ca6b2ec46893f6b106cb1525b6fef"
+      },
+      "const:TONE_PREVIEW": {
+        "sha256": "14f311b4559c478b9b684a910ac4523448f28c6b09013e19151f8fcaa4031b26"
+      },
+      "const:CAREER_PATHS_5": {
+        "sha256": "0f59b528f6a473b0ca7aaeb7feba30e97faab465aae10738af237e89f1802836"
+      },
+      "PreferencesSection": {
+        "sha256": "35b3ba19731746ef76cb481b23485ab3443a8b85794fe891278fa2bc0f83f2c4"
+      },
+      "ExperienceLogSection": {
+        "sha256": "0a37b2e138a6c3f00e1ccd96b7d147e6d6e43c70c5bdb33db92f0ee5d461464a"
+      },
+      "TaxSection": {
+        "preReturn": [
+          "85f61071257d4d9d159d83ff6f9d8c726f5e21a96d28c22c3fea5840a2d927c7",
+          "8e6e196778ee67fbbad6a351d03493cd8e1e6053aa63e5ca01250e0e8aeeb2d9",
+          "9f146c1ca38c8f8a09c7f126018c2aaeaf63196bc667f18bfe144f82e99a611f",
+          "dbdfe5d30b7004c2e94c6a3164ee88fccb7086f543f8b00806fdae9c5c31ad9c",
+          "fca92c421fcff4eeb92d7fbf6c3aee5f660b66313158bd1f9b069672d29100cb",
+          "d78ab6cd36b832283f6e2acd02b38e1f909387da9d4968db68d64737f8c8b96f",
+          "8f19383035532821e538ec6de279f0edb6295d1930cfe8659b6fedbb5cc09a4c",
+          "7bae8b9889acd4fcef9269c9c6ed230fbc381bc85317581ec9e40d9079d4239c",
+          "3145cf137dd9158d1980f9aa3472adef3f712074f59ed259f886a62d9df8fe71"
+        ]
+      },
+      "const:DEMO_ROLES": {
+        "sha256": "f29c0c27629bf93befdbcd99fd74ce0301f83a46ef4b64568fd455f60a48fca0"
+      },
+      "RolePreviewSection": {
+        "preReturn": [
+          "85f61071257d4d9d159d83ff6f9d8c726f5e21a96d28c22c3fea5840a2d927c7",
+          "8e6e196778ee67fbbad6a351d03493cd8e1e6053aa63e5ca01250e0e8aeeb2d9",
+          "761933f095e34e224465df42ab21c429587a83913afca502491a0f4ca4b91b52",
+          "bd44214ec132cf1bc239a3d7c42b4bf442606e240aa33a566e42cdaa5512faa7"
+        ]
+      },
+      "ProfileTab": {
+        "sha256": "4e3a2a5f1e38320f33b31cc964bdabbad5a88474dc593e3cc2c83b40f840fc3c"
+      }
+    },
+    "src/components/tabs/ReferencesTab.tsx": {
+      "const:SECTIONS": {
+        "sha256": "40c9c4a2df85b7e3789200e9a8180cdaf2165908c2b02ae848cf866630bcd701"
+      },
+      "const:ACCOUNTING_BRANCHES_6": {
+        "sha256": "a28ad69cc1266c7d2510d30eebd0fe1d4715534354e628b9b2a419ce37e3774a"
+      },
+      "const:VIDEO_LINK_GROUPS": {
+        "sha256": "1cb42e2727229882f5d1c2e031f365c5af470108141b2b7c37b5dc5a0a2151a3"
+      },
+      "const:REFERENCE_GROUPS": {
+        "sha256": "03c2de3fd223b71aeeca713033f581c96c604f481561580f204041b328ee21db"
+      },
+      "const:SECTION_GROUP": {
+        "sha256": "28a24429de63c6ece08b10d5ff4616e36ba7095cc128030932d036a9abcd16d6"
+      },
+      "const:CYCLE_STEPS_AR": {
+        "sha256": "7760ec461161c4e9774422d2cda3590fc6cfc0c0302771226c00dcc986c56da2"
+      },
+      "const:CYCLE_STEPS_EN": {
+        "sha256": "72fbd229eefab8e8bf001b46d15559a44c6d7f74f942938c0ba12d26f3dd007c"
+      },
+      "ReferencesTab": {
+        "preReturn": [
+          "fc2690c79ced465adc646ea54b011452deefeab58975a31a13393afa7060540c",
+          "8fbfd38e61664e746039f3480df7f1466162813c95e17cb10bae34bebb9f9494",
+          "fd243d3c6d68c5dc1aec59707464e258d296f2b747434c4812debef1b5724344",
+          "eda16f257734f90cda9f8012e274b2593e4a6690c55a68ac5730d4e2b920ad07",
+          "b4f23c55c2925257f08ee8760599eee39a9024db282bfd6721f5923331310ae3",
+          "67562744dc32cd97a3ded96448308052fcf04231d63666c76f7c58d184bbeeec",
+          "253843d8d414d0413dd0978602947621b8c8b58042c14369b408d23a36cd1333",
+          "146c92cbf12a267e796ec0a45b5046d4f5832d15e71f17a21b48d03a0e62cd7f",
+          "a7fc36654e2e69e55f9d3c71c74a2d35cc01f82d2ce5c890658e2ac3eefb7c72",
+          "37f4953ccd3cd0b9a24c50d9dc2b6791e9e677c31e31bdc530235c12f20d966d"
+        ]
+      }
+    },
+    "src/components/simulator/CompanySimulator.tsx": {
+      "const:ALL_SIMULATOR_TASKS": {
+        "sha256": "d5658cb7ca5bd32c22f593c9db0d50953afc4e20dbb897a403519a50fb786b8c"
+      },
+      "CompanySimulator": {
+        "preReturn": [
+          "b358914e8445569adba89669bc814489bb0a216a7891a333f181d13d70706347",
+          "70d6a2081fc9726071371178db1855a1cc298b11df592b1c9200ad967d67b14b",
+          "2050827e5fa3a2d01798928782b7025fa98d42d1c1c9e02197b5b0691efc5954",
+          "f29341ca8dd734dd78c3980a23fbd97f4cc43f5a133da52d0756c1fd2016bb2b",
+          "65f82ef7367a71e54bd72e626dad2b6827139b98ea08e4ee87b297e6372e1e14",
+          "67be0d49923b4bcc565e09e251387ce2015dd53021b66d7ebc482e95838a3b65",
+          "7bcdac44d355e3a0c6fa40e5a6570b4ecef86086d4fd8d90c13dbef7edeb4df5",
+          "43c542ea7d329174fd4a709c0dabc61bf23474ecaec03881a55c6e4fc4a311c2",
+          "a12c23eebd1f736791447ce73af13aed3579c5478322d5ed128100e6a5500aab",
+          "50d9cb241021579b11e9673e8fd902066b9cd007c6b16c55d0f6d119ac73c390",
+          "c39c6d671b467eb6bdbc025c1295bfdbd08ed0722e92d2a029caa4b60892605d",
+          "ecea3012a425f5f0a65c7e9edd897061cfaeefb801da5c6295bbc10cc8e7a989",
+          "5efe5efddf7ae5b31d56440affed6305ce382ccd6da0783c1de7b910d9d10679",
+          "4ceab6a84d1197a088524ac99db1c191ac28ab1976a01c1173e7c7d9bff64634",
+          "1d6c38b43896a70815e559ba4ee5b766b9aff2da2e27db9fc5afe5f6b7f9c9ce",
+          "3e76e6f18b1ac99329a7cfb651e67b7febd3eb88b4a59dad1e2223e2a8e66824",
+          "31fa1434129f03fce367b9adaea4960a2c5fd85dcd93a66ce27d9ed5db29d9f3",
+          "2a965dc9c74b76b8b1c0a126e04d7e020d6cf5e59bb8356c229671f7e2a05d7c",
+          "8da30669e99365996b29ac23b70a670780da85b05cc8e949c9a26848995a4e74",
+          "5bd3a43b1887ca351e6220025b3cdb299896c4fb36b9d4681d70d51c0c196a11",
+          "299ae110fc1703070787a49370360c4cb3ca16857803236b2adfca730437dbc5",
+          "e06efc4e0bb32463247b1d6eb423c665ab30d2da10fc53d58f39aa7a350ca93f",
+          "c36528f5c1b68e051d8d72aba6d9cdc2f716c732c01541fbe073005c5726c89b",
+          "fd27976854ca66221ef38c2caed35895dc256373326c8c138d6140346d963cfc",
+          "daed9a77cea8c423f6b7b85b592ea50216c87420df8ba35903cc6783b327f7b3",
+          "ddc2804d9a1a7a8a4aee6fd0e60a6da1de5a27429f1aef40ec7d2ec86c388f42"
+        ]
+      }
+    },
+    "src/components/learning/ImpactSandbox.tsx": {
+      "const:CARDS": {
+        "sha256": "86a937d2a451958a3bc872df30568390288f90c10196656fe9217c85e21f4ff3"
+      },
+      "const:EMPTY_BUCKETS": {
+        "sha256": "6e82f52839537638a0418dca540391587564a8667b0702006de6cc505e002e8b"
+      },
+      "const:STORY_EVENTS": {
+        "sha256": "41f725ae61432a3c9b6cf27da143cbe1e601a6c3e6588f6e9c096c7b6d41314f"
+      },
+      "ImpactSandbox": {
+        "preReturn": [
+          "b358914e8445569adba89669bc814489bb0a216a7891a333f181d13d70706347",
+          "d7ca558b53036695d6641a2fbf20d7322260a260e2a6aa83addbe8a47d6dbd3d",
+          "a7e3daf930e6ed501a15a4d8e400d2e0ddb858e0f823ab95f95b7dca0e136951",
+          "6dc87137d12f08f6976efe5b6d571e42534a22bcae7d6f614ba47a1e447b116b",
+          "5764820165b19a8e345755220253c35a33a4fe6518286964884eceb2b1b4df00",
+          "4081db6965cae0a1442df3453875d3a61b6b9d29d9e26429eca39a9ce3060742",
+          "1bfdc659df452b3e83a70c42def326bd890be1223161cdbdfeb3557bbe2fb044",
+          "c8cf16f6e669d539d652f112d7d1bfcf62d1abeeb3750411d4ceb5c535dd48e8",
+          "e13785967046b6b168fdf28bdfb9d22d5a5a84b606150603c56707df480a1d28",
+          "4a1357ec8845243bb0e33eae52d045cb92b06ef0c24d623e3e819ee884c6fd36",
+          "4201c688e3ad827626110abdb3f8d99398649c7c1164ae2d9f1bb0fa0e456e93",
+          "0903726f825e3356e24cea8f1f907f8934f6a56f7442105d848be9738659f13e",
+          "051a6091d6ffc49ea2ed54e78a48a37f25705b7cf2ab1ac1b0b974b773757cfd",
+          "54b4be0a0fafea4f29088fbd7ccd6a9eb5d23a755ffebecf12221f7af4b36e7e",
+          "bf3923a102c3bb047d6be4b94c0bd794e1aaa747432b9f3dad9bafd599e0a043",
+          "8521437ecb5c0c0376309c4074c7fbde004a04681a44a24cf4ed26ddd43c9f52",
+          "799ea521963dcecdd2b60b3247ef43e5a0eaa02727265a2eaa596bb9c79a344b",
+          "6af61e2e0b5131f6b67eaacf6162a079b9e6fc193db2a7919e4c26f1cb4c6726",
+          "3d48ce2205218f40f85dc6df48c56134016b8df9219153c5c625ceeb75e642d4",
+          "7ecb8551bbbb69d8c87d5a4a187ae1b95563e2354d232a96f25ca74daa2950e4",
+          "7af3c7f9ccb4831fcd7591b4687820ccca6a4341fe44b7a90dea72e8f1287a52",
+          "9297add300187bad2226ab73374073ef87286113e33b30155105ace2a60683fd",
+          "fe3346a34194c39f28b8b0afe3adf1b7c61485426ec495e1d3c22c1aa485a3d6",
+          "fa7d82ce1deb22edbb07d7fe85052452634a96f6750b9b82fa2ee67700dacb6c",
+          "a0b97131f6e19a634d81f993fcd3a9de5dcb01a865cb1febb56879a08a80d7f5",
+          "7e81f3bc6a58b87392684ebb5740faee2b7927906ae243f7f58ffb0ac1a90209",
+          "8a58162ac3647ad30d138f228d990a272128bb188a25fbb869a59f148d00af7b",
+          "1227a6ca9e67735b2c2747af0574a11a8ed8621b88f80773cf180205fb4f617b",
+          "11d2954b205bb7ee826fd0f4571d4f375b5fbf4f614d4a782af5d86fe834207d",
+          "574dbd8dc28e2b4bc0389a033ea188dd5c14620d93d03d1e938fc8a7965d33c2",
+          "e3e591ed637180fbdd0488509e60ddc63bacb40dd4eaeee6edb03596abc6c367",
+          "96417346a4403a6351b82052edc0712fb4b835ad50d26a2d483cebe35e0ad2c8",
+          "d9af66d8767d76a4c7afbac7b9fe297ca431e730bfe02b42d74de5e4399d6948",
+          "e2f598bf05756cd14d3d9ddf63678ea3555ae4756d23e29dac11af1b315aef36",
+          "6585a88b79ece9ad0c119a067234f0a0af47e9ae3bb5efedd4f5ae29c1518eb2",
+          "a49183f78068915f2f362901d85eb4e2196c376106600e476399271892c15119",
+          "bba1a01ee93f42212a263c691f3e253b2a288562073d15b00421d0fb2ea3739e"
+        ]
+      }
+    },
+    "src/components/tabs/WorkspaceTab.tsx": {
+      "WorkspaceTab": {
+        "preReturn": [
+          "85f61071257d4d9d159d83ff6f9d8c726f5e21a96d28c22c3fea5840a2d927c7",
+          "f874cfda28444ecd7be8639a11e74251b6777e126a4f3dddf6037fead4f6688e",
+          "c8cf16f6e669d539d652f112d7d1bfcf62d1abeeb3750411d4ceb5c535dd48e8",
+          "e3b093338a2aead6453da6ec0fce12084e0beddbd8b14c29fbb26a3fc781e763",
+          "b985ee83986f1b36376dd13b4402d453eddf135fc70d8006493f33a8ed07c54c",
+          "b4e6285d613d5a513d7d35feeb57312b798b38411f37ab466b71de3b2dea5fad",
+          "7589b4418bb35b7afc26d1b3a0a3e3f416326334ee722bbd1af3f608fcc2bb32",
+          "54ed8307a64b62143f6dcf4c8d6bf32af2d6f2a95081ecefb575bd4871f5e1c7",
+          "ee6fd657165a777177b0881e6052d11d655e439b76ea304725a0d116b880f476",
+          "35959d18eab680f31b805e3be8015f042f46034c0e8eb6e638622da6d1b5fcc8",
+          "6f35ebe9cda431c7f8718215fac60448532d5fefcfc6af4a0caa5ea13f269cb7",
+          "666686b28bb586bb7b216247a31a35a9323b16021cd4b7b7c01ccf16c519199e",
+          "c97090d8d7609cbd659a061c6ddddcd825a37a44bb8a110918942ecc8bbc36db",
+          "2ce2536049904806bfffed2b414246e737237be88ba8207a415078e4148b9b76",
+          "af03671931b1193ec362764166920b44d42fe3a4d1bf24c0c302c847c5b92110",
+          "4859aabfc34928daf6b7a6c2bdec32e0983a190755f6d709cac996d6565407c7",
+          "d5120832536189cccc35842ef960656deb0ca414bb1ea459028bf68c6184cf09",
+          "e7bf557d8bd10db7d7c319cdcfd86ffd765a1c3de9ef3f00d6fa04ce2f418d40",
+          "8f82c0593a2496798a9ec034c8c2d6fa5c2e6c334e3740ead9f96b4f4bc9f445",
+          "e0871bf11c634773d276ca4cb64486d7be3bc6a2a38373a66cf7c56966627de8",
+          "4bda646261c2fa755c45e019730251de46702cb5502abe9b74a1485ac251be58",
+          "b0c87098ed03eb4cd3c41c72b994e0437984719f9c60018c1638eea191ce13a3",
+          "3147a36c3454db98e6349786673888a2571f215c20662e38a8ab535ca51796fd",
+          "3792d14a0ec8d58e5a80cd89b5a058732a4bff82fbbb011e0cc174f9110a217f",
+          "bb80c51157b25a20037b7209f3813b65855bd05fb80c9f1d90ec555f4847e3f2",
+          "42a7c1275465eab3708e668a28199e8aad28d85f4e0f23f287d2b9566b0addb8",
+          "fcd29a6081f15d0a45eecaa8be783541e25ca994026c700db3612f8bb53ac167",
+          "79d68cd4b081a237fbc6389dfbc0cc4142cb2c4fcb4a93d5676ad77dc6b9fd4c",
+          "7d1a8e426423b90ba0867321be528773745a31e814f73b95f4cec10e9f46489a",
+          "0fdef6f12fb4af01366a539ca5cdc6bb246b7257021bcd112d79db5e83b980d0",
+          "55ab0467c12a9ad1fd6a79bebe64628aaea43f5e1cddf1dc55e525efa43e15ce",
+          "029dfa166eace3bb9f6463ba1807a66e645b37d83de61d189a37d56907fccd2d",
+          "810b21aceeac598c2ece635b160adb6f30642d703d2984da35bfbb96e6880637",
+          "7e08513b7d0b56201c36798d246a2b94d90fecfc0fe81e6b645e19ff44ef1e73",
+          "efaf7cdbcb7d1ca0a1d18dd8377045f723213e8f2ba83f022b983672822ed35c",
+          "a0ebeada645f488019d0f75d6aea56ea945af3904a8904b463aaa4a57c19c0f5",
+          "8e6e196778ee67fbbad6a351d03493cd8e1e6053aa63e5ca01250e0e8aeeb2d9",
+          "7ebc259d13766d183c417b93e08d841ead2e50fbd0b0b76d180f725c1166c437",
+          "fa0563a3be5e383eff0d4387541ff414c777529a7aeaf0b454e40057f9f885ef",
+          "e030c7465b8892a791a5f4467513235d5fa7c2f82133623341b543a5ad5b3694",
+          "9739c82e4972e1a152b585974f6cd5b318b83f05b31e5e80b17bed72ee13a52b"
+        ]
+      }
+    },
+    "src/components/learning/CurriculumPathView.tsx": {
+      "CurriculumPathView": {
+        "preReturn": [
+          "b358914e8445569adba89669bc814489bb0a216a7891a333f181d13d70706347",
+          "03322a25848c368efe15861e1bf422c5a025ac2f823bb2b48acc0daed1f2cb7e",
+          "c3d088d3018bca26d2eb19c70fabb92f6a868e64656e192f8105c8a5ab8ea8ca",
+          "c49fdc1727b258c2c4b53cdce2ad2a19f555c8a50696e629f6b39e9627541552",
+          "bf0a81b044433d58625c8fbd15cb6577767cdbb4545745ad7e933cb3804c91b6",
+          "4002ba2b65047758536370530f15681aebd09a31e1efbc01f7c19f9f99adabfc",
+          "1610d4e0fc0582a2afbe9d146147a68be8a5564a6d2ca017367dcb4a2c2b6e44",
+          "12dd7c80d6bb7a19ab79ea759b116a1007c96b5aa400fbe34d482c9f8974a426",
+          "7decf73097c4ab13a8b728b82a6f45886903f774fce6b351a6a10a03987a9e0c",
+          "92f0a42005fa79534ea67534c613a079c94c6e4e8a717318441763386c2d5970",
+          "cc3aa237f88465b4a30031b1f964470f5897a6e90b5e6c97af33bc1585dfcb79",
+          "635353787d68feb871d05617708a1e4e3b43f9caf67d1297ca86009bffc5ea6b",
+          "1cfb556fe931da4eb81128ea37d69e9f6e45f9d3c9dce457af5d77db6703e650",
+          "ac0aed1217b9e322a5cb1bd0eadbc8fccb6ebeeb68b4227ef4ecc8495a272dd0",
+          "10d682722a2b39de790343f282489e621d1abe5d03bc87b9ccea0864a7fc3d7f",
+          "b669b1a9057daeae6028747b0323819f03ab34fbd019213786cfed21a35a270d",
+          "ed2f8ac2c52a65429a5c731699aeff05fbfdb65484a775da077af44948a26882"
+        ]
+      }
+    },
+    "src/components/learning/LockedLessonPreviewCard.tsx": {
+      "LockedLessonPreviewCard": {
+        "preReturn": [
+          "4c527d42249c420e66302395e4d8413d191652b95a1c7021450de182795137ea",
+          "ff76ca723d17b2539888e519877740574cdbae7fa79580dccdde549cf2b8baf9",
+          "9fb0a7ac4866ecfa0da266a9d4ec8f92a24928b44aa5361d00da6b8958fbf639",
+          "4c287f0763e789b45ef52d6b62636c911727f7cba181855ee4b47972b875bbfe",
+          "5e2e2b53a183c5e515c12ca13d6d18153a1f5b952dbd7e582767873c724c3bb1",
+          "4f0fc4dcbc99140e90716997b6a53cef90fdda32b0f819e003a56adebd9ac97d",
+          "8da159e65d997f637597ffc6895bc4c1598e1f7f9d776c35a50100feb81cc347",
+          "e32b90d28eb13abe601822c46e00ccea2585d6e4ce8e6116ed27b0cfdd23a0e4",
+          "fbe1495b17697b96bcc6af5e24fffa5664d7908cdbbc50c8eb68ceb36097272a",
+          "9c5b9eb3283102f0ffcbaaea2e4772eda57d562a09fff73da15c8a62b96a6252",
+          "13f59d5dc32b38a2cb8722c7805df2a7014a7533b7ac5d8b8d015f4da7c43d72",
+          "bae3ec9c2571d845544fd63f0a0b2c63725c22604d1f465adcef714210e4c836",
+          "3d586e95a3f8106531378a453dbfeaf9b96fa55a17c6b6b048847fa72d77032d",
+          "9d0afa3aecf381dc4e7af9ad4c29a36f16978067b8c444111d28d334f3ee14d9",
+          "0c153a3f24ea032c7e10f18ed194e1f1367c6b1bfbfccb0b6313088f20a98e3c",
+          "825819d95c23ab17ec0a84e3b2a71d0a28dca2801032dcf130c7a9336f3a7bc9"
+        ]
+      }
+    },
+    "src/components/learning/SkipLessonChallengeModal.tsx": {
+      "SkipLessonChallengeModal": {
+        "preReturn": [
+          "4467586ba0b72c2575ba7647379a9e36fe6776e0d57b2808c74ae552d1d59e40",
+          "523d84d8ae974b0cd23cb572eb1a55ec81fc348dee486d4e4cc1d604abcd2926",
+          "3321ed42919e00eff069f19557e6ad6df567539435979ead5bb359288e5fa0cb",
+          "823c33ef97952debae4cacaf06d5e10ebf14aaddcb4ff3981e2f88fe4c1a084c",
+          "25cf82dff15ae0a5a8f5ef92bd524dfbecbcea12be5081faa572c40a21edf983",
+          "1ac9891516a8d8699e9a4d4cabfb99caa0c1c187bf615884c06e08b73d01555b",
+          "69533b147976bba0526635045914975ea02db8705caf7ed237b186278bd73dd5",
+          "976d786a1c31f6edd0196f66d156abd21b40fd5e1c3cecac9d7110de5551f0b4",
+          "0a3b2ee814cff68a14f489d22696a81f41de508f4a4dff59db34968542765f22",
+          "107cc11ee050137fd2e1ca41f9e3a514cc9c4da3253c2ee36b4f5b7cdd064cef",
+          "88af708d2dccb658b8f1e7b8ebe2e58fb59804fce0a81220dc0032148f12007c",
+          "1e9989086aead2c6daeb9b43c72ad3d7335ee61842f285029ec44f28ba6247ca",
+          "ff76ca723d17b2539888e519877740574cdbae7fa79580dccdde549cf2b8baf9",
+          "ad6440c7aaa3895fbd7d55a3f4da0a300b939624ab43c83e343433aa67d43939",
+          "b02446d318ec37168eb5c2f08ff74f037843ef7998de46674d3980577aa7e4ae",
+          "18d394f7d578ca09afa5107d78c91d6c62ca4ba30bf54caa7e1a905dc67601b0",
+          "491b0bfdd55f26b6ef60387f709ac747fd879afa71c9593b334b73f1735eba9a",
+          "6c97908503138cb1f73ec340ee4e3d19eb811cc048f71e697b46275b43ef18af",
+          "d06a5e3fac565aefb5e989055ff790c09c7910d3579f8a691938d296142eda35",
+          "d89fb494ac64ddc6c194aace13e8db520d6b5af50f1a591535031bb2531416e0"
+        ]
+      }
+    },
+    "src/components/tabs/HomeTab.tsx": {
+      "const:CARD_BUTTON": {
+        "sha256": "1ff8883d9887bfa1ff64f16dcf704f52e2a311433c666bdf8d3eb4e1beef763c"
+      },
+      "HomeTab": {
+        "preReturn": [
+          "f6f0aab3ec246cbeac0e0fe1262eb2f0c7f5ccf8c5d3cde5d7cf24ea79601120",
+          "1e41eba2fd6cc9dbaa95523f7d7950af33e69951e223e74b83cd05c3d8866f5f",
+          "2bbc9d073082fcc57f48401257a3d1e9d6a0b3e2a77aaeef5f99683e772ba81b",
+          "f92a13e71abb5091250afc5ba8b0b9c2220451596bd36c6f82a34c3d98b82fb8",
+          "ceda01c015665ff874ff84706d44d8f03cbcf44ecc1b2a779b2e1ecbaf7839ed",
+          "3e75041310ca1e772145b7bb28763982226a900604dfd6c8010cce83bbb09b14",
+          "03322a25848c368efe15861e1bf422c5a025ac2f823bb2b48acc0daed1f2cb7e",
+          "06496ba4e6f4828d353b8f563b566962d9410738800e160839fe37c1dc5204fb",
+          "15825e088d7a2dd1a149b3af5fc66af83f94e50495dfdb57f27f4e513ba57936",
+          "3d43e3c9444d404647d3f2bca7007438c3e6df5c97a6298637a3b221c93718ef",
+          "6dd19b56e01b39c6fae0badd2eae803d83f2d2f4a35f78081894157c44f2496c",
+          "8a031998caf913e430d242a1ffc2075a456cdc7a1f639cfc33e593f8408f7fbc",
+          "3ae6f2b8e9d18d1cb46f14a0003a736705ce6ffa4ca140affa8c95b8938d0372",
+          "3f9322303f701ffab1afaf91b1b26465c5f057f00ac31163e57241188e86178c",
+          "ca1021c6aaea4f0c7e25023cb2cc97dd66e931ffa404f4d17f670fac98733783",
+          "e42be0d2f1c142c17c33466e2da83865c48238f9c9953bd48115481b25749714",
+          "d08faf13e711eb4747eab337f78af5f27dad1d64e7a4643558caac66499eae23",
+          "5b5e517ebe81e4ae20a9491b5985434a2ea79fa0845b4a20f08549710623f676",
+          "21480fa90d1f0ee1ebd6a88866f9e69e355bfc9919e646fe6ad6323d955715a8",
+          "7ef72512975774e7baaa2ec1410b24895c4815d91a2930d606cfff507f526198",
+          "daff7310d72b2d5d20286d11fc5adfb99fd70d89b4f5cf6472f1d195c2cbca5a",
+          "37952ebfba7fc6aecbbf4985aa473b796b1b33fbdc8e17a649794c7adb419c3b",
+          "64f6e159e663598fd53d8483cd656d5278bbaf8bd1809c7c2211a7923685e26f",
+          "84ef4208aa6b2c6f3d49bd590c20ed0a1af41418b7d7d0044f062b8b9d6c522b",
+          "785e228ef12d98b435089a603e0728455d218f73f656538f1f7fb9acbc4161d2",
+          "8f5ea70c4c1181e7ab73b68ac2d7398c02512710e355c43713f7e6eb67070a3d",
+          "5538461180e1867fca8159dce282b050974fd1dc4a25b4a925019729572083e3",
+          "5924535b2d2cb2021f27bcee1dffe17dcd97da084de28198d8d6d0e0b0bb7af0",
+          "d8875eea078ad7f4be8fe08179d217ca101b408a59dc19f03e907ef5af78bcc5",
+          "8f75da3ff07bfdf80d39f58970754d22a18c3c0ede63b92ba1b9992e39c6d52f",
+          "19db7aeef111a16172cfe17bff39e21db61ebdbc5a61d8392e16c18663a6d9f7",
+          "a138048789e1acdc0f6882c37e240418fb7288934b7787d336a527e1809998a9",
+          "d27a56f230097da5a44eb5d1494a9da7278174d8a4ee7ddb232a9d59e4fada58",
+          "526eb4de3759f9bfcbe7e364de14cbc5fc98921ce921f10d9db75b47716659a2"
+        ]
+      }
+    }
+  },
+  "prerequisitesBefore": [
+    {
+      "order": 1,
+      "id": "lesson_0_profit_cash",
+      "titleAr": "مشروعك الصغير: إيه الفرق بين الربح والكاش؟",
+      "prerequisites": [],
+      "blueprintPrerequisiteIds": [],
+      "actualPrevious": null
+    },
+    {
+      "order": 2,
+      "id": "lesson_0_daily_math",
+      "titleAr": "رياضيات المحاسبة اليومية",
+      "prerequisites": [
+        "lesson_0_profit_cash"
+      ],
+      "blueprintPrerequisiteIds": [
+        "lesson_0_profit_cash"
+      ],
+      "actualPrevious": {
+        "id": "lesson_0_profit_cash",
+        "order": 1,
+        "titleAr": "مشروعك الصغير: إيه الفرق بين الربح والكاش؟"
+      }
+    },
+    {
+      "order": 3,
+      "id": "lesson_1_equation",
+      "titleAr": "المعادلة المحاسبية وتوازن الشركة",
+      "prerequisites": [
+        "lesson_0_profit_cash"
+      ],
+      "blueprintPrerequisiteIds": [
+        "lesson_0_profit_cash"
+      ],
+      "actualPrevious": {
+        "id": "lesson_0_daily_math",
+        "order": 2,
+        "titleAr": "رياضيات المحاسبة اليومية"
+      }
+    },
+    {
+      "order": 4,
+      "id": "lesson_1_debit_credit",
+      "titleAr": "الحسابات الخمسة، المدين والدائن، والحسابات العكسية",
+      "prerequisites": [
+        "lesson_1_equation"
+      ],
+      "blueprintPrerequisiteIds": [
+        "lesson_1_equation"
+      ],
+      "actualPrevious": {
+        "id": "lesson_1_equation",
+        "order": 3,
+        "titleAr": "المعادلة المحاسبية وتوازن الشركة"
+      }
+    },
+    {
+      "order": 5,
+      "id": "lesson_1_coa_documents",
+      "titleAr": "دليل الحسابات والمستندات والدورة المستندية",
+      "prerequisites": [
+        "lesson_1_debit_credit"
+      ],
+      "blueprintPrerequisiteIds": [
+        "lesson_1_debit_credit"
+      ],
+      "actualPrevious": {
+        "id": "lesson_1_debit_credit",
+        "order": 4,
+        "titleAr": "الحسابات الخمسة، المدين والدائن، والحسابات العكسية"
+      }
+    },
+    {
+      "order": 6,
+      "id": "lesson_1_principles",
+      "titleAr": "المبادئ والفروض المحاسبية الأساسية",
+      "prerequisites": [
+        "lesson_1_equation"
+      ],
+      "blueprintPrerequisiteIds": [
+        "lesson_1_equation"
+      ],
+      "actualPrevious": {
+        "id": "lesson_1_coa_documents",
+        "order": 5,
+        "titleAr": "دليل الحسابات والمستندات والدورة المستندية"
+      }
+    },
+    {
+      "order": 7,
+      "id": "lesson_2_financing_ops",
+      "titleAr": "العمليات التمويلية: رأس المال والمسحوبات والقروض",
+      "prerequisites": [
+        "lesson_1_equation"
+      ],
+      "blueprintPrerequisiteIds": [
+        "lesson_1_equation"
+      ],
+      "actualPrevious": {
+        "id": "lesson_1_principles",
+        "order": 6,
+        "titleAr": "المبادئ والفروض المحاسبية الأساسية"
+      }
+    },
+    {
+      "order": 8,
+      "id": "lesson_2_journal_entries",
+      "titleAr": "القيود اليومية البسيطة والمركبة وعكس القيود",
+      "prerequisites": [
+        "lesson_1_debit_credit"
+      ],
+      "blueprintPrerequisiteIds": [
+        "lesson_1_debit_credit"
+      ],
+      "actualPrevious": {
+        "id": "lesson_2_financing_ops",
+        "order": 7,
+        "titleAr": "العمليات التمويلية: رأس المال والمسحوبات والقروض"
+      }
+    },
+    {
+      "order": 9,
+      "id": "lesson_2_ledgers_tb",
+      "titleAr": "الأستاذ العام والمساعد وميزان المراجعة",
+      "prerequisites": [
+        "lesson_2_journal_entries"
+      ],
+      "blueprintPrerequisiteIds": [
+        "lesson_2_journal_entries"
+      ],
+      "actualPrevious": {
+        "id": "lesson_2_journal_entries",
+        "order": 8,
+        "titleAr": "القيود اليومية البسيطة والمركبة وعكس القيود"
+      }
+    },
+    {
+      "order": 10,
+      "id": "lesson_2_errors_correction",
+      "titleAr": "الأخطاء المحاسبية وتصحيحها: منهج المقارنة وعدم المسح",
+      "prerequisites": [
+        "lesson_2_ledgers_tb"
+      ],
+      "blueprintPrerequisiteIds": [
+        "lesson_2_ledgers_tb"
+      ],
+      "actualPrevious": {
+        "id": "lesson_2_ledgers_tb",
+        "order": 9,
+        "titleAr": "الأستاذ العام والمساعد وميزان المراجعة"
+      }
+    },
+    {
+      "order": 11,
+      "id": "lesson_2_cash_petty",
+      "titleAr": "الخزينة والعُهد النقدية وجرد الصندوق",
+      "prerequisites": [
+        "lesson_2_journal_entries"
+      ],
+      "blueprintPrerequisiteIds": [
+        "lesson_2_journal_entries"
+      ],
+      "actualPrevious": {
+        "id": "lesson_2_errors_correction",
+        "order": 10,
+        "titleAr": "الأخطاء المحاسبية وتصحيحها: منهج المقارنة وعدم المسح"
+      }
+    },
+    {
+      "order": 12,
+      "id": "lesson_2_ar_ap",
+      "titleAr": "العملاء والموردين والمرتجعات والخصومات",
+      "prerequisites": [
+        "lesson_1_coa_documents",
+        "lesson_2_journal_entries"
+      ],
+      "blueprintPrerequisiteIds": [
+        "lesson_1_coa_documents",
+        "lesson_2_journal_entries"
+      ],
+      "actualPrevious": {
+        "id": "lesson_2_cash_petty",
+        "order": 11,
+        "titleAr": "الخزينة والعُهد النقدية وجرد الصندوق"
+      }
+    },
+    {
+      "order": 13,
+      "id": "lesson_2_bank_rec",
+      "titleAr": "مذكرة تسوية البنك",
+      "prerequisites": [
+        "lesson_2_cash_petty"
+      ],
+      "blueprintPrerequisiteIds": [
+        "lesson_2_cash_petty"
+      ],
+      "actualPrevious": {
+        "id": "lesson_2_ar_ap",
+        "order": 12,
+        "titleAr": "العملاء والموردين والمرتجعات والخصومات"
+      }
+    },
+    {
+      "order": 14,
+      "id": "lesson_2_checks",
+      "titleAr": "الشيكات وأوراق القبض والدفع والشيك المرتد",
+      "prerequisites": [
+        "lesson_2_bank_rec"
+      ],
+      "blueprintPrerequisiteIds": [
+        "lesson_2_bank_rec"
+      ],
+      "actualPrevious": {
+        "id": "lesson_2_bank_rec",
+        "order": 13,
+        "titleAr": "مذكرة تسوية البنك"
+      }
+    },
+    {
+      "order": 15,
+      "id": "lesson_2_inventory",
+      "titleAr": "الجرد المستمر والدوري وتكلفة البضاعة المباعة",
+      "prerequisites": [
+        "lesson_2_ar_ap"
+      ],
+      "blueprintPrerequisiteIds": [
+        "lesson_2_ar_ap"
+      ],
+      "actualPrevious": {
+        "id": "lesson_2_checks",
+        "order": 14,
+        "titleAr": "الشيكات وأوراق القبض والدفع والشيك المرتد"
+      }
+    },
+    {
+      "order": 16,
+      "id": "lesson_2_adjustments",
+      "titleAr": "التسويات الجردية (المستحق والمقدم)",
+      "prerequisites": [
+        "lesson_1_principles",
+        "lesson_2_ledgers_tb"
+      ],
+      "blueprintPrerequisiteIds": [
+        "lesson_1_principles",
+        "lesson_2_ledgers_tb"
+      ],
+      "actualPrevious": {
+        "id": "lesson_2_inventory",
+        "order": 15,
+        "titleAr": "الجرد المستمر والدوري وتكلفة البضاعة المباعة"
+      }
+    },
+    {
+      "order": 17,
+      "id": "lesson_2_depreciation",
+      "titleAr": "الإهلاك الشهري والمخصصات واستبعاد الأصول",
+      "prerequisites": [
+        "lesson_2_adjustments"
+      ],
+      "blueprintPrerequisiteIds": [
+        "lesson_2_adjustments"
+      ],
+      "actualPrevious": {
+        "id": "lesson_2_adjustments",
+        "order": 16,
+        "titleAr": "التسويات الجردية (المستحق والمقدم)"
+      }
+    },
+    {
+      "order": 18,
+      "id": "lesson_2_provisions",
+      "titleAr": "المخصصات والديون المشكوك فيها ومخصص الديون المعدومة",
+      "prerequisites": [
+        "lesson_2_adjustments",
+        "lesson_2_ar_ap"
+      ],
+      "blueprintPrerequisiteIds": [
+        "lesson_2_adjustments",
+        "lesson_2_ar_ap"
+      ],
+      "actualPrevious": {
+        "id": "lesson_2_depreciation",
+        "order": 17,
+        "titleAr": "الإهلاك الشهري والمخصصات واستبعاد الأصول"
+      }
+    },
+    {
+      "order": 19,
+      "id": "lesson_3_closing",
+      "titleAr": "قيود الإقفال وقفل الفترة المالية",
+      "prerequisites": [
+        "lesson_2_adjustments",
+        "lesson_2_depreciation"
+      ],
+      "blueprintPrerequisiteIds": [
+        "lesson_2_adjustments",
+        "lesson_2_depreciation",
+        "lesson_2_provisions"
+      ],
+      "actualPrevious": {
+        "id": "lesson_2_provisions",
+        "order": 18,
+        "titleAr": "المخصصات والديون المشكوك فيها ومخصص الديون المعدومة"
+      }
+    },
+    {
+      "order": 20,
+      "id": "lesson_2_trading_cogs",
+      "titleAr": "القوائم في المنشآت التجارية: من المشتريات إلى تكلفة البضاعة المباعة",
+      "prerequisites": [
+        "lesson_2_inventory"
+      ],
+      "blueprintPrerequisiteIds": [
+        "lesson_2_inventory"
+      ],
+      "actualPrevious": {
+        "id": "lesson_3_closing",
+        "order": 19,
+        "titleAr": "قيود الإقفال وقفل الفترة المالية"
+      }
+    },
+    {
+      "order": 21,
+      "id": "lesson_3_statements",
+      "titleAr": "إعداد وقراءة القوائم المالية الأساسية",
+      "prerequisites": [
+        "lesson_3_closing"
+      ],
+      "blueprintPrerequisiteIds": [
+        "lesson_3_closing"
+      ],
+      "actualPrevious": {
+        "id": "lesson_2_trading_cogs",
+        "order": 20,
+        "titleAr": "القوائم في المنشآت التجارية: من المشتريات إلى تكلفة البضاعة المباعة"
+      }
+    },
+    {
+      "order": 22,
+      "id": "lesson_3_cashflow_ratios",
+      "titleAr": "قائمة التدفقات النقدية والنسب المالية",
+      "prerequisites": [
+        "lesson_3_statements"
+      ],
+      "blueprintPrerequisiteIds": [
+        "lesson_3_statements"
+      ],
+      "actualPrevious": {
+        "id": "lesson_3_statements",
+        "order": 21,
+        "titleAr": "إعداد وقراءة القوائم المالية الأساسية"
+      }
+    },
+    {
+      "order": 23,
+      "id": "lesson_3_ifrs15_revenue",
+      "titleAr": "الاعتراف بالإيراد (IFRS 15): متى يتحقق فعلًا؟",
+      "prerequisites": [
+        "lesson_3_statements"
+      ],
+      "blueprintPrerequisiteIds": [
+        "lesson_3_statements"
+      ],
+      "actualPrevious": {
+        "id": "lesson_3_cashflow_ratios",
+        "order": 22,
+        "titleAr": "قائمة التدفقات النقدية والنسب المالية"
+      }
+    },
+    {
+      "order": 24,
+      "id": "lesson_3_ifrs16_leases",
+      "titleAr": "عقود الإيجار (IFRS 16): حق الاستخدام والتزام الإيجار",
+      "prerequisites": [
+        "lesson_3_statements"
+      ],
+      "blueprintPrerequisiteIds": [
+        "lesson_3_statements"
+      ],
+      "actualPrevious": {
+        "id": "lesson_3_ifrs15_revenue",
+        "order": 23,
+        "titleAr": "الاعتراف بالإيراد (IFRS 15): متى يتحقق فعلًا؟"
+      }
+    },
+    {
+      "order": 25,
+      "id": "lesson_3_fx_differences",
+      "titleAr": "فروق أسعار الصرف: من فاتورة الاستيراد حتى التسوية",
+      "prerequisites": [
+        "lesson_3_statements"
+      ],
+      "blueprintPrerequisiteIds": [
+        "lesson_3_statements"
+      ],
+      "actualPrevious": {
+        "id": "lesson_3_ifrs16_leases",
+        "order": 24,
+        "titleAr": "عقود الإيجار (IFRS 16): حق الاستخدام والتزام الإيجار"
+      }
+    },
+    {
+      "order": 26,
+      "id": "lesson_3_ias1_presentation",
+      "titleAr": "العرض المالي (IAS 1): الأرقام الصح محتاجة عرض صح",
+      "prerequisites": [
+        "lesson_3_statements"
+      ],
+      "blueprintPrerequisiteIds": [
+        "lesson_3_statements"
+      ],
+      "actualPrevious": {
+        "id": "lesson_3_fx_differences",
+        "order": 25,
+        "titleAr": "فروق أسعار الصرف: من فاتورة الاستيراد حتى التسوية"
+      }
+    },
+    {
+      "order": 27,
+      "id": "lesson_3_deferred_tax",
+      "titleAr": "الضريبة المؤجلة: ليه ضريبة القوائم غير ضريبة الإقرار؟",
+      "prerequisites": [
+        "lesson_3_statements",
+        "lesson_2_depreciation"
+      ],
+      "blueprintPrerequisiteIds": [
+        "lesson_3_statements",
+        "lesson_2_depreciation"
+      ],
+      "actualPrevious": {
+        "id": "lesson_3_ias1_presentation",
+        "order": 26,
+        "titleAr": "العرض المالي (IAS 1): الأرقام الصح محتاجة عرض صح"
+      }
+    },
+    {
+      "order": 28,
+      "id": "lesson_3_ias7_analysis",
+      "titleAr": "تقوية IAS 7 وتحليل القوائم: أرقام بتقود قرارات مش نسب صماء",
+      "prerequisites": [
+        "lesson_3_cashflow_ratios"
+      ],
+      "blueprintPrerequisiteIds": [
+        "lesson_3_cashflow_ratios"
+      ],
+      "actualPrevious": {
+        "id": "lesson_3_deferred_tax",
+        "order": 27,
+        "titleAr": "الضريبة المؤجلة: ليه ضريبة القوائم غير ضريبة الإقرار؟"
+      }
+    },
+    {
+      "order": 29,
+      "id": "lesson_cost_01_foundations",
+      "titleAr": "ماهية محاسبة التكاليف وتصميم نظام التكاليف",
+      "prerequisites": [
+        "lesson_1_equation"
+      ],
+      "blueprintPrerequisiteIds": [
+        "lesson_1_equation"
+      ],
+      "actualPrevious": {
+        "id": "lesson_3_ias7_analysis",
+        "order": 28,
+        "titleAr": "تقوية IAS 7 وتحليل القوائم: أرقام بتقود قرارات مش نسب صماء"
+      }
+    },
+    {
+      "order": 30,
+      "id": "lesson_cost_02_classification",
+      "titleAr": "تبويب عناصر التكاليف وسلوكها: طبيعة ووظيفة ومباشرة وسلوك",
+      "prerequisites": [
+        "lesson_cost_01_foundations"
+      ],
+      "blueprintPrerequisiteIds": [
+        "lesson_cost_01_foundations"
+      ],
+      "actualPrevious": {
+        "id": "lesson_cost_01_foundations",
+        "order": 29,
+        "titleAr": "ماهية محاسبة التكاليف وتصميم نظام التكاليف"
+      }
+    },
+    {
+      "order": 31,
+      "id": "lesson_cost_03_flow_theories",
+      "titleAr": "تدفق تكلفة الإنتاج وقوائم التكاليف: الكلية والمتغيرة والمستغلة",
+      "prerequisites": [
+        "lesson_cost_02_classification"
+      ],
+      "blueprintPrerequisiteIds": [
+        "lesson_cost_02_classification"
+      ],
+      "actualPrevious": {
+        "id": "lesson_cost_02_classification",
+        "order": 30,
+        "titleAr": "تبويب عناصر التكاليف وسلوكها: طبيعة ووظيفة ومباشرة وسلوك"
+      }
+    },
+    {
+      "order": 32,
+      "id": "lesson_cost_04_materials",
+      "titleAr": "تكلفة المواد والرقابة عليها: من الشراء لتسعير المنصرف",
+      "prerequisites": [
+        "lesson_cost_03_flow_theories"
+      ],
+      "blueprintPrerequisiteIds": [
+        "lesson_cost_03_flow_theories"
+      ],
+      "actualPrevious": {
+        "id": "lesson_cost_03_flow_theories",
+        "order": 31,
+        "titleAr": "تدفق تكلفة الإنتاج وقوائم التكاليف: الكلية والمتغيرة والمستغلة"
+      }
+    },
+    {
+      "order": 33,
+      "id": "lesson_cost_05_labor",
+      "titleAr": "تكلفة العمل البشري: قياس الوقت والضائع والإضافي",
+      "prerequisites": [
+        "lesson_cost_04_materials"
+      ],
+      "blueprintPrerequisiteIds": [
+        "lesson_cost_04_materials"
+      ],
+      "actualPrevious": {
+        "id": "lesson_cost_04_materials",
+        "order": 32,
+        "titleAr": "تكلفة المواد والرقابة عليها: من الشراء لتسعير المنصرف"
+      }
+    },
+    {
+      "order": 34,
+      "id": "lesson_cost_06_overhead",
+      "titleAr": "التكاليف غير المباشرة: من التوزيع الأولي لمراكز الخدمات لمعدل التحميل",
+      "prerequisites": [
+        "lesson_cost_05_labor"
+      ],
+      "blueprintPrerequisiteIds": [
+        "lesson_cost_05_labor"
+      ],
+      "actualPrevious": {
+        "id": "lesson_cost_05_labor",
+        "order": 33,
+        "titleAr": "تكلفة العمل البشري: قياس الوقت والضائع والإضافي"
+      }
+    },
+    {
+      "order": 35,
+      "id": "lesson_man_01_introduction",
+      "titleAr": "مدخل المحاسبة الإدارية وجودة المعلومات المحاسبية",
+      "prerequisites": [
+        "lesson_cost_01_foundations"
+      ],
+      "blueprintPrerequisiteIds": [
+        "lesson_cost_01_foundations"
+      ],
+      "actualPrevious": {
+        "id": "lesson_cost_06_overhead",
+        "order": 34,
+        "titleAr": "التكاليف غير المباشرة: من التوزيع الأولي لمراكز الخدمات لمعدل التحميل"
+      }
+    },
+    {
+      "order": 36,
+      "id": "lesson_man_02_advanced_cvp",
+      "titleAr": "إضافات متقدمة في التعادل: المربعات الصغرى والرافعة والمزيج والضريبة",
+      "prerequisites": [
+        "lesson_cost_03_flow_theories"
+      ],
+      "blueprintPrerequisiteIds": [
+        "lesson_cost_03_flow_theories"
+      ],
+      "actualPrevious": {
+        "id": "lesson_man_01_introduction",
+        "order": 35,
+        "titleAr": "مدخل المحاسبة الإدارية وجودة المعلومات المحاسبية"
+      }
+    },
+    {
+      "order": 37,
+      "id": "lesson_man_03_decisions",
+      "titleAr": "قرارات قصيرة الأجل: طلبية خاصة وصنع أو شراء وإيقاف وتشغيل إضافي",
+      "prerequisites": [
+        "lesson_man_02_advanced_cvp"
+      ],
+      "blueprintPrerequisiteIds": [
+        "lesson_man_02_advanced_cvp"
+      ],
+      "actualPrevious": {
+        "id": "lesson_man_02_advanced_cvp",
+        "order": 36,
+        "titleAr": "إضافات متقدمة في التعادل: المربعات الصغرى والرافعة والمزيج والضريبة"
+      }
+    },
+    {
+      "order": 38,
+      "id": "lesson_man_04_pricing",
+      "titleAr": "قرارات التسعير: من التكلفة إلى سعر السوق رايح جاي",
+      "prerequisites": [
+        "lesson_man_03_decisions"
+      ],
+      "blueprintPrerequisiteIds": [
+        "lesson_man_03_decisions"
+      ],
+      "actualPrevious": {
+        "id": "lesson_man_03_decisions",
+        "order": 37,
+        "titleAr": "قرارات قصيرة الأجل: طلبية خاصة وصنع أو شراء وإيقاف وتشغيل إضافي"
+      }
+    },
+    {
+      "order": 39,
+      "id": "lesson_man_05_inventory",
+      "titleAr": "تخطيط ورقابة المخزون السلعي: الحجم الاقتصادي ونقطة إعادة الطلب",
+      "prerequisites": [
+        "lesson_man_04_pricing"
+      ],
+      "blueprintPrerequisiteIds": [
+        "lesson_man_04_pricing"
+      ],
+      "actualPrevious": {
+        "id": "lesson_man_04_pricing",
+        "order": 38,
+        "titleAr": "قرارات التسعير: من التكلفة إلى سعر السوق رايح جاي"
+      }
+    },
+    {
+      "order": 40,
+      "id": "lesson_tax_01_vat_basics",
+      "titleAr": "أساسيات ضريبة القيمة المضافة VAT: مدخلات ومخرجات وقيود",
+      "prerequisites": [
+        "lesson_2_ar_ap"
+      ],
+      "blueprintPrerequisiteIds": [
+        "lesson_2_ar_ap"
+      ],
+      "actualPrevious": {
+        "id": "lesson_man_05_inventory",
+        "order": 39,
+        "titleAr": "تخطيط ورقابة المخزون السلعي: الحجم الاقتصادي ونقطة إعادة الطلب"
+      }
+    },
+    {
+      "order": 41,
+      "id": "lesson_tax_02_registration",
+      "titleAr": "التسجيل وملف الامتثال الضريبي: إلزامي واختياري وتحديث وإلغاء",
+      "prerequisites": [
+        "lesson_tax_01_vat_basics"
+      ],
+      "blueprintPrerequisiteIds": [
+        "lesson_tax_01_vat_basics"
+      ],
+      "actualPrevious": {
+        "id": "lesson_tax_01_vat_basics",
+        "order": 40,
+        "titleAr": "أساسيات ضريبة القيمة المضافة VAT: مدخلات ومخرجات وقيود"
+      }
+    },
+    {
+      "order": 42,
+      "id": "lesson_tax_03_timing_place",
+      "titleAr": "التوقيت ومكان التوريد والإشعارات الدائنة: إمتى وفين وليه؟",
+      "prerequisites": [
+        "lesson_tax_02_registration"
+      ],
+      "blueprintPrerequisiteIds": [
+        "lesson_tax_02_registration"
+      ],
+      "actualPrevious": {
+        "id": "lesson_tax_02_registration",
+        "order": 41,
+        "titleAr": "التسجيل وملف الامتثال الضريبي: إلزامي واختياري وتحديث وإلغاء"
+      }
+    },
+    {
+      "order": 43,
+      "id": "lesson_tax_04_return_esystem",
+      "titleAr": "الإقرار المتكامل والمنظومة الإلكترونية: من الدفتر للإقرار",
+      "prerequisites": [
+        "lesson_tax_03_timing_place"
+      ],
+      "blueprintPrerequisiteIds": [
+        "lesson_tax_03_timing_place"
+      ],
+      "actualPrevious": {
+        "id": "lesson_tax_03_timing_place",
+        "order": 42,
+        "titleAr": "التوقيت ومكان التوريد والإشعارات الدائنة: إمتى وفين وليه؟"
+      }
+    },
+    {
+      "order": 44,
+      "id": "lesson_tax_05_imports_exports",
+      "titleAr": "الاستيراد والتصدير والتالف: حدود الخضوع وسعر الصفر",
+      "prerequisites": [
+        "lesson_tax_04_return_esystem"
+      ],
+      "blueprintPrerequisiteIds": [
+        "lesson_tax_04_return_esystem"
+      ],
+      "actualPrevious": {
+        "id": "lesson_tax_04_return_esystem",
+        "order": 43,
+        "titleAr": "الإقرار المتكامل والمنظومة الإلكترونية: من الدفتر للإقرار"
+      }
+    },
+    {
+      "order": 45,
+      "id": "lesson_tax_06_income_withholding",
+      "titleAr": "ضريبة الدخل والخصم والتحصيل والعقارات: منظومة أوسع من VAT",
+      "prerequisites": [
+        "lesson_tax_05_imports_exports",
+        "lesson_3_deferred_tax"
+      ],
+      "blueprintPrerequisiteIds": [
+        "lesson_tax_05_imports_exports",
+        "lesson_3_deferred_tax"
+      ],
+      "actualPrevious": {
+        "id": "lesson_tax_05_imports_exports",
+        "order": 44,
+        "titleAr": "الاستيراد والتصدير والتالف: حدود الخضوع وسعر الصفر"
+      }
+    },
+    {
+      "order": 46,
+      "id": "lesson_corp_01_introduction",
+      "titleAr": "مدخل إلى محاسبة الشركات: شركات الأشخاص وأنواعها",
+      "prerequisites": [
+        "lesson_1_equation"
+      ],
+      "blueprintPrerequisiteIds": [
+        "lesson_1_equation"
+      ],
+      "actualPrevious": {
+        "id": "lesson_tax_06_income_withholding",
+        "order": 45,
+        "titleAr": "ضريبة الدخل والخصم والتحصيل والعقارات: منظومة أوسع من VAT"
+      }
+    },
+    {
+      "order": 47,
+      "id": "lesson_corp_02_formation",
+      "titleAr": "تكوين رأسمال شركة التضامن: نقدي وعيني ومنشأة قائمة",
+      "prerequisites": [
+        "lesson_corp_01_introduction"
+      ],
+      "blueprintPrerequisiteIds": [
+        "lesson_corp_01_introduction"
+      ],
+      "actualPrevious": {
+        "id": "lesson_corp_01_introduction",
+        "order": 46,
+        "titleAr": "مدخل إلى محاسبة الشركات: شركات الأشخاص وأنواعها"
+      }
+    },
+    {
+      "order": 48,
+      "id": "lesson_corp_03_current_distributions",
+      "titleAr": "الحسابات الجارية والتوزيعات: فوائد ومسحوبات ومكافآت وقروض شركاء",
+      "prerequisites": [
+        "lesson_corp_02_formation"
+      ],
+      "blueprintPrerequisiteIds": [
+        "lesson_corp_02_formation"
+      ],
+      "actualPrevious": {
+        "id": "lesson_corp_02_formation",
+        "order": 47,
+        "titleAr": "تكوين رأسمال شركة التضامن: نقدي وعيني ومنشأة قائمة"
+      }
+    },
+    {
+      "order": 49,
+      "id": "lesson_corp_04_closing_final",
+      "titleAr": "التسويات الجردية والحسابات الختامية: من المتاجرة لتوزيع الربح",
+      "prerequisites": [
+        "lesson_corp_03_current_distributions"
+      ],
+      "blueprintPrerequisiteIds": [
+        "lesson_corp_03_current_distributions"
+      ],
+      "actualPrevious": {
+        "id": "lesson_corp_03_current_distributions",
+        "order": 48,
+        "titleAr": "الحسابات الجارية والتوزيعات: فوائد ومسحوبات ومكافآت وقروض شركاء"
+      }
+    },
+    {
+      "order": 50,
+      "id": "lesson_corp_05_capital_adjustment",
+      "titleAr": "تعديل رأس المال: إعادة تقدير وزيادة وتخفيض",
+      "prerequisites": [
+        "lesson_corp_04_closing_final"
+      ],
+      "blueprintPrerequisiteIds": [
+        "lesson_corp_04_closing_final"
+      ],
+      "actualPrevious": {
+        "id": "lesson_corp_04_closing_final",
+        "order": 49,
+        "titleAr": "التسويات الجردية والحسابات الختامية: من المتاجرة لتوزيع الربح"
+      }
+    },
+    {
+      "order": 51,
+      "id": "lesson_corp_06_admission_retirement",
+      "titleAr": "انضمام وانفصال ووفاة شريك: الشهرة والتضحية وتسوية الحقوق",
+      "prerequisites": [
+        "lesson_corp_05_capital_adjustment"
+      ],
+      "blueprintPrerequisiteIds": [
+        "lesson_corp_05_capital_adjustment"
+      ],
+      "actualPrevious": {
+        "id": "lesson_corp_05_capital_adjustment",
+        "order": 50,
+        "titleAr": "تعديل رأس المال: إعادة تقدير وزيادة وتخفيض"
+      }
+    },
+    {
+      "order": 52,
+      "id": "lesson_corp_07_liquidation",
+      "titleAr": "انقضاء وتصفية شركات التضامن: من المصفي لآخر جنيه",
+      "prerequisites": [
+        "lesson_corp_06_admission_retirement"
+      ],
+      "blueprintPrerequisiteIds": [
+        "lesson_corp_06_admission_retirement"
+      ],
+      "actualPrevious": {
+        "id": "lesson_corp_06_admission_retirement",
+        "order": 51,
+        "titleAr": "انضمام وانفصال ووفاة شريك: الشهرة والتضحية وتسوية الحقوق"
+      }
+    }
+  ],
+  "originalHexLiterals": {
+    "src/components/tabs/WorkspaceTab.tsx": [
+      "#047857",
+      "#065F46",
+      "#10B981",
+      "#D6AD73",
+      "#EAE8E1",
+      "#FDECEC"
+    ],
+    "src/components/simulator/CompanySimulator.tsx": [
+      "#047857",
+      "#0F2A26",
+      "#B42E2A",
+      "#D6AD73"
+    ],
+    "src/components/learning/ImpactSandbox.tsx": [
+      "#047857",
+      "#FDECEC",
+      "#c7e6d5"
+    ],
+    "src/components/tabs/ProfileTab.tsx": [
+      "#047857",
+      "#065F46",
+      "#FDECEC"
+    ],
+    "src/utils/lessonUnlock.ts": [],
+    "src/components/learning/CurriculumPathView.tsx": [
+      "#047857",
+      "#065F46",
+      "#6E4E1F"
+    ],
+    "src/components/learning/LockedLessonPreviewCard.tsx": [],
+    "src/components/learning/SkipLessonChallengeModal.tsx": [
+      "#047857",
+      "#0F2A26",
+      "#4B6364",
+      "#6E4E1F",
+      "#B42E2A",
+      "#EAD2D0",
+      "#EAE8E1",
+      "#FFF5F5"
+    ],
+    "src/components/references/QuickCalculators.tsx": [
+      "#047857",
+      "#B42E2A",
+      "#EAE8E1",
+      "#FDECEC"
+    ],
+    "src/components/tabs/ReferencesTab.tsx": [
+      "#047857"
+    ],
+    "src/components/tabs/HomeTab.tsx": [
+      "#047857",
+      "#065F46",
+      "#6E4E1F",
+      "#D6AD73",
+      "#F2F7F6",
+      "#ead9b8"
+    ]
+  }
+}
