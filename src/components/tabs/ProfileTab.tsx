@@ -43,6 +43,7 @@ import TrainingTaxStatus from "@/components/common/TrainingTaxStatus";
 import MistakeLogPanel from "@/components/profile/MistakeLogPanel";
 import DailyReviewCard from "@/components/learning/DailyReviewCard";
 import BackupAndSafetyPanel from "@/components/profile/BackupAndSafetyPanel";
+import SyncStatusCard from "@/components/profile/SyncStatusCard";
 import AppUserGuidePanel from "@/components/profile/AppUserGuidePanel";
 import {
   PERMISSION_LABELS,
@@ -127,6 +128,8 @@ interface ProfileTabProps extends RouteSubProps {
   guideOpenSignal?: number;
   onStateRestored?: (nextState: AppStateV1) => void;
   onResetComplete?: () => void;
+  onOpenAuth?: () => void;
+  onSignOut?: () => void;
 }
 
 export default function ProfileTab({
@@ -137,6 +140,8 @@ export default function ProfileTab({
   onRouteSubChange,
   onStateRestored,
   onResetComplete,
+  onOpenAuth,
+  onSignOut,
 }: ProfileTabProps) {
   const { state, isEn, openTab, openReferencesSection } = api;
   const [subTab, setSubTab] = useState<ProfileSubTab>(
@@ -241,6 +246,12 @@ export default function ProfileTab({
           })}
         </div>
       </header>
+
+      <SyncStatusCard
+        isEn={isEn}
+        onOpenAuth={onOpenAuth ?? (() => {})}
+        onSignOut={onSignOut ?? (() => {})}
+      />
 
       {/* Prominent Expandable Interactive User Guide */}
       <section className="emg-card overflow-hidden">

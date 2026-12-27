@@ -22,6 +22,7 @@ import { getMistakes } from "@/utils/mistakeLog";
 import { COMPANY_CONFIG } from "@/config/emgConfig";
 import { cn } from "@/utils/cn";
 import GlobalSearch from "@/components/layout/GlobalSearch";
+import AuthBar from "@/components/auth/AuthBar";
 import { L } from "@/utils/helpers";
 import type { AppApi, ReferencesSection, TabId } from "@/types/ui";
 
@@ -44,6 +45,8 @@ interface AppShellProps {
   guideOpenSignal?: number;
   onStateRestored?: (nextState: import("@/types/domain").AppStateV1) => void;
   onResetComplete?: () => void;
+  onOpenAuth?: () => void;
+  onSignOut?: () => void;
 }
 
 const NAV_ITEMS: {
@@ -128,6 +131,8 @@ export default function AppShell({
   guideOpenSignal,
   onStateRestored,
   onResetComplete,
+  onOpenAuth,
+  onSignOut,
 }: AppShellProps) {
   const { isEn, saveStatus } = api;
   const items = navLabels(isEn);
@@ -185,6 +190,8 @@ export default function AppShell({
         onRouteSubChange={onRouteSubChange}
         onStateRestored={onStateRestored}
         onResetComplete={onResetComplete}
+        onOpenAuth={onOpenAuth}
+        onSignOut={onSignOut}
       />
     );
 
@@ -206,6 +213,7 @@ export default function AppShell({
             </p>
           </div>
           <ThemeToggleButton />
+          <AuthBar onOpenAuth={onOpenAuth ?? (() => {})} onSignOut={onSignOut ?? (() => {})} />
           <GlobalSearch api={api} onOpenLesson={onOpenLesson} variant="mobile" />
           {onOpenUserGuide ? (
             <button
@@ -270,6 +278,7 @@ export default function AppShell({
             {/* End (Left in RTL): Essential Compact Controls — zero clipping */}
             <div className="flex shrink-0 items-center gap-2">
               <GlobalSearch api={api} onOpenLesson={onOpenLesson} variant="desktop" />
+              <AuthBar onOpenAuth={onOpenAuth ?? (() => {})} onSignOut={onSignOut ?? (() => {})} />
               <ThemeToggleButton />
               {onOpenUserGuide ? (
                 <button

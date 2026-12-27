@@ -14,6 +14,14 @@ import { countSkipChallengeQuestions } from "@/utils/questionPicker";
 import { recordDaily } from "@/utils/dailyProgress";
 import { closeLessonPreviewRoute, openLessonRoute } from "@/utils/lessonRoute";
 import { createInitialState, loadState, persistState } from "@/services/dataRepository";
+import { supabase, isSupabaseConfigured } from "@/lib/supabase";
+import {
+  handleSignedIn,
+  handleSignedOut,
+  requestSync,
+  startSyncWatcher,
+} from "@/services/syncService";
+import AuthModal from "@/components/auth/AuthModal";
 import { BASELINE_ACCOUNTS, RESERVED_EXPANSION_ACCOUNTS } from "@/config/emgConfig";
 import {
   buildSamplePracticeEntries,
@@ -97,6 +105,8 @@ export default function App() {
   const [skipTargetId, setSkipTargetId] = useState<string | null>(null);
   /* Locked lesson → preview card (the lesson itself stays locked). */
   const [previewLessonId, setPreviewLessonId] = useState<string | null>(null);
+  /* Supabase auth modal (guests keep using the app locally). */
+  const [authOpen, setAuthOpen] = useState(false);
 
   const stateRef = useRef(state);
   const toastTimer = useRef<number | null>(null);
@@ -127,9 +137,44 @@ export default function App() {
     const timer = window.setTimeout(() => {
       persistState(state);
       setSaveStatus("saved");
+      requestSync(); // mirror the 7 keys to Supabase (debounced, guests skip)
     }, 200);
     return () => window.clearTimeout(timer);
   }, [state]);
+
+  /* ------------------------- Supabase session + cloud sync ------------------------- */
+  useEffect(() => {
+    if (!isSupabaseConfigured) return undefined;
+    startSyncWatcher();
+    let cancelled = false;
+    const applySession = async (userId: string | null) => {
+      if (cancelled) return;
+      if (userId) {
+        const { data } = await supabase.auth.getUser();
+        if (cancelled || !data.user) return;
+        await handleSignedIn(data.user);
+        // Cloud data (if any) just landed in localStorage → reload App state.
+        setState(loadState());
+      } else {
+        handleSignedOut();
+      }
+    };
+    void supabase.auth.getSession().then(({ data }) => {
+      void applySession(data.session?.user.id ?? null);
+    });
+    const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
+      void applySession(session?.user.id ?? null);
+    });
+    return () => {
+      cancelled = true;
+      listener.subscription.unsubscribe();
+    };
+  }, []);
+
+  const handleSignOut = useCallback(async () => {
+    await supabase.auth.signOut();
+    handleSignedOut();
+  }, []);
 
   /* ------------------------- Direction + motion ------------------------- */
   useEffect(() => {
@@ -1780,8 +1825,15 @@ export default function App() {
           guideOpenSignal={guideOpenSignal}
           onStateRestored={handleStateRestored}
           onResetComplete={handleResetComplete}
+          onOpenAuth={() => setAuthOpen(true)}
+          onSignOut={handleSignOut}
         />
       </ErrorBoundary>
+      <AuthModal
+        open={authOpen}
+        onClose={() => setAuthOpen(false)}
+        onAuthenticated={() => setState(loadState())}
+      />
       <PreviewLessonDrawer open={lessonOpen} onClose={closePreviewLesson} api={api} />
       {skipNode}
       {previewNode}
