@@ -36,18 +36,18 @@ export function getLessonUnlock(lessonId: string, state: AppStateV1): LessonUnlo
   const index = sequence.findIndex((item) => item.id === lesson.id);
   const previousLesson = index > 0 ? sequence[index - 1] : null;
   const skipUnlock = readSkipUnlocks()[lesson.id];
-  const unlocked = index >= 0 && (!previousLesson || isLessonMastered(previousLesson, state) || skipUnlock?.previousLessonId === previousLesson.id);
+  const unlocked = index >= 0 && (!previousLesson || isLessonMastered(previousLesson, state) || (skipUnlock?.testedLessonId === previousLesson.id && skipUnlock.passed !== false));
   return {
     unlocked,
     lesson,
     previousLesson,
-    reasonAr: previousLesson ? `أكمل ${previousLesson.titleAr} (2/2) لفتح هذا الدرس` : "الدرس غير متاح.",
-    reasonEn: previousLesson ? `Complete ${previousLesson.titleEn} (2/2) to unlock this lesson.` : "Lesson unavailable.",
+    reasonAr: previousLesson ? `مقفول: حل أسئلة درس ${previousLesson.order} لفتحه` : "الدرس غير متاح.",
+    reasonEn: previousLesson ? `Locked: solve the questions of lesson ${previousLesson.order} to unlock it.` : "Lesson unavailable.",
   };
 }
 
 export function wasLessonSkipped(lessonId: string): boolean {
-  return Object.values(readSkipUnlocks()).some((record) => record.previousLessonId === lessonId);
+  return Object.values(readSkipUnlocks()).some((record) => record.testedLessonId === lessonId);
 }
 
 export function getCurrentJourneyLesson(state: AppStateV1): LessonDefinition | null {

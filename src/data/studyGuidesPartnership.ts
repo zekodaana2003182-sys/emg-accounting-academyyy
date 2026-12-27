@@ -5,8 +5,8 @@
 import type { LessonStudyGuide } from "../types/studyGuide";
 
 const LINKS = [
-  { labelAr: "Mohammed A.Hassan — دورة مبادئ المحاسبة المالية (القائمة الكاملة)", url: "http://www.youtube.com/playlist?list=PLySiPMvmEyCTG5EThKH8s6mHTYkctPsj8", lang: "ar" as const, type: "video" as const },
-  { labelAr: "محاسبة أونلاين — المحاضرة الأولى (الحساب العام والفرعي وطبيعة الحسابات)", url: "http://www.youtube.com/watch?v=Nn_dCEm6ZiY", lang: "ar" as const, type: "video" as const },
+  { labelAr: "Mohammed A.Hassan — دورة مبادئ المحاسبة المالية (القائمة الكاملة)", url: "https://www.youtube.com/playlist?list=PLySiPMvmEyCTG5EThKH8s6mHTYkctPsj8", lang: "ar" as const, type: "video" as const },
+  { labelAr: "محاسبة أونلاين — المحاضرة الأولى (الحساب العام والفرعي وطبيعة الحسابات)", url: "https://www.youtube.com/watch?v=Nn_dCEm6ZiY", lang: "ar" as const, type: "video" as const },
 ];
 
 function g(

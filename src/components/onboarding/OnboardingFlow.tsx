@@ -201,8 +201,27 @@ export default function OnboardingFlow({ api, mode, onExit }: OnboardingFlowProp
       setQuizPhase("result");
       return;
     }
+    if ((selectedTrack ?? state.startingTrack) === "absolute_beginner") {
+      // The diagnostic was auto-skipped for a beginner: "Back" opens it normally.
+      setQuizIndex(0);
+      setChosen(null);
+      setAnswers({});
+      setQuizCompleted(false);
+      setScore(null);
+      setQuizPhase("answering");
+      setStep(2);
+      return;
+    }
     setStep(1);
   };
+
+  /* Step 2 (diagnostic) is skipped for "first time hearing about accounting":
+     say so explicitly at the top of step 3. */
+  const diagnosticSkipped =
+    mode !== "retake" &&
+    step === 3 &&
+    !quizCompleted &&
+    (selectedTrack ?? state.startingTrack) === "absolute_beginner";
 
   const progress = (step / 3) * 100;
   const tone = state.explanationTone;
@@ -613,6 +632,13 @@ export default function OnboardingFlow({ api, mode, onExit }: OnboardingFlowProp
 
           {step === 3 ? (
             <section className="emg-card emg-card-pad">
+              {diagnosticSkipped ? (
+                <p role="status" data-testid="diagnostic-skipped-note" className="emg-banner-info mb-3">
+                  {isEn
+                    ? "We skipped the diagnostic test because you are a beginner — you can take it from My Profile ← Retake the diagnostic test"
+                    : "اتخطينا الاختبار التشخيصي لأنك مبتدئ — تقدر تعمله من ملفي ← إعادة الاختبار التشخيصي"}
+                </p>
+              ) : null}
               <span className="emg-badge">
                 <UserRound size={11} aria-hidden="true" />
                 {isEn ? "Your setup" : "إعداداتك"}
@@ -760,13 +786,9 @@ export default function OnboardingFlow({ api, mode, onExit }: OnboardingFlowProp
                   })}
                 </div>
                 <p className="mt-2 text-[11px] text-[var(--emg-muted)]">
-                  {state.languageMode === "en_core"
-                    ? isEn
-                      ? "Interface direction switched to LTR."
-                      : "اتجاه الواجهة اتبدّل لـ LTR."
-                    : isEn
-                      ? "Interface direction is RTL (Arabic)."
-                      : "اتجاه الواجهة RTL (عربي)."}
+                  {isEn
+                    ? "Interface direction is RTL (Arabic)."
+                    : "اتجاه الواجهة RTL (عربي)."}
                 </p>
               </fieldset>
 

@@ -33,6 +33,7 @@ const SOURCE_FILTERS: { id: SourceFilter; ar: string; en: string }[] = [
   { id: "unresolved", ar: "غير محلول", en: "Unresolved" },
   { id: "millionaire", ar: "اختبر ذاكرتك المحاسبية", en: "Memory Game" },
   { id: "trap", ar: "الفخ", en: "Trap Game" },
+  { id: "review", ar: "المراجعة اليومية", en: "Daily review" },
 ];
 
 const CATEGORY_FILTERS: { id: CategoryFilter; ar: string; en: string }[] = [
@@ -69,7 +70,7 @@ export default function MistakeLogPanel({
   const visible = mistakes.filter((mistake) => {
     if (sourceFilter === "unresolved" && mistake.resolved) return false;
     if (
-      (sourceFilter === "millionaire" || sourceFilter === "trap") &&
+      (sourceFilter === "millionaire" || sourceFilter === "trap" || sourceFilter === "review") &&
       mistake.source !== sourceFilter
     )
       return false;
@@ -230,9 +231,13 @@ export default function MistakeLogPanel({
                       <span className="emg-badge">
                         {mistake.source === "millionaire"
                           ? "اختبر ذاكرتك المحاسبية"
-                          : isEn
-                            ? "Trap Game"
-                            : "الفخ"}
+                          : mistake.source === "review"
+                            ? isEn
+                              ? "Daily review"
+                              : "المراجعة اليومية"
+                            : isEn
+                              ? "Trap Game"
+                              : "الفخ"}
                       </span>
                       <span className="emg-badge">
                         {isEn ? CATEGORY_LABEL[mistake.category].en : CATEGORY_LABEL[mistake.category].ar}

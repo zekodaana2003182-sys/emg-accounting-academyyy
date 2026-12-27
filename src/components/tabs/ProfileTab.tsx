@@ -1,6 +1,7 @@
 import {
   useEffect,
   useMemo,
+  useRef,
   useState,
 } from "react";
 import {
@@ -37,6 +38,7 @@ import Drawer from "@/components/common/Drawer";
 import ConfirmModal from "@/components/common/ConfirmModal";
 import ComprehensiveReviewPanel from "@/components/review/ComprehensiveReviewPanel";
 import MistakeLogPanel from "@/components/profile/MistakeLogPanel";
+import DailyReviewCard from "@/components/learning/DailyReviewCard";
 import BackupAndSafetyPanel from "@/components/profile/BackupAndSafetyPanel";
 import AppUserGuidePanel from "@/components/profile/AppUserGuidePanel";
 import {
@@ -64,6 +66,9 @@ import {
   todayISODate,
 } from "@/utils/money";
 import { createId } from "@/utils/helpers";
+import { ALL_AVAILABLE_LESSONS } from "@/data/curriculumIndex";
+import { readSkipUnlocks } from "@/utils/skipUnlockStorage";
+import { keyForSlug, PROFILE_SUB_SLUG, type RouteSubProps } from "@/utils/routeHash";
 import { cn } from "@/utils/cn";
 import type { AppApi } from "@/types/ui";
 import type {
@@ -113,7 +118,7 @@ const EMPTY_EXPERIENCE: ExperienceForm = {
 
 type ProfileSubTab = "review" | "settings";
 
-interface ProfileTabProps {
+interface ProfileTabProps extends RouteSubProps {
   api: AppApi;
   onOpenLesson?: (lessonId: string) => void;
   guideOpenSignal?: number;
@@ -125,12 +130,31 @@ export default function ProfileTab({
   api,
   onOpenLesson,
   guideOpenSignal,
+  routeSub,
+  onRouteSubChange,
   onStateRestored,
   onResetComplete,
 }: ProfileTabProps) {
   const { state, isEn, openTab, openReferencesSection } = api;
-  const [subTab, setSubTab] = useState<ProfileSubTab>("review");
+  const [subTab, setSubTab] = useState<ProfileSubTab>(
+    () => keyForSlug<ProfileSubTab>(PROFILE_SUB_SLUG, routeSub) ?? "review",
+  );
+
+  /* Hash routing: URL → sub-tab (back / forward) and sub-tab → URL. */
+  const reportRouteSub = useRef(onRouteSubChange);
+  reportRouteSub.current = onRouteSubChange;
+  useEffect(() => {
+    const requested = keyForSlug<ProfileSubTab>(PROFILE_SUB_SLUG, routeSub);
+    if (requested) setSubTab((current) => (current === requested ? current : requested));
+  }, [routeSub]);
+  useEffect(() => {
+    reportRouteSub.current?.(PROFILE_SUB_SLUG[subTab]);
+  }, [subTab]);
   const [guideOpen, setGuideOpen] = useState(false);
+  /* Live progress legend: completed lessons / all lessons, plus skip-challenge unlocks. */
+  const masteredLessonsCount = (state.completedLessonIds ?? []).length;
+  const totalLessonsCount = ALL_AVAILABLE_LESSONS.length;
+  const skippedUnlocksCount = Object.keys(readSkipUnlocks()).length;
 
   useEffect(() => {
     if (guideOpenSignal && guideOpenSignal > 0) {
@@ -265,10 +289,16 @@ export default function ProfileTab({
       {subTab === "review" ? (
         <div className="space-y-3">
           <div className="flex flex-wrap gap-1.5 px-1 text-[11px] font-bold text-[var(--emg-muted)]">
-            <span className="rounded-full border border-[var(--emg-border)] bg-white px-2.5 py-1">{isEn ? "Progress: 2/2 mastery · Unlock challenge" : "التقدّم: إتقان 2/2 · تخطّي باختبار"}</span>
+            <span className="rounded-full border border-[var(--emg-border)] bg-white px-2.5 py-1">
+              {isEn ? "Progress: mastery " : "التقدّم: إتقان "}
+              <bdi dir="ltr" className="num-tabular">{masteredLessonsCount}/{totalLessonsCount}</bdi>
+              {isEn ? " · Unlock challenge" : " · تخطّي باختبار"}
+              {skippedUnlocksCount > 0 ? <bdi dir="ltr" className="num-tabular"> {skippedUnlocksCount}</bdi> : null}
+            </span>
             <span className="rounded-full border border-[var(--emg-border)] bg-white px-2.5 py-1">{isEn ? "Review: due review" : "المراجعة: مراجعة مستحقة"}</span>
             <span className="rounded-full border border-[var(--emg-border)] bg-white px-2.5 py-1">{isEn ? "Final assessment: comprehensive quiz" : "التقييم النهائي: الاختبار الشامل"}</span>
           </div>
+          <DailyReviewCard api={api} />
           <MistakeLogPanel api={api} onOpenLesson={onOpenLesson} />
           <ComprehensiveReviewPanel api={api} onOpenLesson={onOpenLesson} />
         </div>
@@ -461,13 +491,9 @@ function PreferencesSection({ api }: { api: AppApi }) {
       afterValue: mode,
     });
     showToast(
-      mode === "en_core"
-        ? isEn
-          ? "Interface switched to English (LTR)"
-          : "اتجاه الواجهة LTR"
-        : isEn
-          ? "Interface switched to Arabic (RTL)"
-          : "اتجاه الواجهة RTL",
+      isEn
+        ? "Interface switched to Arabic (RTL)"
+        : "اتجاه الواجهة RTL",
       "info",
     );
   };
@@ -561,41 +587,6 @@ function PreferencesSection({ api }: { api: AppApi }) {
                   </button>
                 );
               })}
-            </div>
-          </div>
-          <div>
-            <p className="emg-label">{isEn ? "Interface language" : "لغة الواجهة"}</p>
-            <div
-              className="inline-flex items-center rounded-full border border-[var(--emg-border)] bg-white p-0.5"
-              role="group"
-              aria-label={isEn ? "Interface language" : "لغة الواجهة"}
-            >
-              <button
-                type="button"
-                onClick={() => setLanguage("ar_egy_ar_terms")}
-                aria-pressed={state.languageMode !== "en_core"}
-                className={cn(
-                  "num-tabular relative z-10 min-h-9 cursor-pointer rounded-full px-3.5 text-[11px] font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40 active:scale-[0.98]",
-                  state.languageMode !== "en_core"
-                    ? "bg-[#047857] text-white"
-                    : "text-[var(--emg-muted)] hover:bg-[var(--emg-surface-alt)]",
-                )}
-              >
-                AR
-              </button>
-              <button
-                type="button"
-                onClick={() => setLanguage("en_core")}
-                aria-pressed={state.languageMode === "en_core"}
-                className={cn(
-                  "num-tabular relative z-10 min-h-9 cursor-pointer rounded-full px-3.5 text-[11px] font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40 active:scale-[0.98]",
-                  state.languageMode === "en_core"
-                    ? "bg-[#047857] text-white"
-                    : "text-[var(--emg-muted)] hover:bg-[var(--emg-surface-alt)]",
-                )}
-              >
-                EN
-              </button>
             </div>
           </div>
         </div>
@@ -887,13 +878,7 @@ function PreferencesSection({ api }: { api: AppApi }) {
             ))}
           </div>
           <p className="mt-1.5 text-[11px] text-[var(--emg-muted)]">
-            {state.languageMode === "en_core"
-              ? isEn
-                ? "Direction: LTR"
-                : "اتجاه الواجهة: LTR"
-              : isEn
-                ? "Direction: RTL"
-                : "اتجاه الواجهة: RTL"}
+            {isEn ? "Direction: RTL" : "اتجاه الواجهة: RTL"}
           </p>
         </div>
 
@@ -1199,7 +1184,7 @@ function ExperienceLogSection({ api }: { api: AppApi }) {
           <p className="mx-auto mt-1 max-w-md text-xs leading-relaxed text-[var(--emg-muted)]">
             {isEn
               ? "Add the first real situation from your work or studies: what happened, the mistake you made, and the solution you learned. This becomes your achievement file."
-              : "ابدأ بأول موقف حقيقي من الشغل أو الدراسة: اللي حصل، والغلط اللي حصل، والدرس اللي اتعلمته. الدفتر ده هybقى ملف إنجازاتك."}
+              : "ابدأ بأول موقف حقيقي من الشغل أو الدراسة: اللي حصل، والغلط اللي حصل، والدرس اللي اتعلمته. الدفتر ده هيبقى ملف إنجازاتك."}
           </p>
         </div>
       ) : filtered.length === 0 ? (
@@ -1452,8 +1437,9 @@ function TaxSection({ api }: { api: AppApi }) {
     showToast(isEn ? "Training tax rate updated" : "تم تحديث نسبة الضريبة التدريبية", "success");
   };
 
+  /* The on/off switch is available to every role; rate and treatment stay
+     restricted by `canEditTax`. */
   const toggleTax = () => {
-    if (!canEdit) return;
     const next = !state.taxConfig.enabled;
     patchState({
       taxConfig: { ...state.taxConfig, enabled: next, lastUpdatedAt: new Date().toISOString() },
@@ -1539,7 +1525,7 @@ function TaxSection({ api }: { api: AppApi }) {
               {isEn ? "Default OFF for the training demo." : "افتراضي OFF في التجربة التعليمية."}
             </p>
           </div>
-          <Switch checked={state.taxConfig.enabled} onChange={toggleTax} label="Enable training tax" disabled={!canEdit} />
+          <Switch checked={state.taxConfig.enabled} onChange={toggleTax} label="تفعيل الضريبة التدريبية" />
         </div>
 
         <div className="p-3">

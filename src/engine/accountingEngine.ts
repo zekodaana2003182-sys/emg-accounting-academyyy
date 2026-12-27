@@ -1081,8 +1081,10 @@ export function computeAllPartiesSummary(
 export const SAMPLE_IDS = ["SAMPLE-001", "SAMPLE-002", "SAMPLE-003"] as const;
 
 export function hasSamplePracticeEntries(entries: JournalEntry[]): boolean {
-  return entries.some(
-    (entry) => entry.id === "SAMPLE-001" || entry.idempotencyKey === "SAMPLE-001",
+  /* SAMPLE-001 (capital deposit) can be skipped when the automatic opening
+     entry already records the same capital, so any sample id counts. */
+  return entries.some((entry) =>
+    SAMPLE_IDS.some((id) => entry.id === id || entry.idempotencyKey === id),
   );
 }
 

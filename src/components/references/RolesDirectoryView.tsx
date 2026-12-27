@@ -55,6 +55,25 @@ export default function RolesDirectoryView({
   const [selectedRoleId, setSelectedRoleId] = useState<string | null>(null);
   const [collapsedGroups, setCollapsedGroups] = useState<Partial<Record<RoleGroup, boolean>>>({});
   const [guideVisible, setGuideVisible] = useState(true);
+
+  /* Deep link from the lesson popovers / global search (sessionStorage "emg_search_target"). */
+  useEffect(() => {
+    const apply = () => {
+      try {
+        const raw = window.sessionStorage.getItem("emg_search_target");
+        if (!raw) return;
+        const target = JSON.parse(raw) as { kind?: string; id?: string; query?: string };
+        if (target.kind !== "role") return;
+        window.sessionStorage.removeItem("emg_search_target");
+        if (target.id && ACCOUNTING_ROLES.some((role) => role.id === target.id)) setSelectedRoleId(target.id);
+      } catch {
+        /* nothing to focus */
+      }
+    };
+    apply();
+    window.addEventListener("emg-search-target", apply);
+    return () => window.removeEventListener("emg-search-target", apply);
+  }, []);
   const [ladderOpen, setLadderOpen] = useState(() => {
     if (typeof window === "undefined" || typeof window.matchMedia !== "function") return false;
     return window.matchMedia("(min-width: 640px)").matches;

@@ -101,7 +101,7 @@ export default function EmgLogo({
       height={markPx}
       viewBox={`0 0 ${HORIZONTAL_VIEWBOX_WIDTH} 48`}
       role="img"
-      aria-label="EMG Accounting Academy — From Zero to Professional Accountant"
+      aria-label="EMG Accounting Academy — من الصفر إلى محاسب محترف"
       className={cn("shrink-0", className)}
       focusable="false"
     >

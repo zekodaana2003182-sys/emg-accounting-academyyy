@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import {
   AlertTriangle,
   ArrowLeftRight,
@@ -7,6 +7,7 @@ import {
 } from "lucide-react";
 import Drawer from "@/components/common/Drawer";
 import { Money } from "@/components/common/Amount";
+import LedgerSourceBar from "@/components/workspace/LedgerSourceBar";
 import GeneralLedgerView from "@/components/workspace/GeneralLedgerView";
 import SubsidiaryLedgerView from "@/components/workspace/SubsidiaryLedgerView";
 import TrialBalanceView from "@/components/workspace/TrialBalanceView";
@@ -39,6 +40,10 @@ interface LedgersAndTrialBalanceTabProps {
   initialAccountCode?: string;
   initialSubView?: SubView;
   onGoToJournal?: () => void;
+  /** Explainer cards rendered at the top of the Trial Balance tab only. */
+  trialIntro?: ReactNode;
+  /** Jump to the simulator's own ledger & statements (a separate book). */
+  onOpenSimulatorLedger?: () => void;
 }
 
 type SubView =
@@ -103,6 +108,8 @@ export default function LedgersAndTrialBalanceTab({
   initialAccountCode,
   initialSubView,
   onGoToJournal,
+  trialIntro,
+  onOpenSimulatorLedger,
 }: LedgersAndTrialBalanceTabProps) {
   const { state, isEn } = api;
   const readOnly = state.demoRole === "REVIEWER";
@@ -221,6 +228,12 @@ export default function LedgersAndTrialBalanceTab({
             );
           })}
         </div>
+        <LedgerSourceBar
+          source="lab"
+          isEn={isEn}
+          onSwitch={onOpenSimulatorLedger}
+          className="mt-2"
+        />
       </section>
 
       {subView === "general" ? (
@@ -238,13 +251,16 @@ export default function LedgersAndTrialBalanceTab({
           onGoToJournal={onGoToJournal}
         />
       ) : subView === "trial" ? (
-        <TrialBalanceView
-          api={api}
-          onOpenLedger={(accountCode) => {
-            setSelectedAccountCode(accountCode);
-            setSubView("general");
-          }}
-        />
+        <>
+          {trialIntro}
+          <TrialBalanceView
+            api={api}
+            onOpenLedger={(accountCode) => {
+              setSelectedAccountCode(accountCode);
+              setSubView("general");
+            }}
+          />
+        </>
       ) : subView === "financial" ? (
         <FinancialStatementsView
           api={api}

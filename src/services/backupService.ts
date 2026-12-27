@@ -13,6 +13,7 @@ import {
   clearStoredState,
   isAppStateV1,
   loadState,
+  migrateLegacyLanguageMode,
   normalizeAppState,
   persistState,
 } from "./dataRepository";
@@ -31,6 +32,8 @@ import { clearSkipUnlocks, isSkipUnlocks, readSkipUnlocks, sanitizeSkipUnlocks, 
 import type { SkipUnlocks } from "../utils/skipUnlockStorage";
 import { clearMistakes, getMistakes, isMistakesLog, sanitizeMistakes, writeMistakes } from "../utils/mistakeLog";
 import type { MistakeLogEntry } from "../utils/mistakeLog";
+import { clearDaily, isDaily, readDaily, sanitizeDaily, writeDaily } from "../utils/dailyProgress";
+import type { DailyData } from "../utils/dailyProgress";
 import type { AppStateV1 } from "../types/domain";
 
 export const INTERVIEW_STORAGE_KEY = "emg_interview_checked_v1";
@@ -54,6 +57,8 @@ export interface EmgBackupPayloadV1 {
   questionVariants?: QuestionHistory;
   skippedUnlocks?: SkipUnlocks;
   mistakesLog?: MistakeLogEntry[];
+  /** emg_daily_v1 — daily goal minutes + streak. Optional: older backups do not carry it. */
+  dailyProgress?: DailyData;
 }
 
 export interface BackupSummary {
@@ -170,6 +175,7 @@ export function buildBackupPayload(currentState?: AppStateV1): EmgBackupPayloadV
     questionVariants: readQuestionHistory(),
     skippedUnlocks: readSkipUnlocks(),
     mistakesLog: getMistakes(),
+    dailyProgress: readDaily(),
   };
 }
 
@@ -230,6 +236,9 @@ export function parseAndValidateBackup(rawJson: string): ParseBackupResult {
       errorAr: "حقل تاريخ التصدير (exportedAtIso) مفقود أو غير صالح.",
     };
   }
+
+  // Backups made while the removed English (LTR) mode was active stay importable.
+  parsed.appState = migrateLegacyLanguageMode(parsed.appState);
 
   if (!isAppStateV1(parsed.appState)) {
     return {
@@ -306,6 +315,10 @@ export function parseAndValidateBackup(rawJson: string): ParseBackupResult {
     return { ok: false, errorAr: "حقل سجل الأخطاء الموحّد غير صالح." };
   }
 
+  if (parsed.dailyProgress !== undefined && !isDaily(parsed.dailyProgress)) {
+    return { ok: false, errorAr: "حقل الهدف اليومي والسلسلة غير صالح." };
+  }
+
   const payload: EmgBackupPayloadV1 = {
     format: BACKUP_FORMAT,
     schemaVersion: BACKUP_SCHEMA_VERSION,
@@ -323,6 +336,7 @@ export function parseAndValidateBackup(rawJson: string): ParseBackupResult {
       : {}),
     ...(parsed.skippedUnlocks !== undefined ? { skippedUnlocks: sanitizeSkipUnlocks(parsed.skippedUnlocks) } : {}),
     ...(parsed.mistakesLog !== undefined ? { mistakesLog: sanitizeMistakes(parsed.mistakesLog) } : {}),
+    ...(parsed.dailyProgress !== undefined ? { dailyProgress: sanitizeDaily(parsed.dailyProgress) } : {}),
   };
 
   return {
@@ -371,6 +385,8 @@ export function restoreBackupPayload(payload: EmgBackupPayloadV1): {
   if (payload.skippedUnlocks !== undefined && !writeSkipUnlocks(payload.skippedUnlocks)) ok = false;
   // Backups made before the mistake log leave the current log untouched.
   if (payload.mistakesLog !== undefined && !writeMistakes(payload.mistakesLog)) ok = false;
+  // Backups made before the daily goal existed leave today's progress untouched.
+  if (payload.dailyProgress !== undefined && !writeDaily(payload.dailyProgress)) ok = false;
 
   return { ok, normalizedState };
 }
@@ -380,6 +396,7 @@ export function clearAllEmgLocalData(): void {
   clearQuestionHistory();
   clearSkipUnlocks();
   clearMistakes();
+  clearDaily();
   try {
     window.localStorage.removeItem(INTERVIEW_STORAGE_KEY);
   } catch {

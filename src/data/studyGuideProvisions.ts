@@ -96,8 +96,8 @@ export const STUDY_GUIDE_PROVISIONS: LessonStudyGuide = {
     searchQueryEn: "allowance for doubtful accounts provision bad debts write off",
     videoSearchQueryAr: "شرح مخصص الديون المشكوك فيها وإعدام الديون للمبتدئين",
     verifiedDirectLinks: [
-      { labelAr: "Mohammed A.Hassan — دورة مبادئ المحاسبة المالية (القائمة الكاملة)", url: "http://www.youtube.com/playlist?list=PLySiPMvmEyCTG5EThKH8s6mHTYkctPsj8", lang: "ar", type: "video" },
-      { labelAr: "Mohammed A.Hassan — الدورة المحاسبية والدورة المستندية", url: "http://www.youtube.com/watch?v=E5PdALBJrBk", lang: "ar", type: "video" },
+      { labelAr: "Mohammed A.Hassan — دورة مبادئ المحاسبة المالية (القائمة الكاملة)", url: "https://www.youtube.com/playlist?list=PLySiPMvmEyCTG5EThKH8s6mHTYkctPsj8", lang: "ar", type: "video" },
+      { labelAr: "Mohammed A.Hassan — الدورة المحاسبية والدورة المستندية", url: "https://www.youtube.com/watch?v=E5PdALBJrBk", lang: "ar", type: "video" },
     ],
   },
 };

@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   AlertTriangle,
   Check,
@@ -50,6 +50,26 @@ export default function ExcelForAccountantsGuide({ api }: { api: AppApi }) {
   const [query, setQuery] = useState("");
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [answers, setAnswers] = useState<Record<string, number>>({});
+
+  /* Deep link from the lesson popovers / global search (sessionStorage "emg_search_target"). */
+  useEffect(() => {
+    const apply = () => {
+      try {
+        const raw = window.sessionStorage.getItem("emg_search_target");
+        if (!raw) return;
+        const target = JSON.parse(raw) as { kind?: string; id?: string; query?: string };
+        if (target.kind !== "excel") return;
+        window.sessionStorage.removeItem("emg_search_target");
+        const formula = EXCEL_FORMULAS.find((item) => item.id === target.id);
+        if (formula) { setMode("formulas"); setCategory("all"); setQuery(formula.name); }
+      } catch {
+        /* nothing to focus */
+      }
+    };
+    apply();
+    window.addEventListener("emg-search-target", apply);
+    return () => window.removeEventListener("emg-search-target", apply);
+  }, []);
 
   const filteredFormulas = useMemo(() => {
     const normalized = query.trim().toLowerCase();

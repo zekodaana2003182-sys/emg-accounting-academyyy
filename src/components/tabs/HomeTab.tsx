@@ -15,6 +15,8 @@ import {
 } from "lucide-react";
 import FirstMonthHub from "@/components/home/FirstMonthHub";
 import QuickReviewModal from "@/components/learning/QuickReviewModal";
+import DailyReviewCard from "@/components/learning/DailyReviewCard";
+import DailyGoalCard from "@/components/home/DailyGoalCard";
 import CurriculumPathView, { ArabicWithLatin } from "@/components/learning/CurriculumPathView";
 import { ALL_AVAILABLE_LESSONS, ALL_AVAILABLE_LESSON_BY_ID } from "@/data/curriculumIndex";
 import {
@@ -49,7 +51,7 @@ export default function HomeTab({
   api,
   onOpenLesson,
 }: TabProps & { onOpenUserGuide?: () => void; onOpenLesson: (lessonId: string) => void }) {
-  const { state, isEn, showToast, openTab, patchState } = api;
+  const { state, isEn, openTab, patchState } = api;
 
   const [showFullCurriculum, setShowFullCurriculum] = useState(false);
   const [reviewOpen, setReviewOpen] = useState(false);
@@ -161,15 +163,8 @@ export default function HomeTab({
   );
   const showDueBadge = masteredLessonsCount > 0 && dueMasteredSkills.length > 0;
 
+  /* Locked lessons open the preview card (handled by the app); open ones open the player. */
   const openLesson = (lessonId: string) => {
-    const access = getLessonUnlock(lessonId, state);
-    if (!access.unlocked) {
-      showToast(
-        `${getFeedback("locked", state.explanationTone, isEn)} ${isEn ? access.reasonEn : access.reasonAr}`,
-        "info",
-      );
-      return;
-    }
     onOpenLesson(lessonId);
   };
 
@@ -266,6 +261,9 @@ export default function HomeTab({
   /* ---------------- Main simplified hub ---------------- */
   return (
     <div className="w-full space-y-5 sm:space-y-6">
+      {/* Daily spaced-review card — above "خطوتك دلوقتي"; hidden when nothing is due */}
+      <DailyReviewCard api={api} />
+
       {/* Row 1 — Hero + your current step */}
       <div className="grid grid-cols-1 gap-3 lg:grid-cols-12 lg:gap-4 items-stretch">
         <section className="flex flex-col justify-center py-1 lg:col-span-7">
@@ -423,6 +421,9 @@ export default function HomeTab({
           ))}
         </div>
       </section>
+
+      {/* Daily goal + streak — above "مسارات التعلم" */}
+      <DailyGoalCard api={api} />
 
       {/* Learning tracks (trackId) + unit cards for the selected track */}
       <section aria-labelledby="tracks-heading" className="space-y-3">

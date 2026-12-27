@@ -225,7 +225,7 @@ export default function MillionaireGame({
                   {isEn ? DIFFICULTY_LABEL[current.difficulty].en : DIFFICULTY_LABEL[current.difficulty].ar}
                 </span>
                 <span className="num-tabular ms-auto text-xs font-bold text-[var(--emg-muted)]" dir="ltr">
-                  {correctCount} / {results.length}
+                  {correctCount} / {round.length}
                 </span>
               </div>
 

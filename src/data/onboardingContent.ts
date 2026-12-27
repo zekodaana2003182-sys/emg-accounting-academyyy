@@ -78,12 +78,6 @@ export const LANGUAGE_OPTIONS: {
     labelEn: "Arabic + English terms",
     direction: "rtl",
   },
-  {
-    value: "en_core",
-    labelAr: "English (LTR)",
-    labelEn: "English (LTR)",
-    direction: "ltr",
-  },
 ];
 
 export const DAILY_TIME_OPTIONS: DailyTimeOption[] = [15, 30, 60];

@@ -9,7 +9,7 @@
 
 export const MISTAKES_LOG_STORAGE_KEY = "emg_mistakes_log_v1";
 
-export type MistakeSource = "millionaire" | "trap";
+export type MistakeSource = "millionaire" | "trap" | "review";
 export type MistakeCategory = "term" | "excel" | "entry" | "balance";
 
 export interface MistakeLogEntry {
@@ -43,7 +43,7 @@ export interface LogMistakeInput {
 }
 
 const MAX_ENTRIES = 200;
-const SOURCES: MistakeSource[] = ["millionaire", "trap"];
+const SOURCES: MistakeSource[] = ["millionaire", "trap", "review"];
 const CATEGORIES: MistakeCategory[] = ["term", "excel", "entry", "balance"];
 
 let memoryEntries: MistakeLogEntry[] = [];

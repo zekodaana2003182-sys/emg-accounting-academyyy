@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Lock } from "lucide-react";
-import { getFeedback } from "@/data/egyptianFeedback";
+import { openLessonRoute } from "@/utils/lessonRoute";
 import { getLessonUnlock } from "@/utils/lessonUnlock";
 import type { AppApi } from "@/types/ui";
 
@@ -9,7 +9,8 @@ export default function LockedLessonActions({ api, lessonId }: { api: AppApi; le
   const access = getLessonUnlock(lessonId, api.state);
   const handleLocked = () => {
     setShake((value) => value + 1);
-    api.showToast(`${getFeedback("locked", api.state.explanationTone, api.isEn)} ${api.isEn ? access.reasonEn : access.reasonAr}`, "info");
+    // A locked lesson opens its preview card (never the lesson itself).
+    openLessonRoute(lessonId);
   };
   return (
     <div className="flex w-full max-w-full flex-wrap items-center gap-2 sm:w-auto sm:shrink-0 sm:flex-nowrap">

@@ -269,11 +269,15 @@ export function computeEquityStatement(
     accountList: Account[],
     fromISO?: string,
     toISO?: string,
+    beforeISO?: string,
   ): number => {
     let total = 0;
     for (const entry of posted) {
       if (fromISO && entry.dateISO < fromISO) continue;
       if (toISO && entry.dateISO > toISO) continue;
+      /* `beforeISO` is exclusive: opening balances only include entries dated
+         strictly before the first day of the period. */
+      if (beforeISO && entry.dateISO >= beforeISO) continue;
       for (const line of entry.lines) {
         if (!accountList.some((account) => account.code === line.accountCode)) {
           continue;
@@ -284,7 +288,12 @@ export function computeEquityStatement(
     return total;
   };
 
-  const openingCapital = sumAccounts(capitalAccounts, undefined, range.periodStartISO);
+  const openingCapital = sumAccounts(
+    capitalAccounts,
+    undefined,
+    undefined,
+    range.periodStartISO,
+  );
   const capitalAdditions = sumAccounts(
     capitalAccounts,
     range.periodStartISO,
@@ -293,7 +302,7 @@ export function computeEquityStatement(
   const endingCapital = openingCapital + capitalAdditions;
 
   const retainedBefore = retainedAccount
-    ? sumAccounts([retainedAccount], undefined, range.periodStartISO)
+    ? sumAccounts([retainedAccount], undefined, undefined, range.periodStartISO)
     : 0;
 
   let unclosedBefore = 0;
@@ -493,11 +502,20 @@ export function computeCashFlowStatement(
     return net;
   };
 
-  const openingCash = cashAccounts.reduce(
-    (total, account) =>
-      total + netBalance(account, entries, undefined, range.periodStartISO),
-    0,
-  );
+  /* Opening cash = cash-account balances from posted entries dated strictly
+     BEFORE the first day of the period. Entries dated on/after the first day
+     are period movements (operating/investing/financing) — counting them here
+     as well would double-count them and break the reconciliation. */
+  let openingCash = 0;
+  for (const entry of entries) {
+    if (entry.status !== "posted") continue;
+    if (entry.dateISO >= range.periodStartISO) continue;
+    for (const entryLine of entry.lines) {
+      if (cashCodes.has(entryLine.accountCode)) {
+        openingCash += entryLine.debitMinor - entryLine.creditMinor;
+      }
+    }
+  }
 
   let operating = 0;
   let investing = 0;

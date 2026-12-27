@@ -32,6 +32,26 @@ export default function GlossaryView({ api }: { api: AppApi }) {
   const [reviewOnly, setReviewOnly] = useState(false);
   const [selectedTermId, setSelectedTermId] = useState<string | null>(null);
 
+  /* Deep link from the lesson popovers / global search (sessionStorage "emg_search_target"). */
+  useEffect(() => {
+    const apply = () => {
+      try {
+        const raw = window.sessionStorage.getItem("emg_search_target");
+        if (!raw) return;
+        const target = JSON.parse(raw) as { kind?: string; id?: string; query?: string };
+        if (target.kind !== "glossary") return;
+        window.sessionStorage.removeItem("emg_search_target");
+        if (target.id && GLOSSARY_TERMS.some((term) => term.id === target.id)) setSelectedTermId(target.id);
+        else if (target.query) { setQueryInput(target.query); setQuery(target.query); }
+      } catch {
+        /* nothing to focus */
+      }
+    };
+    apply();
+    window.addEventListener("emg-search-target", apply);
+    return () => window.removeEventListener("emg-search-target", apply);
+  }, []);
+
   useEffect(() => {
     const timer = window.setTimeout(() => setQuery(queryInput), 150);
     return () => window.clearTimeout(timer);

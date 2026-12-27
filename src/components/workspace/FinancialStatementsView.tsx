@@ -371,8 +371,8 @@ export default function FinancialStatementsView({
               <AlertTriangle size={11} aria-hidden="true" />
             )}
             {isEn
-              ? `Balance sheet: ${balanceOk ? "balanced" : "unbalanced"} (${formatMoneyMinor(balanceSheet.balanceSheetDiffMinor)})`
-              : `المركز المالي: ${balanceOk ? "متوازن" : "غير متوازن"} (${formatMoneyMinor(balanceSheet.balanceSheetDiffMinor)})`}
+              ? `Balance sheet: ${balanceOk ? "balanced" : "unbalanced"} · Difference ${formatMoneyMinor(balanceSheet.balanceSheetDiffMinor)}`
+              : `المركز المالي: ${balanceOk ? "متوازن" : "غير متوازن"} · الفرق ${formatMoneyMinor(balanceSheet.balanceSheetDiffMinor)}`}
           </span>
           <span
             className={cn(
@@ -386,8 +386,8 @@ export default function FinancialStatementsView({
               <AlertTriangle size={11} aria-hidden="true" />
             )}
             {isEn
-              ? `Cash flow: ${cashOk ? "reconciled" : "unreconciled"} (${formatMoneyMinor(cashFlow.cashFlowReconcileDiffMinor)})`
-              : `التدفقات النقدية: ${cashOk ? "مطابقة" : "غير مطابقة"} (${formatMoneyMinor(cashFlow.cashFlowReconcileDiffMinor)})`}
+              ? `Cash flow: ${cashOk ? "reconciled" : "unreconciled"} · Difference ${formatMoneyMinor(cashFlow.cashFlowReconcileDiffMinor)}`
+              : `التدفقات النقدية: ${cashOk ? "مطابقة" : "غير مطابقة"} · الفرق ${formatMoneyMinor(cashFlow.cashFlowReconcileDiffMinor)}`}
           </span>
         </div>
 

@@ -82,7 +82,7 @@ const TONE = {
 const DEBRIEF = {
   colleague: "تمام! القيد متوازن والحسابات صح. كده انت بتفكر زي محاسب محترف.",
   calm_lecturer:
-    "أحسنت. راجعalways المستندات والجانب الصحيح قبل الترحيل.",
+    "أحسنت. راجع دائمًا المستندات والجانب الصحيح قبل الترحيل.",
   direct_pro: "Balanced and correct. Docs → entry → verify → archive.",
 };
 

@@ -21,9 +21,8 @@ import ProfileTab from "@/components/tabs/ProfileTab";
 import { getMistakes } from "@/utils/mistakeLog";
 import { COMPANY_CONFIG } from "@/config/emgConfig";
 import { cn } from "@/utils/cn";
+import GlobalSearch from "@/components/layout/GlobalSearch";
 import { L } from "@/utils/helpers";
-import { getLessonUnlock } from "@/utils/lessonUnlock";
-import { getFeedback } from "@/data/egyptianFeedback";
 import type { AppApi, ReferencesSection, TabId } from "@/types/ui";
 
 /* ==========================================================================
@@ -37,6 +36,9 @@ interface AppShellProps {
   onTabChange: (tab: TabId) => void;
   referencesSection: ReferencesSection;
   onReferencesSectionChange: (section: ReferencesSection) => void;
+  /** Hash-routing: the internal screen requested by the URL, and its reporter. */
+  routeSub?: string | null;
+  onRouteSubChange?: (sub: string | null) => void;
   onOpenLesson?: (lessonId: string) => void;
   onOpenUserGuide?: () => void;
   guideOpenSignal?: number;
@@ -119,13 +121,15 @@ export default function AppShell({
   onTabChange,
   referencesSection,
   onReferencesSectionChange,
+  routeSub,
+  onRouteSubChange,
   onOpenLesson,
   onOpenUserGuide,
   guideOpenSignal,
   onStateRestored,
   onResetComplete,
 }: AppShellProps) {
-  const { state, isEn, saveStatus, showToast } = api;
+  const { isEn, saveStatus } = api;
   const items = navLabels(isEn);
   const activeIndex = Math.max(
     0,
@@ -151,14 +155,10 @@ export default function AppShell({
     };
   }, []);
 
+  /* A locked lesson is routed to the same entry point: the app shows the preview card instead of the player. */
   const openUnlockedLesson = useCallback((lessonId: string) => {
-    const access = getLessonUnlock(lessonId, state);
-    if (!access.unlocked) {
-      showToast(`${getFeedback("locked", state.explanationTone, isEn)} ${isEn ? access.reasonEn : access.reasonAr}`, "info");
-      return;
-    }
     onOpenLesson?.(lessonId);
-  }, [state, isEn, showToast, onOpenLesson]);
+  }, [onOpenLesson]);
 
   const title = pageTitle(activeTab, isEn);
 
@@ -166,7 +166,7 @@ export default function AppShell({
     activeTab === "home" ? (
       <HomeTab api={api} onOpenUserGuide={onOpenUserGuide} onOpenLesson={openUnlockedLesson} />
     ) : activeTab === "workspace" ? (
-      <WorkspaceTab api={api} />
+      <WorkspaceTab api={api} routeSub={routeSub} onRouteSubChange={onRouteSubChange} />
     ) : activeTab === "references" ? (
       <ReferencesTab
         api={api}
@@ -175,12 +175,14 @@ export default function AppShell({
         onOpenLesson={openUnlockedLesson}
       />
     ) : activeTab === "challenges" ? (
-      <ChallengesHub api={api} />
+      <ChallengesHub api={api} routeSub={routeSub} onRouteSubChange={onRouteSubChange} />
     ) : (
       <ProfileTab
         api={api}
         onOpenLesson={openUnlockedLesson}
         guideOpenSignal={guideOpenSignal}
+        routeSub={routeSub}
+        onRouteSubChange={onRouteSubChange}
         onStateRestored={onStateRestored}
         onResetComplete={onResetComplete}
       />
@@ -192,17 +194,19 @@ export default function AppShell({
       <header className="app-mobile-topbar">
         <div className="mx-auto flex h-14 w-full max-w-[1920px] items-center gap-2 px-4 sm:px-6 lg:px-10 xl:px-12">
           <button type="button" onClick={() => onTabChange("home")} aria-label={isEn ? "ZeroSum — My Journey" : "ZeroSum — رحلتي"} className="shrink-0 cursor-pointer rounded-xl transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--emg-secondary)]/40 active:scale-95">
-            <span className="pointer-events-none block"><ZeroSumLogo size="sm" /></span>
+            <span className="pointer-events-none block"><ZeroSumLogo size="sm" className="max-w-[120px] sm:max-w-none" /></span>
           </button>
           <div className="min-w-0 flex-1">
             <p className="truncate text-sm font-bold leading-tight text-[var(--emg-ink)]">
               {title}
             </p>
             <p className="truncate text-[10px] leading-tight text-[var(--emg-muted)]">
-              {COMPANY_CONFIG.name} · {COMPANY_CONFIG.baseCurrency}
+              <span className="hidden sm:inline">{COMPANY_CONFIG.name} · </span>
+              {COMPANY_CONFIG.baseCurrency}
             </p>
           </div>
           <ThemeToggleButton />
+          <GlobalSearch api={api} onOpenLesson={onOpenLesson} variant="mobile" />
           {onOpenUserGuide ? (
             <button
               type="button"
@@ -265,6 +269,7 @@ export default function AppShell({
 
             {/* End (Left in RTL): Essential Compact Controls — zero clipping */}
             <div className="flex shrink-0 items-center gap-2">
+              <GlobalSearch api={api} onOpenLesson={onOpenLesson} variant="desktop" />
               <ThemeToggleButton />
               {onOpenUserGuide ? (
                 <button

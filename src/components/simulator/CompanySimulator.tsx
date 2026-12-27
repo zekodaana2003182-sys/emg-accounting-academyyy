@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   Award,
   Check,
@@ -20,6 +20,7 @@ import TrialBalanceDebugTask from "@/components/simulator/TrialBalanceDebugTask"
 import BankRecLab from "@/components/simulator/BankRecLab";
 import MonthEndCloseTask from "@/components/simulator/MonthEndCloseTask";
 import FinancialStatementsView from "@/components/workspace/FinancialStatementsView";
+import LedgerSourceBar from "@/components/workspace/LedgerSourceBar";
 import {
   SIMULATOR_DEPARTMENTS,
   SIMULATOR_TASKS,
@@ -31,6 +32,7 @@ import { resolveSimulatorAccounts } from "@/engine/simulatorGrader";
 import { COMPANY_CONFIG } from "@/config/emgConfig";
 import { getFeedback } from "@/data/egyptianFeedback";
 import { cn } from "@/utils/cn";
+import { useActivityMinutes } from "@/utils/useActivityMinutes";
 import type { AppApi } from "@/types/ui";
 import type { SimulatorDepartmentId } from "@/types/simulator";
 
@@ -46,6 +48,11 @@ const ALL_SIMULATOR_TASKS = [...SIMULATOR_TASKS, ...SIMULATOR_TASKS_PART2];
 interface CompanySimulatorProps {
   api: AppApi;
   onGoToJournal?: () => void;
+  /** One-shot request (from the lab ledger) to open the simulator statements. */
+  openLedgerRequest?: boolean;
+  onLedgerRequestHandled?: () => void;
+  /** Switch to the lab ledger's statements (the other, separate book). */
+  onOpenLabLedger?: () => void;
 }
 
 type DepartmentFilter = "all" | SimulatorDepartmentId;
@@ -55,8 +62,13 @@ type DrawerTab = "tb" | "statements";
 export default function CompanySimulator({
   api,
   onGoToJournal,
+  openLedgerRequest,
+  onLedgerRequestHandled,
+  onOpenLabLedger,
 }: CompanySimulatorProps) {
   const { state, isEn } = api;
+  /* Daily goal: real activity minutes inside the simulator (emg_daily_v1). */
+  useActivityMinutes(state.dailyMinutes);
   const sim = state.simulatorState;
   const started = sim?.started ?? false;
   const taxSnapshot = sim?.taxSnapshot ?? {
@@ -75,6 +87,15 @@ export default function CompanySimulator({
   const [drawerTab, setDrawerTab] = useState<DrawerTab>("tb");
   const [confirmReset, setConfirmReset] = useState(false);
   const [balanceMessage, setBalanceMessage] = useState("");
+
+  /* The lab's "open simulator ledger" button lands here: open the simulator's
+     own statements (built only from simulatorState.entries). */
+  useEffect(() => {
+    if (!openLedgerRequest) return;
+    setDrawerTab("statements");
+    setShowTb(true);
+    onLedgerRequestHandled?.();
+  }, [openLedgerRequest, onLedgerRequestHandled]);
 
   const accounts = useMemo(
     () =>
@@ -546,6 +567,18 @@ export default function CompanySimulator({
         }
       >
         <div className="space-y-3">
+          <LedgerSourceBar
+            source="sim"
+            isEn={isEn}
+            onSwitch={
+              onOpenLabLedger
+                ? () => {
+                    setShowTb(false);
+                    onOpenLabLedger();
+                  }
+                : undefined
+            }
+          />
           <div className="flex gap-1.5 rounded-xl bg-[var(--emg-surface-alt)] p-1">
             <button
               type="button"

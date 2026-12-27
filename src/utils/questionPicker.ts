@@ -137,3 +137,72 @@ export function checkJournalAnswer(question: QuestionVariant, lines: JournalAnsw
   const expected = canonical(question.correctLines);
   return actual.length === expected.length && actual.every((line, index) => line === expected[index]);
 }
+
+/** The lesson's guided example as a regular MCQ, so it can serve as one more real question. */
+function fadedExampleAsQuestion(lesson: LessonDefinition): QuestionVariant | null {
+  const faded = lesson.fadedExample;
+  if (!faded || faded.options.length < 2 || faded.options.filter((option) => option.isCorrect).length !== 1) return null;
+  return {
+    id: `faded:${lesson.id}`,
+    type: "mcq",
+    titleAr: faded.missingLabelAr || lesson.titleAr,
+    scenarioAr: [faded.promptAr, ...faded.givenSummaryLines].join("\n"),
+    hintAr: "",
+    verificationLines: [faded.solutionExplain.calm_lecturer],
+    praise: faded.solutionExplain,
+    options: [...faded.options],
+  };
+}
+
+/** The unlock challenge asks at most this many questions. */
+export const SKIP_CHALLENGE_MAX_QUESTIONS = 5;
+
+/** Pass mark = 80% of the questions actually asked, rounded up (5 → 4, 4 → 4, 3 → 3, 2 → 2, 1 → 1). */
+export function skipPassScore(total: number): number {
+  return total <= 0 ? 0 : Math.ceil(total * 0.8);
+}
+
+/** "سؤال واحد" / "سؤالان" / "3 أسئلة" … / "11 سؤالًا". */
+export function questionsCountAr(count: number): string {
+  if (count === 1) return "سؤال واحد";
+  if (count === 2) return "سؤالان";
+  if (count >= 3 && count <= 10) return `${count} أسئلة`;
+  return `${count} سؤالًا`;
+}
+
+/** How many questions the unlock challenge on `lesson` will really ask (0 → nothing to ask yet). */
+export function countSkipChallengeQuestions(lesson: LessonDefinition, max = SKIP_CHALLENGE_MAX_QUESTIONS): number {
+  let available = lesson.soloTasks.reduce((sum, _task, slot) => sum + getQuestionVariants(lesson, slot).length, 0);
+  if (available < max && fadedExampleAsQuestion(lesson)) available += 1;
+  return Math.min(available, max);
+}
+
+/**
+ * Questions for the "unlock a lesson" challenge, taken from the lesson BEFORE the locked one:
+ * the independent (solo) contexts first — every authored variant, round-robin so each context is
+ * covered — then the guided example when fewer than `max` exist. Questions are never repeated:
+ * a lesson with fewer than `max` questions is asked with all of them and `passScore = ceil(80%)`.
+ * Does not touch the learner's question history.
+ */
+export function pickSkipChallengeQuestions(
+  lesson: LessonDefinition,
+  max = SKIP_CHALLENGE_MAX_QUESTIONS,
+): { questions: PickedQuestion[]; total: number; passScore: number } {
+  const lists = lesson.soloTasks.map((_, slot) => shuffle(getQuestionVariants(lesson, slot)));
+  const pool: QuestionVariant[] = [];
+  for (let round = 0; pool.length < max; round++) {
+    let added = false;
+    for (const list of lists) {
+      if (round < list.length && pool.length < max) { pool.push(list[round]); added = true; }
+    }
+    if (!added) break;
+  }
+  const faded = fadedExampleAsQuestion(lesson);
+  if (faded && pool.length < max) pool.push(faded);
+  const questions: PickedQuestion[] = pool.map((base) => ({
+    question: base.type === "mcq" ? { ...base, options: shuffle(base.options) } : base,
+    attempt: 1,
+    hasAlternative: false,
+  }));
+  return { questions, total: questions.length, passScore: skipPassScore(questions.length) };
+}

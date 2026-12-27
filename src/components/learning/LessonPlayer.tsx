@@ -12,8 +12,9 @@ import {
   Sparkles,
   Target,
   Zap,
+  ExternalLink,
 } from "lucide-react";
-import InlineGlossaryText from "@/components/learning/InlineGlossaryText";
+import RichText from "@/components/learning/RichText";
 import SmartReminderBanner from "@/components/common/SmartReminderBanner";
 import ConfusingTwinCard from "@/components/learning/ConfusingTwinCard";
 import { CONFUSING_TWIN_BY_LESSON } from "@/data/confusingTwins";
@@ -39,6 +40,7 @@ import { REQUIRED_DISTINCT_CONTEXTS } from "@/engine/masteryEngine";
 import { cn } from "@/utils/cn";
 import { getFeedback } from "@/data/egyptianFeedback";
 import { getLessonUnlock, isLessonMastered } from "@/utils/lessonUnlock";
+import { useActivityMinutes } from "@/utils/useActivityMinutes";
 import { checkJournalAnswer, checkMcqAnswer, checkNumericAnswer, legacyQuestion, pickQuestion } from "@/utils/questionPicker";
 import type { JournalAnswerLine, PickedQuestion } from "@/utils/questionBankTypes";
 import type { AppApi } from "@/types/ui";
@@ -134,6 +136,8 @@ export default function LessonPlayer({
   onNextLesson,
 }: LessonPlayerProps) {
   const { state, isEn } = api;
+  /* Daily goal: real activity minutes inside a lesson (emg_daily_v1). */
+  useActivityMinutes(state.dailyMinutes);
   const lesson: LessonDefinition =
     ALL_AVAILABLE_LESSON_BY_ID.get(lessonId) ?? ALL_AVAILABLE_LESSONS[0];
   const tone = state.explanationTone;
@@ -176,10 +180,25 @@ export default function LessonPlayer({
   const lessonProgress = state.skillProgress[lesson.skillId];
   const demonstrated = lessonProgress?.demonstratedContextIds ?? [];
   const mastered = isLessonMastered(lesson, state);
+  /* External search: readable (decoded) title + a real Google link built from the
+     encoded query — the raw %XX string is never shown on screen. */
+  const searchQueryEncoded = encodeURIComponent(lesson.autoSearchQuery);
+  const searchUrl = `https://www.google.com/search?q=${searchQueryEncoded}`;
+  const searchTitle = (() => {
+    try {
+      return decodeURIComponent(searchQueryEncoded);
+    } catch {
+      return lesson.autoSearchQuery;
+    }
+  })();
   const progressCount = mastered ? REQUIRED_DISTINCT_CONTEXTS : Math.min(
     lesson.soloTasks.filter((task) => demonstrated.includes(task.contextId)).length,
     REQUIRED_DISTINCT_CONTEXTS,
   );
+
+  /* Stage 4 → Summary stays disabled until 2 distinct unassisted contexts are proven. */
+  const soloMissing = Math.max(REQUIRED_DISTINCT_CONTEXTS - progressCount, 0);
+  const soloBlocksSummary = stage === 4 && !mastered;
 
   const fadedMisconception =
     fadedFeedback?.option.misconceptionId
@@ -527,7 +546,7 @@ export default function LessonPlayer({
                 .map((objective, index) => (
                   <li key={index} className="flex items-start gap-2 text-xs leading-relaxed text-[var(--emg-ink)]">
                     <Check size={13} aria-hidden="true" className="mt-0.5 shrink-0 text-[var(--emg-success)]" />
-                    <InlineGlossaryText api={api} text={objective} />
+                    <RichText api={api} text={objective} />
                   </li>
                 ))}
             </ul>
@@ -670,10 +689,10 @@ export default function LessonPlayer({
                 {isEn ? "From study to the office" : "اللي درسته ↔ في المكتب فعليًا"}
               </p>
               <div className="mt-2 space-y-1 text-[11px] leading-relaxed text-[var(--emg-ink)]">
-                <p><span className="font-bold">{isEn ? "Studied:" : "اللي درسته:"}</span> {lesson.deskBridge.studiedAr}</p>
-                <p><span className="font-bold">{isEn ? "In the office:" : "في المكتب:"}</span> {lesson.deskBridge.inOfficeAr}</p>
-                <p><span className="font-bold">{isEn ? "Document hint:" : "دليل المستند:"}</span> {lesson.deskBridge.documentHintAr}</p>
-                <p className="text-[var(--emg-danger-text)]"><span className="font-bold">{isEn ? "Mistake to avoid:" : "الغلط اللي تتفاداه:"}</span> {lesson.deskBridge.mistakeToAvoidAr}</p>
+                <p><span className="font-bold">{isEn ? "Studied:" : "اللي درسته:"}</span> <RichText api={api} text={lesson.deskBridge.studiedAr} /></p>
+                <p><span className="font-bold">{isEn ? "In the office:" : "في المكتب:"}</span> <RichText api={api} text={lesson.deskBridge.inOfficeAr} /></p>
+                <p><span className="font-bold">{isEn ? "Document hint:" : "دليل المستند:"}</span> <RichText api={api} text={lesson.deskBridge.documentHintAr} /></p>
+                <p className="text-[var(--emg-danger-text)]"><span className="font-bold">{isEn ? "Mistake to avoid:" : "الغلط اللي تتفاداه:"}</span> <RichText api={api} text={lesson.deskBridge.mistakeToAvoidAr} /></p>
               </div>
             </div>
 
@@ -726,7 +745,7 @@ export default function LessonPlayer({
                     <span className="num-tabular mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--emg-brand)] text-[10px] font-bold text-white" dir="ltr">
                       {index + 1}
                     </span>
-                    <span>{line}</span>
+                    <span><RichText api={api} text={line} /></span>
                   </li>
                 ))}
               </ul>
@@ -738,15 +757,15 @@ export default function LessonPlayer({
                     <span className="num-tabular flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--emg-brand)] text-[11px] font-bold text-white" dir="ltr">
                       {step.stepNumber}
                     </span>
-                    <p className="text-xs font-bold text-[var(--emg-ink)]">{step.titleAr}</p>
+                    <p className="text-xs font-bold text-[var(--emg-ink)]"><RichText api={api} text={step.titleAr} /></p>
                     {step.visualTag ? <span className="emg-badge emg-badge-contra">{step.visualTag}</span> : null}
                   </div>
-                  <p className="mt-1 text-xs leading-relaxed text-[var(--emg-muted)]">{step.detailAr}</p>
+                  <p className="mt-1 text-xs leading-relaxed text-[var(--emg-muted)]"><RichText api={api} text={step.detailAr} /></p>
                 </div>
               ))}
             </div>
             <div className="rounded-xl border border-[#c7e6d5] bg-[var(--emg-success-bg)] p-3 text-xs font-semibold text-[var(--emg-success)]">
-              {lesson.workedExample.verificationAr}
+              <RichText api={api} text={lesson.workedExample.verificationAr} />
             </div>
           </div>
         ) : null}
@@ -763,10 +782,10 @@ export default function LessonPlayer({
               </p>
             </div>
             <div>
-              <p className="text-sm font-bold leading-relaxed text-[var(--emg-ink)]">{lesson.fadedExample.promptAr}</p>
+              <p className="text-sm font-bold leading-relaxed text-[var(--emg-ink)]"><RichText api={api} text={lesson.fadedExample.promptAr} /></p>
               <ul className="mt-1 space-y-1">
                 {lesson.fadedExample.givenSummaryLines.map((line, index) => (
-                  <li key={index} className="text-[11px] leading-relaxed text-[var(--emg-muted)]">• {line}</li>
+                  <li key={index} className="text-[11px] leading-relaxed text-[var(--emg-muted)]">• <RichText api={api} text={line} /></li>
                 ))}
               </ul>
               <p className="mt-2 text-xs font-bold text-[var(--emg-ink)]">{lesson.fadedExample.missingLabelAr}</p>
@@ -805,7 +824,7 @@ export default function LessonPlayer({
               <div className="space-y-2">
                 {fadedFeedback.correct ? (
                   <div className="rounded-xl border border-[var(--emg-success)] bg-[var(--emg-success-bg)] p-3 text-xs leading-relaxed text-[var(--emg-ink)]">
-                    {toneText(tone, lesson.fadedExample.solutionExplain)}
+                    <RichText api={api} text={toneText(tone, lesson.fadedExample.solutionExplain)} />
                   </div>
                 ) : (
                   <>
@@ -899,7 +918,7 @@ export default function LessonPlayer({
                 {isEn ? `Rotating question · Attempt ${pickedQuestion?.attempt ?? 1}` : `سؤال متجدد · المحاولة ${pickedQuestion?.attempt ?? 1}`}
               </p>
               <p className="text-xs font-bold text-[var(--emg-ink)]">{currentTask.titleAr}</p>
-              <p className="mt-1 whitespace-pre-line text-xs leading-relaxed text-[var(--emg-muted)]">{currentTask.scenarioAr}</p>
+              <p className="mt-1 whitespace-pre-line text-xs leading-relaxed text-[var(--emg-muted)]"><RichText api={api} text={currentTask.scenarioAr} /></p>
 
               {currentTask.type === "mcq" ? <div className="mt-3 space-y-1.5">
                 {currentTask.options.map((option, index) => {
@@ -1080,7 +1099,7 @@ export default function LessonPlayer({
                 {isEn ? "Lesson summary" : "ملخص الدرس"}
               </p>
               <p className="mt-1 text-xs leading-relaxed text-[var(--emg-ink)]">
-                {toneText(tone, lesson.summary)}
+                <RichText api={api} text={toneText(tone, lesson.summary)} />
               </p>
             </div>
 
@@ -1133,13 +1152,22 @@ export default function LessonPlayer({
                   ? "External search — not an approved academy reference"
                   : "بحث مباشر خارجي — وليس مرجعًا معتمدًا من الأكاديمية"}
               </p>
-              <p className="num-tabular mt-1 break-all text-[11px]" dir="ltr">
-                {encodeURIComponent(lesson.autoSearchQuery)}
+              <p className="mt-1 break-words text-xs font-semibold text-[var(--emg-ink)]" dir="auto">
+                {searchTitle}
               </p>
+              <a
+                href={searchUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="emg-btn emg-btn-secondary mt-2"
+              >
+                <ExternalLink size={15} aria-hidden="true" />
+                {isEn ? "Open search" : "افتح البحث"}
+              </a>
               <p className="mt-1 text-[10px]">
                 {isEn
-                  ? "Preview only — no external link is opened from this demo."
-                  : "معاينة فقط — مفيش رابط خارجي بيُفتح من المعاينة."}
+                  ? "Opens a Google search in a new tab — results are outside the academy."
+                  : "بيفتح بحث جوجل في تاب جديد — النتايج برّه الأكاديمية."}
               </p>
             </div>
 
@@ -1154,7 +1182,14 @@ export default function LessonPlayer({
           </button>
         ) : null}
         {stage < 5 ? (
-          <button type="button" className="emg-btn emg-btn-primary relative z-10 flex-1 text-white" onClick={() => goToStage((stage + 1) as Stage)}>
+          <button
+            type="button"
+            className="emg-btn emg-btn-primary relative z-10 flex-1 text-white"
+            onClick={() => goToStage((stage + 1) as Stage)}
+            disabled={soloBlocksSummary}
+            aria-disabled={soloBlocksSummary ? "true" : undefined}
+            aria-describedby={soloBlocksSummary ? "solo-missing-reason" : undefined}
+          >
             {isEn
               ? `Next: ${{ 2: "Worked example", 3: "Faded practice", 4: "Solo 2/2", 5: "Summary" }[stage + 1]}`
               : `التالي: ${{ 2: "مثال محلول", 3: "شبه محلول", 4: "مستقل 2/2", 5: "ملخص" }[stage + 1]}`}{" "}
@@ -1170,6 +1205,13 @@ export default function LessonPlayer({
             <ArrowLeft size={15} aria-hidden="true" className="rtl:rotate-180" />
           </button>
         )}
+        {soloBlocksSummary ? (
+          <p id="solo-missing-reason" role="status" className="w-full text-xs font-bold leading-relaxed text-[var(--emg-ink)]">
+            {isEn
+              ? `${soloMissing === 1 ? "One more unassisted context to go" : "Two correct unassisted contexts to go"} (${progressCount}/${REQUIRED_DISTINCT_CONTEXTS})`
+              : `${soloMissing === 1 ? "فاضل سياق تاني بدون تلميح" : "فاضل سياقين صحيحين بدون تلميح"} (${progressCount}/${REQUIRED_DISTINCT_CONTEXTS})`}
+          </p>
+        ) : null}
       </footer>
       </main>
     </div>

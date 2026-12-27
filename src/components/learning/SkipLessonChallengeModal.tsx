@@ -3,8 +3,9 @@ import { AlertTriangle, Check, LockOpen, X } from "lucide-react";
 import { getFeedback, SKIP_FAILURE_TITLE } from "@/data/egyptianFeedback";
 import { MISCONCEPTION_BY_ID } from "@/data/misconceptions";
 import { toneText } from "@/data/onboardingContent";
-import { checkJournalAnswer, checkMcqAnswer, checkNumericAnswer, pickQuestion } from "@/utils/questionPicker";
+import { checkJournalAnswer, checkMcqAnswer, checkNumericAnswer, pickSkipChallengeQuestions, questionsCountAr, skipPassScore } from "@/utils/questionPicker";
 import type { JournalAnswerLine, PickedQuestion, QuestionVariant } from "@/utils/questionBankTypes";
+import { recordDaily } from "@/utils/dailyProgress";
 import type { LessonDefinition, LessonOption } from "@/types/lesson";
 import type { AppApi } from "@/types/ui";
 
@@ -13,10 +14,15 @@ interface Props {
   target: LessonDefinition;
   previous: LessonDefinition;
   onClose: () => void;
-  onPassed: (targetId: string, previousId: string) => { ok: boolean; persisted: boolean };
+  onPassed: (targetId: string, previousId: string, result: { score: number; total: number }) => { ok: boolean; persisted: boolean };
   onOpenTarget: (lessonId: string) => void;
   onReturnCurrent: () => void;
 }
+
+/* Unlock challenge: up to 5 questions on the previous lesson; passing = 80% of the questions asked
+   (4 of 5; with fewer available questions: ceil(total × 0.8)). */
+
+interface MissedQuestion { question: QuestionVariant; note: string }
 
 function correctAnswer(question: QuestionVariant): string {
   if (question.type === "mcq") return question.options.find((option) => option.isCorrect)?.labelAr ?? "";
@@ -32,11 +38,14 @@ function ruleLine(line: string) {
 
 export default function SkipLessonChallengeModal({ api, target, previous, onClose, onPassed, onOpenTarget, onReturnCurrent }: Props) {
   const [questions, setQuestions] = useState<PickedQuestion[]>([]);
+  const total = questions.length;
+  const passScore = skipPassScore(total);
   const [index, setIndex] = useState(0);
   const [status, setStatus] = useState<"question" | "failed" | "passed" | "storage_error">("question");
   const [answer, setAnswer] = useState("");
   const [message, setMessage] = useState("");
-  const [wrongNote, setWrongNote] = useState("");
+  const [score, setScore] = useState(0);
+  const [missed, setMissed] = useState<MissedQuestion[]>([]);
   const [persisted, setPersisted] = useState(true);
   const initialized = useRef(false);
   const submitting = useRef(false);
@@ -45,7 +54,7 @@ export default function SkipLessonChallengeModal({ api, target, previous, onClos
   useEffect(() => {
     if (!initialized.current) {
       initialized.current = true;
-      setQuestions([pickQuestion(previous, 0), pickQuestion(previous, 1)]);
+      setQuestions(pickSkipChallengeQuestions(previous).questions);
     }
   }, [previous]);
 
@@ -78,24 +87,44 @@ export default function SkipLessonChallengeModal({ api, target, previous, onClos
   const submit = (correct: boolean, option?: LessonOption) => {
     if (!question || submitting.current || status !== "question") return;
     submitting.current = true;
+    const nextScore = score + (correct ? 1 : 0);
     if (!correct) {
       const misconception = option?.misconceptionId ? MISCONCEPTION_BY_ID.get(option.misconceptionId) : undefined;
       const misconceptionText = misconception ? toneText(api.state.explanationTone, misconception.whereWrong) : "";
-      setWrongNote(option?.customNoteAr || misconceptionText || question.verificationLines.join(" "));
-      setMessage(getFeedback("skipFailure", api.state.explanationTone, api.isEn));
-      setStatus("failed");
+      setMissed((current) => [...current, { question, note: option?.customNoteAr || misconceptionText || question.verificationLines.join(" ") }]);
+    }
+    setScore(nextScore);
+    // No per-question verdict: the answers are reviewed together after the last question.
+    if (index < total - 1) { setIndex(index + 1); return; }
+    recordDaily("exam", 1, api.state.dailyMinutes); // a finished unlock test counts in today's activity
+    if (nextScore >= passScore) {
+      const saved = onPassed(target.id, previous.id, { score: nextScore, total });
+      if (!saved.ok) { setStatus("storage_error"); return; }
+      setPersisted(saved.persisted);
+      setMessage(getFeedback("skipSuccess", api.state.explanationTone, api.isEn));
+      if (saved.persisted) {
+        // Passed → the target lesson opens at once; the previous lesson is NOT marked mastered.
+        api.showToast(`نجحت ${nextScore}/${total} — اتفتح الدرس. التخطي مش بيسجّل الدرس السابق كمتقن.`, "success");
+        onOpenTarget(target.id);
+        return;
+      }
+      setStatus("passed");
       return;
     }
-    if (index === 0) {
-      api.showToast(getFeedback("correct", api.state.explanationTone, api.isEn), "success");
-      setIndex(1);
-      return;
-    }
-    const saved = onPassed(target.id, previous.id);
-    if (!saved.ok) { setStatus("storage_error"); return; }
-    setPersisted(saved.persisted);
-    setMessage(getFeedback("skipSuccess", api.state.explanationTone, api.isEn));
-    setStatus("passed");
+    setMessage(getFeedback("skipFailure", api.state.explanationTone, api.isEn));
+    setStatus("failed");
+  };
+
+  /* Another attempt with a fresh draw of the previous lesson's questions. */
+  const retry = () => {
+    submitting.current = false;
+    setQuestions(pickSkipChallengeQuestions(previous).questions);
+    setIndex(0);
+    setScore(0);
+    setMissed([]);
+    setMessage("");
+    setAnswer("");
+    setStatus("question");
   };
 
   const submitTyped = () => {
@@ -115,7 +144,7 @@ export default function SkipLessonChallengeModal({ api, target, previous, onClos
   return (
     <div className="emg-interactions modal-scrim emg-skip-scrim" data-testid="skip-challenge" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
       <div ref={panelRef} tabIndex={-1} role="dialog" aria-modal="true" aria-labelledby="skip-challenge-title" className="modal-panel overflow-y-auto outline-none">
-        {status === "failed" && question ? (
+        {status === "failed" ? (
           <div className="overflow-clip rounded-2xl border-2 border-[#B42E2A] bg-[#FFF5F5]">
             <div className="bg-[#B42E2A] p-4 text-white sm:p-5">
               <div className="flex items-start justify-between gap-3">
@@ -123,17 +152,25 @@ export default function SkipLessonChallengeModal({ api, target, previous, onClos
                 <button type="button" onClick={onClose} aria-label="إغلاق" className="rounded-lg p-1 text-white hover:bg-white/15"><X size={20} /></button>
               </div>
               <h2 id="skip-challenge-title" className="mt-3 text-lg font-bold leading-relaxed text-white sm:text-xl">{SKIP_FAILURE_TITLE}</h2>
+              <p data-testid="skip-score" className="num-tabular mt-1 text-sm font-bold text-white/95">نتيجتك: <bdi dir="ltr">{score}/{total}</bdi></p>
             </div>
             <div className="space-y-3 p-4 text-[#0F2A26] sm:p-5" role="alert">
+              <p data-testid="skip-need" className="text-sm font-bold">محتاج {passScore} من {total} عشان يتفتح الدرس — تقدر تعيد المحاولة أو تذاكر الأول</p>
               <p className="text-sm font-semibold">{message}</p>
-              <p className="text-sm leading-relaxed"><strong>فين الغلط؟ </strong>{wrongNote}</p>
-              <p className="text-sm leading-relaxed"><strong>الإجابة الصحيحة: </strong>{correctAnswer(question)}</p>
-              <div className="border-s-4 border-[#B42E2A] ps-3 text-sm leading-relaxed">
-                <p className="font-bold">القاعدة:</p>
-                {question.verificationLines.map((line, itemIndex) => <p key={itemIndex} className="mt-1">{ruleLine(line)}</p>)}
-              </div>
+              {missed.map((item, itemIndex) => (
+                <div key={itemIndex} className="space-y-2 rounded-xl border border-[#EAD2D0] bg-white p-3">
+                  <p className="text-sm font-bold">{item.question.titleAr}</p>
+                  <p className="text-sm leading-relaxed"><strong>فين الغلط؟ </strong>{item.note}</p>
+                  <p className="text-sm leading-relaxed"><strong>الإجابة الصحيحة: </strong>{correctAnswer(item.question)}</p>
+                  <div className="border-s-4 border-[#B42E2A] ps-3 text-sm leading-relaxed">
+                    <p className="font-bold">القاعدة:</p>
+                    {item.question.verificationLines.map((line, lineIndex) => <p key={lineIndex} className="mt-1">{ruleLine(line)}</p>)}
+                  </div>
+                </div>
+              ))}
               <div className="sticky bottom-0 -mx-4 flex flex-wrap gap-2 border-t border-[#EAE8E1] bg-[#FFF5F5] px-4 py-3 sm:-mx-5 sm:px-5">
-                <button type="button" onClick={onReturnCurrent} className="relative z-10 min-h-11 rounded-xl bg-[#B42E2A] px-4 text-sm font-bold text-white">رجّعني لدرسي الحالي</button>
+                <button type="button" data-testid="skip-retry" onClick={retry} className="relative z-10 min-h-11 rounded-xl bg-[#B42E2A] px-4 text-sm font-bold text-white">أعد المحاولة</button>
+                <button type="button" onClick={onReturnCurrent} className="emg-btn emg-btn-secondary">رجّعني لدرسي الحالي</button>
                 <button type="button" onClick={onClose} className="emg-btn emg-btn-secondary">إغلاق</button>
               </div>
             </div>
@@ -142,6 +179,7 @@ export default function SkipLessonChallengeModal({ api, target, previous, onClos
           <div className="space-y-4 p-5 sm:p-6">
             <LockOpen className="emg-badge-pop text-[#047857]" size={30} aria-hidden="true" />
             <h2 id="skip-challenge-title" className="text-xl font-bold text-[#0F2A26]">{message}</h2>
+            <p data-testid="skip-score" className="num-tabular text-sm font-bold text-[#047857]">نتيجتك: <bdi dir="ltr">{score}/{total}</bdi></p>
             <p className="text-sm leading-relaxed text-[#4B6364]">{api.isEn ? "The target lesson is unlocked. The previous lesson is marked as skipped, not mastered." : "اتفتح الدرس المطلوب. الدرس السابق متسجل كتخطي بالاختبار، مش كإتقان للدرس."}</p>
             {!persisted ? <p role="alert" className="text-sm font-semibold text-[#B42E2A]">تعذّر الحفظ في المتصفح؛ الفتح متاح في الجلسة الحالية فقط.</p> : null}
             <button type="button" onClick={() => onOpenTarget(target.id)} className="relative z-10 min-h-11 rounded-xl bg-[#047857] px-5 text-sm font-bold text-white">{api.isEn ? "Open lesson now" : "افتح الدرس الآن ←"}</button>
@@ -151,10 +189,10 @@ export default function SkipLessonChallengeModal({ api, target, previous, onClos
         ) : (
           <div className="space-y-4 p-4 sm:p-6">
             <div className="flex items-start justify-between gap-3">
-              <div><p className="num-tabular text-xs font-bold text-[#6E4E1F]">{api.isEn ? `Unlock challenge · ${index + 1}/2` : `تحدّي فتح الدرس · ${index + 1}/2`}</p><h2 id="skip-challenge-title" className="mt-1 text-lg font-bold text-[#0F2A26]">{api.isEn ? "Prove your understanding" : "اختبر فهمك وافتح الدرس"}</h2></div>
+              <div><p className="num-tabular text-xs font-bold text-[#6E4E1F]">{api.isEn ? `Unlock challenge · ${index + 1}/${total}` : `تحدّي فتح الدرس · ${index + 1}/${total}`}</p><h2 id="skip-challenge-title" className="mt-1 text-lg font-bold text-[#0F2A26]">{api.isEn ? "Prove your understanding" : "اختبر فهمك وافتح الدرس"}</h2></div>
               <button type="button" onClick={onClose} aria-label={api.isEn ? "Close" : "إغلاق"} className="emg-icon-btn"><X size={18} /></button>
             </div>
-            <p className="text-sm leading-relaxed text-[#4B6364]">{api.isEn ? `Two unassisted questions from: ${previous.titleEn}. One incorrect answer ends the challenge.` : `سؤالان من الدرس السابق: ${previous.titleAr}. الإجابتان صح بدون تلميح؛ أي إجابة غلط تنهي التحدي.`}</p>
+            <p data-testid="skip-intro" className="text-sm leading-relaxed text-[#4B6364]">{api.isEn ? `${total} unassisted questions from: ${previous.titleEn}. Pass mark: ${passScore} of ${total}.` : `${questionsCountAr(total)} من الدرس السابق: ${previous.titleAr}. النجاح بـ ${passScore} من ${total} بدون تلميح عشان يتفتح الدرس.`}</p>
             {question ? <div data-testid="skip-question" className="space-y-3 border-t border-[#EAE8E1] pt-4">
               <p className="font-bold text-[#0F2A26]">{question.titleAr}</p>
               <p className="num-tabular whitespace-pre-line text-sm leading-relaxed text-[#0F2A26]">{question.scenarioAr}</p>
@@ -167,7 +205,7 @@ export default function SkipLessonChallengeModal({ api, target, previous, onClos
                 {question.type === "numeric" ? <input id="skip-answer" dir="ltr" inputMode="decimal" value={answer} onChange={(event) => setAnswer(event.target.value)} className="emg-input num-tabular" /> : <textarea id="skip-answer" dir="ltr" value={answer} onChange={(event) => setAnswer(event.target.value)} className="emg-textarea num-tabular min-h-24" />}
                 <button type="button" disabled={!answer.trim()} onClick={submitTyped} className="relative z-10 emg-btn emg-btn-primary text-white">تحقق من الإجابة</button>
               </div>}
-            </div> : <p>{api.isEn ? "Preparing questions..." : "بنجهّز السؤالين..."}</p>}
+            </div> : <p>{api.isEn ? "Preparing questions..." : "بنجهّز الأسئلة..."}</p>}
             <p className="flex items-center gap-1 text-xs text-[#4B6364]"><Check size={13} aria-hidden="true" />{api.isEn ? "No hints; this does not grant lesson mastery." : "بدون تلميحات، والتحدي لا يسجّل إتقانًا للدرس السابق."}</p>
           </div>
         )}

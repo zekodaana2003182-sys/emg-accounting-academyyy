@@ -166,25 +166,25 @@ const VIDEO_LINK_GROUPS: { titleAr: string; links: { labelAr: string; url: strin
   {
     titleAr: "تأسيس: الربح والكاش والمعادلة المحاسبية",
     links: [
-      { labelAr: "أحمد أبو زيد — المحاضرة الأولى (فهم المحاسبة قبل القيود)", url: "http://www.youtube.com/watch?v=ilge57WKuz8" },
-      { labelAr: "moneytalks_info — الميزانية في 4 دقائق (الأنشطة الثلاثة ومثال مصروف الجيب)", url: "http://www.youtube.com/watch?v=9LFRVooLuv8" },
+      { labelAr: "أحمد أبو زيد — المحاضرة الأولى (فهم المحاسبة قبل القيود)", url: "https://www.youtube.com/watch?v=ilge57WKuz8" },
+      { labelAr: "moneytalks_info — الميزانية في 4 دقائق (الأنشطة الثلاثة ومثال مصروف الجيب)", url: "https://www.youtube.com/watch?v=9LFRVooLuv8" },
     ],
   },
   {
     titleAr: "قيود وأستاذ وميزان مراجعة وفروع المحاسبة",
     links: [
-      { labelAr: "Mohammed A.Hassan — دورة مبادئ المحاسبة المالية (القائمة الكاملة)", url: "http://www.youtube.com/playlist?list=PLySiPMvmEyCTG5EThKH8s6mHTYkctPsj8" },
-      { labelAr: "Mohammed A.Hassan — فروع المحاسبة الـ 6", url: "http://www.youtube.com/watch?v=7FYCg_S_ZYc" },
-      { labelAr: "Mohammed A.Hassan — الدورة المحاسبية والدورة المستندية", url: "http://www.youtube.com/watch?v=E5PdALBJrBk" },
-      { labelAr: "Mohammed A.Hassan — ميزان المراجعة وأنواعه وفوائده", url: "http://www.youtube.com/watch?v=MoutOmUM8NU" },
-      { labelAr: "محاسبة أونلاين — المحاضرة الأولى (الحساب العام والفرعي وطبيعة الحسابات)", url: "http://www.youtube.com/watch?v=Nn_dCEm6ZiY" },
+      { labelAr: "Mohammed A.Hassan — دورة مبادئ المحاسبة المالية (القائمة الكاملة)", url: "https://www.youtube.com/playlist?list=PLySiPMvmEyCTG5EThKH8s6mHTYkctPsj8" },
+      { labelAr: "Mohammed A.Hassan — فروع المحاسبة الـ 6", url: "https://www.youtube.com/watch?v=7FYCg_S_ZYc" },
+      { labelAr: "Mohammed A.Hassan — الدورة المحاسبية والدورة المستندية", url: "https://www.youtube.com/watch?v=E5PdALBJrBk" },
+      { labelAr: "Mohammed A.Hassan — ميزان المراجعة وأنواعه وفوائده", url: "https://www.youtube.com/watch?v=MoutOmUM8NU" },
+      { labelAr: "محاسبة أونلاين — المحاضرة الأولى (الحساب العام والفرعي وطبيعة الحسابات)", url: "https://www.youtube.com/watch?v=Nn_dCEm6ZiY" },
     ],
   },
   {
     titleAr: "قوائم مالية ورواتب وضرائب",
     links: [
-      { labelAr: "محاسبة أونلاين — المحاسبة المالية من الصفر بالترتيب (القائمة المرتّبة)", url: "http://www.youtube.com/playlist?list=PLu_thiusDzq94YSQw43pt-PaXOkD2mq_D" },
-      { labelAr: "محاسبة أونلاين — الكورس التجميعي في 4 ساعات (القوائم + الرواتب + الضرائب)", url: "http://www.youtube.com/watch?v=K2ELU0gfkYI" },
+      { labelAr: "محاسبة أونلاين — المحاسبة المالية من الصفر بالترتيب (القائمة المرتّبة)", url: "https://www.youtube.com/playlist?list=PLu_thiusDzq94YSQw43pt-PaXOkD2mq_D" },
+      { labelAr: "محاسبة أونلاين — الكورس التجميعي في 4 ساعات (القوائم + الرواتب + الضرائب)", url: "https://www.youtube.com/watch?v=K2ELU0gfkYI" },
     ],
   },
 ];

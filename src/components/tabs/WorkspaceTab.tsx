@@ -29,9 +29,14 @@ import {
   STATEMENT_LABELS,
 } from "@/config/emgConfig";
 import { formatPercent, normalizeDigits } from "@/utils/money";
+import {
+  buildOpeningCapitalEntry,
+  hasOpeningCapital,
+} from "@/engine/openingEntry";
 import { getFeedback } from "@/data/egyptianFeedback";
 import { cn } from "@/utils/cn";
 import type { TabProps } from "@/types/ui";
+import { keyForSlug, LAB_SUB_SLUG, type RouteSubProps } from "@/utils/routeHash";
 import type { Account, NormalBalance } from "@/types/domain";
 
 /* ==========================================================================
@@ -77,7 +82,7 @@ const EMPTY_DRAFT: AccountDraft = {
   descriptionAr: "",
 };
 
-export default function WorkspaceTab({ api }: TabProps) {
+export default function WorkspaceTab({ api, routeSub, onRouteSubChange }: TabProps & RouteSubProps) {
   const { state, isEn, patchState, addAudit, showToast } = api;
 
   const [queryInput, setQueryInput] = useState("");
@@ -87,8 +92,20 @@ export default function WorkspaceTab({ api }: TabProps) {
   const [selectedCode, setSelectedCode] = useState<string | null>(null);
   const [addOpen, setAddOpen] = useState(false);
   const [reservedOpen, setReservedOpen] = useState(false);
-  const [workspaceSection, setWorkspaceSection] =
-    useState<WorkspaceSection>("company");
+  const [workspaceSection, setWorkspaceSection] = useState<WorkspaceSection>(
+    () => keyForSlug<WorkspaceSection>(LAB_SUB_SLUG, routeSub) ?? "company",
+  );
+
+  /* Hash routing: URL → section (back / forward) and section → URL. */
+  const reportRouteSub = useRef(onRouteSubChange);
+  reportRouteSub.current = onRouteSubChange;
+  useEffect(() => {
+    const requested = keyForSlug<WorkspaceSection>(LAB_SUB_SLUG, routeSub);
+    if (requested) setWorkspaceSection((current) => (current === requested ? current : requested));
+  }, [routeSub]);
+  useEffect(() => {
+    reportRouteSub.current?.(LAB_SUB_SLUG[workspaceSection]);
+  }, [workspaceSection]);
   const [ledgerAccountCode, setLedgerAccountCode] = useState<string | null>(
     null,
   );
@@ -105,6 +122,40 @@ export default function WorkspaceTab({ api }: TabProps) {
     }
   });
   const ledgerContentRef = useRef<HTMLDivElement>(null);
+  /* One-shot request to open the simulator's own ledger & statements drawer. */
+  const [simLedgerRequest, setSimLedgerRequest] = useState(false);
+
+  /* Opening balances (same logic as simulator task 1 / CAP-2026-01): recorded
+     automatically the first time the lab opens. The fixed idempotency key makes
+     this a no-op once the entry exists (refresh, backup import, re-open) and it
+     is re-recorded automatically after "clear all progress". */
+  useEffect(() => {
+    if (hasOpeningCapital(state.journalEntries ?? [])) return;
+    patchState((previous) => {
+      const current = previous.journalEntries ?? [];
+      if (hasOpeningCapital(current)) return {};
+      return { journalEntries: [...current, buildOpeningCapitalEntry()] };
+    });
+  }, [state.journalEntries, patchState]);
+
+  const openSimulatorLedger = useCallback(() => {
+    setWorkspaceSection("simulator");
+    if (state.simulatorState?.started) {
+      setSimLedgerRequest(true);
+    } else {
+      showToast(
+        isEn
+          ? "Start the simulator first — its ledger stays empty until then."
+          : "ابدأ المحاكي الأول — دفتره فاضي لحد ما تبدأ.",
+        "info",
+      );
+    }
+  }, [state.simulatorState?.started, isEn, showToast]);
+
+  const openLabLedgerStatements = useCallback(() => {
+    setLedgerLaunchView("financial");
+    setWorkspaceSection("ledger");
+  }, []);
 
   /* Debounced search (150ms) */
   useEffect(() => {
@@ -620,68 +671,6 @@ export default function WorkspaceTab({ api }: TabProps) {
               {isEn ? "Show statements" : "عرض القوائم"}
             </span>
           </button>
-          {/* Compact comparison: trial balance by totals vs by balances */}
-          <section className="emg-card emg-card-pad space-y-2">
-            <h3 className="text-sm font-bold text-[var(--emg-ink)]">
-              {isEn ? "Trial balance by totals vs by balances" : "ميزان المراجعة بالمجاميع مقابل بالأرصدة"}
-            </h3>
-            <div className="overflow-x-auto rounded-xl border border-[var(--emg-border)]">
-              <table className="w-full min-w-[480px] border-collapse text-start text-[11px]">
-                <thead>
-                  <tr className="bg-[#047857] text-white">
-                    <th className="whitespace-nowrap px-3 py-2 text-start font-bold">{isEn ? "Point" : "وجه المقارنة"}</th>
-                    <th className="whitespace-nowrap px-3 py-2 text-start font-bold">{isEn ? "By totals" : "بالمجاميع"}</th>
-                    <th className="whitespace-nowrap px-3 py-2 text-start font-bold">{isEn ? "By balances" : "بالأرصدة"}</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[var(--emg-border)]">
-                  <tr>
-                    <td className="whitespace-nowrap px-3 py-2 font-bold text-[var(--emg-ink)]">{isEn ? "Shows" : "بيعرض إيه"}</td>
-                    <td className="px-3 py-2 leading-relaxed text-[var(--emg-muted)]">{isEn ? "Total debits and credits posted to each account during the period." : "مجموع مدين ودائن كل حساب خلال الفترة كما رُحّلا فعلًا."}</td>
-                    <td className="px-3 py-2 leading-relaxed text-[var(--emg-muted)]">{isEn ? "Only the net balance of each account (debit or credit)." : "صافي رصيد كل حساب فقط في جهة واحدة (مدين أو دائن)."}</td>
-                  </tr>
-                  <tr>
-                    <td className="whitespace-nowrap px-3 py-2 font-bold text-[var(--emg-ink)]">{isEn ? "Best for" : "بنستخدمه إمتى"}</td>
-                    <td className="px-3 py-2 leading-relaxed text-[var(--emg-muted)]">{isEn ? "Tracing posting volume and hunting a missing or doubled entry." : "تتبّع حجم الترحيل واصطياد قيد ناقص أو مكرر."}</td>
-                    <td className="px-3 py-2 leading-relaxed text-[var(--emg-muted)]">{isEn ? "The compact pre-closing view that feeds the financial statements." : "الصورة المختصرة قبل الإقفال ومنها تُبنى القوائم المالية."}</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            <p className="text-[11px] leading-relaxed text-[var(--emg-muted)]">
-              {isEn
-                ? "Both must balance: total debits equal total credits. A balanced trial balance does not prove there are no errors."
-                : "الاتنين لازم يتساوى فيهم المدين والدائن، وتساوي الميزان لا يعني خلو الدفاتر من كل الأخطاء."}
-            </p>
-          </section>
-
-          {/* Quick Egyptian-market examples: VAT, withholding, payroll insurance */}
-          <section className="emg-card emg-card-pad space-y-1.5">
-            <h3 className="text-sm font-bold text-[var(--emg-ink)]">
-              {isEn ? "Quick Egyptian-market examples (EGP)" : "أمثلة سريعة من السوق المصري (بالجنيه)"}
-            </h3>
-            <ul className="space-y-1.5 text-[11px] leading-relaxed text-[var(--emg-ink)]">
-              <li className="border-b border-[#EAE8E1] pb-1.5">
-                <span className="font-bold text-[var(--emg-brand)]">{isEn ? "VAT 14%: " : "ضريبة القيمة المضافة 14%: "}</span>
-                {isEn
-                  ? "A sale of EGP 10,000.00 net carries EGP 1,400.00 VAT, invoiced at EGP 11,400.00, and the tax is not revenue."
-                  : "بيع صافي 10,000.00 جنيه ضريبته 1,400.00 والفاتورة بـ 11,400.00 جنيه، والضريبة مش إيراد للشركة."}
-              </li>
-              <li className="border-b border-[#EAE8E1] pb-1.5">
-                <span className="font-bold text-[var(--emg-brand)]">{isEn ? "Withholding tax: " : "ضريبة الخصم والإضافة: "}</span>
-                {isEn
-                  ? "A legally set percentage is withheld from supplier payments under the tax account and remitted to the Tax Authority with the periodic return."
-                  : "عند سداد فواتير خاضعة، تُخصم نسبة مقررة قانونًا من قيمة الفاتورة تحت حساب الضريبة وتُورّد لمصلحة الضرائب مع الإقرار الدوري."}
-              </li>
-              <li>
-                <span className="font-bold text-[var(--emg-brand)]">{isEn ? "Payroll insurance: " : "تأمينات الرواتب: "}</span>
-                {isEn
-                  ? "Monthly payroll deducts the employee share and adds the employer share as a company cost; both are remitted to Social Insurance on schedule."
-                  : "المرتب الشهري بيخصم حصة الموظف التأمينية ويحمّل حصة صاحب العمل كمصروف على الشركة، والاتنين بيتورّدوا للتأمينات الاجتماعية في مواعيدهم."}
-              </li>
-            </ul>
-          </section>
-
           <div ref={ledgerContentRef} className="scroll-mt-24">
             <LedgersAndTrialBalanceTab
               key={`${ledgerLaunchView}-${ledgerAccountCode ?? "default"}`}
@@ -689,6 +678,72 @@ export default function WorkspaceTab({ api }: TabProps) {
               initialAccountCode={ledgerAccountCode ?? undefined}
               initialSubView={ledgerLaunchView}
               onGoToJournal={() => setWorkspaceSection("journal")}
+              onOpenSimulatorLedger={openSimulatorLedger}
+              trialIntro={(
+                <>
+                  {/* Compact comparison: trial balance by totals vs by balances */}
+                  <section className="emg-card emg-card-pad space-y-2">
+                    <h3 className="text-sm font-bold text-[var(--emg-ink)]">
+                      {isEn ? "Trial balance by totals vs by balances" : "ميزان المراجعة بالمجاميع مقابل بالأرصدة"}
+                    </h3>
+                    <div className="overflow-x-auto rounded-xl border border-[var(--emg-border)]">
+                      <table className="w-full min-w-[480px] border-collapse text-start text-[11px]">
+                        <thead>
+                          <tr className="bg-[#047857] text-white">
+                            <th className="whitespace-nowrap px-3 py-2 text-start font-bold">{isEn ? "Point" : "وجه المقارنة"}</th>
+                            <th className="whitespace-nowrap px-3 py-2 text-start font-bold">{isEn ? "By totals" : "بالمجاميع"}</th>
+                            <th className="whitespace-nowrap px-3 py-2 text-start font-bold">{isEn ? "By balances" : "بالأرصدة"}</th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-[var(--emg-border)]">
+                          <tr>
+                            <td className="whitespace-nowrap px-3 py-2 font-bold text-[var(--emg-ink)]">{isEn ? "Shows" : "بيعرض إيه"}</td>
+                            <td className="px-3 py-2 leading-relaxed text-[var(--emg-muted)]">{isEn ? "Total debits and credits posted to each account during the period." : "مجموع مدين ودائن كل حساب خلال الفترة كما رُحّلا فعلًا."}</td>
+                            <td className="px-3 py-2 leading-relaxed text-[var(--emg-muted)]">{isEn ? "Only the net balance of each account (debit or credit)." : "صافي رصيد كل حساب فقط في جهة واحدة (مدين أو دائن)."}</td>
+                          </tr>
+                          <tr>
+                            <td className="whitespace-nowrap px-3 py-2 font-bold text-[var(--emg-ink)]">{isEn ? "Best for" : "بنستخدمه إمتى"}</td>
+                            <td className="px-3 py-2 leading-relaxed text-[var(--emg-muted)]">{isEn ? "Tracing posting volume and hunting a missing or doubled entry." : "تتبّع حجم الترحيل واصطياد قيد ناقص أو مكرر."}</td>
+                            <td className="px-3 py-2 leading-relaxed text-[var(--emg-muted)]">{isEn ? "The compact pre-closing view that feeds the financial statements." : "الصورة المختصرة قبل الإقفال ومنها تُبنى القوائم المالية."}</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    <p className="text-[11px] leading-relaxed text-[var(--emg-muted)]">
+                      {isEn
+                        ? "Both must balance: total debits equal total credits. A balanced trial balance does not prove there are no errors."
+                        : "الاتنين لازم يتساوى فيهم المدين والدائن، وتساوي الميزان لا يعني خلو الدفاتر من كل الأخطاء."}
+                    </p>
+                  </section>
+
+                  {/* Quick Egyptian-market examples: VAT, withholding, payroll insurance */}
+                  <section className="emg-card emg-card-pad space-y-1.5">
+                    <h3 className="text-sm font-bold text-[var(--emg-ink)]">
+                      {isEn ? "Quick Egyptian-market examples (EGP)" : "أمثلة سريعة من السوق المصري (بالجنيه)"}
+                    </h3>
+                    <ul className="space-y-1.5 text-[11px] leading-relaxed text-[var(--emg-ink)]">
+                      <li className="border-b border-[#EAE8E1] pb-1.5">
+                        <span className="font-bold text-[var(--emg-brand)]">{isEn ? "VAT 14%: " : "ضريبة القيمة المضافة 14%: "}</span>
+                        {isEn
+                          ? "A sale of EGP 10,000.00 net carries EGP 1,400.00 VAT, invoiced at EGP 11,400.00, and the tax is not revenue."
+                          : "بيع صافي 10,000.00 جنيه ضريبته 1,400.00 والفاتورة بـ 11,400.00 جنيه، والضريبة مش إيراد للشركة."}
+                      </li>
+                      <li className="border-b border-[#EAE8E1] pb-1.5">
+                        <span className="font-bold text-[var(--emg-brand)]">{isEn ? "Withholding tax: " : "ضريبة الخصم والإضافة: "}</span>
+                        {isEn
+                          ? "A legally set percentage is withheld from supplier payments under the tax account and remitted to the Tax Authority with the periodic return."
+                          : "عند سداد فواتير خاضعة، تُخصم نسبة مقررة قانونًا من قيمة الفاتورة تحت حساب الضريبة وتُورّد لمصلحة الضرائب مع الإقرار الدوري."}
+                      </li>
+                      <li>
+                        <span className="font-bold text-[var(--emg-brand)]">{isEn ? "Payroll insurance: " : "تأمينات الرواتب: "}</span>
+                        {isEn
+                          ? "Monthly payroll deducts the employee share and adds the employer share as a company cost; both are remitted to Social Insurance on schedule."
+                          : "المرتب الشهري بيخصم حصة الموظف التأمينية ويحمّل حصة صاحب العمل كمصروف على الشركة، والاتنين بيتورّدوا للتأمينات الاجتماعية في مواعيدهم."}
+                      </li>
+                    </ul>
+                  </section>
+                </>
+              )}
             />
           </div>
         </div>
@@ -717,6 +772,9 @@ export default function WorkspaceTab({ api }: TabProps) {
           <CompanySimulator
             api={api}
             onGoToJournal={() => setWorkspaceSection("journal")}
+            openLedgerRequest={simLedgerRequest}
+            onLedgerRequestHandled={() => setSimLedgerRequest(false)}
+            onOpenLabLedger={openLabLedgerStatements}
           />
         </div>
       )}

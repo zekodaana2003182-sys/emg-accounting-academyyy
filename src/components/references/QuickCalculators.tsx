@@ -73,6 +73,17 @@ function ResultRow({ label, value, strong = false }: { label: string; value: str
   );
 }
 
+function CalcError({ children }: { children: ReactNode }) {
+  return (
+    <p
+      role="alert"
+      className="rounded-lg border border-[var(--emg-danger)] bg-[#FDECEC] px-3 py-2 text-[11px] font-semibold leading-relaxed text-[#B42E2A]"
+    >
+      {children}
+    </p>
+  );
+}
+
 function CalcCard({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="rounded-2xl border border-[var(--emg-border)] bg-white p-4">
@@ -82,9 +93,10 @@ function CalcCard({ title, children }: { title: string; children: ReactNode }) {
   );
 }
 
-function VatCalculator({ isEn }: { isEn: boolean }) {
+function VatCalculator({ isEn, defaultRate }: { isEn: boolean; defaultRate: number }) {
   const [amount, setAmount] = useState("10000");
-  const [rate, setRate] = useState("14");
+  /* Starts from the training-tax rate saved in the settings (14% by default). */
+  const [rate, setRate] = useState(String(defaultRate));
   const [inclusive, setInclusive] = useState(false);
 
   const value = parseNum(amount);
@@ -146,8 +158,10 @@ function MarginMarkupCalculator({ isEn }: { isEn: boolean }) {
   const costValue = parseNum(cost);
   const priceValue = parseNum(price);
   const profit = priceValue - costValue;
-  const margin = priceValue > 0 ? (profit / priceValue) * 100 : 0;
-  const markup = costValue > 0 ? (profit / costValue) * 100 : 0;
+  const priceValid = priceValue > 0;
+  const costValid = costValue > 0;
+  const margin = priceValid ? (profit / priceValue) * 100 : 0;
+  const markup = costValid ? (profit / costValue) * 100 : 0;
 
   return (
     <CalcCard title={isEn ? "Margin vs Markup" : "حاسبة هامش الربح مقابل الإضافة على التكلفة"}>
@@ -155,10 +169,19 @@ function MarginMarkupCalculator({ isEn }: { isEn: boolean }) {
         <Field label={isEn ? "Cost" : "التكلفة"} value={cost} onChange={setCost} suffix="EGP" />
         <Field label={isEn ? "Selling price" : "سعر البيع"} value={price} onChange={setPrice} suffix="EGP" />
       </div>
+      {!priceValid ? (
+        <CalcError>{isEn ? "Selling price must be greater than zero." : "سعر البيع لازم يكون أكبر من صفر"}</CalcError>
+      ) : null}
       <div>
         <ResultRow label={isEn ? "Profit" : "الربح"} value={money(profit)} />
-        <ResultRow label={isEn ? "Margin (profit ÷ price)" : "هامش الربح (الربح ÷ سعر البيع)"} value={`${percentFmt.format(margin)}%`} strong />
-        <ResultRow label={isEn ? "Markup (profit ÷ cost)" : "الإضافة (الربح ÷ التكلفة)"} value={`${percentFmt.format(markup)}%`} strong />
+        {priceValid ? (
+          <ResultRow label={isEn ? "Margin (profit ÷ price)" : "هامش الربح (الربح ÷ سعر البيع)"} value={`${percentFmt.format(margin)}%`} strong />
+        ) : null}
+        <ResultRow
+          label={isEn ? "Markup (profit ÷ cost)" : "الإضافة (الربح ÷ التكلفة)"}
+          value={costValid ? `${percentFmt.format(markup)}%` : isEn ? "N/A" : "غير متاحة"}
+          strong
+        />
       </div>
       <p className="text-[10px] leading-relaxed text-[var(--emg-muted)]">
         {isEn
@@ -176,11 +199,21 @@ function TargetPriceCalculator({ isEn }: { isEn: boolean }) {
 
   const targetCostValue = parseNum(targetCost);
   const targetValue = parseNum(targetPercent);
+  /* The target percent must be above zero; a margin must also stay below 100%
+     (price = cost ÷ (1 − margin) is undefined at 100% and negative above it). */
+  const targetError =
+    targetValue <= 0
+      ? isEn
+        ? "The percent must be greater than zero."
+        : "النسبة لازم تكون أكبر من صفر"
+      : targetMode === "margin" && targetValue >= 100
+        ? isEn
+          ? "The margin must be less than 100%."
+          : "نسبة الهامش لازم تكون أقل من 100%"
+        : "";
   const targetPrice =
     targetMode === "margin"
-      ? targetValue >= 100
-        ? 0
-        : targetCostValue / (1 - targetValue / 100)
+      ? targetCostValue / (1 - targetValue / 100)
       : targetCostValue * (1 + targetValue / 100);
 
   return (
@@ -212,9 +245,13 @@ function TargetPriceCalculator({ isEn }: { isEn: boolean }) {
         <Field label={isEn ? "Cost" : "التكلفة"} value={targetCost} onChange={setTargetCost} suffix="EGP" />
         <Field label={isEn ? "Target" : "النسبة المستهدفة"} value={targetPercent} onChange={setTargetPercent} suffix="%" />
       </div>
-      <div>
-        <ResultRow label={isEn ? "Required selling price" : "سعر البيع المطلوب"} value={money(targetPrice)} strong />
-      </div>
+      {targetError ? (
+        <CalcError>{targetError}</CalcError>
+      ) : (
+        <div>
+          <ResultRow label={isEn ? "Required selling price" : "سعر البيع المطلوب"} value={money(targetPrice)} strong />
+        </div>
+      )}
       <p className="text-[10px] leading-relaxed text-[var(--emg-muted)]">
         {isEn
           ? "Margin targets divide by (1 − margin); markup targets multiply by (1 + markup)."
@@ -233,10 +270,16 @@ function DepreciationCalculator({ isEn }: { isEn: boolean }) {
   const costValue = parseNum(cost);
   const salvageValue = Math.min(parseNum(salvage), costValue);
   const lifeValue = Math.max(parseNum(life), 0);
+  const lifeValid = lifeValue >= 1;
   const depreciable = Math.max(costValue - salvageValue, 0);
-  const annual = lifeValue > 0 ? depreciable / lifeValue : 0;
+  const annual = lifeValid ? depreciable / lifeValue : 0;
   const monthly = annual / 12;
-  const accumulated = Math.min(annual * Math.max(parseNum(elapsed), 0), depreciable);
+  /* Elapsed years are capped at the useful life: an asset can never be
+     depreciated by more than its depreciable amount. */
+  const elapsedRaw = Math.max(parseNum(elapsed), 0);
+  const elapsedValue = lifeValid ? Math.min(elapsedRaw, lifeValue) : 0;
+  const elapsedCapped = lifeValid && elapsedRaw > lifeValue;
+  const accumulated = Math.min(annual * elapsedValue, depreciable);
   const bookValue = costValue - accumulated;
 
   return (
@@ -247,13 +290,26 @@ function DepreciationCalculator({ isEn }: { isEn: boolean }) {
         <Field label={isEn ? "Useful life (years)" : "العمر الإنتاجي (سنوات)"} value={life} onChange={setLife} suffix={isEn ? "yrs" : "سنة"} />
         <Field label={isEn ? "Years elapsed" : "سنوات منقضية"} value={elapsed} onChange={setElapsed} suffix={isEn ? "yrs" : "سنة"} />
       </div>
-      <div>
-        <ResultRow label={isEn ? "Depreciable amount (cost − salvage)" : "القيمة القابلة للإهلاك (التكلفة − التخريدية)"} value={money(depreciable)} />
-        <ResultRow label={isEn ? "Annual depreciation" : "القسط السنوي"} value={money(annual)} strong />
-        <ResultRow label={isEn ? "Monthly depreciation" : "القسط الشهري"} value={money(monthly)} />
-        <ResultRow label={isEn ? "Accumulated depreciation" : "مجمع الإهلاك حتى الآن"} value={money(accumulated)} />
-        <ResultRow label={isEn ? "Book value (NBV)" : "الرصيد الدفتري (NBV)"} value={money(bookValue)} strong />
-      </div>
+      {!lifeValid ? (
+        <CalcError>{isEn ? "The useful life must be at least 1 year." : "العمر الإنتاجي لازم يكون سنة على الأقل"}</CalcError>
+      ) : (
+        <>
+          <div>
+            <ResultRow label={isEn ? "Depreciable amount (cost − salvage)" : "القيمة القابلة للإهلاك (التكلفة − التخريدية)"} value={money(depreciable)} />
+            <ResultRow label={isEn ? "Annual depreciation" : "القسط السنوي"} value={money(annual)} strong />
+            <ResultRow label={isEn ? "Monthly depreciation" : "القسط الشهري"} value={money(monthly)} />
+            <ResultRow label={isEn ? "Accumulated depreciation" : "مجمع الإهلاك حتى الآن"} value={money(accumulated)} />
+            <ResultRow label={isEn ? "Book value (NBV)" : "الرصيد الدفتري (NBV)"} value={money(bookValue)} strong />
+          </div>
+          {elapsedCapped ? (
+            <p className="text-[10px] leading-relaxed text-[var(--emg-muted)]">
+              {isEn
+                ? "Years elapsed are capped at the useful life — the asset is fully depreciated."
+                : "السنوات المنقضية اتقصّت عند العمر الإنتاجي — الأصل اتهلك بالكامل."}
+            </p>
+          ) : null}
+        </>
+      )}
     </CalcCard>
   );
 }
@@ -343,7 +399,7 @@ export default function QuickCalculators({ api }: { api: AppApi }) {
         })}
       </div>
       <div className={cn(activeCalc !== "vat" && "hidden")}>
-        <VatCalculator isEn={isEn} />
+        <VatCalculator isEn={isEn} defaultRate={api.state.taxConfig.defaultRatePercent} />
       </div>
       <div className={cn(activeCalc !== "margin" && "hidden")}>
         <MarginMarkupCalculator isEn={isEn} />

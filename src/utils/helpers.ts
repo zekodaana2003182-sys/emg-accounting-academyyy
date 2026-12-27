@@ -26,7 +26,7 @@ export function downloadJson(data: unknown, filename: string): boolean {
   }
 }
 
-/** Locale-aware label helper for the optional LTR (en_core) mode. */
+/** Locale-aware label helper (the UI is Arabic-only; `isEn` is always false). */
 export function L(ar: string, en: string, isEn: boolean): string {
   return isEn ? en : ar;
 }

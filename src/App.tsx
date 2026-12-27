@@ -5,11 +5,14 @@ import OnboardingFlow from "@/components/onboarding/OnboardingFlow";
 import PreviewLessonDrawer from "@/components/onboarding/PreviewLessonDrawer";
 import LessonPlayer from "@/components/learning/LessonPlayer";
 import SkipLessonChallengeModal from "@/components/learning/SkipLessonChallengeModal";
+import LockedLessonPreviewCard from "@/components/learning/LockedLessonPreviewCard";
 import { ALL_AVAILABLE_LESSON_BY_ID } from "@/data/curriculumIndex";
-import { getFeedback } from "@/data/egyptianFeedback";
 import ErrorBoundary from "@/components/common/ErrorBoundary";
 import { getCurrentJourneyLesson, getLessonUnlock } from "@/utils/lessonUnlock";
 import { saveSkipUnlock } from "@/utils/skipUnlockStorage";
+import { countSkipChallengeQuestions } from "@/utils/questionPicker";
+import { recordDaily } from "@/utils/dailyProgress";
+import { closeLessonPreviewRoute, openLessonRoute } from "@/utils/lessonRoute";
 import { createInitialState, loadState, persistState } from "@/services/dataRepository";
 import { BASELINE_ACCOUNTS, RESERVED_EXPANSION_ACCOUNTS } from "@/config/emgConfig";
 import {
@@ -23,6 +26,14 @@ import {
   previewPeriodClose,
   validatePeriodReopen,
 } from "@/engine/financialStatements";
+import { hasOpeningCapital } from "@/engine/openingEntry";
+import {
+  buildRouteHash,
+  defaultRouteSub,
+  parseRouteHash,
+  REFERENCE_SUB_SLUG,
+  referenceSectionForSlug,
+} from "@/utils/routeHash";
 import {
   recordSkillAttempt as recordSkillAttemptEngine,
   recordSpacedReviewResult,
@@ -67,15 +78,25 @@ import type {
 export default function App() {
   const [state, setState] = useState<AppStateV1>(() => loadState());
   const [saveStatus, setSaveStatus] = useState<SaveStatus>("saved");
-  const [activeTab, setActiveTab] = useState<TabId>("home");
+  /* Deep links: the URL hash (#lab/ledger, #references/glossary …) decides the
+     first screen, so a refresh returns to the same place. */
+  const [initialRoute] = useState(() => parseRouteHash(window.location.hash));
+  const [activeTab, setActiveTab] = useState<TabId>(initialRoute?.tab ?? "home");
+  const [routeSub, setRouteSub] = useState<string | null>(initialRoute?.sub ?? null);
   const [toast, setToast] = useState<ToastMessage | null>(null);
   const [lessonOpen, setLessonOpen] = useState(false);
   const [retakeOpen, setRetakeOpen] = useState(false);
-  const [referencesSection, setReferencesSection] =
-    useState<ReferencesSection>("roles");
+  const [referencesSection, setReferencesSection] = useState<ReferencesSection>(
+    () =>
+      (initialRoute?.tab === "references"
+        ? referenceSectionForSlug(initialRoute.sub)
+        : null) ?? "roles",
+  );
   const [quickLessonId, setQuickLessonId] = useState<string | null>(null);
   const [guideOpenSignal, setGuideOpenSignal] = useState(0);
   const [skipTargetId, setSkipTargetId] = useState<string | null>(null);
+  /* Locked lesson → preview card (the lesson itself stays locked). */
+  const [previewLessonId, setPreviewLessonId] = useState<string | null>(null);
 
   const stateRef = useRef(state);
   const toastTimer = useRef<number | null>(null);
@@ -84,6 +105,21 @@ export default function App() {
   useEffect(() => {
     stateRef.current = state;
   }, [state]);
+
+  const activeTabRef = useRef<TabId>(activeTab);
+  const referencesSectionRef = useRef<ReferencesSection>(referencesSection);
+  useEffect(() => {
+    activeTabRef.current = activeTab;
+    referencesSectionRef.current = referencesSection;
+  }, [activeTab, referencesSection]);
+
+  /* The ref is updated in the same tick as the state: a freshly mounted tab
+     reports its screen from an effect that runs BEFORE any App effect, so the
+     ref must already point at the new tab (otherwise the hash gets a wrong tab). */
+  const applyActiveTab = useCallback((tab: TabId) => {
+    activeTabRef.current = tab;
+    setActiveTab(tab);
+  }, []);
 
   /* ------------------------- Persistence (debounced 200ms) ------------------------- */
   useEffect(() => {
@@ -97,10 +133,10 @@ export default function App() {
 
   /* ------------------------- Direction + motion ------------------------- */
   useEffect(() => {
-    const isEn = state.languageMode === "en_core";
-    document.documentElement.lang = isEn ? "en" : "ar";
-    document.documentElement.dir = isEn ? "ltr" : "rtl";
-  }, [state.languageMode]);
+    // The interface is always Arabic / RTL (the English LTR mode was removed).
+    document.documentElement.lang = "ar";
+    document.documentElement.dir = "rtl";
+  }, []);
 
   useEffect(() => {
     document.documentElement.dataset.reducedMotion = state.reducedMotion ? "true" : "false";
@@ -143,15 +179,10 @@ export default function App() {
     toastTimer.current = window.setTimeout(() => setToast(null), 3400);
   }, []);
 
+  /* Opens #lesson/<id>: the player when the lesson is open, the preview card when it is locked. */
   const openLesson = useCallback((lessonId: string) => {
-    const access = getLessonUnlock(lessonId, stateRef.current);
-    if (!access.unlocked) {
-      const current = stateRef.current;
-      showToast(`${getFeedback("locked", current.explanationTone, current.languageMode === "en_core")} ${current.languageMode === "en_core" ? access.reasonEn : access.reasonAr}`, "info");
-      return;
-    }
-    window.location.hash = `lesson/${encodeURIComponent(lessonId)}`;
-  }, [showToast]);
+    openLessonRoute(lessonId);
+  }, []);
 
   const openSkipChallenge = useCallback((lessonId: string) => {
     const access = getLessonUnlock(lessonId, stateRef.current);
@@ -159,14 +190,21 @@ export default function App() {
       if (!access.lesson) showToast(access.reasonAr, "info");
       return;
     }
+    // Any locked lesson can be opened by solving questions of its direct previous lesson —
+    // even when that lesson is locked too. With no questions to ask yet, show the preview card
+    // (it says the questions are still being prepared).
+    if (countSkipChallengeQuestions(access.previousLesson) === 0) {
+      openLessonRoute(lessonId);
+      return;
+    }
     setSkipTargetId(lessonId);
   }, [showToast]);
 
   const closeSkipChallenge = useCallback(() => setSkipTargetId(null), []);
-  const completeSkipChallenge = useCallback((targetId: string, previousId: string) => {
+  const completeSkipChallenge = useCallback((targetId: string, previousId: string, result: { score: number; total: number }) => {
     const access = getLessonUnlock(targetId, stateRef.current);
     if (!access.lesson || access.previousLesson?.id !== previousId) return { ok: false, persisted: false };
-    const saved = saveSkipUnlock(targetId, previousId);
+    const saved = saveSkipUnlock(targetId, previousId, result);
     if (saved.ok) setState((previous) => ({ ...previous }));
     return saved;
   }, []);
@@ -174,16 +212,30 @@ export default function App() {
     setSkipTargetId(null);
     openLesson(lessonId);
   }, [openLesson]);
+  const closeLessonPreview = useCallback(() => {
+    setPreviewLessonId(null);
+    closeLessonPreviewRoute();
+  }, []);
+  /* Replace the card with another lesson (replaceState: no extra history entry). */
+  const navigateFromPreview = useCallback((lessonId: string) => {
+    setPreviewLessonId(null);
+    openLessonRoute(lessonId, { replace: true });
+  }, []);
+  const startSkipFromPreview = useCallback((lessonId: string) => {
+    setPreviewLessonId(null);
+    closeLessonPreviewRoute();
+    setSkipTargetId(lessonId);
+  }, []);
   const returnToCurrentLesson = useCallback(() => {
     const lesson = getCurrentJourneyLesson(stateRef.current);
     setSkipTargetId(null);
-    setActiveTab("home");
+    applyActiveTab("home");
     if (lesson) openLesson(lesson.id);
     else window.location.hash = "journey";
   }, [openLesson]);
 
   const returnToJourney = useCallback(() => {
-    setActiveTab("home");
+    applyActiveTab("home");
     window.location.hash = "journey";
   }, []);
 
@@ -194,20 +246,30 @@ export default function App() {
       const match = /^#lesson\/([a-zA-Z0-9_-]+)$/.exec(hash);
       if (match) {
         const access = getLessonUnlock(match[1], stateRef.current);
-        if (!access.unlocked) {
-          const current = stateRef.current;
-          showToast(`${getFeedback("locked", current.explanationTone, current.languageMode === "en_core")} ${current.languageMode === "en_core" ? access.reasonEn : access.reasonAr}`, "info");
+        if (!access.lesson) {
+          showToast(access.reasonAr, "info");
           window.location.replace("#journey");
           return;
         }
+        if (!access.unlocked) {
+          // Locked: never open the player — show the preview card over the current screen.
+          if (routeLessonRef.current !== null) {
+            routeLessonRef.current = null;
+            setQuickLessonId(null);
+          }
+          setPreviewLessonId(match[1]);
+          return;
+        }
+        setPreviewLessonId(null);
         if (routeLessonRef.current !== match[1]) {
           routeLessonRef.current = match[1];
           setQuickLessonId(match[1]);
           window.scrollTo({ top: 0, behavior: "instant" });
         }
       } else {
+        setPreviewLessonId(null);
         if (hash.startsWith("#lesson/")) {
-          showToast(stateRef.current.languageMode === "en_core" ? "Lesson not found." : "الدرس غير موجود.", "info");
+          showToast("الدرس غير موجود.", "info");
           window.location.replace("#journey");
         }
         if (routeLessonRef.current !== null) {
@@ -222,29 +284,95 @@ export default function App() {
     return () => window.removeEventListener("hashchange", syncLessonHash);
   }, [state.onboardingCompleted, showToast]);
 
+  /* ------------------------- Hash routing ------------------------- */
+  const writeRouteHash = useCallback((tab: TabId, sub: string | null) => {
+    const next = buildRouteHash(tab, sub);
+    if (window.location.hash !== next) window.location.hash = next;
+  }, []);
+
+  /* back / forward / manual hash edits → screen state */
+  useEffect(() => {
+    if (!state.onboardingCompleted) return;
+    const syncRouteFromHash = () => {
+      const parsed = parseRouteHash(window.location.hash);
+      if (!parsed) return; // lesson routes are handled by the effect above
+      applyActiveTab(parsed.tab);
+      setRouteSub(parsed.sub);
+      if (parsed.tab === "references") {
+        const section = referenceSectionForSlug(parsed.sub);
+        if (section) setReferencesSection(section);
+      }
+    };
+    window.addEventListener("hashchange", syncRouteFromHash);
+    return () => window.removeEventListener("hashchange", syncRouteFromHash);
+  }, [state.onboardingCompleted]);
+
+  /* a tab reports the internal screen it shows → hash follows */
+  const handleRouteSubChange = useCallback((sub: string | null) => {
+    setRouteSub(sub);
+    // A lesson route (#lesson/<id> → the player or the locked-lesson preview card) always wins:
+    // a tab that (re)mounts underneath it must not overwrite the hash and close the card.
+    if (window.location.hash.startsWith("#lesson/")) return;
+    const tab = activeTabRef.current;
+    const next = buildRouteHash(tab, sub);
+    if (window.location.hash === next) return;
+    const current = parseRouteHash(window.location.hash);
+    const hasDefaultScreen = defaultRouteSub(tab, referencesSectionRef.current) !== null;
+    if (hasDefaultScreen && current && current.tab === tab && current.sub === null) {
+      // A bare "#lab" is just being normalised to its default screen
+      // (the challenges hub is a real screen, so it is never replaced).
+      window.history.replaceState(null, "", next);
+    } else {
+      window.location.hash = next;
+    }
+  }, []);
+
   const handleTabChange = useCallback(
     (tab: TabId) => {
-      setActiveTab(tab);
+      if (tab !== activeTabRef.current) {
+        const sub = defaultRouteSub(tab, referencesSectionRef.current);
+        applyActiveTab(tab);
+        setRouteSub(sub);
+        writeRouteHash(tab, sub);
+      }
       window.scrollTo({ top: 0, behavior: stateRef.current.reducedMotion ? "auto" : "smooth" });
     },
-    [],
+    [writeRouteHash],
   );
 
   const openPreviewLesson = useCallback(() => setLessonOpen(true), []);
   const closePreviewLesson = useCallback(() => setLessonOpen(false), []);
   const retakeDiagnostic = useCallback(() => setRetakeOpen(true), []);
 
+  const handleReferencesSectionChange = useCallback(
+    (section: ReferencesSection) => {
+      setReferencesSection(section);
+      const sub = REFERENCE_SUB_SLUG[section];
+      setRouteSub(sub);
+      if (activeTabRef.current === "references") writeRouteHash("references", sub);
+    },
+    [writeRouteHash],
+  );
+
   const openReferencesSection = useCallback((section: ReferencesSection) => {
+    const sub = REFERENCE_SUB_SLUG[section];
     setReferencesSection(section);
-    setActiveTab("references");
+    applyActiveTab("references");
+    setRouteSub(sub);
+    writeRouteHash("references", sub);
     window.scrollTo({ top: 0, behavior: stateRef.current.reducedMotion ? "auto" : "smooth" });
-  }, []);
+  }, [writeRouteHash]);
 
   const openUserGuide = useCallback(() => {
-    setActiveTab("profile");
+    if (activeTabRef.current !== "profile") {
+      const sub = defaultRouteSub("profile", referencesSectionRef.current);
+      applyActiveTab("profile");
+      setRouteSub(sub);
+      writeRouteHash("profile", sub);
+    }
     setGuideOpenSignal((n) => n + 1);
     window.scrollTo({ top: 0, behavior: stateRef.current.reducedMotion ? "auto" : "smooth" });
-  }, []);
+  }, [writeRouteHash]);
 
   /* ------------------------- Journal lab actions ------------------------- */
   const saveJournalDraft = useCallback(
@@ -401,7 +529,12 @@ export default function App() {
     if (hasSamplePracticeEntries(entries)) {
       return { ok: false as const, message: "القيود التجريبية مضافة مسبقًا." };
     }
-    const samples = buildSamplePracticeEntries();
+    /* SAMPLE-001 is the same capital deposit as the automatic opening entry,
+       so it is skipped when capital is already recorded (never counted twice). */
+    const capitalAlreadyRecorded = hasOpeningCapital(entries);
+    const samples = buildSamplePracticeEntries().filter(
+      (sample) => !(capitalAlreadyRecorded && sample.id === "SAMPLE-001"),
+    );
     setState((previous) => {
       const currentEntries = previous.journalEntries ?? [];
       const existingKeys = new Set(currentEntries.map((entry) => entry.idempotencyKey));
@@ -414,11 +547,18 @@ export default function App() {
     });
     addAudit({
       actionType: "sample_entries_seeded",
-      summaryAr: "تم إدراج 3 قيود تجريبية للاستكشاف",
+      summaryAr: capitalAlreadyRecorded
+        ? "تم إدراج قيدين تجريبيين (رأس المال مسجّل افتتاحيًا)"
+        : "تم إدراج 3 قيود تجريبية للاستكشاف",
       beforeValue: "غير مضافة",
-      afterValue: "SAMPLE-001 · SAMPLE-002 · SAMPLE-003",
+      afterValue: samples.map((sample) => sample.id).join(" · "),
     });
-    return { ok: true as const, message: "تم إدراج 3 قيود تجريبية" };
+    return {
+      ok: true as const,
+      message: capitalAlreadyRecorded
+        ? "تم إدراج قيدين تجريبيين (رأس المال مسجّل افتتاحيًا)"
+        : "تم إدراج 3 قيود تجريبية",
+    };
   }, [addAudit]);
 
   const recordSkillAttempt = useCallback(
@@ -488,6 +628,7 @@ export default function App() {
         passed,
         new Date().toISOString(),
       );
+      recordDaily("reviews", 1, stateRef.current.dailyMinutes);
       setState((previous) => ({
         ...previous,
         skillProgress: {
@@ -511,6 +652,7 @@ export default function App() {
     (lessonId: string) => {
       const current = stateRef.current;
       if ((current.completedLessonIds ?? []).includes(lessonId)) return;
+      recordDaily("lessons", 1, current.dailyMinutes);
       setState((previous) => ({
         ...previous,
         completedLessonIds: [
@@ -1442,7 +1584,8 @@ export default function App() {
     });
   }, [addAudit]);
 
-  const isEn = state.languageMode === "en_core";
+  /* The English (LTR) interface mode was removed: the UI is always Arabic. */
+  const isEn = false;
 
   const api: AppApi = useMemo(
     () => ({
@@ -1535,7 +1678,9 @@ export default function App() {
 
   const handleResetComplete = useCallback(() => {
     setState(createInitialState());
-    setActiveTab("home");
+    applyActiveTab("home");
+    setRouteSub(null);
+    writeRouteHash("home", null);
     setQuickLessonId(null);
     routeLessonRef.current = null;
     if (window.location.hash.startsWith("#lesson/")) window.location.replace("#journey");
@@ -1543,7 +1688,7 @@ export default function App() {
     setRetakeOpen(false);
     setSkipTargetId(null);
     showToast("تم مسح كل البيانات والبدء من الصفر.", "success");
-  }, [showToast]);
+  }, [showToast, writeRouteHash]);
 
   const needsOnboarding = !state.onboardingCompleted;
   const showOnboarding = needsOnboarding || retakeOpen;
@@ -1578,6 +1723,17 @@ export default function App() {
   const skipPrevious = skipTarget ? getLessonUnlock(skipTarget.id, state).previousLesson : null;
   const skipNode = skipTarget && skipPrevious ? <SkipLessonChallengeModal key={skipTarget.id} api={api} target={skipTarget} previous={skipPrevious} onClose={closeSkipChallenge} onPassed={completeSkipChallenge} onOpenTarget={openSkippedTarget} onReturnCurrent={returnToCurrentLesson} /> : null;
 
+  const previewNode = previewLessonId ? (
+    <LockedLessonPreviewCard
+      key={previewLessonId}
+      api={api}
+      lessonId={previewLessonId}
+      onClose={closeLessonPreview}
+      onNavigateLesson={navigateFromPreview}
+      onStartSkip={startSkipFromPreview}
+    />
+  ) : null;
+
   if (showOnboarding) {
     return (
       <div className="fixed inset-0 z-50 overflow-y-auto bg-[var(--emg-bg)]">
@@ -1610,7 +1766,9 @@ export default function App() {
           activeTab={activeTab}
           onTabChange={handleTabChange}
           referencesSection={referencesSection}
-          onReferencesSectionChange={setReferencesSection}
+          onReferencesSectionChange={handleReferencesSectionChange}
+          routeSub={routeSub}
+          onRouteSubChange={handleRouteSubChange}
           onOpenLesson={openLesson}
           onOpenUserGuide={openUserGuide}
           guideOpenSignal={guideOpenSignal}
@@ -1620,6 +1778,7 @@ export default function App() {
       </ErrorBoundary>
       <PreviewLessonDrawer open={lessonOpen} onClose={closePreviewLesson} api={api} />
       {skipNode}
+      {previewNode}
       {toastNode}
     </>
   );

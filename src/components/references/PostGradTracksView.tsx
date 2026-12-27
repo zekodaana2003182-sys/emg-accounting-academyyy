@@ -98,6 +98,12 @@ export default function PostGradTracksView({
   );
 
   const checkedSet = useMemo(() => new Set(checkedIds), [checkedIds]);
+  /* "X / 18" counts only questions that exist in the bank; any older marks in
+     emg_interview_checked_v1 are kept in storage untouched. */
+  const reviewedCount = useMemo(
+    () => INTERVIEW_QUESTIONS.filter((item) => checkedSet.has(item.id)).length,
+    [checkedSet],
+  );
 
   const filteredQuestions = useMemo(() => {
     const normalized = query.trim().toLowerCase();
@@ -148,7 +154,7 @@ export default function PostGradTracksView({
             </p>
           </div>
           <span className="num-tabular emg-badge emg-badge-gold shrink-0" dir="ltr">
-            {checkedIds.length}/{INTERVIEW_QUESTIONS.length}{" "}
+            {reviewedCount}/{INTERVIEW_QUESTIONS.length}{" "}
             {isEn ? "reviewed" : "تمت مراجعته"}
           </span>
         </div>
@@ -430,14 +436,14 @@ export default function PostGradTracksView({
                 {isEn ? "Self-review progress" : "تقدّمك في مراجعة الأسئلة"}
               </span>
               <span className="num-tabular font-bold text-[var(--emg-brand)]" dir="ltr">
-                {checkedIds.length} / {INTERVIEW_QUESTIONS.length}
+                {reviewedCount} / {INTERVIEW_QUESTIONS.length}
               </span>
             </div>
             <div className="emg-progress-track mt-2">
               <span
                 className="emg-progress-fill"
                 style={{
-                  transform: `scaleX(${checkedIds.length / INTERVIEW_QUESTIONS.length})`,
+                  transform: `scaleX(${reviewedCount / INTERVIEW_QUESTIONS.length})`,
                 }}
               />
             </div>
@@ -510,9 +516,6 @@ export default function PostGradTracksView({
                   INTERVIEW_QUESTIONS.findIndex((q) => q.id === item.id) + 1;
                 const open = expandedQuestionId === item.id;
                 const checked = checkedSet.has(item.id);
-                const linkedLesson = item.relatedLessonId
-                  ? ALL_AVAILABLE_LESSON_BY_ID.get(item.relatedLessonId)
-                  : undefined;
 
                 return (
                   <article
@@ -620,15 +623,6 @@ export default function PostGradTracksView({
                               {checked ? "راجعته ✓" : "علّمه كـ راجعته"}
                             </button>
 
-                            {linkedLesson && onOpenLesson ? (
-                              <LessonAccessButton lessonId={linkedLesson.id} api={api} label={isEn ? `Review Lesson ${linkedLesson.order}` : `راجع الدرس ${linkedLesson.order}`} onOpenLesson={onOpenLesson} />
-                            ) : linkedLesson ? (
-                              <span className="num-tabular emg-badge">
-                                {isEn
-                                  ? `Lesson ${linkedLesson.order}`
-                                  : `الدرس ${linkedLesson.order}`}
-                              </span>
-                            ) : null}
                           </div>
                         </div>
                       </div>

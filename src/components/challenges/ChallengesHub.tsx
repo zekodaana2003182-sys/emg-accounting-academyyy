@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Crosshair, ListChecks, NotebookPen, Trophy } from "lucide-react";
 import MillionaireGame from "@/components/challenges/MillionaireGame";
 import TrapGame from "@/components/challenges/TrapGame";
@@ -8,6 +8,7 @@ import { ACADEMY_TRACKS, ACADEMY_TRACK_BY_ID, isTrackId, type TrackId } from "@/
 import { getMistakes } from "@/utils/mistakeLog";
 import { cn } from "@/utils/cn";
 import type { AppApi } from "@/types/ui";
+import { CHALLENGE_SUB_SLUG, type RouteSubProps } from "@/utils/routeHash";
 
 /* ==========================================================================
    ChallengesHub — تبويب التحديات
@@ -18,12 +19,36 @@ import type { AppApi } from "@/types/ui";
 
 type OpenGame = "none" | "millionaire" | "trap" | "unitPicker" | "unit";
 
+function openGameForSlug(slug: string | null | undefined): OpenGame {
+  if (slug === CHALLENGE_SUB_SLUG.millionaire) return "millionaire";
+  if (slug === CHALLENGE_SUB_SLUG.trap) return "trap";
+  if (slug === CHALLENGE_SUB_SLUG.unitPicker) return "unitPicker";
+  return "none";
+}
+
+function slugForGame(game: OpenGame): string | null {
+  return game === "none" ? null : CHALLENGE_SUB_SLUG[game];
+}
+
 const CARD_BUTTON =
   "cursor-pointer w-full text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40 hover:border-[#047857]/40 active:scale-[0.98] transition";
 
-export default function ChallengesHub({ api }: { api: AppApi }) {
+export default function ChallengesHub({ api, routeSub, onRouteSubChange }: { api: AppApi } & RouteSubProps) {
   const { state, isEn, openTab } = api;
-  const [openGame, setOpenGame] = useState<OpenGame>("none");
+  const [openGame, setOpenGame] = useState<OpenGame>(() => openGameForSlug(routeSub));
+
+  /* Hash routing: URL → open game (back / forward) and open game → URL. */
+  const reportRouteSub = useRef(onRouteSubChange);
+  reportRouteSub.current = onRouteSubChange;
+  useEffect(() => {
+    const requested = openGameForSlug(routeSub);
+    setOpenGame((current) =>
+      slugForGame(current) === slugForGame(requested) ? current : requested,
+    );
+  }, [routeSub]);
+  useEffect(() => {
+    reportRouteSub.current?.(slugForGame(openGame));
+  }, [openGame]);
   const [unitTrackId, setUnitTrackId] = useState<TrackId>(() =>
     isTrackId(state.selectedTrackId) ? state.selectedTrackId : "core",
   );

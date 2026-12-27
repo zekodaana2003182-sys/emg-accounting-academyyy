@@ -11,7 +11,7 @@ export type NormalBalance = "debit" | "credit";
 
 export type ExplanationTone = "colleague" | "calm_lecturer" | "direct_pro";
 
-export type LearningLanguageMode = "ar_egy_ar_terms" | "ar_egy_en_terms" | "en_core";
+export type LearningLanguageMode = "ar_egy_ar_terms" | "ar_egy_en_terms";
 
 export type UserStartingTrack = "absolute_beginner" | "rusty_grad" | "working_accountant";
 

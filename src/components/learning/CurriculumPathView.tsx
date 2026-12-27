@@ -22,6 +22,8 @@ import { getFeedback, pickEgyptianFeedback } from "@/data/egyptianFeedback";
 import { getTrackIdForLesson } from "@/data/tracks";
 import { resolveTrackMode } from "@/utils/trackMode";
 import { getCurrentJourneyLesson, getLessonUnlock, isLessonMastered, wasLessonSkipped } from "@/utils/lessonUnlock";
+import { openLessonRoute } from "@/utils/lessonRoute";
+import { readSkipUnlocks } from "@/utils/skipUnlockStorage";
 import { cn } from "@/utils/cn";
 import type { AppApi } from "@/types/ui";
 
@@ -149,6 +151,9 @@ export default function CurriculumPathView({
     }
   };
 
+  /* Lessons opened by passing the unlock challenge (shown with a badge until mastered 2/2). */
+  const skipUnlocks = readSkipUnlocks();
+
   const handleTapLesson = (item: CurriculumBlueprintItem) => {
     const access = getLessonUnlock(item.id, state);
     if (!access.unlocked) {
@@ -156,10 +161,8 @@ export default function CurriculumPathView({
       window.setTimeout(() => {
         setShakeLessonId((current) => (current === item.id ? null : current));
       }, 380);
-      api.showToast(
-        `${getFeedback("locked", state.explanationTone, isEn)} ${isEn ? access.reasonEn : access.reasonAr}`,
-        "info",
-      );
+      // Locked → preview card (the lesson itself stays locked).
+      openLessonRoute(item.id);
       return;
     }
     onOpenLesson(item.id);
@@ -363,6 +366,10 @@ export default function CurriculumPathView({
                         REQUIRED_DISTINCT_CONTEXTS,
                       );
                       const access = getLessonUnlock(item.id, state);
+                      // One unified reason for every locked lesson: "مقفول: حل أسئلة درس <N-1> لفتحه".
+                      const lockReasonText = access.previousLesson
+                        ? `مقفول: حل أسئلة درس ${access.previousLesson.order} لفتحه`
+                        : "مقفول";
 
                       let statusText: string | null = null;
                       let statusTone = "text-[var(--emg-muted)]";
@@ -448,21 +455,23 @@ export default function CurriculumPathView({
                                     {statusText}
                                   </span>
                                 ) : null}
+                                {skipUnlocks[item.id] && !mastered ? <span data-testid="skip-opened-badge" className="rounded-full bg-[var(--emg-surface-alt)] px-2 py-0.5 text-[10px] font-bold text-[#6E4E1F]">اتفتح باختبار التخطي</span> : null}
                                 {wasLessonSkipped(item.id) && !mastered ? <span className="font-semibold text-[#6E4E1F]">{isEn ? "Skipped by challenge · not mastered" : "تم التخطي بالاختبار · لم يُسجّل إتقان"}</span> : null}
                                 {!access.unlocked ? (
                                   access.previousLesson ? (
                                     <button
                                       type="button"
+                                      data-testid="lock-reason"
                                       onClick={() => goToLesson(access.previousLesson!.id)}
-                                      className="inline-flex cursor-pointer items-start gap-1 rounded-md font-medium text-[var(--emg-muted)] underline decoration-[var(--emg-border)] underline-offset-4 transition hover:text-[var(--emg-brand)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40"
+                                      className="flex w-full cursor-pointer items-start gap-1 rounded-md font-medium text-[var(--emg-muted)] underline decoration-[var(--emg-border)] underline-offset-4 transition hover:text-[var(--emg-brand)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40"
                                     >
                                       <Lock size={12} className={cn("mt-0.5 shrink-0", shakeLessonId === item.id && "emg-lock-shake")} aria-hidden="true" />
-                                      {isEn ? access.reasonEn : access.reasonAr}
+                                      {lockReasonText}
                                     </button>
                                   ) : (
-                                    <span className="inline-flex items-start gap-1 font-medium text-[var(--emg-muted)]">
+                                    <span data-testid="lock-reason" className="flex w-full items-start gap-1 font-medium text-[var(--emg-muted)]">
                                       <Lock size={12} className={cn("mt-0.5 shrink-0", shakeLessonId === item.id && "emg-lock-shake")} aria-hidden="true" />
-                                      {isEn ? access.reasonEn : access.reasonAr}
+                                      {lockReasonText}
                                     </span>
                                   )
                                 ) : null}

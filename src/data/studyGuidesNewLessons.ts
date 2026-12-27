@@ -5,13 +5,13 @@
 import type { LessonStudyGuide } from "../types/studyGuide";
 
 const LINKS_B = [
-  { labelAr: "Mohammed A.Hassan — دورة مبادئ المحاسبة المالية (القائمة الكاملة)", url: "http://www.youtube.com/playlist?list=PLySiPMvmEyCTG5EThKH8s6mHTYkctPsj8", lang: "ar" as const, type: "video" as const },
-  { labelAr: "Mohammed A.Hassan — الدورة المحاسبية والدورة المستندية", url: "http://www.youtube.com/watch?v=E5PdALBJrBk", lang: "ar" as const, type: "video" as const },
-  { labelAr: "محاسبة أونلاين — المحاضرة الأولى (الحساب العام والفرعي وطبيعة الحسابات)", url: "http://www.youtube.com/watch?v=Nn_dCEm6ZiY", lang: "ar" as const, type: "video" as const },
+  { labelAr: "Mohammed A.Hassan — دورة مبادئ المحاسبة المالية (القائمة الكاملة)", url: "https://www.youtube.com/playlist?list=PLySiPMvmEyCTG5EThKH8s6mHTYkctPsj8", lang: "ar" as const, type: "video" as const },
+  { labelAr: "Mohammed A.Hassan — الدورة المحاسبية والدورة المستندية", url: "https://www.youtube.com/watch?v=E5PdALBJrBk", lang: "ar" as const, type: "video" as const },
+  { labelAr: "محاسبة أونلاين — المحاضرة الأولى (الحساب العام والفرعي وطبيعة الحسابات)", url: "https://www.youtube.com/watch?v=Nn_dCEm6ZiY", lang: "ar" as const, type: "video" as const },
 ];
 const LINKS_C = [
-  { labelAr: "محاسبة أونلاين — المحاسبة المالية من الصفر بالترتيب (القائمة المرتّبة)", url: "http://www.youtube.com/playlist?list=PLu_thiusDzq94YSQw43pt-PaXOkD2mq_D", lang: "ar" as const, type: "video" as const },
-  { labelAr: "محاسبة أونلاين — الكورس التجميعي في 4 ساعات (القوائم + الرواتب + الضرائب)", url: "http://www.youtube.com/watch?v=K2ELU0gfkYI", lang: "ar" as const, type: "video" as const },
+  { labelAr: "محاسبة أونلاين — المحاسبة المالية من الصفر بالترتيب (القائمة المرتّبة)", url: "https://www.youtube.com/playlist?list=PLu_thiusDzq94YSQw43pt-PaXOkD2mq_D", lang: "ar" as const, type: "video" as const },
+  { labelAr: "محاسبة أونلاين — الكورس التجميعي في 4 ساعات (القوائم + الرواتب + الضرائب)", url: "https://www.youtube.com/watch?v=K2ELU0gfkYI", lang: "ar" as const, type: "video" as const },
 ];
 
 function guide(

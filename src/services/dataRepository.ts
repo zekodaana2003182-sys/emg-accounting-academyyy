@@ -26,7 +26,7 @@ let memoryState: AppStateV1 | null = null;
 
 const DEMO_ROLES: DemoRole[] = ["OWNER", "ADMIN", "INSTRUCTOR", "STUDENT", "REVIEWER"];
 const TONES = ["colleague", "calm_lecturer", "direct_pro"] as const;
-const LANGUAGE_MODES = ["ar_egy_ar_terms", "ar_egy_en_terms", "en_core"] as const;
+const LANGUAGE_MODES = ["ar_egy_ar_terms", "ar_egy_en_terms"] as const;
 const TRACKS = ["absolute_beginner", "rusty_grad", "working_accountant"] as const;
 const PATHWAYS = ["pre_employment", "post_employment"] as const;
 const TAX_TREATMENTS: TaxTreatment[] = ["standard", "zero_rated", "exempt", "special"];
@@ -463,11 +463,23 @@ export function normalizeAppState(state: AppStateV1): AppStateV1 {
   };
 }
 
+/**
+ * One-way legacy migration: the removed English (LTR) interface mode is mapped
+ * to "ar_egy_en_terms" (Arabic RTL interface + English accounting terms).
+ * Applied to stored state and to imported backups BEFORE validation.
+ */
+export function migrateLegacyLanguageMode<T>(value: T): T {
+  if (isRecord(value) && (value.languageMode as unknown) === "en_core") {
+    return { ...value, languageMode: "ar_egy_en_terms" } as T;
+  }
+  return value;
+}
+
 export function loadState(): AppStateV1 {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (raw) {
-      const parsed: unknown = JSON.parse(raw);
+      const parsed: unknown = migrateLegacyLanguageMode(JSON.parse(raw));
       if (isAppStateV1(parsed)) {
         memoryState = normalizeAppState(parsed);
         return memoryState;
