@@ -22,6 +22,9 @@ const SRC: Record<ZeroSumLogoVariant, string> = {
   reversed: "/brand/trimmed/zerosum-reversed-2048-trimmed.png",
 };
 
+/* Natural pixel size of the trimmed wordmark PNGs (all four variants share it). */
+const LOGO_NATURAL = { width: 1860, height: 251 } as const;
+
 const HEIGHT: Record<ZeroSumLogoSize, string> = {
   sm: "h-7",
   md: "h-9",
@@ -58,21 +61,25 @@ export default function ZeroSumLogo({
     );
   }
 
+  /* Explicit intrinsic size + aspect-ratio: the wrapper keeps its real width even before
+     the PNG has decoded (it used to collapse to ~1px) and the wordmark is never clipped. */
   const imgClass = cn(
     "block w-auto shrink-0 object-contain",
     HEIGHT[size],
     className,
   );
+  const imgSize = { width: LOGO_NATURAL.width, height: LOGO_NATURAL.height, style: { aspectRatio: `${LOGO_NATURAL.width} / ${LOGO_NATURAL.height}` } } as const;
 
   if (variant === "auto") {
     return (
-      <span className="inline-flex shrink-0 items-center overflow-hidden">
+      <span dir="ltr" className="inline-flex shrink-0 items-center">
         <img
           src={SRC.light}
           alt="ZeroSum"
           className={cn(imgClass, "zerosum-logo-light")}
           onError={() => setFailed(true)}
           draggable={false}
+          {...imgSize}
         />
         <img
           src={SRC.dark}
@@ -80,6 +87,7 @@ export default function ZeroSumLogo({
           className={cn(imgClass, "zerosum-logo-dark")}
           onError={() => setFailed(true)}
           draggable={false}
+          {...imgSize}
         />
       </span>
     );
@@ -87,8 +95,9 @@ export default function ZeroSumLogo({
 
   return (
     <span
+      dir="ltr"
       className={cn(
-        "inline-flex shrink-0 items-center overflow-hidden",
+        "inline-flex shrink-0 items-center",
         variant === "reversed" && "rounded-md",
       )}
     >
@@ -98,6 +107,7 @@ export default function ZeroSumLogo({
         className={imgClass}
         onError={() => setFailed(true)}
         draggable={false}
+        {...imgSize}
       />
     </span>
   );

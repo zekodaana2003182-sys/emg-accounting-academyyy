@@ -1,4 +1,6 @@
+import CodeText from "@/components/common/CodeText";
 import { useCallback, useEffect, useMemo, useState } from "react";
+import DateFormatHint from "@/components/common/DateFormatHint";
 import {
   AlertTriangle,
   ArrowDownLeft,
@@ -863,8 +865,8 @@ export default function JournalEntryEditor({
               : "كل المبالغ بالجنيه المصري وتُحفظ كوحدات صحيحة (بريزات)."}
           </p>
         </div>
-        <span className="num-tabular emg-badge" dir="ltr">
-          JE-DRAFT
+        <span className="emg-badge">
+          <CodeText code="JE-DRAFT" />
         </span>
       </div>
 
@@ -906,12 +908,13 @@ export default function JournalEntryEditor({
           </label>
           <input
             id="entry-date"
-            type="date"
+            type="date" dir="ltr" aria-describedby="entry-date-fmt"
             className="emg-input num-tabular"
             value={dateISO}
             onChange={(event) => updateTextField("dateISO", event.target.value)}
             disabled={readOnly}
           />
+<DateFormatHint id="entry-date-fmt" />
         </div>
         <div>
           <label className="emg-label" htmlFor="entry-description">

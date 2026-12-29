@@ -1,4 +1,8 @@
+import { AsideText } from "@/components/common/BidiText";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import type { ComponentProps } from "react";
+import { RichTextLessonScope } from "@/components/learning/RichText";
+import FormulaBox from "@/components/common/FormulaBox";
 import {
   AlertTriangle,
   BookOpen,
@@ -151,7 +155,7 @@ function buildSearchUrl(kind: "web" | "video", query: string): string {
   return `https://www.google.com/search?q=${encoded}`;
 }
 
-export default function LessonStudyGuidePanel({
+function LessonStudyGuidePanelInner({
   api,
   lessonId,
   lessonTitleAr,
@@ -386,7 +390,7 @@ export default function LessonStudyGuidePanel({
                         className="border-b border-[#EAE8E1] py-3 first:pt-1 last:border-b-0"
                       >
                         <h4 className="text-xs font-bold text-[var(--emg-brand)]">
-                          <span dir="ltr" className="num-tabular">{idx + 1})</span> {stripLeadNum(concept.titleAr)}
+                          <span dir="ltr" className="num-tabular">{idx + 1})</span> <AsideText text={stripLeadNum(concept.titleAr)} />
                         </h4>
                         <p className="mt-1 text-xs leading-relaxed text-[var(--emg-ink)]">
                           <RichText api={api} text={concept.explanationAr} />
@@ -415,19 +419,18 @@ export default function LessonStudyGuidePanel({
                         className="border-b border-[#EAE8E1] py-3 last:border-b-0"
                       >
                         <p className="text-xs font-bold text-[var(--emg-ink)]">
-                          {rule.labelAr}
+                          <AsideText text={rule.labelAr} />
                         </p>
-                        {rule.expressionLtr ? (
-                          <code
-                            dir="ltr"
-                            className="num-tabular mt-1.5 block whitespace-normal break-words font-mono text-xs font-bold leading-relaxed text-[#065F46] sm:text-sm"
-                          >
-                            {rule.expressionLtr}
-                          </code>
-                        ) : null}
+                        {/* 1) the rule explained in Arabic words  2) the equation alone, in an isolated LTR box */}
                         <p className="mt-1.5 text-[11px] leading-relaxed text-[var(--emg-ink)]">
                           <RichText api={api} text={rule.ruleTextAr} />
                         </p>
+                        {rule.expressionLtr ? (
+                          <div className="mt-2">
+                            <p className="mb-1 text-[10px] font-semibold text-[var(--emg-muted)]">المعادلة:</p>
+                            <FormulaBox expression={rule.expressionLtr} />
+                          </div>
+                        ) : null}
                         {rule.noteAr ? (
                           <p className="mt-1 text-[10px] font-semibold text-[var(--emg-muted)]">
                             ملاحظة: <RichText api={api} text={rule.noteAr} />
@@ -454,7 +457,7 @@ export default function LessonStudyGuidePanel({
                             <thead>
                               <tr className="bg-[#047857] text-white">
                                 {guide.referenceTable.columnsAr.map((col, i) => (
-                                  <th key={i} className="whitespace-nowrap px-2.5 py-2 text-start font-bold">{col}</th>
+                                  <th key={i} className="whitespace-nowrap px-2.5 py-2 text-start font-bold"><AsideText text={col} asideClassName="font-semibold text-white/80" /></th>
                                 ))}
                               </tr>
                             </thead>
@@ -546,7 +549,7 @@ export default function LessonStudyGuidePanel({
 
                   <div className="rounded-xl border border-[#c7e6d5] bg-[var(--emg-success-bg)] p-3">
                     <p className="text-xs font-bold text-[var(--emg-success)]">
-                      ورقة المراجعة السريعة (Cheat Sheet)
+                      <AsideText text="ورقة المراجعة السريعة (Cheat Sheet)" />
                     </p>
                     <ul className="mt-2 space-y-1.5">
                       {guide.cheatSheetAr.map((bullet, idx) => (
@@ -577,7 +580,7 @@ export default function LessonStudyGuidePanel({
                       موضوع هذا الدرس في الكتب والمراجع المفتوحة
                     </p>
                     <p className="mt-1 text-xs font-semibold text-[var(--emg-brand)]">
-                      {guide.tailoredResources.openBookTopicAr}
+                      <AsideText text={guide.tailoredResources.openBookTopicAr} />
                     </p>
                     <p
                       dir="ltr"
@@ -603,7 +606,7 @@ export default function LessonStudyGuidePanel({
                             className="mt-0.5 shrink-0 text-[var(--emg-brand)]"
                           />
                           <span>
-                            <span className="block font-semibold">{src}</span>
+                            <span className="block font-semibold"><AsideText text={src} /></span>
                             <span className="block text-[10px] text-[var(--emg-muted)]">
                               {isEn ? "Open reference — review this lesson topic in depth." : "مرجع مفتوح — راجع موضوع هذا الدرس منه بعمق أكبر."}
                             </span>
@@ -702,5 +705,14 @@ export default function LessonStudyGuidePanel({
         </div>
       </div>
     </section>
+  );
+}
+
+/* Gives every RichText inside this surface its lesson, so a term can be un-linked for that lesson only. */
+export default function LessonStudyGuidePanel(props: ComponentProps<typeof LessonStudyGuidePanelInner>) {
+  return (
+    <RichTextLessonScope lessonId={props.lessonId}>
+      <LessonStudyGuidePanelInner {...props} />
+    </RichTextLessonScope>
   );
 }

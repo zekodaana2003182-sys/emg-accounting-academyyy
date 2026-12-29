@@ -19,6 +19,16 @@ export function parseAmountText(value: string): number {
   return /^\d+(\.\d+)?$/.test(cleaned) ? Number(cleaned) : Number.NaN;
 }
 
+/** Numeric (non-journal) answers may be negative: «-19,750.00», «−19,750», «(19,750.00)» (accounting loss). */
+export function parseSignedAmountText(value: string): number {
+  const raw = value.trim();
+  const paren = /^\(\s*(.+?)\s*\)$/.exec(raw);
+  const negative = Boolean(paren) || /^[-\u2212\u2013]/.test(raw);
+  const body = paren ? paren[1] : raw.replace(/^[-\u2212\u2013]\s*/, "");
+  const amount = parseAmountText(body);
+  return Number.isFinite(amount) ? (negative ? -amount : amount) : Number.NaN;
+}
+
 function parseSide(value: string): "debit" | "credit" | null {
   const side = norm(value).toLowerCase().replace(/[.:]/g, "");
   if (["مدين", "debit", "dr", "مدين(dr)"].includes(side)) return "debit";

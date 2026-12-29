@@ -1,4 +1,6 @@
+import CodeText from "@/components/common/CodeText";
 import { useEffect, useMemo, useState } from "react";
+import DateFormatHint from "@/components/common/DateFormatHint";
 import {
   AlertTriangle,
   ArrowDownLeft,
@@ -524,11 +526,12 @@ export default function SubsidiaryLedgerView({
                 </label>
                 <input
                   id="statement-from"
-                  type="date"
+                  type="date" dir="ltr" aria-describedby="statement-from-fmt"
                   className="emg-input num-tabular"
                   value={statementFrom}
                   onChange={(event) => setStatementFrom(event.target.value)}
                 />
+<DateFormatHint id="statement-from-fmt" />
               </div>
               <div>
                 <label className="emg-label" htmlFor="statement-to">
@@ -536,11 +539,12 @@ export default function SubsidiaryLedgerView({
                 </label>
                 <input
                   id="statement-to"
-                  type="date"
+                  type="date" dir="ltr" aria-describedby="statement-to-fmt"
                   className="emg-input num-tabular"
                   value={statementTo}
                   onChange={(event) => setStatementTo(event.target.value)}
                 />
+<DateFormatHint id="statement-to-fmt" />
               </div>
             </div>
             <div className="no-print flex justify-end">
@@ -602,7 +606,7 @@ export default function SubsidiaryLedgerView({
                           className="num-tabular emg-badge emg-badge-contra"
                           onClick={() => inspectEntry(row.entryId)}
                         >
-                          {row.entryNumber}
+                          <CodeText code={row.entryNumber} />
                         </button>
                       </td>
                       <td className="px-2 py-2">

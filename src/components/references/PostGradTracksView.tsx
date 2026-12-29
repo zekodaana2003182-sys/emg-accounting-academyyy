@@ -178,7 +178,7 @@ export default function PostGradTracksView({
             )}
           >
             <Compass size={14} aria-hidden="true" className="shrink-0" />
-            <span className="truncate">
+            <span className="text-center leading-tight">
               {isEn ? "Tracks & Certs" : "المسارات والشهادات"}
             </span>
           </button>
@@ -195,7 +195,7 @@ export default function PostGradTracksView({
             )}
           >
             <HelpCircle size={14} aria-hidden="true" className="shrink-0" />
-            <span className="num-tabular truncate">
+            <span className="num-tabular text-center leading-tight">
               {isEn
                 ? `Interview Q&A (${INTERVIEW_QUESTIONS.length})`
                 : `بنك أسئلة الإنترفيو (${INTERVIEW_QUESTIONS.length})`}

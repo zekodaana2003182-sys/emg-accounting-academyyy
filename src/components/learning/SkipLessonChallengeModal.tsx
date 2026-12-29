@@ -3,7 +3,7 @@ import { AlertTriangle, Check, LockOpen, X } from "lucide-react";
 import { getFeedback, SKIP_FAILURE_TITLE } from "@/data/egyptianFeedback";
 import { MISCONCEPTION_BY_ID } from "@/data/misconceptions";
 import { toneText } from "@/data/onboardingContent";
-import { parseAmountText, parseJournalAnswerLines } from "@/utils/journalAnswerParse";
+import { parseJournalAnswerLines, parseSignedAmountText } from "@/utils/journalAnswerParse";
 import { checkJournalAnswer, checkMcqAnswer, checkNumericAnswer, pickSkipChallengeQuestions, questionsCountAr, skipPassScore } from "@/utils/questionPicker";
 import type { JournalAnswerLine, PickedQuestion, QuestionVariant } from "@/utils/questionBankTypes";
 import { recordDaily } from "@/utils/dailyProgress";
@@ -136,7 +136,7 @@ export default function SkipLessonChallengeModal({ api, target, previous, onClos
     if (!question) return;
     if (!answer.trim()) { setInputError("اكتب إجابتك الأول — الإجابة الفاضية مش هتتحسب."); return; }
     if (question.type === "numeric") {
-      const value = parseAmountText(answer);
+      const value = parseSignedAmountText(answer);
       if (!Number.isFinite(value)) { setInputError("أدخل رقمًا صحيحًا (مثال: 12,996.00)."); return; }
       setInputError("");
       submit(checkNumericAnswer(question, String(value)));

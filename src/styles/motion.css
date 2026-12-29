@@ -121,8 +121,11 @@
   box-shadow: var(--emg-shadow-pop);
   animation: emg-drawer-in var(--emg-dur-slow) var(--emg-ease) both;
 }
+/* RTL: side drawers open from the RIGHT (the reading-start edge), not from the left. */
 [dir="rtl"] .drawer-panel {
-  animation-name: emg-drawer-in-rtl;
+  inset-inline-end: auto;
+  inset-inline-start: 0;
+  animation-name: emg-drawer-in;
 }
 .drawer-head {
   flex: 0 0 auto;

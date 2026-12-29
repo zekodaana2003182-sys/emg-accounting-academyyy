@@ -24,7 +24,7 @@ export default function AuthBar({
         type="button"
         onClick={onOpenAuth}
         aria-label="تسجيل الدخول"
-        className="inline-flex h-10 shrink-0 cursor-pointer items-center gap-1.5 rounded-xl border border-[var(--emg-border)] bg-[var(--emg-surface)] px-3 text-xs font-bold text-[var(--emg-brand)] transition hover:border-[#047857]/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40"
+        className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-[var(--emg-border)] bg-[var(--emg-surface)] px-0 text-xs font-bold text-[var(--emg-brand)] transition hover:border-[#047857]/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40 sm:h-10 sm:w-auto sm:px-3"
       >
         <LogIn size={15} aria-hidden="true" />
         <span className="hidden sm:inline">تسجيل الدخول</span>
@@ -58,7 +58,7 @@ export default function AuthBar({
         aria-label="تسجيل الخروج"
         title="تسجيل الخروج"
         className={cn(
-          "inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-[var(--emg-border)] bg-[var(--emg-surface)] text-[var(--emg-muted)] transition hover:border-[#047857]/40 hover:text-[var(--emg-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40",
+          "inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl border sm:h-10 sm:w-10 border-[var(--emg-border)] bg-[var(--emg-surface)] text-[var(--emg-muted)] transition hover:border-[#047857]/40 hover:text-[var(--emg-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40",
         )}
       >
         <LogOut size={16} aria-hidden="true" />

@@ -1,4 +1,6 @@
+import CodeText, { titleWithCode } from "@/components/common/CodeText";
 import { useEffect, useMemo, useState } from "react";
+import DateFormatHint from "@/components/common/DateFormatHint";
 import {
   AlertTriangle,
   ArrowLeftRight,
@@ -365,8 +367,8 @@ export default function JournalEntriesList({ api, onEditDraft }: JournalEntriesL
                     <div className="flex flex-wrap items-start justify-between gap-2">
                       <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-1.5">
-                          <span className="num-tabular text-xs font-bold text-[var(--emg-ink)]" dir="ltr">
-                            {entry.entryNumber}
+                          <span className="text-xs font-bold text-[var(--emg-ink)]">
+                            <CodeText code={entry.entryNumber} />
                           </span>
                           <span className="num-tabular text-[11px] font-semibold text-[var(--emg-secondary)]" dir="ltr">
                             {formatDateDDMMYYYY(entry.dateISO)}
@@ -522,7 +524,7 @@ export default function JournalEntriesList({ api, onEditDraft }: JournalEntriesL
       <Drawer
         open={selectedEntry !== null}
         onClose={() => setSelectedEntryId(null)}
-        title={selectedEntry ? selectedEntry.entryNumber : ""}
+        title={selectedEntry ? titleWithCode(selectedEntry.entryNumber) : ""}
         subtitle={
           selectedEntry
             ? `${formatDateDDMMYYYY(selectedEntry.dateISO)} · ${selectedEntry.description}`
@@ -735,7 +737,7 @@ export default function JournalEntriesList({ api, onEditDraft }: JournalEntriesL
               </label>
               <input
                 id="reverse-date"
-                type="date"
+                type="date" dir="ltr" aria-describedby="reverse-date-fmt"
                 className="emg-input num-tabular"
                 value={reverseDate}
                 onChange={(event) => {
@@ -743,6 +745,7 @@ export default function JournalEntriesList({ api, onEditDraft }: JournalEntriesL
                   setReverseError("");
                 }}
               />
+<DateFormatHint id="reverse-date-fmt" />
             </div>
             <div>
               <label className="emg-label" htmlFor="reverse-reason">

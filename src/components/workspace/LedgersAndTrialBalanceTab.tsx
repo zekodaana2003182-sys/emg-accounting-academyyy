@@ -1,4 +1,6 @@
+import CodeText, { titleWithCode } from "@/components/common/CodeText";
 import { useMemo, useState, type ReactNode, useEffect } from "react";
+import DateFormatHint from "@/components/common/DateFormatHint";
 import { routeDetail, writeRouteDetail } from "@/utils/routeHash";
 import {
   AlertTriangle,
@@ -304,7 +306,7 @@ export default function LedgersAndTrialBalanceTab({
       <Drawer
         open={selectedEntry !== null}
         onClose={() => setSelectedEntryId(null)}
-        title={selectedEntry ? selectedEntry.entryNumber : ""}
+        title={selectedEntry ? titleWithCode(selectedEntry.entryNumber) : ""}
         subtitle={
           selectedEntry
             ? `${formatDateDDMMYYYY(selectedEntry.dateISO)} · ${selectedEntry.description}`
@@ -351,8 +353,8 @@ export default function LedgersAndTrialBalanceTab({
                 {formatDateDDMMYYYY(selectedEntry.dateISO)}
               </span>
               {selectedEntry.referenceDoc ? (
-                <span className="num-tabular emg-badge" dir="ltr">
-                  {selectedEntry.referenceDoc}
+                <span className="emg-badge">
+                  <CodeText code={selectedEntry.referenceDoc} />
                 </span>
               ) : null}
               <span
@@ -535,7 +537,7 @@ export default function LedgersAndTrialBalanceTab({
               </label>
               <input
                 id="shell-reverse-date"
-                type="date"
+                type="date" dir="ltr" aria-describedby="shell-reverse-date-fmt"
                 className="emg-input num-tabular"
                 value={reverseDate}
                 onChange={(event) => {
@@ -543,6 +545,7 @@ export default function LedgersAndTrialBalanceTab({
                   setReverseError("");
                 }}
               />
+<DateFormatHint id="shell-reverse-date-fmt" />
             </div>
             <div>
               <label className="emg-label" htmlFor="shell-reverse-reason">

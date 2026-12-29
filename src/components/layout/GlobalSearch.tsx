@@ -186,7 +186,7 @@ export default function GlobalSearch({ api, onOpenLesson, variant }: { api: AppA
         onClick={() => setOpen(true)}
         aria-label="بحث"
         title="بحث"
-        className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-[var(--emg-brand)] transition-colors hover:bg-[var(--emg-surface-alt)]"
+        className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-[var(--emg-brand)] transition-colors hover:bg-[var(--emg-surface-alt)] sm:h-10 sm:w-10"
       >
         <Search size={18} aria-hidden="true" />
       </button>

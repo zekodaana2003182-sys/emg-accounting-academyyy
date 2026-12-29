@@ -88,6 +88,10 @@ import type {
 
 export default function App() {
   const [state, setState] = useState<AppStateV1>(() => loadState());
+  /* Captured during the FIRST render: child tabs normalise an unknown sub-route (e.g. #lab/zzz) in their
+     own effects, which run before this component's effects — reading the hash later would miss it. */
+  const [initialUnknownRoute] = useState(() => unknownRouteReason(window.location.hash));
+  const initialUnknownHandled = useRef(false);
   const [saveStatus, setSaveStatus] = useState<SaveStatus>("saved");
   /* Deep links: the URL hash (#lab/ledger, #references/glossary …) decides the
      first screen, so a refresh returns to the same place. */
@@ -363,13 +367,16 @@ export default function App() {
     };
     window.addEventListener("hashchange", syncRouteFromHash);
     // A refresh / pasted link with an unknown path gets the same friendly message.
-    const initialUnknown = unknownRouteReason(window.location.hash);
+    const initialUnknown = initialUnknownHandled.current
+      ? unknownRouteReason(window.location.hash)
+      : (initialUnknownRoute ?? unknownRouteReason(window.location.hash));
+    initialUnknownHandled.current = true;
     if (initialUnknown) {
       showToast(initialUnknown === "tab" ? "الرابط ده مش معروف — رجّعناك لرحلتي." : "القسم ده مش موجود — فتحنالك الصفحة الرئيسية للتبويب.", "info");
       if (initialUnknown === "tab") window.location.replace("#journey");
     }
     return () => window.removeEventListener("hashchange", syncRouteFromHash);
-  }, [state.onboardingCompleted, showToast]);
+  }, [state.onboardingCompleted, showToast, initialUnknownRoute]);
 
   /* a tab reports the internal screen it shows → hash follows */
   const handleRouteSubChange = useCallback((sub: string | null) => {

@@ -1,3 +1,4 @@
+import DateFormatHint from "@/components/common/DateFormatHint";
 import {
   useEffect,
   useMemo,
@@ -1317,11 +1318,12 @@ function ExperienceLogSection({ api }: { api: AppApi }) {
               </label>
               <input
                 id="exp-date"
-                type="date"
+                type="date" dir="ltr" aria-describedby="exp-date-fmt"
                 className="emg-input num-tabular"
                 value={form.dateISO}
                 onChange={(event) => setForm((previous) => ({ ...previous, dateISO: event.target.value }))}
               />
+<DateFormatHint id="exp-date-fmt" />
             </div>
             <div>
               <label className="emg-label" htmlFor="exp-tag">

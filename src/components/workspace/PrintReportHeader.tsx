@@ -1,3 +1,4 @@
+import CodeText from "@/components/common/CodeText";
 import ZeroSumLogo from "@/components/common/ZeroSumLogo";
 import { COMPANY_CONFIG } from "@/config/emgConfig";
 import { formatDateDDMMYYYY, todayISODate } from "@/utils/money";
@@ -50,7 +51,7 @@ export default function PrintReportHeader({
             {COMPANY_CONFIG.subtitle}
           </p>
           <p style={{ fontSize: "11px", color: "#333333", margin: 0 }}>
-            {COMPANY_CONFIG.countryAr} · {COMPANY_CONFIG.baseCurrency}
+            {COMPANY_CONFIG.countryAr} · <CodeText code={COMPANY_CONFIG.baseCurrency} />
           </p>
         </div>
       </div>

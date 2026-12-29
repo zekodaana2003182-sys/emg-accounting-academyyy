@@ -95,7 +95,7 @@ function ThemeToggleButton() {
       aria-label={label}
       title={label}
       aria-pressed={isDark}
-      className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-xl text-[var(--emg-brand)] transition-colors hover:bg-[var(--emg-surface-alt)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--emg-secondary)]/40 active:scale-95"
+      className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-xl text-[var(--emg-brand)] transition-colors hover:bg-[var(--emg-surface-alt)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--emg-secondary)]/40 active:scale-95 sm:h-10 sm:w-10"
     >
       {isDark ? (
         <Sun size={18} aria-hidden="true" />
@@ -199,17 +199,20 @@ export default function AppShell({
     <div className="emg-interactions min-h-dvh bg-[var(--emg-bg)]">
       {/* ---------------- Mobile top bar ---------------- */}
       <header className="app-mobile-topbar">
-        <div className="mx-auto flex h-14 w-full max-w-[1920px] items-center gap-2 px-4 sm:px-6 lg:px-10 xl:px-12">
+        <div className="mx-auto flex h-14 w-full max-w-[1920px] items-center gap-1.5 px-3 sm:gap-2 sm:px-6 lg:px-10 xl:px-12">
+          {/* Logo: fixed real width on phones (never clipped at the right edge), natural size from sm up. */}
           <button type="button" onClick={() => onTabChange("home")} aria-label={isEn ? "ZeroSum — My Journey" : "ZeroSum — رحلتي"} className="shrink-0 cursor-pointer rounded-xl transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--emg-secondary)]/40 active:scale-95">
-            <span className="pointer-events-none block"><ZeroSumLogo size="sm" className="max-w-[120px] sm:max-w-none" /></span>
+            <span className="pointer-events-none block"><ZeroSumLogo size="sm" className="h-auto w-[106px] min-[420px]:w-[120px] sm:h-7 sm:w-auto" /></span>
           </button>
-          <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-bold leading-tight text-[var(--emg-ink)]">
+          {/* Title block: whitespace-nowrap + a real min width, so «المعمل» can never be squeezed into «المعـ» next to the currency chip. */}
+          <div className="min-w-[3.75rem] flex-1 ps-1.5">
+            <p className="truncate whitespace-nowrap text-sm font-bold leading-tight text-[var(--emg-ink)]">
               {title}
             </p>
-            <p className="truncate text-[10px] leading-tight text-[var(--emg-muted)]">
-              <span className="hidden sm:inline">{COMPANY_CONFIG.name} · </span>
-              {COMPANY_CONFIG.baseCurrency}
+            <p className="flex items-center gap-1 whitespace-nowrap text-[10px] leading-tight text-[var(--emg-muted)]">
+              <span className="hidden truncate sm:inline">{COMPANY_CONFIG.name} ·</span>
+              <span>ج.م</span>
+              <bdi dir="ltr" className="hidden sm:inline">EGP</bdi>
             </p>
           </div>
           <ThemeToggleButton />
@@ -219,7 +222,7 @@ export default function AppShell({
             <button
               type="button"
               onClick={onOpenUserGuide}
-              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-[var(--emg-brand)] transition-colors hover:bg-[var(--emg-surface-alt)]"
+              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-[var(--emg-brand)] transition-colors hover:bg-[var(--emg-surface-alt)] sm:h-10 sm:w-10"
               aria-label={isEn ? "User Guide" : "دليل الاستخدام"}
               title={isEn ? "User Guide" : "دليل الاستخدام"}
             >

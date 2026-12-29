@@ -322,19 +322,19 @@ function JobAdTermCard({
         <div className="accordion-inner">
           <div className="space-y-2.5 border-t border-[var(--emg-border)] bg-[var(--emg-surface-alt)] p-3.5">
             <p className="text-xs leading-relaxed text-[var(--emg-ink)]">
-              <span className="font-bold text-[var(--emg-secondary)]">
+              <span className="text-xs font-bold text-[var(--emg-brand)]">
                 {isEn ? "What does it mean in plain Egyptian? " : "يعني إيه بالبلدي؟ "}
               </span>
               {term.plainAr}
             </p>
             <p className="text-xs leading-relaxed text-[var(--emg-ink)]">
-              <span className="font-bold text-[var(--emg-secondary)]">
+              <span className="text-xs font-bold text-[var(--emg-brand)]">
                 {isEn ? "What will you actually do if hired? " : "هتعمل إيه فعلًا لو اتقبلت؟ "}
               </span>
               {term.actionAr}
             </p>
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs font-bold text-[var(--emg-secondary)]">
+              <span className="text-xs font-bold text-[var(--emg-brand)]">
                 {isEn ? "Where to train it?" : "فين تتدرّب عليه؟"}
               </span>
               {term.lessonIds.map((lessonId) => {

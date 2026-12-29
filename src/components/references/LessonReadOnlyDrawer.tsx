@@ -1,4 +1,6 @@
 import { BookOpen, Check, ChevronDown, ExternalLink, Eye, Layers } from "lucide-react";
+import type { ComponentProps } from "react";
+import { RichTextLessonScope } from "@/components/learning/RichText";
 import { useState } from "react";
 import Drawer from "@/components/common/Drawer";
 import RichText from "@/components/learning/RichText";
@@ -22,7 +24,7 @@ import type { AppApi } from "@/types/ui";
    lessons are readable here too — the lock only guards the journey path.
    ========================================================================== */
 
-export default function LessonReadOnlyDrawer({
+function LessonReadOnlyDrawerInner({
   api,
   lessonId,
   onClose,
@@ -242,5 +244,14 @@ export default function LessonReadOnlyDrawer({
         </div>
       ) : null}
     </Drawer>
+  );
+}
+
+/* Gives every RichText inside this surface its lesson, so a term can be un-linked for that lesson only. */
+export default function LessonReadOnlyDrawer(props: ComponentProps<typeof LessonReadOnlyDrawerInner>) {
+  return (
+    <RichTextLessonScope lessonId={props.lessonId}>
+      <LessonReadOnlyDrawerInner {...props} />
+    </RichTextLessonScope>
   );
 }

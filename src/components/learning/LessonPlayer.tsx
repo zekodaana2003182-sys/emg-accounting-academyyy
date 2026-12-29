@@ -1,4 +1,7 @@
+import { AsideText } from "@/components/common/BidiText";
 import { useEffect, useMemo, useRef, useState } from "react";
+import type { ComponentProps } from "react";
+import { RichTextLessonScope } from "@/components/learning/RichText";
 import {
   AlertTriangle,
   ArrowLeft,
@@ -136,7 +139,7 @@ function MisconceptionCard({
   );
 }
 
-export default function LessonPlayer({
+function LessonPlayerInner({
   api,
   lessonId,
   onClose,
@@ -478,7 +481,7 @@ export default function LessonPlayer({
                   onClick={() => setWarmupOpen((prev) => !prev)}
                   className="flex min-h-11 w-full cursor-pointer items-center justify-between gap-2 px-3.5 py-2.5 text-start text-xs font-bold text-[var(--emg-ink)] transition hover:bg-[#e4eceb] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40"
                 >
-                  <span>فكّر ثانية قبل الحل: {trackFocus.beginnerWarmupQAr}</span>
+                  <span>فكّر ثانية قبل الحل: <AsideText text={trackFocus.beginnerWarmupQAr} /></span>
                   <ChevronDown
                     size={16}
                     aria-hidden="true"
@@ -493,7 +496,7 @@ export default function LessonPlayer({
                     <span className="font-bold text-[var(--emg-success)]">
                       الإجابة السريعة:{" "}
                     </span>
-                    {trackFocus.beginnerWarmupAAr}
+                    <AsideText text={trackFocus.beginnerWarmupAAr} />
                   </p>
                 ) : null}
               </section>
@@ -566,7 +569,7 @@ export default function LessonPlayer({
               <div className="accordion-inner">
                 <div className="space-y-2 border-t border-[var(--emg-border)] p-3.5">
                   <p className="text-xs leading-relaxed text-[var(--emg-ink)]">
-                    {trackFocus.beginnerAnalogyAr}
+                    <AsideText text={trackFocus.beginnerAnalogyAr} />
                   </p>
                   <p className="text-[10px] text-[var(--emg-muted)]">
                     نصيحة هذا الوضع: امشِ بالترتيب (المثال المحلول ← شبه المحلول ← التمرين العملي) بهدوء.
@@ -621,7 +624,7 @@ export default function LessonPlayer({
               <div className="accordion-inner">
                 <div className="space-y-2.5 border-t border-[var(--emg-border)] p-3.5">
                   <p className="text-xs leading-relaxed text-[var(--emg-ink)]">
-                    {trackFocus.experiencedAngleAr}
+                    <AsideText text={trackFocus.experiencedAngleAr} />
                   </p>
                   <div className="overflow-hidden rounded-xl border border-[var(--emg-border)] bg-white">
                     <button
@@ -630,7 +633,7 @@ export default function LessonPlayer({
                       onClick={() => setChallengeOpen((prev) => !prev)}
                       className="flex min-h-10 w-full items-center justify-between gap-2 px-3 py-2 text-start text-[11px] font-bold text-[var(--emg-ink)] hover:bg-[var(--emg-surface-alt)]"
                     >
-                      <span>تحدّي تنشيط سريع: {trackFocus.experiencedChallengeAr}</span>
+                      <span>تحدّي تنشيط سريع: <AsideText text={trackFocus.experiencedChallengeAr} /></span>
                       <ChevronDown
                         size={15}
                         aria-hidden="true"
@@ -645,12 +648,12 @@ export default function LessonPlayer({
                         <span className="font-bold text-[#065F46]">
                           مفتاح الحل المختصر:{" "}
                         </span>
-                        {trackFocus.experiencedHintAr}
+                        <AsideText text={trackFocus.experiencedHintAr} />
                       </p>
                     ) : null}
                   </div>
                   <p className="text-[11px] font-semibold text-[var(--emg-muted)]">
-                    {trackFocus.fastCheckCriteriaAr}
+                    <AsideText text={trackFocus.fastCheckCriteriaAr} />
                   </p>
                   {stage < 4 ? (
                     <button
@@ -1166,5 +1169,14 @@ export default function LessonPlayer({
       </footer>
       </main>
     </div>
+  );
+}
+
+/* Gives every RichText inside this surface its lesson, so a term can be un-linked for that lesson only. */
+export default function LessonPlayer(props: ComponentProps<typeof LessonPlayerInner>) {
+  return (
+    <RichTextLessonScope lessonId={props.lessonId}>
+      <LessonPlayerInner {...props} />
+    </RichTextLessonScope>
   );
 }

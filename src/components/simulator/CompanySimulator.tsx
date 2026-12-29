@@ -1,4 +1,6 @@
+import CodeText from "@/components/common/CodeText";
 import { useEffect, useMemo, useState } from "react";
+import { ArabicTitleWithAside, IsolatedLatin } from "@/components/common/BidiText";
 import {
   Award,
   Check,
@@ -199,7 +201,7 @@ export default function CompanySimulator({
             <div className="rounded-lg border border-white/20 bg-white/10 p-2">
               <p className="text-white/70">{isEn ? "Currency" : "العملة"}</p>
               <p className="num-tabular font-bold text-white" dir="ltr">
-                {COMPANY_CONFIG.baseCurrency}
+                <CodeText code={COMPANY_CONFIG.baseCurrency} />
               </p>
             </div>
             <div className="rounded-lg border border-white/20 bg-white/10 p-2">
@@ -443,10 +445,10 @@ export default function CompanySimulator({
                 )}
               </div>
               <p className="mt-1 text-xs font-bold text-[var(--emg-ink)]">
-                {isEn ? task.titleEn : task.titleAr}
+                {isEn ? task.titleEn : <ArabicTitleWithAside text={task.titleAr} />}
               </p>
               <p className="mt-0.5 text-[10px] leading-relaxed text-[var(--emg-muted)]">
-                {isEn ? task.descriptionEn : task.descriptionAr}
+                {isEn ? task.descriptionEn : <IsolatedLatin text={task.descriptionAr} />}
               </p>
             </button>
           );
@@ -458,10 +460,10 @@ export default function CompanySimulator({
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <p className="text-sm font-bold text-[var(--emg-ink)]">
-                {isEn ? selectedTask.titleEn : selectedTask.titleAr}
+                {isEn ? selectedTask.titleEn : <ArabicTitleWithAside text={selectedTask.titleAr} />}
               </p>
               <p className="text-[10px] text-[var(--emg-muted)]">
-                {isEn ? selectedTask.descriptionEn : selectedTask.descriptionAr}
+                {isEn ? selectedTask.descriptionEn : <IsolatedLatin text={selectedTask.descriptionAr} />}
               </p>
             </div>
             <span className="emg-badge">{selectedTask.department}</span>

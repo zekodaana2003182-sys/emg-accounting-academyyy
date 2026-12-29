@@ -1,9 +1,10 @@
-import { Fragment, useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { BookOpen, Check, Plus, X } from "lucide-react";
 import { ACCOUNT_SHORT_NAME, KNOWN_ACCOUNT_CODES, getAccountByCode, isAccountCodeNamed } from "@/utils/accountLabels";
 import { GLOSSARY_TERMS, type GlossaryTerm } from "@/data/glossaryTerms";
 import { cn } from "@/utils/cn";
+import { splitEnglishAsides } from "@/utils/bidiText";
 import type { AppApi } from "@/types/ui";
 
 /* ==========================================================================
@@ -88,7 +89,23 @@ function entryForCode(code: string): PopoverEntry | null {
   };
 }
 
-export function parseRichText(text: string): Part[] {
+/* ---- Lesson scope ------------------------------------------------------------------
+   The glossary entry «القيد العكسي» (reversing_entry) defines the accrual-reversal entry made at
+   the start of a period. The two error-correction lessons use the same words for the reversal that
+   cancels a wrong posted entry — so inside THOSE lessons the term is shown as plain text (no
+   definition popup). The lesson strings themselves are not touched. */
+const UNLINKED_TERMS_BY_LESSON: Record<string, ReadonlySet<string>> = {
+  lesson_2_journal_entries: new Set(["reversing_entry"]),
+  lesson_2_errors_correction: new Set(["reversing_entry"]),
+};
+const LessonScopeContext = createContext<string | null>(null);
+
+export function RichTextLessonScope({ lessonId, children }: { lessonId: string | null | undefined; children: ReactNode }) {
+  return <LessonScopeContext.Provider value={lessonId ?? null}>{children}</LessonScopeContext.Provider>;
+}
+
+export function parseRichText(text: string, options?: { unlinkTermIds?: ReadonlySet<string> }): Part[] {
+  const unlink = options?.unlinkTermIds;
   const parts: Part[] = [];
   let last = 0;
   MATCHER.lastIndex = 0;
@@ -114,6 +131,11 @@ export function parseRichText(text: string): Part[] {
       value = match[4];
       const termId = TERM_ID_BY_ALIAS.get(match[4]);
       entry = termId && TERM_BY_ID.get(termId) ? entryForTerm(TERM_BY_ID.get(termId) as GlossaryTerm) : null;
+    }
+    if (entry && unlink && entry.termId && unlink.has(entry.termId)) {
+      // term deliberately un-linked in this lesson → plain text (explicit [[id|label]] keeps its label)
+      if (!match[1]) continue;
+      entry = null;
     }
     if (!entry && !match[1]) continue; // unrecognised → stays plain text
     if (tokenStart > last) parts.push({ kind: "text", value: text.slice(last, tokenStart) });
@@ -224,13 +246,29 @@ function Token({ api, value, entry }: { api: AppApi; value: string; entry: Popov
 }
 
 export default function RichText({ api, text, className }: { api: AppApi; text: string; className?: string }) {
-  const parts = useMemo(() => parseRichText(text), [text]);
-  if (parts.every((part) => part.kind === "text")) return <>{text}</>;
+  const lessonId = useContext(LessonScopeContext);
+  const unlinkTermIds = lessonId ? UNLINKED_TERMS_BY_LESSON[lessonId] : undefined;
+  // English terms written in brackets in the middle of an Arabic sentence move to a quiet secondary line.
+  const { main, asides } = useMemo(() => splitEnglishAsides(text), [text]);
+  const parts = useMemo(() => parseRichText(main, { unlinkTermIds }), [main, unlinkTermIds]);
+  const aside = asides.length ? (
+    <bdi dir="ltr" data-testid="en-aside" className="emg-en-aside mt-0.5 block text-start text-[0.85em] font-semibold text-[var(--emg-muted)]">
+      {asides.join(" · ")}
+    </bdi>
+  ) : null;
+  if (parts.every((part) => part.kind === "text")) {
+    // Join the PARSED parts, not `main`: an un-linked [[id|label]] is already reduced to its label there.
+    const plain = parts.map((part) => part.value).join("");
+    return aside ? <>{plain}{aside}</> : <>{plain}</>;
+  }
   return (
-    <span className={cn("inline", className)}>
-      {parts.map((part, index) =>
-        part.kind === "text" ? <Fragment key={index}>{part.value}</Fragment> : <Token key={index} api={api} value={part.value} entry={part.entry} />,
-      )}
-    </span>
+    <>
+      <span className={cn("inline", className)}>
+        {parts.map((part, index) =>
+          part.kind === "text" ? <Fragment key={index}>{part.value}</Fragment> : <Token key={index} api={api} value={part.value} entry={part.entry} />,
+        )}
+      </span>
+      {aside}
+    </>
   );
 }

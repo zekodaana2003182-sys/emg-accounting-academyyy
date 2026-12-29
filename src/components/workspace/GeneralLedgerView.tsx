@@ -1,4 +1,6 @@
+import CodeText from "@/components/common/CodeText";
 import { useMemo, useState } from "react";
+import DateFormatHint from "@/components/common/DateFormatHint";
 import {
   AlertTriangle,
   ArrowDownLeft,
@@ -418,11 +420,12 @@ export default function GeneralLedgerView({
                 </label>
                 <input
                   id="ledger-from"
-                  type="date"
+                  type="date" dir="ltr" aria-describedby="ledger-from-fmt"
                   className="emg-input num-tabular"
                   value={fromISO}
                   onChange={(event) => setFromISO(event.target.value)}
                 />
+<DateFormatHint id="ledger-from-fmt" />
               </div>
               <div>
                 <label className="emg-label" htmlFor="ledger-to">
@@ -430,11 +433,12 @@ export default function GeneralLedgerView({
                 </label>
                 <input
                   id="ledger-to"
-                  type="date"
+                  type="date" dir="ltr" aria-describedby="ledger-to-fmt"
                   className="emg-input num-tabular"
                   value={toISO}
                   onChange={(event) => setToISO(event.target.value)}
                 />
+<DateFormatHint id="ledger-to-fmt" />
               </div>
             </div>
           </div>
@@ -675,7 +679,7 @@ export default function GeneralLedgerView({
                         {formatDateDDMMYYYY(movement.dateISO)}
                       </td>
                       <td className="num-tabular px-2 py-2 text-[11px] font-bold">
-                        {movement.entryNumber}
+                        <CodeText code={movement.entryNumber} />
                       </td>
                       <td className="px-2 py-2">
                         <p className="text-[11px] font-semibold">
@@ -779,7 +783,7 @@ export default function GeneralLedgerView({
                       className="num-tabular emg-badge emg-badge-contra"
                       onClick={() => onInspectEntry(movement.entryId)}
                     >
-                      {movement.entryNumber}
+                      <CodeText code={movement.entryNumber} />
                     </button>
                   </div>
                   <p className="mt-1 text-xs font-bold text-[var(--emg-ink)]">

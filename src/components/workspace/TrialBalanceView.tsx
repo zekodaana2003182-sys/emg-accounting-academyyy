@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import DateFormatHint from "@/components/common/DateFormatHint";
 import {
   AlertTriangle,
   ArrowDownLeft,
@@ -198,11 +199,12 @@ export default function TrialBalanceView({
               </label>
               <input
                 id="tb-as-of"
-                type="date"
+                type="date" dir="ltr" aria-describedby="tb-as-of-fmt"
                 className="emg-input num-tabular"
                 value={asOfDateISO}
                 onChange={(event) => setAsOfDateISO(event.target.value)}
               />
+<DateFormatHint id="tb-as-of-fmt" />
             </div>
             <div>
               <label className="emg-label">

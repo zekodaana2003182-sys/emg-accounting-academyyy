@@ -1,3 +1,4 @@
+import CodeText from "@/components/common/CodeText";
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import {
   ArrowDownLeft,
@@ -907,7 +908,7 @@ export default function WorkspaceTab({ api, routeSub, onRouteSubChange }: TabPro
                   <div className="flex flex-wrap items-center gap-2">
                     <h1 className="text-lg font-bold text-[var(--emg-ink)]">{COMPANY_CONFIG.name}</h1>
                     <span className="num-tabular rounded-full border border-[var(--emg-border)] px-2 py-0.5 text-[10px] font-bold text-[var(--emg-muted)]" dir="ltr">
-                      {COMPANY_CONFIG.baseCurrency}
+                      <CodeText code={COMPANY_CONFIG.baseCurrency} />
                     </span>
                   </div>
                   <p className="mt-0.5 text-[11px] font-semibold text-[var(--emg-muted)]" dir="ltr">

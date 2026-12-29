@@ -983,3 +983,70 @@ pre.emg-pre {
     margin: 12mm;
   }
 }
+
+/* ==========================================================================
+   Mobile / tablet layout hardening (390px round)
+   ========================================================================== */
+
+/* Chip / filter / tab rows used to be one-line horizontal scrollers with no
+   indicator, so the last chips looked clipped («البداية», «سحابي للصغيرة»…).
+   Below 1024px they now wrap cleanly onto extra lines. Deliberate carousels
+   opt out with `flex-nowrap`. */
+@media (max-width: 1023px) {
+  div.flex.overflow-x-auto.gap-1\.5:not(.flex-nowrap) {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    padding-bottom: 0;
+  }
+  div.flex.overflow-x-auto.gap-1\.5:not(.flex-nowrap) > * {
+    max-width: 100%;
+  }
+}
+
+/* Isolated LTR formula box — equations are written left-to-right and are never
+   re-ordered by the surrounding Arabic. Each line stays on one line (no wrap /
+   no bidi break); a long line scrolls inside its own box. */
+.emg-formula {
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: left;
+  overflow-x: auto;
+  max-width: 100%;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--emg-radius-control, 0.75rem);
+  border: 1px solid var(--emg-border);
+  border-inline-start: 3px solid #047857;
+  background: var(--emg-surface-alt);
+  scrollbar-width: thin;
+}
+.emg-formula-line {
+  display: block;
+  width: max-content;
+  min-width: 100%;
+  white-space: nowrap;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-weight: 700;
+  font-size: 0.75rem;
+  line-height: 1.9;
+  color: #065f46;
+}
+:root[data-theme="dark"] .emg-formula-line {
+  color: #6ee7b7;
+}
+@media (min-width: 640px) {
+  .emg-formula-line {
+    font-size: 0.8125rem;
+  }
+}
+
+/* Anchors / focus / scrollIntoView never land under the sticky top bar or the fixed bottom tabs. */
+html {
+  scroll-padding-top: 4.5rem;
+  scroll-padding-bottom: 5.5rem;
+}
+@media (min-width: 1024px) {
+  html {
+    scroll-padding-top: 5rem;
+    scroll-padding-bottom: 1.5rem;
+  }
+}
