@@ -1,4 +1,7 @@
-import { BASELINE_ACCOUNTS, RESERVED_EXPANSION_ACCOUNTS } from "@/config/emgConfig";
+import { BASELINE_ACCOUNTS, EXPANDED_TRAINING_ACCOUNTS, RESERVED_EXPANSION_ACCOUNTS } from "@/config/emgConfig";
+
+/* Official names of the expanded training codes (emgConfig) win over local labels. */
+const OFFICIAL_TRAINING_NAME = new Map(EXPANDED_TRAINING_ACCOUNTS.map((account) => [account.code, account.nameAr]));
 import type { Account, AccountCategory, NormalBalance } from "@/types/domain";
 
 const supplementary = [
@@ -46,7 +49,7 @@ const supplementary = [
 ] as const;
 
 // These are lesson-only accounts, never inserted into the learner's real ledger.
-export const PRACTICE_SUPPLEMENTARY_ACCOUNTS: Account[] = supplementary.map(([code, name, category, normalBalance]) => ({
+export const PRACTICE_SUPPLEMENTARY_ACCOUNTS: Account[] = supplementary.map(([code, localName, category, normalBalance]) => { const name = OFFICIAL_TRAINING_NAME.get(code) ?? localName; return ({
   code,
   nameAr: name,
   nameEn: name,
@@ -60,7 +63,7 @@ export const PRACTICE_SUPPLEMENTARY_ACCOUNTS: Account[] = supplementary.map(([co
   descriptionAr: "حساب تدريبي للتمرين فقط؛ لا يضيف قيدًا إلى الدفاتر.",
   descriptionEn: "Lesson-only practice account. Does not post to the ledger.",
   statementGroup: category === 1 ? "balance_sheet_current" : category === 2 ? "balance_sheet_liability" : category === 3 ? "balance_sheet_equity" : category === 4 ? "income_revenue" : "income_expense",
-}));
+}); });
 
 export function getPracticeAccounts(customAccounts: Account[] = []): Account[] {
   return [...new Map([...BASELINE_ACCOUNTS, ...RESERVED_EXPANSION_ACCOUNTS, ...PRACTICE_SUPPLEMENTARY_ACCOUNTS, ...customAccounts].map(account => [account.code, account])).values()];

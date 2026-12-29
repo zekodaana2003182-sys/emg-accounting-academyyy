@@ -120,14 +120,27 @@ export function pickQuestion(lesson: LessonDefinition, slot: number): PickedQues
   if (!candidates.length) candidates = variants;
   const selected = !previous ? variants[0] : candidates[Math.floor(Math.random() * candidates.length)];
   const cycleSeen = variants.every((variant) => seen.has(variant.id)) ? [] : [...seen];
+  // Showing a question is not an attempt: the stored counter only grows in recordQuestionAttempt().
   const attempt = (previous?.attempts ?? 0) + 1;
-  history[key] = { seen: [...cycleSeen, selected.id], lastId: selected.id, attempts: attempt };
+  history[key] = { seen: [...cycleSeen, selected.id], lastId: selected.id, attempts: previous?.attempts ?? 0 };
   writeQuestionHistory(history);
   return {
     question: selected.type === "mcq" ? { ...selected, options: shuffle(selected.options) } : selected,
     attempt,
     hasAlternative: variants.length > 1,
   };
+}
+
+/** Counts ONE submitted answer for a question slot. */
+export function recordQuestionAttempt(lessonId: string, contextId: string | undefined): number {
+  if (!contextId) return 0;
+  const key = `${lessonId}:${contextId}`;
+  const history = readQuestionHistory();
+  const previous = history[key];
+  const attempts = Math.min((previous?.attempts ?? 0) + 1, 1000000);
+  history[key] = { seen: previous?.seen ?? [], lastId: previous?.lastId ?? "", attempts };
+  writeQuestionHistory(history);
+  return attempts;
 }
 
 export function checkMcqAnswer(question: QuestionVariant, optionId: string): boolean {

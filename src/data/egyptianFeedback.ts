@@ -10,6 +10,8 @@ export const EGYPTIAN_FEEDBACK = {
     "ولا يهمك يا زميلي، الغلطة دي تتصلح لما نرجع للمعطيات.",
     "قربت يا نجم، بس بص على الطرف التاني قبل ما تعتمد الإجابة.",
     "راجع الحساب ده تاني يا معلم، في حاجة صغيرة واقعة منك في النص.",
+    "ركّز في المفهوم نفسه يا بشمحاسب، الاختيار ده قريب بس مش هو المقصود.",
+    "راجع القاعدة اللي ورا السؤال يا نجم، الفكرة محتاجة دقة أكتر شوية.",
   ],
   balanceError: [
     "إيه يا معلم الميزانية مرجحت مننا! المدين مش قد الدائن يا بشمحاسب.",
@@ -136,14 +138,28 @@ export const EGYPTIAN_FEEDBACK = {
 export type FeedbackKind = keyof typeof EGYPTIAN_FEEDBACK;
 const lastChoices: Partial<Record<FeedbackKind, number>> = {};
 
-export function pickEgyptianFeedback(kind: FeedbackKind): string {
-  const choices: readonly string[] = EGYPTIAN_FEEDBACK[kind];
+/** What kind of question the feedback answers — keeps "القيد…" lines for entries and "الحسبة…" lines for numbers. */
+export type FeedbackContext = "entry" | "numeric" | "concept";
+const ENTRY_ONLY = /القيد|الطرف/;
+const NUMERIC_ONLY = /الحسبة|الحساب ده/;
+
+/** Maps a question category/type (+ its text) to a feedback context. */
+export function feedbackContextFor(kind: string | undefined, text = ""): FeedbackContext {
+  if (kind === "entry" || kind === "journal") return "entry";
+  if ((kind === "numeric" || kind === "balance") && /\d/.test(text)) return "numeric";
+  return "concept";
+}
+
+export function pickEgyptianFeedback(kind: FeedbackKind, context?: FeedbackContext): string {
+  const all: readonly string[] = EGYPTIAN_FEEDBACK[kind];
+  const pool = kind !== "wrong" || !context ? all : all.filter((line) =>
+    context === "entry" ? !NUMERIC_ONLY.test(line) : context === "numeric" ? !ENTRY_ONLY.test(line) : !ENTRY_ONLY.test(line) && !NUMERIC_ONLY.test(line));
+  const choices = pool.length > 0 ? pool : all;
   const previous = lastChoices[kind];
-  const count = previous === undefined ? choices.length : choices.length - 1;
-  const random = Math.min(count - 1, Math.floor(Math.random() * count));
-  const index = previous !== undefined && random >= previous ? random + 1 : random;
-  lastChoices[kind] = index;
-  return choices[index];
+  const fresh = choices.filter((_, index) => choices.length < 2 || all.indexOf(choices[index]) !== previous);
+  const picked = fresh[Math.min(fresh.length - 1, Math.floor(Math.random() * fresh.length))];
+  lastChoices[kind] = all.indexOf(picked);
+  return picked;
 }
 
 const PROFESSIONAL: Record<FeedbackKind, { ar: string; en: string }> = {
@@ -165,7 +181,7 @@ const PROFESSIONAL: Record<FeedbackKind, { ar: string; en: string }> = {
   workspace: { ar: "ابدأ التطبيق العملي وتحقق من توازن القيود.", en: "Practice in the workshop and verify each entry balances." },
 };
 
-export function getFeedback(kind: FeedbackKind, tone: ExplanationTone, isEn = false): string {
-  if (!isEn && tone === "colleague") return pickEgyptianFeedback(kind);
+export function getFeedback(kind: FeedbackKind, tone: ExplanationTone, isEn = false, context?: FeedbackContext): string {
+  if (!isEn && tone === "colleague") return pickEgyptianFeedback(kind, context);
   return isEn ? PROFESSIONAL[kind].en : PROFESSIONAL[kind].ar;
 }

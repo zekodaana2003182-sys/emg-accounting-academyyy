@@ -6,6 +6,7 @@ import {
   Layers,
   Sparkles,
   Table2,
+  Clock,
 } from "lucide-react";
 import {
   EXCEL_CORE_FUNCTIONS,
@@ -20,10 +21,11 @@ import {
   SOFTWARE_TOOLS,
 } from "@/data/roadmapIndex";
 import { cn } from "@/utils/cn";
+import { WORKPLACE_TEMPLATES } from "@/data/workplaceTemplates";
 import type { AppApi } from "@/types/ui";
 
 /* ==========================================================================
-   RoadmapIndexView — 15 accounting software tools + Excel (16 cards total)
+   RoadmapIndexView — 16 tools including Excel (15 accounting programs + Excel)
    grouped by Tier 1–3, plus the Excel accounting lab index.
    Honest preview only: no invented links, prices, or fake players.
    ========================================================================== */
@@ -72,10 +74,10 @@ export default function RoadmapIndexView({ api }: { api: AppApi }) {
           >
             <Layers size={13} aria-hidden="true" />
             <span className="hidden truncate sm:inline">
-              {isEn ? `Accounting software (${accountingToolCount})` : `البرامج المحاسبية (${accountingToolCount})`}
+              {isEn ? `Software & tools (${SOFTWARE_TOOLS.length} incl. Excel)` : `البرامج والأدوات (${SOFTWARE_TOOLS.length} شاملة Excel)`}
             </span>
             <span className="truncate sm:hidden">
-              {isEn ? `Software (${accountingToolCount})` : `البرامج (${accountingToolCount})`}
+              {isEn ? `Tools (${SOFTWARE_TOOLS.length})` : `الأدوات (${SOFTWARE_TOOLS.length})`}
             </span>
           </button>
           <button
@@ -96,8 +98,8 @@ export default function RoadmapIndexView({ api }: { api: AppApi }) {
 
         <p className="mt-2 text-[10px] leading-relaxed text-[var(--emg-muted)]">
           {isEn
-            ? `Microsoft Excel is also included in the Excel lab — ${accountingToolCount} accounting tools + Excel.`
-            : `Microsoft Excel مشمولة أيضًا في معمل Excel — ${accountingToolCount} أداة محاسبية + Excel.`}
+            ? `${SOFTWARE_TOOLS.length} tools in total including Microsoft Excel (${accountingToolCount} accounting programs + Excel) — Excel is also covered in the Excel lab.`
+            : `إجمالي ${SOFTWARE_TOOLS.length} أداة شاملة Microsoft Excel (${accountingToolCount} برنامجًا محاسبيًا + Excel) — وExcel مشروح كمان في معمل Excel.`}
         </p>
       </section>
 
@@ -205,9 +207,24 @@ export default function RoadmapIndexView({ api }: { api: AppApi }) {
               </span>
             </div>
 
+            <div className="mt-3 rounded-xl border border-[var(--emg-border)] bg-[var(--emg-surface-alt)] p-3">
+              <p className="text-[11px] font-bold text-[var(--emg-ink)]">
+                {isEn ? `Available now: ${WORKPLACE_TEMPLATES.length} paper workplace templates (copy / print)` : `المتاح الآن فعلًا: ${WORKPLACE_TEMPLATES.length} نماذج عمل ورقية جاهزة للنسخ والطباعة (جاهز للشغل ← المستندات)`}
+              </p>
+              <ul className="mt-1.5 grid gap-1 text-[11px] text-[var(--emg-ink)] sm:grid-cols-2">
+                {WORKPLACE_TEMPLATES.map((template) => (
+                  <li key={template.id} className="flex items-start gap-1.5">
+                    <CheckCircle2 size={12} aria-hidden="true" className="mt-0.5 shrink-0 text-[var(--emg-success)]" />
+                    {template.titleAr}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-1.5 text-[10px] text-[var(--emg-muted)]">{isEn ? "The Excel files below are planned and not available for download yet." : "ملفات Excel اللي تحت مخطط لها ومش متاحة للتحميل لسه."}</p>
+            </div>
+
             <div className="mt-3">
               <p className="text-[11px] font-bold text-[var(--emg-muted)]">
-                {isEn ? "11 approved templates" : "11 قالب معتمد"}
+                {isEn ? `Planned Excel templates — coming soon (${EXCEL_TEMPLATES.filter((template) => template.kind === "approved").length})` : `قوالب Excel مخطط لها — قريبًا (${EXCEL_TEMPLATES.filter((template) => template.kind === "approved").length})`}
               </p>
               <div className="mt-1.5 grid gap-1.5 sm:grid-cols-2 lg:grid-cols-3">
                 {EXCEL_TEMPLATES.filter((template) => template.kind === "approved").map((template) => (
@@ -215,7 +232,7 @@ export default function RoadmapIndexView({ api }: { api: AppApi }) {
                     key={template.id}
                     className="flex items-center gap-1.5 rounded-lg border border-[var(--emg-border)] bg-[var(--emg-surface-alt)] px-2.5 py-2 text-xs text-[var(--emg-ink)]"
                   >
-                    <CheckCircle2 size={13} aria-hidden="true" className="shrink-0 text-[var(--emg-success)]" />
+                    <Clock size={13} aria-hidden="true" className="shrink-0 text-[var(--emg-muted)]" />
                     <span className="num-tabular font-semibold" dir="ltr">
                       {template.nameEn}
                     </span>
@@ -226,7 +243,7 @@ export default function RoadmapIndexView({ api }: { api: AppApi }) {
 
             <div className="mt-3">
               <p className="text-[11px] font-bold text-[var(--emg-muted)]">
-                {isEn ? "5 daily additions" : "5 إضافات يومية"}
+                {isEn ? `Daily add-ons — coming soon (${EXCEL_TEMPLATES.filter((template) => template.kind === "daily").length})` : `إضافات يومية — قريبًا (${EXCEL_TEMPLATES.filter((template) => template.kind === "daily").length})`}
               </p>
               <div className="mt-1.5 grid gap-1.5 sm:grid-cols-2 lg:grid-cols-3">
                 {EXCEL_TEMPLATES.filter((template) => template.kind === "daily").map((template) => (

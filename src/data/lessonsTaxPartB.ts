@@ -287,7 +287,7 @@ export const LESSONS_TAX_PART_B: LessonDefinition[] = [
   /* --------------------- 06 · Income tax & withholding --------------------- */
   {
     id: "lesson_tax_06_income_withholding",
-    level: 3,
+    level: 7,
     order: 45,
     skillId: "skill_tax_06_income_withholding",
     skillTitleAr: "ضريبة الدخل والخصم والتحصيل وضرائب العقارات في مصر",

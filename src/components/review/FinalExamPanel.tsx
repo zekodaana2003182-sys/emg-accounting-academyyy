@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Check, ClipboardCheck, Copy, Play, RotateCcw } from "lucide-react";
 import FinalExamSession from "@/components/review/FinalExamSession";
+import WrongAnswerLessonLinks from "@/components/review/WrongAnswerLessonLinks";
 import { ALL_AVAILABLE_LESSONS, CURRICULUM_LEVELS } from "@/data/curriculumIndex";
 import { EXAM_BANK } from "@/data/exam-bank";
 import { drawFinalExam, FINAL_EXAM_DURATION_SEC } from "@/engine/finalExamEngine";
@@ -14,6 +15,7 @@ export default function FinalExamPanel({ api, onOpenLesson }: { api: AppApi; onO
   const [session, setSession] = useState<ExamSession | null>(null);
   const [shownResult, setShownResult] = useState<ExamResult | null>(null);
   const [copied, setCopied] = useState(false);
+  const [wrongLessons, setWrongLessons] = useState<string[]>([]);
   const [now, setNow] = useState(Date.now);
   const stateRef = useRef(api.state);
   stateRef.current = api.state;
@@ -34,14 +36,16 @@ export default function FinalExamPanel({ api, onOpenLesson }: { api: AppApi; onO
       const questions = drawFinalExam(stateRef.current.examLastQuestionIds);
       savedSession.current = false;
       setShownResult(null);
+      setWrongLessons([]);
       setSession({ questions, startedAt, deadline: startedAt + FINAL_EXAM_DURATION_SEC * 1000 });
     } catch {
       api.showToast("تعذّر تجهيز الامتحان. بياناتك الحالية لم تتغير.", "error");
     }
   };
 
-  const complete = (result: ExamResult, questionIds: string[]) => {
+  const complete = (result: ExamResult, questionIds: string[], wrongLessonIds: string[] = []) => {
     if (savedSession.current) return;
+    setWrongLessons(wrongLessonIds);
     savedSession.current = true;
     const current = stateRef.current;
     const patch = { examResults: [...(current.examResults ?? []), result], examLastQuestionIds: questionIds };
@@ -89,6 +93,7 @@ export default function FinalExamPanel({ api, onOpenLesson }: { api: AppApi; onO
           const meta = CURRICULUM_LEVELS.find(item => `L${item.level}` === level);
           return <li key={level}><a className="text-sm font-semibold text-[var(--emg-brand)] underline underline-offset-4" href={`#lesson/${lessons[0].id}`} onClick={event => { if (onOpenLesson) { event.preventDefault(); onOpenLesson(lessons[0].id); } }}>ابدأ مراجعة دروس <bdi dir="ltr">{level}</bdi>: {meta?.titleAr}</a></li>;
         })}</ul></div>
+        <WrongAnswerLessonLinks api={api} lessonIds={wrongLessons} />
         <p data-testid="exam-share-text" className="num-tabular select-text text-xs leading-loose text-[var(--emg-muted)]">{examResultText(shownResult)}</p>
         <div className="flex flex-wrap gap-2"><button type="button" className="emg-btn emg-btn-secondary min-h-11" onClick={() => copy(shownResult)}>{copied ? <Check size={15} aria-hidden="true" /> : <Copy size={15} aria-hidden="true" />}انسخ نتيجتي</button><button type="button" data-testid="exam-retake" disabled={blocked} className="emg-btn emg-btn-primary min-h-11 text-white" onClick={start}><RotateCcw size={15} aria-hidden="true" />أعد الامتحان</button></div>
       </div> : <div className="flex flex-wrap gap-2"><button type="button" data-testid="exam-start" className="emg-btn emg-btn-primary min-h-11 text-white" aria-disabled={blocked} onClick={start}><Play size={15} aria-hidden="true" />ابدأ</button>{latest ? <button type="button" className="emg-btn emg-btn-secondary min-h-11" onClick={() => setShownResult(latest)}>عرض آخر نتيجة</button> : null}</div>}

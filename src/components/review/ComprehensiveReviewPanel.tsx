@@ -24,6 +24,7 @@ import {
 import { cn } from "@/utils/cn";
 import { getFeedback } from "@/data/egyptianFeedback";
 import LessonAccessButton from "@/components/learning/LessonAccessButton";
+import RichText from "@/components/learning/RichText";
 import type { LessonOption, MisconceptionId } from "@/types/lesson";
 import type { AppApi } from "@/types/ui";
 
@@ -738,7 +739,7 @@ export default function ComprehensiveReviewPanel({
                 {hintOpen && !answered ? (
                   <p className="mt-2 rounded-lg border border-[var(--emg-border)] bg-[var(--emg-surface-alt)] px-2.5 py-2 text-[11px] leading-relaxed text-[var(--emg-muted)]">
                     <span className="font-bold text-[var(--emg-ink)]">تلميح: </span>
-                    {question.hintAr}
+                    <RichText api={api} text={question.hintAr} />
                   </p>
                 ) : null}
 

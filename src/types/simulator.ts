@@ -86,6 +86,8 @@ export interface SimulatorTask {
   descriptionAr: string;
   descriptionEn: string;
   trailStage: DocumentTrailStage;
+  /** Explicit «المطلوب:» line shown above the entry form (see data/simulatorRequired.ts). */
+  requiredAr?: string;
   steps: SimulatorTaskStep[];
   intro: { colleague: string; calm_lecturer: string; direct_pro: string };
   debrief: { colleague: string; calm_lecturer: string; direct_pro: string };

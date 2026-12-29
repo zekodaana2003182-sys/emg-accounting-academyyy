@@ -1,4 +1,5 @@
-import { useState, type ReactNode } from "react";
+import { useState, type ReactNode, useEffect } from "react";
+import { routeDetail, writeRouteDetail } from "@/utils/routeHash";
 import { Calculator } from "lucide-react";
 import { cn } from "@/utils/cn";
 import type { AppApi } from "@/types/ui";
@@ -20,10 +21,23 @@ const percentFmt = new Intl.NumberFormat("en-US", {
   maximumFractionDigits: 2,
 });
 
-function parseNum(value: string): number {
-  const parsed = Number(value.replace(/,/g, "").trim());
-  return Number.isFinite(parsed) ? parsed : 0;
+/* Strict numbers: digits (Latin or Arabic-Indic), one decimal point, optional thousands
+   commas and a leading minus. "11400abc" is rejected (no more silent 0.00). */
+function normalizeNumText(value: string): string {
+  return value
+    .trim()
+    .replace(/[٠-٩]/g, (digit) => String("٠١٢٣٤٥٦٧٨٩".indexOf(digit)))
+    .replace(/[٬,\s]/g, "")
+    .replace(/٫/g, ".");
 }
+function isNumText(value: string): boolean {
+  return /^-?(?:\d+(?:\.\d+)?|\.\d+)$/.test(normalizeNumText(value));
+}
+function parseNum(value: string): number {
+  return isNumText(value) ? Number(normalizeNumText(value)) : Number.NaN;
+}
+const invalidMsg = (isEn: boolean) => (isEn ? "Enter a valid number." : "أدخل رقمًا صحيحًا");
+const negativeMsg = (isEn: boolean) => (isEn ? "Values must be zero or more." : "القيم لازم تكون صفر أو أكبر — مفيش أرقام سالبة هنا");
 
 function money(value: number): string {
   return moneyFmt.format(Math.round((value + Number.EPSILON) * 100) / 100);
@@ -51,6 +65,7 @@ function Field({
           value={value}
           onChange={(event) => onChange(event.target.value)}
           placeholder="0.00"
+          aria-invalid={!isNumText(value)}
         />
         {suffix ? (
           <span className="num-tabular flex shrink-0 items-center rounded-xl border border-[var(--emg-border)] bg-[var(--emg-surface-alt)] px-2.5 text-[11px] font-bold text-[var(--emg-muted)]">
@@ -58,6 +73,9 @@ function Field({
           </span>
         ) : null}
       </span>
+      {!isNumText(value) ? (
+        <span role="alert" className="mt-1 block text-[11px] font-bold text-[#B42E2A]">أدخل رقمًا صحيحًا</span>
+      ) : null}
     </label>
   );
 }
@@ -104,6 +122,13 @@ function VatCalculator({ isEn, defaultRate }: { isEn: boolean; defaultRate: numb
   const net = inclusive ? value / (1 + rateValue / 100) : value;
   const vat = inclusive ? value - net : (value * rateValue) / 100;
   const gross = inclusive ? value : value + vat;
+  const vatError = !isNumText(amount) || !isNumText(rate)
+    ? invalidMsg(isEn)
+    : value < 0
+      ? negativeMsg(isEn)
+      : rateValue < 0 || rateValue > 100
+        ? isEn ? "The VAT rate must be between 0% and 100%." : "نسبة الضريبة لازم تكون بين 0 و100%"
+        : "";
 
   return (
     <CalcCard title={isEn ? "VAT calculator (EGP)" : "حاسبة ضريبة القيمة المضافة VAT (بالجنيه)"}>
@@ -137,11 +162,15 @@ function VatCalculator({ isEn, defaultRate }: { isEn: boolean; defaultRate: numb
         />
         <Field label={isEn ? "VAT rate" : "نسبة الضريبة"} value={rate} onChange={setRate} suffix="%" />
       </div>
-      <div>
-        <ResultRow label={isEn ? "Net (before VAT)" : "الصافي قبل الضريبة"} value={money(net)} />
-        <ResultRow label={isEn ? "VAT amount" : "قيمة الضريبة"} value={money(vat)} />
-        <ResultRow label={isEn ? "Gross (with VAT)" : "الإجمالي بالضريبة"} value={money(gross)} strong />
-      </div>
+      {vatError ? (
+        <CalcError>{vatError}</CalcError>
+      ) : (
+        <div>
+          <ResultRow label={isEn ? "Net (before VAT)" : "الصافي قبل الضريبة"} value={money(net)} />
+          <ResultRow label={isEn ? "VAT amount" : "قيمة الضريبة"} value={money(vat)} />
+          <ResultRow label={isEn ? "Gross (with VAT)" : "الإجمالي بالضريبة"} value={money(gross)} strong />
+        </div>
+      )}
       <p className="text-[10px] leading-relaxed text-[var(--emg-muted)]">
         {isEn
           ? "Default rate follows the rate in force at the time of use — adjust it whenever the official rate changes."
@@ -162,6 +191,7 @@ function MarginMarkupCalculator({ isEn }: { isEn: boolean }) {
   const costValid = costValue > 0;
   const margin = priceValid ? (profit / priceValue) * 100 : 0;
   const markup = costValid ? (profit / costValue) * 100 : 0;
+  const marginError = !isNumText(cost) || !isNumText(price) ? invalidMsg(isEn) : costValue < 0 || priceValue < 0 ? negativeMsg(isEn) : "";
 
   return (
     <CalcCard title={isEn ? "Margin vs Markup" : "حاسبة هامش الربح مقابل الإضافة على التكلفة"}>
@@ -169,7 +199,9 @@ function MarginMarkupCalculator({ isEn }: { isEn: boolean }) {
         <Field label={isEn ? "Cost" : "التكلفة"} value={cost} onChange={setCost} suffix="EGP" />
         <Field label={isEn ? "Selling price" : "سعر البيع"} value={price} onChange={setPrice} suffix="EGP" />
       </div>
-      {!priceValid ? (
+      {marginError ? (
+        <CalcError>{marginError}</CalcError>
+      ) : !priceValid ? (
         <CalcError>{isEn ? "Selling price must be greater than zero." : "سعر البيع لازم يكون أكبر من صفر"}</CalcError>
       ) : (
         <div data-testid="margin-markup-results">
@@ -203,7 +235,11 @@ function TargetPriceCalculator({ isEn }: { isEn: boolean }) {
   /* The target percent must be above zero; a margin must also stay below 100%
      (price = cost ÷ (1 − margin) is undefined at 100% and negative above it). */
   const targetError =
-    targetValue <= 0
+    !isNumText(targetCost) || !isNumText(targetPercent)
+      ? invalidMsg(isEn)
+      : targetCostValue < 0
+        ? negativeMsg(isEn)
+        : targetValue <= 0
       ? isEn
         ? "The percent must be greater than zero."
         : "النسبة لازم تكون أكبر من صفر"
@@ -269,7 +305,16 @@ function DepreciationCalculator({ isEn }: { isEn: boolean }) {
   const [elapsed, setElapsed] = useState("2");
 
   const costValue = parseNum(cost);
-  const salvageValue = Math.min(parseNum(salvage), costValue);
+  const salvageValue = parseNum(salvage);
+  const depError = [cost, salvage, life, elapsed].some((field) => !isNumText(field))
+    ? invalidMsg(isEn)
+    : costValue <= 0
+      ? isEn ? "The asset cost must be greater than zero." : "تكلفة الأصل لازم تكون أكبر من صفر"
+      : salvageValue < 0 || parseNum(elapsed) < 0
+        ? negativeMsg(isEn)
+        : salvageValue > costValue
+          ? isEn ? "Salvage value is greater than the asset cost — check the figures." : "القيمة التخريدية أكبر من تكلفة الأصل — راجع الأرقام"
+          : "";
   const lifeValue = Math.max(parseNum(life), 0);
   const lifeValid = lifeValue >= 1;
   const depreciable = Math.max(costValue - salvageValue, 0);
@@ -291,7 +336,9 @@ function DepreciationCalculator({ isEn }: { isEn: boolean }) {
         <Field label={isEn ? "Useful life (years)" : "العمر الإنتاجي (سنوات)"} value={life} onChange={setLife} suffix={isEn ? "yrs" : "سنة"} />
         <Field label={isEn ? "Years elapsed" : "سنوات منقضية"} value={elapsed} onChange={setElapsed} suffix={isEn ? "yrs" : "سنة"} />
       </div>
-      {!lifeValid ? (
+      {depError ? (
+        <CalcError>{depError}</CalcError>
+      ) : !lifeValid ? (
         <CalcError>{isEn ? "The useful life must be at least 1 year." : "العمر الإنتاجي لازم يكون سنة على الأقل"}</CalcError>
       ) : (
         <>
@@ -319,6 +366,7 @@ function BreakEvenCalculator({ isEn }: { isEn: boolean }) {
   const [fixed, setFixed] = useState("60000");
   const [price, setPrice] = useState("250");
   const [variable, setVariable] = useState("150");
+  const [targetProfit, setTargetProfit] = useState("20000");
 
   const fixedValue = parseNum(fixed);
   const priceValue = parseNum(price);
@@ -326,16 +374,28 @@ function BreakEvenCalculator({ isEn }: { isEn: boolean }) {
   const contribution = priceValue - variableValue;
   const contributionRatio = priceValue > 0 ? (contribution / priceValue) * 100 : 0;
   const breakEvenUnits = contribution > 0 ? Math.ceil(fixedValue / contribution) : 0;
-  const breakEvenValue = breakEvenUnits * priceValue;
+  // Exact break-even sales = fixed ÷ contribution ratio (units are rounded UP to whole units).
+  const breakEvenValue = contribution > 0 ? (fixedValue * priceValue) / contribution : 0;
+  const targetProfitValue = parseNum(targetProfit);
+  const targetUnits = contribution > 0 ? Math.ceil((fixedValue + targetProfitValue) / contribution) : 0;
+  const targetSalesValue = contribution > 0 ? ((fixedValue + targetProfitValue) * priceValue) / contribution : 0;
+  const beError = [fixed, price, variable, targetProfit].some((field) => !isNumText(field))
+    ? invalidMsg(isEn)
+    : fixedValue < 0 || priceValue < 0 || variableValue < 0 || targetProfitValue < 0
+      ? negativeMsg(isEn)
+      : "";
 
   return (
     <CalcCard title={isEn ? "Break-even point" : "حاسبة نقطة التعادل"}>
-      <div className="grid grid-cols-3 gap-2">
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
         <Field label={isEn ? "Fixed costs" : "التكاليف الثابتة"} value={fixed} onChange={setFixed} suffix="EGP" />
         <Field label={isEn ? "Price / unit" : "سعر الوحدة"} value={price} onChange={setPrice} suffix="EGP" />
         <Field label={isEn ? "Variable / unit" : "متغير الوحدة"} value={variable} onChange={setVariable} suffix="EGP" />
+        <Field label={isEn ? "Target profit" : "الربح المستهدف"} value={targetProfit} onChange={setTargetProfit} suffix="EGP" />
       </div>
-      {contribution <= 0 ? (
+      {beError ? (
+        <CalcError>{beError}</CalcError>
+      ) : contribution <= 0 ? (
         <p className="rounded-lg border border-[var(--emg-danger)] bg-[#FDECEC] px-3 py-2 text-[11px] font-semibold leading-relaxed text-[#B42E2A]">
           {isEn
             ? "Contribution margin is zero or negative: the price must exceed the variable cost per unit first."
@@ -345,8 +405,10 @@ function BreakEvenCalculator({ isEn }: { isEn: boolean }) {
         <div>
           <ResultRow label={isEn ? "Contribution margin / unit" : "هامش مساهمة الوحدة"} value={money(contribution)} />
           <ResultRow label={isEn ? "Contribution ratio" : "نسبة هامش المساهمة"} value={`${percentFmt.format(contributionRatio)}%`} />
-          <ResultRow label={isEn ? "Break-even units" : "نقطة التعادل بالوحدات"} value={money(breakEvenUnits)} strong />
-          <ResultRow label={isEn ? "Break-even value" : "نقطة التعادل بالقيمة"} value={money(breakEvenValue)} strong />
+          <ResultRow label={isEn ? "Break-even units" : "نقطة التعادل بالوحدات"} value={`${breakEvenUnits.toLocaleString("en-US")} ${isEn ? "units" : "وحدة"}`} strong />
+          <ResultRow label={isEn ? "Break-even sales (fixed ÷ CM ratio)" : "نقطة التعادل بالقيمة (الثابت ÷ نسبة المساهمة)"} value={money(breakEvenValue)} strong />
+          <ResultRow label={isEn ? "Units for target profit" : "الوحدات المطلوبة للربح المستهدف"} value={`${targetUnits.toLocaleString("en-US")} ${isEn ? "units" : "وحدة"}`} />
+          <ResultRow label={isEn ? "Target sales ((fixed + target profit) ÷ CM ratio)" : "المبيعات المستهدفة ((الثابت + الربح المستهدف) ÷ نسبة المساهمة)"} value={money(targetSalesValue)} strong />
         </div>
       )}
     </CalcCard>
@@ -363,9 +425,29 @@ const CALC_TABS: { id: CalcId; ar: string; en: string }[] = [
   { id: "breakeven", ar: "نقطة التعادل", en: "Break-even" },
 ];
 
+const CALC_BASE = "#references/calculators";
+function calcFromHash(): CalcId | null {
+  if (!window.location.hash.startsWith(CALC_BASE)) return null;
+  const detail = routeDetail();
+  return CALC_TABS.some((tab) => tab.id === detail) ? (detail as CalcId) : null;
+}
+
 export default function QuickCalculators({ api, description }: { api: AppApi; description?: string }) {
   const { isEn } = api;
-  const [activeCalc, setActiveCalc] = useState<CalcId>("vat");
+  const [activeCalc, setActiveCalcState] = useState<CalcId>(() => calcFromHash() ?? "vat");
+  /* Calculator tab ↔ URL (#references/calculators/<id>) for refresh and back/forward. */
+  const setActiveCalc = (next: CalcId) => {
+    setActiveCalcState(next);
+    if (window.location.hash.startsWith(CALC_BASE)) writeRouteDetail(CALC_BASE, next);
+  };
+  useEffect(() => {
+    const sync = () => {
+      if (!window.location.hash.startsWith(CALC_BASE)) return;
+      setActiveCalcState(calcFromHash() ?? "vat");
+    };
+    window.addEventListener("hashchange", sync);
+    return () => window.removeEventListener("hashchange", sync);
+  }, []);
 
   return (
     <section data-testid="quick-calculators" className="space-y-3">

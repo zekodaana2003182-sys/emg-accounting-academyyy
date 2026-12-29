@@ -125,6 +125,9 @@ export default function LockedLessonPreviewCard({ api, lessonId, onClose, onNavi
             <h2 id="lesson-preview-title" className="text-lg font-bold leading-snug text-[var(--emg-ink)]">{lesson.titleAr}</h2>
             <p className="mt-0.5 text-xs font-semibold text-[var(--emg-muted)]"><bdi dir="ltr">{lesson.titleEn}</bdi></p>
           </div>
+          <p role="status" data-testid="locked-lesson-banner" className="emg-banner-warning text-xs font-bold leading-relaxed">
+            الدرس ده مقفول حاليًا — خلّص الدرس السابق أو ادخل تحدّي التخطّي لفتحه.
+          </p>
 
           {targetEmpty ? (
             <p role="status" data-testid="lesson-empty-banner" className="emg-banner-warning">المحتوى قيد الإعداد</p>

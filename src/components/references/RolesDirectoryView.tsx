@@ -153,7 +153,7 @@ export default function RolesDirectoryView({
                   <span className="num-tabular flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--emg-brand)] text-[10px] font-bold text-white" dir="ltr">
                     3
                   </span>
-                  <span>{isEn ? "Set it as your target role" : "اضغط حددها كوظيفتي المستهدفة"}</span>
+                  <span>{isEn ? "Set it as your target career path" : "اضغط «اعتمد كمساري الوظيفي المستهدف»"}</span>
                 </li>
               </ol>
             </div>
@@ -634,7 +634,7 @@ function RoleDetail({
           onClick={onSelectTarget}
         >
           <Target size={17} aria-hidden="true" />
-          {isEn ? "Set it as my target role" : "حددها كوظيفتي المستهدفة"}
+          {isEn ? "Set as my target career path" : "اعتمد كمساري الوظيفي المستهدف"}
         </button>
       )}
 

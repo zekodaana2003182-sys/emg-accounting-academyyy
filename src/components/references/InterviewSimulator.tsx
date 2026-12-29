@@ -113,23 +113,23 @@ function normalizeText(value: string): string {
 const STRUCTURE_MARKERS = ["اولا", "أولا", "بعدين", "بعد كده", "ثم", "النتيجه", "النتيجة", "اخيرا", "أخيرا", "بالتالي", "عشان كده", "الخطوه", "الخطوة"];
 const CASUAL_MARKERS = ["عشان خاطر", "كده خالص", "بتاع الشغل", "اوي اوي", "أوي أوي", "يعني بص", "مش عارف اقول ايه"];
 
-function evaluateAxes(question: SessionQuestion, answer: string): AxisFeedback[] {
+/* Axis feedback. The CONTENT axis reuses the strategy evaluator's score (the
+   main score shown above it), so the two can never contradict each other, and
+   every comment is picked from the band its own score actually falls in. */
+function evaluateAxes(question: SessionQuestion, answer: string, smart: EvalResult): AxisFeedback[] {
+  void question;
   const normalized = normalizeText(answer);
   const words = answer.trim().split(/\s+/).filter(Boolean);
 
-  const hits = question.concepts.filter((keyword) => {
-    const normalizedKeyword = normalizeText(keyword);
-    return normalizedKeyword
-      .split(/\s+/)
-      .some((part) => part.length >= 3 && normalized.includes(part));
-  });
-  const contentRatio = question.concepts.length > 0 ? hits.length / question.concepts.length : 0;
-  const contentScore = Math.min(100, Math.round(contentRatio * 85 + Math.min(words.length, 40) / 40 * 15));
-  const missing = question.concepts.filter((keyword) => !hits.includes(keyword));
+  const contentScore = Math.max(0, Math.min(100, Math.round(smart.score)));
   const contentReason =
-    missing.length === 0
+    contentScore >= 80 && smart.missing.length === 0
       ? "غطّيت كل النقاط الجوهرية المطلوبة في السؤال ده."
-      : `ناقصك تتكلم عن: ${missing.slice(0, 3).join("، ")}. دي العناصر اللي المحاوِر بيستنى يسمعها.`;
+      : smart.missing.length > 0
+        ? `${contentScore >= 55 ? "قربت" : "المضمون لسه ناقص"} — ناقصك تتكلم عن: ${smart.missing.slice(0, 3).join("، ")}.`
+        : contentScore >= 55
+          ? `إجابتك قريبة: ${smart.summaryAr}`
+          : `المضمون لسه ضعيف: ${smart.summaryAr}`;
 
   const markerHits = STRUCTURE_MARKERS.filter((marker) => normalized.includes(normalizeText(marker))).length;
   const sentences = answer.split(/[.!؟\n]/).filter((part) => part.trim().length > 3).length;
@@ -138,9 +138,11 @@ function evaluateAxes(question: SessionQuestion, answer: string): AxisFeedback[]
     Math.round(Math.min(markerHits, 3) * 22 + Math.min(sentences, 4) * 8 + (words.length >= 35 ? 10 : 0)),
   );
   const structureReason =
-    markerHits >= 2
+    structureScore >= 70
       ? "كلامك مرتّب بتسلسل واضح (مشكلة ← خطوة ← نتيجة)."
-      : "رتّب إجابتك: ابدأ بالمشكلة بجملة، وبعدين الخطوة اللي عملتها، واختم بالنتيجة أو الأثر برقم.";
+      : structureScore >= 40
+        ? "الترتيب مقبول، بس محتاج روابط أوضح بين الخطوات: «أولًا… بعد كده… والنتيجة…»."
+        : "رتّب إجابتك: ابدأ بالمشكلة بجملة، وبعدين الخطوة اللي عملتها، واختم بالنتيجة أو الأثر برقم.";
 
   const casualHits = CASUAL_MARKERS.filter((marker) => normalized.includes(normalizeText(marker))).length;
   let languageScore = 55 + Math.min(words.length, 60) / 60 * 30 - casualHits * 12;
@@ -151,7 +153,9 @@ function evaluateAxes(question: SessionQuestion, answer: string): AxisFeedback[]
       ? "خفّف التعبيرات العامية الزايدة واستبدلها بصياغة مهنية هادية بنفس المعنى."
       : words.length < 15
         ? "إجابتك قصيرة جدًا على سؤال مهني: وسّعها لأربع أو خمس جمل مرتّبة."
-        : "لغتك مهنية ومناسبة لجو المقابلة.";
+        : languageScore >= 70
+          ? "لغتك مهنية ومناسبة لجو المقابلة."
+          : "لغتك مقبولة — وسّع الجمل شوية وخلّي المصطلحات أدق مهنيًا.";
 
   return [
     { axis: "content", score: contentScore, reasonAr: contentReason },
@@ -284,7 +288,7 @@ export default function InterviewSimulator({
       explanationKeywords: current.explanationKeywords,
       journalAccounts: current.journalAccounts,
     });
-    const axes = evaluateAxes(current, answerText);
+    const axes = evaluateAxes(current, answerText, smart);
     setAnswered((previous) => [...previous, { question: current, smart, axes, revealed: false }]);
     const nextStats = saveAttempt(axes);
     setStats(nextStats);

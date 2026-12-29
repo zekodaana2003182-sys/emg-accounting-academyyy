@@ -1,107 +1,70 @@
 import { useSyncExternalStore } from "react";
-import { Cloud, CloudOff, Loader2, LogIn, LogOut, RefreshCw } from "lucide-react";
-import { getSyncSnapshot, subscribeSync, requestSync } from "@/services/syncService";
+import { Cloud, CloudOff, History, Loader2, LogIn, LogOut, RefreshCw, ShieldAlert, UserRound } from "lucide-react";
+import { getSyncSnapshot, requestSync, restorePreSyncBackup, subscribeSync } from "@/services/syncService";
 import { cn } from "@/utils/cn";
 
 /* ==========================================================================
-   SyncStatusCard — cloud sync status inside "My Profile" (ملفي).
-   Shows email, sign-out, sync state (متزامن / بيحفظ) and last sync time.
-   Guests see a login prompt; the app itself never blocks them.
+   SyncStatusCard — «ملفي ← المزامنة السحابية» (#profile/sync).
+   States: غير مسجّل / متزامن / جاري الحفظ / أوفلاين / خطأ / في انتظار اختيار الدمج,
+   last sync time, manual sync, sign in / sign out, pre-sync backup restore.
    ========================================================================== */
 
-export default function SyncStatusCard({
-  isEn,
-  onOpenAuth,
-  onSignOut,
-}: {
+const STATUS: Record<string, { ar: string; en: string; tone: "ok" | "busy" | "bad" | "idle" }> = {
+  guest: { ar: "غير مسجّل", en: "Not signed in", tone: "idle" },
+  idle: { ar: "متزامن", en: "Synced", tone: "ok" },
+  synced: { ar: "متزامن", en: "Synced", tone: "ok" },
+  syncing: { ar: "جاري الحفظ…", en: "Saving…", tone: "busy" },
+  offline: { ar: "أوفلاين — هيتزامن لما يرجع النت", en: "Offline — will sync when back", tone: "bad" },
+  error: { ar: "خطأ في المزامنة — هنحاول تاني تلقائيًا", en: "Sync error — retrying", tone: "bad" },
+  conflict: { ar: "في انتظار اختيارك للدمج", en: "Waiting for your merge choice", tone: "bad" },
+};
+
+export default function SyncStatusCard({ isEn, onOpenAuth, onSignOut, onRestored }: {
   isEn: boolean;
   onOpenAuth: () => void;
   onSignOut: () => void;
+  onRestored?: () => void;
 }) {
   const snap = useSyncExternalStore(subscribeSync, getSyncSnapshot);
-
-  const statusText =
-    snap.status === "syncing"
-      ? isEn
-        ? "Saving…"
-        : "بيحفظ…"
-      : snap.status === "offline"
-        ? isEn
-          ? "Offline — will sync when back"
-          : "أوفلاين — هيتزامن لما يرجع النت"
-        : snap.status === "error"
-          ? isEn
-            ? "Sync error — retrying"
-            : "خطأ في المزامنة — بيحاول تاني"
-          : isEn
-            ? "Synced"
-            : "متزامن";
-
-  const statusIcon =
-    snap.status === "syncing" ? (
-      <Loader2 size={14} aria-hidden="true" className="animate-spin" />
-    ) : snap.status === "offline" || snap.status === "error" ? (
-      <CloudOff size={14} aria-hidden="true" />
-    ) : (
-      <Cloud size={14} aria-hidden="true" />
-    );
-
+  const status = STATUS[snap.user ? snap.status : "guest"] ?? STATUS.guest;
+  const Icon = !snap.user ? UserRound : snap.status === "syncing" ? Loader2 : snap.status === "conflict" ? ShieldAlert : status.tone === "bad" ? CloudOff : Cloud;
   const lastSync = snap.lastSyncedAt
-    ? new Date(snap.lastSyncedAt).toLocaleString(isEn ? "en-GB" : "ar-EG", {
-        dateStyle: "medium",
-        timeStyle: "short",
-      })
+    ? new Date(snap.lastSyncedAt).toLocaleString(isEn ? "en-GB" : "ar-EG", { dateStyle: "medium", timeStyle: "short" })
     : null;
 
   return (
-    <section className="emg-card emg-card-pad" aria-label={isEn ? "Cloud sync" : "المزامنة السحابية"}>
+    <section className="emg-card emg-card-pad" aria-label={isEn ? "Cloud sync" : "المزامنة السحابية"} data-testid="sync-status-card">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="emg-section-title">
           <Cloud size={16} aria-hidden="true" />
           {isEn ? "Cloud sync" : "المزامنة السحابية"}
         </h2>
-        {snap.user ? (
-          <span
-            className={cn(
-              "emg-badge",
-              snap.status === "synced" && "emg-badge-success",
-              (snap.status === "offline" || snap.status === "error") && "emg-badge-danger",
-            )}
-          >
-            {statusIcon}
-            {statusText}
-          </span>
-        ) : null}
+        <span
+          data-testid="sync-status-badge"
+          data-status={snap.user ? snap.status : "guest"}
+          className={cn("emg-badge", status.tone === "ok" && "emg-badge-success", status.tone === "bad" && "emg-badge-danger")}
+        >
+          <Icon size={13} aria-hidden="true" className={snap.user && snap.status === "syncing" ? "animate-spin" : undefined} />
+          {isEn ? status.en : status.ar}
+        </span>
       </div>
 
       {snap.user ? (
         <div className="mt-3 space-y-2">
           <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[var(--emg-muted)]">
-            <span className="font-bold text-[var(--emg-ink)]">{isEn ? "Signed in as" : "مسجل باسم"}</span>
-            <span dir="ltr" className="num-tabular font-semibold text-[var(--emg-brand)]">
-              {snap.user.email}
-            </span>
+            <span className="font-bold text-[var(--emg-ink)]">{isEn ? "Signed in as" : "مسجّل باسم"}</span>
+            <span dir="ltr" className="num-tabular font-semibold text-[var(--emg-brand)]">{snap.user.email}</span>
           </p>
-          {lastSync ? (
-            <p className="text-[11px] text-[var(--emg-muted)]">
-              {isEn ? "Last sync: " : "آخر مزامنة: "}
-              <span className="num-tabular">{lastSync}</span>
-            </p>
-          ) : null}
+          <p className="text-[11px] text-[var(--emg-muted)]">
+            {isEn ? "Last sync: " : "آخر مزامنة: "}
+            <span className="num-tabular">{lastSync ?? (isEn ? "not yet" : "لسه")}</span>
+          </p>
           <div className="flex flex-wrap gap-2 pt-1">
-            <button
-              type="button"
-              onClick={() => requestSync()}
-              className="emg-btn emg-btn-secondary"
-            >
+            <button type="button" onClick={() => requestSync()} disabled={snap.status === "conflict"} className="emg-btn emg-btn-secondary">
               <RefreshCw size={15} aria-hidden="true" />
               {isEn ? "Sync now" : "زامن دلوقتي"}
             </button>
-            <button
-              type="button"
-              onClick={onSignOut}
-              className="emg-btn emg-btn-secondary"
-            >
+            <button type="button" onClick={onSignOut} className="emg-btn emg-btn-secondary">
               <LogOut size={15} aria-hidden="true" />
               {isEn ? "Sign out" : "خروج"}
             </button>
@@ -111,15 +74,29 @@ export default function SyncStatusCard({
         <div className="mt-3 space-y-2">
           <p className="text-xs leading-relaxed text-[var(--emg-muted)]">
             {isEn
-              ? "Sign in to keep your progress synced across devices. You can keep using the app as a guest."
-              : "سجّل دخول عشان تقدمك يفضل متزامن بين أجهزتك. وتقدر تكمل كزائر محليًا من غير حساب."}
+              ? "Learning works fully on this device without an account. Sign in only if you want to sync progress across devices."
+              : "التعلّم شغال بالكامل على الجهاز ده من غير حساب. سجّل دخول بس لو عايز تزامن تقدّمك بين أجهزتك."}
           </p>
           <button type="button" onClick={onOpenAuth} className="emg-btn emg-btn-primary">
             <LogIn size={15} aria-hidden="true" />
-            {isEn ? "Sign in / Create account" : "تسجيل دخول / إنشاء حساب"}
+            {isEn ? "Sign in" : "تسجيل الدخول"}
           </button>
         </div>
       )}
+
+      {snap.hasPreSyncBackup ? (
+        <div className="mt-3 rounded-xl border border-[var(--emg-border)] bg-[var(--emg-surface-alt)] p-2.5 text-[11px] leading-relaxed text-[var(--emg-muted)]">
+          <p>{isEn ? "A copy of this device's progress from before the last sync is kept for this session." : "محفوظة نسخة من تقدّم الجهاز قبل آخر مزامنة — متاحة طول الجلسة دي."}</p>
+          <button
+            type="button"
+            onClick={() => { if (restorePreSyncBackup()) onRestored?.(); }}
+            className="mt-1.5 inline-flex min-h-9 items-center gap-1.5 text-[11px] font-bold text-[var(--emg-brand)] underline-offset-4 hover:underline"
+          >
+            <History size={13} aria-hidden="true" />
+            {isEn ? "Restore my previous device progress" : "استرجاع تقدّم الجهاز السابق"}
+          </button>
+        </div>
+      ) : null}
     </section>
   );
 }

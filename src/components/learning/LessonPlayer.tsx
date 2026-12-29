@@ -15,6 +15,10 @@ import {
   ExternalLink,
 } from "lucide-react";
 import RichText from "@/components/learning/RichText";
+import { ACCOUNT_SHORT_NAME, annotateAccountCodes } from "@/utils/accountLabels";
+
+/** Option text inside a button: glossary markers flattened + Arabic name next to every bare account code. */
+const optionText = (text: string) => annotateAccountCodes(text.replace(/\[\[[^|\]]+\|([^\]]+)\]\]/g, "$1"));
 import AdditionalGuidedPractice from "@/components/learning/AdditionalGuidedPractice";
 import PracticeEntryEditor from "@/components/learning/PracticeEntryEditor";
 import PracticeFeedback, { PracticeCorrectAnswer } from "@/components/learning/PracticeFeedback";
@@ -40,10 +44,10 @@ import {
 import { toneText } from "@/data/onboardingContent";
 import { REQUIRED_DISTINCT_CONTEXTS } from "@/engine/masteryEngine";
 import { cn } from "@/utils/cn";
-import { getFeedback } from "@/data/egyptianFeedback";
+import { feedbackContextFor, getFeedback } from "@/data/egyptianFeedback";
 import { getLessonUnlock, isLessonMastered } from "@/utils/lessonUnlock";
 import { useActivityMinutes } from "@/utils/useActivityMinutes";
-import { checkJournalAnswer, checkMcqAnswer, checkNumericAnswer, legacyQuestion, pickQuestion } from "@/utils/questionPicker";
+import { checkJournalAnswer, checkMcqAnswer, checkNumericAnswer, legacyQuestion, pickQuestion, recordQuestionAttempt } from "@/utils/questionPicker";
 import type { JournalAnswerLine, PickedQuestion } from "@/utils/questionBankTypes";
 import type { AppApi } from "@/types/ui";
 import type {
@@ -267,7 +271,7 @@ export default function LessonPlayer({
     if (fadedFeedback) return;
     setFadedAnswerId(option.id);
     setFadedFeedback({ correct: option.isCorrect, option });
-    api.showToast(getFeedback(option.isCorrect ? "correct" : "wrong", tone, isEn), option.isCorrect ? "success" : "error");
+    api.showToast(getFeedback(option.isCorrect ? "correct" : "wrong", tone, isEn, "concept"), option.isCorrect ? "success" : "error");
   };
 
   const resetFaded = () => {
@@ -303,6 +307,8 @@ export default function LessonPlayer({
   };
 
   const recordSoloAnswer = (correct: boolean, option?: LessonOption, specificFeedback = "") => {
+    // «المحاولة» grows only when an answer is actually submitted (never on reload / re-pick).
+    recordQuestionAttempt(lesson.id, slotTask?.contextId);
     if (soloCorrect !== null || !pickedQuestion) return;
     if (attemptSubmitting.current) return;
     attemptSubmitting.current = true;
@@ -335,7 +341,7 @@ export default function LessonPlayer({
     setSoloSpecificFeedback(specificFeedback);
     setSoloAssisted(assisted);
     setSoloExplanation(correct ? currentTask.praise : GENERIC_WRONG);
-    const personality = getFeedback(result.justMastered ? "mastery" : correct ? "correct" : "wrong", tone, isEn);
+    const personality = getFeedback(result.justMastered ? "mastery" : correct ? "correct" : "wrong", tone, isEn, feedbackContextFor(slotTask?.type ?? currentTask.type, currentTask.scenarioAr));
     setSoloPersonality(personality);
     api.showToast(personality, result.justMastered || correct ? "success" : "error");
   };
@@ -743,7 +749,7 @@ export default function LessonPlayer({
                       {option.id}
                     </span>
                     <span className="num-tabular min-w-0 flex-1 text-xs font-semibold leading-relaxed text-[var(--emg-ink)]">
-                      {option.labelAr}
+                      {optionText(option.labelAr)}
                     </span>
                     {revealed && option.isCorrect ? <Check size={14} aria-hidden="true" className="text-[var(--emg-success)]" /> : null}
                     {revealed && selected && !option.isCorrect ? <AlertTriangle size={14} aria-hidden="true" className="text-[var(--emg-danger-text)]" /> : null}
@@ -884,7 +890,7 @@ export default function LessonPlayer({
                         {index + 1}
                       </span>
                       <span className="num-tabular min-w-0 flex-1 text-xs font-semibold leading-relaxed text-[var(--emg-ink)]">
-                        {option.labelAr}
+                        {optionText(option.labelAr)}
                       </span>
                       {showAnswer && option.isCorrect ? <Check size={14} aria-hidden="true" className="text-[var(--emg-success)]" /> : null}
                       {revealed && selected && !option.isCorrect ? <AlertTriangle size={14} aria-hidden="true" className="text-[var(--emg-danger-text)]" /> : null}
@@ -932,7 +938,7 @@ export default function LessonPlayer({
               </div>
 
               {soloUsedHint ? (
-                <p className="emg-banner-info mt-2"><span className="mb-1 block font-bold">{hintMessage}</span>{currentTask.hintAr}</p>
+                <p className="emg-banner-info mt-2"><span className="mb-1 block font-bold">{hintMessage}</span><RichText api={api} text={currentTask.hintAr} /></p>
               ) : null}
               {soloRevealed ? (
                 <p className="emg-banner-warning mt-2">
@@ -941,7 +947,6 @@ export default function LessonPlayer({
                     ? "Answer revealed. This attempt will be treated as training only and will not count toward 2/2."
                     : "تم إظهار الإجابة. المحاولة دي هتتحسب كتدريب فقط ومش هتنفع ضمن شرط 2/2."}
                   {currentTask.type === "numeric" ? ` ${currentTask.correctValue}` : null}
-                  {currentTask.type === "journal" ? ` ${currentTask.correctLines.map((line) => `${line.account} | ${line.side} | ${line.amount}`).join("; ")}` : null}
                 </p>
               ) : null}
               {soloRevealed ? <div className="mt-3 rounded-xl border border-[var(--emg-border)] bg-[var(--emg-surface-alt)] p-3 text-xs text-[var(--emg-ink)]"><PracticeCorrectAnswer api={api} question={currentTask} /></div> : null}
@@ -1055,9 +1060,7 @@ export default function LessonPlayer({
               <p className="emg-label">{isEn ? "Related CoA codes" : "أكواد حسابات مرتبطة"}</p>
               <div className="flex flex-wrap gap-1.5">
                 {lesson.relatedCoaCodes.map((code) => (
-                  <span key={code} className="num-tabular emg-badge" dir="ltr">
-                    {code}
-                  </span>
+                  <span key={code} className="emg-badge"><bdi dir="ltr" className="num-tabular">{code}</bdi> {ACCOUNT_SHORT_NAME.get(code) ?? ""}</span>
                 ))}
               </div>
             </div>

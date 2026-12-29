@@ -383,7 +383,7 @@ export const LESSONS_PARTNERSHIP_A: LessonDefinition[] = [
     soloTasks: [
       {
         contextId: "ctx_corp03_profit_vs_distribution",
-        titleAr: "الربح شيء والتوزيع شيء آخر",
+        titleAr: "فائدة رأس المال ومكافأة المدير قبل التوزيع",
         scenarioAr: "صافي ربح نشاط شركة تضامن 100,000.00، والعقد فيه فائدة رأس مال ومكافأة مدير مجموعها 35,000.00 قبل توزيع الباقي بنسب متفق عليها. ما الذي يُوزع بالنسب؟",
         hintAr: "افصل نتيجة النشاط التشغيلية عن بنود التوزيع التعاقدية اللي بعدها.",
         options: [
@@ -423,7 +423,7 @@ export const LESSONS_PARTNERSHIP_A: LessonDefinition[] = [
   /* --------------------- 04 · Closing & final accounts --------------------- */
   {
     id: "lesson_corp_04_closing_final",
-    level: 2,
+    level: 8,
     order: 49,
     skillId: "skill_corp_04_closing_final",
     skillTitleAr: "التسويات الجردية والحسابات الختامية لشركة التضامن",
@@ -519,7 +519,7 @@ export const LESSONS_PARTNERSHIP_A: LessonDefinition[] = [
     soloTasks: [
       {
         contextId: "ctx_corp04_trading_vs_cogs",
-        titleAr: "المتاجرة هي COGS بثوب آخر",
+        titleAr: "حساب متاجرة أمام قائمة الدخل الحديثة",
         scenarioAr: "حساب متاجرة أظهر مجمل ربح 90,000.00. أي عبارة أدق عن علاقته بقائمة الدخل الحديثة؟",
         hintAr: "قارن منطق أول + مشتريات صافية − آخر في الشكلين قبل الحكم على الفرق.",
         options: [
@@ -533,7 +533,7 @@ export const LESSONS_PARTNERSHIP_A: LessonDefinition[] = [
       },
       {
         contextId: "ctx_corp04_adjust_before_distribute",
-        titleAr: "لا توزيع قبل التسويات",
+        titleAr: "توزيع ربح قبل المخصص وجرد آخر المدة",
         scenarioAr: "شركاء عايزين توزيع ربح سريع قبل عمل مخصص ديون مشكوك فيها وجرد مخزون آخر المدة. أثر التوزيع المتعجل المتوقع؟",
         hintAr: "اسأل عن ربح اتوزع وبعدين التسويات خفضته: هيتسترد من مين وازاي؟",
         options: [

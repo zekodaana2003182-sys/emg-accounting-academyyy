@@ -112,11 +112,11 @@ export const LESSONS_ADVANCED_STANDARDS: LessonDefinition[] = [
       {
         contextId: "ctx_ifrs15_unbilled",
         titleAr: "إنجاز منفذ قبل الفوترة",
-        scenarioAr: "نفّذت EMG 40% من مشروع توريد وتركيب بـ 200,000.00 ولم تصدر فاتورة بعد ولا يحق لها المطالبة إلا عند التسليم النهائي. ما الذي يُثبت الآن؟",
+        scenarioAr: "نفّذت EMG 40% من مشروع توريد وتركيب بـ 200,000.00، والتزام الأداء يُستوفى على مدار الزمن (Over Time)، ولم تصدر فاتورة بعد ولا يحق لها المطالبة إلا عند التسليم النهائي. ما الذي يُثبت الآن؟",
         hintAr: "الإنجاز اتحقق والفاتورة لا: الفرق بين أصل العقد والعميل هو شرط الحق في المطالبة.",
         options: [
           { id: "A", labelAr: "أصل عقد 80,000.00 مقابل إيراد 80,000.00", isCorrect: true },
-          { id: "B", labelAr: "عميل (1030) 80,000.00 مقابل إيراد 80,000.00", isCorrect: false, customNoteAr: "العملاء حق غير مشروط مستحق فورًا؛ هنا حقك مشروط بالتسليم النهائي فهو أصل عقد." },
+          { id: "B", labelAr: "عميل (1030 العملاء) 80,000.00 مقابل إيراد 80,000.00", isCorrect: false, customNoteAr: "العملاء حق غير مشروط مستحق فورًا؛ هنا حقك مشروط بالتسليم النهائي فهو أصل عقد." },
           { id: "C", labelAr: "لا شيء حتى صدور الفاتورة", isCorrect: false, customNoteAr: "الفاتورة شكل إداري؛ الوفاء الجزئي بالأداء بيخلق إيرادًا وأصل عقد فورًا." },
           { id: "D", labelAr: "إيراد مقدم 80,000.00", isCorrect: false, customNoteAr: "الإيراد المقدم التزام لما تقبض قبل ما تنفذ، مش لما تنفذ قبل ما تقبض." },
         ],
@@ -533,7 +533,7 @@ export const LESSONS_ADVANCED_STANDARDS: LessonDefinition[] = [
       },
       {
         contextId: "ctx_ias1_aggregation",
-        titleAr: "تجميع مضلّل",
+        titleAr: "بند واحد يجمع مصروفات مختلفة الطبيعة",
         scenarioAr: "قائمة دخل فيها بند واحد «مصروفات أخرى 450,000.00» يضم رواتب 300,000 وإيجار 120,000 وغرامة ضريبية 30,000. أفضل عرض؟",
         hintAr: "اسأل: هل البنود دي متجانسة وغير جوهرية فعلًا ولا مختلفة ومؤثرة؟",
         options: [
@@ -695,7 +695,7 @@ export const LESSONS_ADVANCED_STANDARDS: LessonDefinition[] = [
   /* ------------------------- IAS 7 + analysis ------------------------- */
   {
     id: "lesson_3_ias7_analysis",
-    level: 3,
+    level: 4,
     order: 28,
     skillId: "skill_l3_ias7_analysis",
     skillTitleAr: "قائمة التدفقات النقدية IAS 7 وتحليل القوائم كقرارات",
@@ -805,7 +805,7 @@ export const LESSONS_ADVANCED_STANDARDS: LessonDefinition[] = [
       },
       {
         contextId: "ctx_ias7_loan_cash",
-        titleAr: "كاش مرتفع مصدره قرض",
+        titleAr: "قفزة في النقد مع تدفق تشغيلي سالب",
         scenarioAr: "رصيد نقد الشركة قفز من 20,000.00 إلى 320,000.00، وتدفقها التشغيلي سالب (30,000.00)، وأخذت قروضًا جديدة 330,000.00. القراءة المهنية؟",
         hintAr: "اسأل عن مصدر القفزة قبل ما تحتفل برقم الرصيد.",
         options: [

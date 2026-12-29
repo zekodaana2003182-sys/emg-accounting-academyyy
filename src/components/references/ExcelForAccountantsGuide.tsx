@@ -204,17 +204,17 @@ export default function ExcelForAccountantsGuide({ api }: { api: AppApi }) {
       {mode === "formulas" ? (
         <div className="space-y-3">
           {/* Smart reminders for unresolved Excel mistakes */}
-          {Array.from(
-            new Set(
-              getMistakes()
-                .filter((mistake) => !mistake.resolved && mistake.excelFunctionId)
-                .map((mistake) => mistake.excelFunctionId as string),
-            ),
-          )
-            .slice(0, 3)
-            .map((formulaId) => (
-              <SmartReminderBanner key={formulaId} api={api} excelFunctionId={formulaId} />
-            ))}
+          {(() => {
+            const ids = Array.from(
+              new Set(
+                getMistakes()
+                  .filter((mistake) => !mistake.resolved && mistake.excelFunctionId)
+                  .map((mistake) => mistake.excelFunctionId as string),
+              ),
+            );
+            // One card for all pending Excel mistakes (it shows "+N" for the rest) — no duplicated reminders.
+            return ids.length > 0 ? <SmartReminderBanner key={ids.join("|")} api={api} excelFunctionIds={ids} /> : null;
+          })()}
 
           {/* Search + Category filter + Locale note */}
           <section className="emg-card emg-card-pad space-y-3">

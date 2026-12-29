@@ -1,4 +1,5 @@
-import { useMemo, useState, type ReactNode } from "react";
+import { useMemo, useState, type ReactNode, useEffect } from "react";
+import { routeDetail, writeRouteDetail } from "@/utils/routeHash";
 import {
   AlertTriangle,
   ArrowLeftRight,
@@ -52,6 +53,15 @@ type SubView =
   | "trial"
   | "financial"
   | "close";
+
+const LEDGER_BASE = "#lab/ledger";
+const LEDGER_SLUG: Record<SubView, string> = { general: "general", subsidiary: "subsidiary", trial: "trial-balance", financial: "statements", close: "close" };
+function subViewFromHash(): SubView | null {
+  if (!window.location.hash.startsWith(LEDGER_BASE)) return null;
+  const detail = routeDetail();
+  const hit = (Object.keys(LEDGER_SLUG) as SubView[]).find((key) => LEDGER_SLUG[key] === detail);
+  return hit ?? null;
+}
 
 const SUB_VIEWS: {
   id: SubView;
@@ -114,7 +124,20 @@ export default function LedgersAndTrialBalanceTab({
   const { state, isEn } = api;
   const readOnly = state.demoRole === "REVIEWER";
 
-  const [subView, setSubView] = useState<SubView>(initialSubView ?? "general");
+  const [subView, setSubViewState] = useState<SubView>(() => subViewFromHash() ?? initialSubView ?? "general");
+  /* Inner tab ↔ URL (#lab/ledger/<slug>) so refresh and back/forward keep the same view. */
+  const setSubView = (next: SubView) => {
+    setSubViewState(next);
+    if (window.location.hash.startsWith(LEDGER_BASE)) writeRouteDetail(LEDGER_BASE, LEDGER_SLUG[next]);
+  };
+  useEffect(() => {
+    const sync = () => {
+      if (!window.location.hash.startsWith(LEDGER_BASE)) return;
+      setSubViewState(subViewFromHash() ?? "general");
+    };
+    window.addEventListener("hashchange", sync);
+    return () => window.removeEventListener("hashchange", sync);
+  }, []);
   const [selectedAccountCode, setSelectedAccountCode] = useState<string | null>(
     initialAccountCode ?? null,
   );

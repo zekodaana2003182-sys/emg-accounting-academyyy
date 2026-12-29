@@ -27,6 +27,23 @@ export function lessonsAr(count: number): string {
   return `${count} ${count === 0 ? "دروس" : "درسًا"}`;
 }
 
+/** «غيّر الهدف»: open My Profile → settings and scroll to the daily-time section. */
+function goToDailyGoalSetting() {
+  window.location.hash = "#profile/backup";
+  let tries = 0;
+  const tick = () => {
+    const target = document.getElementById("daily-time-setting");
+    if (target) {
+      target.scrollIntoView({ block: "center", behavior: "smooth" });
+      target.querySelector<HTMLButtonElement>("button")?.focus({ preventScroll: true });
+      return;
+    }
+    tries += 1;
+    if (tries < 25) window.setTimeout(tick, 120);
+  };
+  window.setTimeout(tick, 200);
+}
+
 export default function DailyGoalCard({ api }: { api: AppApi }) {
   const data = useDaily();
   const goal = api.state.dailyMinutes;
@@ -46,7 +63,7 @@ export default function DailyGoalCard({ api }: { api: AppApi }) {
         </p>
         <span data-testid="daily-goal-streak" className={cn("num-tabular inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-bold", summary.streak > 0 ? "border-[#ead9b8] bg-[var(--emg-warning-bg)] text-[#6E4E1F]" : "border-[var(--emg-border)] text-[var(--emg-muted)]")}>
           <Flame size={12} aria-hidden="true" />
-          سلسلة: {daysAr(summary.streak)}
+          سلسلة: {daysAr(summary.streak)}<span data-testid="streak-hint" className="ms-1 text-[10px] font-normal text-[var(--emg-muted)]">(بتتحسب في كل يوم تحقق فيه هدفك اليومي)</span>
         </span>
       </div>
       <div className="emg-progress-track mt-2.5 h-2" role="progressbar" aria-valuemin={0} aria-valuemax={goal} aria-valuenow={Math.min(minutes, goal)} aria-label="تقدم الهدف اليومي">
@@ -57,7 +74,7 @@ export default function DailyGoalCard({ api }: { api: AppApi }) {
         <p data-testid="daily-goal-week" className="num-tabular text-xs text-[var(--emg-muted)]">الأسبوع ده: {lessonsAr(summary.weekLessons)} · {formatMinutesAr(summary.weekMinutes)}</p>
         <div className="flex items-center gap-2">
           {reached ? <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[var(--emg-success)]"><Check size={12} aria-hidden="true" />حققت هدف النهاردة</span> : null}
-          <button type="button" onClick={() => { window.location.hash = "#profile/backup"; }} className="min-h-8 cursor-pointer rounded-md text-[11px] font-bold text-[var(--emg-brand)] underline decoration-dotted underline-offset-4">غيّر الهدف</button>
+          <button type="button" onClick={goToDailyGoalSetting} data-testid="change-daily-goal" className="min-h-8 cursor-pointer rounded-md text-[11px] font-bold text-[var(--emg-brand)] underline decoration-dotted underline-offset-4">غيّر الهدف</button>
         </div>
       </div>
     </section>

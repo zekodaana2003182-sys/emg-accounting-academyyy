@@ -149,7 +149,7 @@ export default function BackupAndSafetyPanel({
       {/* Bundled keys info */}
       <div className="rounded-xl border border-[var(--emg-border)] bg-[var(--emg-surface-alt)] p-3 text-[11px] leading-relaxed text-[var(--emg-muted)]">
         <p className="font-bold text-[var(--emg-ink)]">
-          تشمل النسخة الاحتياطية جميع مفاتيح التقدّم:
+          تشمل النسخة الاحتياطية جميع مفاتيح التقدّم، ومعها نتائج الإنترفيو وملاحظات أول 30 يوم وتفضيل المظهر:
         </p>
         <ul className="mt-1 flex flex-wrap gap-1.5" dir="ltr">
           <li className="rounded-md border border-[var(--emg-border)] bg-[var(--emg-surface)] px-2 py-0.5 font-mono text-[10px] text-[var(--emg-ink)]">
@@ -167,6 +167,15 @@ export default function BackupAndSafetyPanel({
           <li className="rounded-md border border-[var(--emg-border)] bg-[var(--emg-surface)] px-2 py-0.5 font-mono text-[10px] text-[var(--emg-ink)]">emg_question_variants_v1</li>
           <li className="rounded-md border border-[var(--emg-border)] bg-[var(--emg-surface)] px-2 py-0.5 font-mono text-[10px] text-[var(--emg-ink)]">emg_skipped_unlocks_v1</li>
           <li className="rounded-md border border-[var(--emg-border)] bg-[var(--emg-surface)] px-2 py-0.5 font-mono text-[10px] text-[var(--emg-ink)]">emg_mistakes_log_v1</li>
+                  <li className="rounded-md border border-[var(--emg-border)] bg-[var(--emg-surface)] px-2 py-0.5 font-mono text-[10px] text-[var(--emg-ink)]">
+            emg_interview_attempts_v1
+          </li>
+          <li className="rounded-md border border-[var(--emg-border)] bg-[var(--emg-surface)] px-2 py-0.5 font-mono text-[10px] text-[var(--emg-ink)]">
+            emg_first30_notes_v1
+          </li>
+          <li className="rounded-md border border-[var(--emg-border)] bg-[var(--emg-surface)] px-2 py-0.5 font-mono text-[10px] text-[var(--emg-ink)]">
+            zerosum_theme_v1
+          </li>
         </ul>
       </div>
 
@@ -275,6 +284,18 @@ export default function BackupAndSafetyPanel({
               <p className="text-[10px] text-[var(--emg-muted)]">خطة أول 90 يوم</p>
               <p className="num-tabular text-sm font-bold text-[var(--emg-ink)]" dir="ltr">
                 {pending.summary.careerChecklistTicksCount}
+              </p>
+            </div>
+            <div className="rounded-lg border border-[var(--emg-border)] bg-[var(--emg-surface)] p-2">
+              <p className="text-[10px] text-[var(--emg-muted)]">محاولات محاكي الإنترفيو</p>
+              <p className="num-tabular text-sm font-bold text-[var(--emg-ink)]" dir="ltr">
+                {pending.summary.interviewAttemptsCount}
+              </p>
+            </div>
+            <div className="rounded-lg border border-[var(--emg-border)] bg-[var(--emg-surface)] p-2">
+              <p className="text-[10px] text-[var(--emg-muted)]">ملاحظات أول 30 يوم</p>
+              <p className="text-sm font-bold text-[var(--emg-ink)]">
+                {pending.summary.first30NotesChars > 0 ? "موجودة" : "لا يوجد"}
               </p>
             </div>
           </div>

@@ -31,6 +31,8 @@ export interface IncomeStatementReport {
   netCogsMinor: number;
   grossProfitMinor: number;
   operatingExpensesMinor: number;
+  /** Non-operating gains / (losses), e.g. 4060 disposal gains/losses. */
+  otherGainsMinor?: number;
   netIncomeMinor: number;
   lines: StatementLineItem[];
 }

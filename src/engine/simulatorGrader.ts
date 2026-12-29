@@ -16,6 +16,7 @@ import type { JournalLine } from "../types/accounting";
 import {
   BASELINE_ACCOUNTS,
   RESERVED_EXPANSION_ACCOUNTS,
+  EXPANDED_TRAINING_ACCOUNTS,
 } from "../config/emgConfig";
 import { MISCONCEPTION_BY_ID } from "../data/misconceptions";
 
@@ -33,6 +34,9 @@ export interface GradeResult {
   messageEn: string;
 }
 
+/** Expanded training codes enabled inside the simulator only (lists 19 + 6 untouched). */
+export const SIMULATOR_EXPANDED_CODES = new Set(["2080", "2085", "4060"]);
+
 export function resolveSimulatorAccounts(
   customAccounts: Account[],
   taxEnabled: boolean,
@@ -43,6 +47,10 @@ export function resolveSimulatorAccounts(
   for (const account of RESERVED_EXPANSION_ACCOUNTS) {
     if (account.code === "2031" && !taxEnabled) continue;
     map.set(account.code, { ...account, active: true });
+  }
+  // Expanded training codes the simulator posts to (T13 payroll deductions, T14 disposal loss).
+  for (const account of EXPANDED_TRAINING_ACCOUNTS) {
+    if (SIMULATOR_EXPANDED_CODES.has(account.code)) map.set(account.code, { ...account, active: true });
   }
   return Array.from(map.values()).sort((a, b) =>
     a.code.localeCompare(b.code),
@@ -194,4 +202,32 @@ export function simulatorTaxTreatment(
   taxSnapshot: SimulatorState["taxSnapshot"],
 ): TaxTreatment {
   return taxSnapshot.treatment;
+}
+
+
+/* --------------------------------------------------------------------------
+   Task 16 — net-effect grading (ERR-2026-01 + reversal if posted + correction
+   must equal exactly Dr correct / Cr bank) so the wrong asset never stays inflated.
+   -------------------------------------------------------------------------- */
+export function gradeTask16NetEffect(
+  errorLines: Pick<JournalLine, "accountCode" | "debitMinor" | "creditMinor">[],
+  reversalLines: Pick<JournalLine, "accountCode" | "debitMinor" | "creditMinor">[],
+  lines: Pick<JournalLine, "accountCode" | "debitMinor" | "creditMinor">[],
+  spec: { amountMinor: number; wrongAccountCode: string; correctAccountCode: string; bankAccountCode: string },
+): { ok: true } | { ok: false; messageAr: string } {
+  const net = new Map<string, number>();
+  for (const l of [...errorLines, ...reversalLines, ...lines]) net.set(l.accountCode, (net.get(l.accountCode) ?? 0) + l.debitMinor - l.creditMinor);
+  const target = new Map<string, number>([[spec.correctAccountCode, spec.amountMinor], [spec.bankAccountCode, -spec.amountMinor]]);
+  const ok = [...new Set([...net.keys(), ...target.keys()])].every((code) => (net.get(code) ?? 0) === (target.get(code) ?? 0));
+  if (ok) return { ok: true };
+  const inflated = net.get(spec.wrongAccountCode) ?? 0;
+  const shown = (Math.abs(inflated) / 100).toLocaleString("en-US", { minimumFractionDigits: 2 });
+  return {
+    ok: false,
+    messageAr: inflated > 0
+      ? `${spec.wrongAccountCode} لسه مضخّم بـ ${shown} — اعكس ERR-2026-01 بالزر أولًا، أو رحّل إعادة تبويب مدين ${spec.correctAccountCode} / دائن ${spec.wrongAccountCode}.`
+      : inflated < 0
+        ? `تم عكس ERR-2026-01 بالفعل — رحّل القيد الصحيح فقط: مدين ${spec.correctAccountCode} / دائن ${spec.bankAccountCode}.`
+        : `الأثر الصافي لازم يكون مدين ${spec.correctAccountCode} / دائن ${spec.bankAccountCode} بالمبلغ نفسه بالضبط.`,
+  };
 }

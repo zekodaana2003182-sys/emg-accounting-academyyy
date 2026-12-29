@@ -144,8 +144,8 @@ export default function JobAdTermsView({ api }: { api: AppApi }) {
           </span>
         </span>
         <span className="flex shrink-0 items-center gap-2">
-          <span className="num-tabular emg-badge" dir="ltr">
-            {JOB_AD_TERMS.length}
+          <span className="num-tabular emg-badge">
+            <bdi dir="ltr">{JOB_AD_TERMS.length}</bdi> {isEn ? "job-ad terms" : "مصطلح إعلانات"}
           </span>
           <ChevronDown
             size={18}

@@ -320,12 +320,21 @@ export default function TrialBalanceDebugTask({
       ) : null}
 
       {/* Step 3: Post corrected entry + manager memo */}
-      {identified && reversed && !corrected ? (
+      {identified && !corrected ? (
         <div className="space-y-3 rounded-xl border border-[var(--emg-border)] bg-[var(--emg-surface)] p-3">
           <p className="text-xs font-bold text-[var(--emg-ink)]">
             {isEn
               ? "Step 3: Post corrected entry (27/01/2026) & 1-line manager memo"
               : "الخطوة 3: سجّل القيد الصحيح بتاريخ 27/01/2026 ومذكرة المدير"}
+          </p>
+          <p className="text-[11px] leading-relaxed text-[var(--emg-muted)]">
+            {reversed
+              ? isEn
+                ? "Reversal posted — now post only Dr 5040 / Cr 1020 for 3,200.00."
+                : "تم العكس — رحّل الآن القيد الصحيح فقط: مدين 5040 / دائن 1020 بمبلغ 3,200.00."
+              : isEn
+                ? "Or, without the reversal button, post one reclassification entry Dr 5040 / Cr 1050 for 3,200.00."
+                : "أو بدون زر العكس: رحّل إعادة تبويب واحدة مدين 5040 / دائن 1050 بمبلغ 3,200.00 — المهم ألا يبقى 1050 مضخّمًا."}
           </p>
           <div className="grid gap-2 sm:grid-cols-2">
             <div>

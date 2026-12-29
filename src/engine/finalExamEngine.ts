@@ -81,6 +81,20 @@ function allocateBuckets(bank: readonly ExamQuestion[], random: () => number, ba
   return flow === FINAL_EXAM_QUESTION_COUNT ? buckets.map(({ level, type, edge }) => ({ level, type, count: edge.initial - edge.capacity })) : null;
 }
 
+/** Same idea = same correct answer once codes, amounts and cash synonyms are stripped
+ *  (e.g. two «إيداع رأس المال» entries from different banks). Numbers-only answers never collide. */
+export function examIdeaKey(question: ExamQuestion): string {
+  const correct = question.options[question.correctIndex] ?? "";
+  const key = correct
+    .replace(/[\d٠-٩.,]+/g, " ")
+    .replace(/الخزينة|الخزنة|النقدية|الكاش/g, "الصندوق")
+    .replace(/إيراد المبيعات/g, "إيرادات المبيعات")
+    .replace(/[^\u0621-\u064A\s]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  return key.length >= 8 ? `${question.type}:${key}` : "";
+}
+
 export function drawFinalExam(previousIds: readonly string[] = [], random: () => number = Math.random): ExamQuestion[] {
   const previous = new Set(previousIds);
   const fresh = EXAM_BANK.filter(question => !previous.has(question.id));
@@ -88,7 +102,24 @@ export function drawFinalExam(previousIds: readonly string[] = [], random: () =>
   let allocation = allocateBuckets(fresh, random, true) ?? allocateBuckets(fresh, random, false);
   if (!allocation) { bank = EXAM_BANK; allocation = allocateBuckets(bank, random, true) ?? allocateBuckets(bank, random, false); }
   if (!allocation) throw new Error("بنك الامتحان لا يكفي للتوزيع المطلوب.");
-  const selected = allocation.flatMap(bucket => shuffleExamItems(bank.filter(question => question.level === bucket.level && question.type === bucket.type), random).slice(0, bucket.count));
+  // Never two questions of the exact same idea in one attempt (fallback fill keeps exactly 45).
+  const usedIdeas = new Set<string>();
+  const selected = allocation.flatMap(bucket => {
+    const pool = shuffleExamItems(bank.filter(question => question.level === bucket.level && question.type === bucket.type), random);
+    const picked: ExamQuestion[] = [];
+    for (const question of pool) {
+      if (picked.length >= bucket.count) break;
+      const idea = examIdeaKey(question);
+      if (idea && usedIdeas.has(idea)) continue;
+      if (idea) usedIdeas.add(idea);
+      picked.push(question);
+    }
+    for (const question of pool) {
+      if (picked.length >= bucket.count) break;
+      if (!picked.includes(question)) picked.push(question);
+    }
+    return picked;
+  });
   return shuffleExamItems(selected, random).map(question => {
     const indexes = shuffleExamItems(question.options.map((_, index) => index), random);
     return { ...question, options: indexes.map(index => question.options[index]), correctIndex: indexes.indexOf(question.correctIndex) };

@@ -10,6 +10,7 @@ import {
 import Drawer from "@/components/common/Drawer";
 import ConfirmModal from "@/components/common/ConfirmModal";
 import TrainingTaxStatus from "@/components/common/TrainingTaxStatus";
+import { SIMULATOR_REQUIRED_AR } from "@/data/simulatorRequired";
 import { Money } from "@/components/common/Amount";
 import ZeroSumLogo from "@/components/common/ZeroSumLogo";
 import DocumentTrailStrip from "@/components/simulator/DocumentTrailStrip";
@@ -221,8 +222,13 @@ export default function CompanySimulator({
               {isEn ? "Reserved codes activated" : "أكواد محجوزة مفعّلة داخل المحاكي"}
             </p>
             <p className="mt-1 num-tabular" dir="ltr">
-              1011 · 1035 · 2015 · 4030 · 5015
-              {taxSnapshot.enabled ? " · 2031" : ""}
+              1011 · 1035 · 2015 · 2031 · 4030 · 5015
+            </p>
+            <p className="mt-1 leading-relaxed text-white/80">
+              {isEn
+                ? "2031 Input VAT carries a DEBIT balance (deductible tax, offset against output VAT 2030)."
+                : "2031 ضريبة المدخلات رصيدها مدين: ضريبة قابلة للخصم تُعرض للتقاص مع ضريبة المخرجات 2030."}
+              {taxSnapshot.enabled ? "" : isEn ? " (Not used while training tax is off.)" : " (غير مستخدم والضريبة التدريبية مطفأة.)"}
             </p>
           </div>
           <button
@@ -492,6 +498,13 @@ export default function CompanySimulator({
                   {isEn ? `Step ${index + 1}` : `الخطوة ${index + 1}`}
                 </button>
               ))}
+            </div>
+          ) : null}
+
+          {SIMULATOR_REQUIRED_AR[selectedTask.id] ?? selectedTask.requiredAr ? (
+            <div data-testid="simulator-required" className="mt-3 rounded-xl border border-[#047857]/40 bg-[var(--emg-surface-alt)] p-3 text-xs leading-relaxed text-[var(--emg-ink)]">
+              <span className="font-bold text-[var(--emg-brand)]">{isEn ? "Required: " : "المطلوب: "}</span>
+              {SIMULATOR_REQUIRED_AR[selectedTask.id] ?? selectedTask.requiredAr}
             </div>
           ) : null}
 

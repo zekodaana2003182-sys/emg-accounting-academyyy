@@ -1,7 +1,7 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { BookOpen, Check, Plus, X } from "lucide-react";
-import { BASELINE_ACCOUNTS } from "@/config/emgConfig";
+import { ACCOUNT_SHORT_NAME, KNOWN_ACCOUNT_CODES, getAccountByCode, isAccountCodeNamed } from "@/utils/accountLabels";
 import { GLOSSARY_TERMS, type GlossaryTerm } from "@/data/glossaryTerms";
 import { cn } from "@/utils/cn";
 import type { AppApi } from "@/types/ui";
@@ -27,8 +27,8 @@ export interface PopoverEntry {
   query?: string;
 }
 
-const ACCOUNT_BY_CODE = new Map(BASELINE_ACCOUNTS.map((account) => [account.code, account]));
-const CODES = BASELINE_ACCOUNTS.map((account) => account.code);
+/* Every known code (19 baseline + 6 reserved + 9 expanded training + practice codes). */
+const CODES = KNOWN_ACCOUNT_CODES;
 const TERM_BY_ID = new Map(GLOSSARY_TERMS.map((term) => [term.id, term]));
 const ARABIC_LETTER = "\\u0621-\\u064A";
 
@@ -75,7 +75,7 @@ function entryForTerm(term: GlossaryTerm): PopoverEntry {
 }
 
 function entryForCode(code: string): PopoverEntry | null {
-  const account = ACCOUNT_BY_CODE.get(code);
+  const account = getAccountByCode(code);
   if (!account) return null;
   const related = GLOSSARY_TERMS.find((term) => term.relatedCoaCodes.includes(code));
   return {
@@ -106,6 +106,8 @@ export function parseRichText(text: string): Part[] {
       entry = term ? entryForTerm(term) : null;
     } else if (match[3]) {
       entry = entryForCode(match[3]);
+      // Show the Arabic account name next to a bare code ("1020" → "1020 البنك").
+      if (entry && !isAccountCodeNamed(text, match.index, match[3])) value = `${match[3]} ${ACCOUNT_SHORT_NAME.get(match[3])}`;
     } else if (match[4]) {
       // keep the one-letter prefix (و / ب / ل / ف / ك) outside the button
       tokenStart = match.index + (full.length - match[4].length);

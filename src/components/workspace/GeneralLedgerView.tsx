@@ -302,8 +302,8 @@ export default function GeneralLedgerView({
     if (report) {
       rows.push([
         "",
-        isEn ? "Totals" : "الإجماليات",
         isEn ? "Totals & ending balance" : "الإجماليات والرصيد الختامي",
+        "",
         "",
         formatCsvMoney(report.periodDebitMinor),
         formatCsvMoney(report.periodCreditMinor),

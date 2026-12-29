@@ -8,8 +8,8 @@ import {
   RotateCcw,
   X,
 } from "lucide-react";
-import { getFeedback } from "@/data/egyptianFeedback";
-import { buildTrapRound, type TrapQuestion } from "@/data/trapBank";
+import { feedbackContextFor, getFeedback } from "@/data/egyptianFeedback";
+import { buildTrapRound, TRAP_PROMPT_AR, type TrapQuestion } from "@/data/trapBank";
 import { logMistake, type MistakeLogEntry } from "@/utils/mistakeLog";
 import { cn } from "@/utils/cn";
 import type { AppApi } from "@/types/ui";
@@ -86,7 +86,7 @@ export default function TrapGame({
     });
     setRoundMistakes((previous) => [...previous, entry]);
     setPersonality(
-      getFeedback(current.category === "balance" ? "balanceError" : "wrong", tone, isEn),
+      getFeedback("wrong", tone, isEn, feedbackContextFor(current.category, current.scenarioAr)),
     );
   };
 
@@ -194,7 +194,7 @@ export default function TrapGame({
             </div>
 
             <p className="text-sm font-bold text-[var(--emg-ink)]">
-              {isEn ? "Where is the trap? Choose the right correction:" : "أين الفخ؟ اختر التصحيح السليم:"}
+              {isEn ? "Where is the trap? Choose the right diagnosis or correction." : TRAP_PROMPT_AR}
             </p>
 
             <div className="grid gap-2 sm:grid-cols-2">

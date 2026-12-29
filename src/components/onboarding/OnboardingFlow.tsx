@@ -383,8 +383,8 @@ export default function OnboardingFlow({ api, mode, onExit }: OnboardingFlowProp
 
               <div className="emg-banner-info mt-4">
                 {isEn
-                  ? "This is a browser-only demo. No backend, no real authentication, no data leaves your device."
-                  : "التطبيق يعمل بالكامل محليًا داخل متصفحك: مفيش سيرفر خارجي ولا تسجيل دخول، وكل بياناتك بتفضل محفوظة على جهازك."}
+                  ? "Learning works fully on this device without signing in; a cloud account is optional to sync your progress across devices."
+                  : "التعلّم متاح بالكامل محليًا بدون تسجيل دخول، والحساب السحابي اختياري لمزامنة تقدّمك بين أجهزتك."}
               </div>
             </section>
           ) : null}
@@ -662,7 +662,16 @@ export default function OnboardingFlow({ api, mode, onExit }: OnboardingFlowProp
                         : "المسار: ما بعد التوظيف"}
                   </p>
                 </div>
-              ) : null}
+              ) : (
+                <div role="alert" data-testid="starting-point-missing" className="emg-banner-warning mt-3 space-y-2 text-xs leading-relaxed">
+                  <p className="font-bold">
+                    {isEn ? "You have not picked your starting point yet." : "لسه ما اخترتش «نقطة البداية» — دي اللي بتحدّد منين تبدأ رحلتك."}
+                  </p>
+                  <button type="button" onClick={() => setStep(1)} className="emg-btn emg-btn-secondary min-h-9 text-[11px]">
+                    {isEn ? "Choose my starting point" : "اختار نقطة البداية"}
+                  </button>
+                </div>
+              )}
 
               {/* Name */}
               <div className="mt-4">

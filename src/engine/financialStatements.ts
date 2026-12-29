@@ -163,8 +163,13 @@ export function computeIncomeStatement(
     return total;
   };
 
+  /* Non-operating gains/(losses) (e.g. 4060 disposal, 4050 FX) stay out of sales. */
+  const NON_OPERATING_REVENUE = new Set(["4050", "4060"]);
   const revenueAccounts = accountsByGroup("income_revenue").filter(
-    (account) => !account.isContra,
+    (account) => !account.isContra && !NON_OPERATING_REVENUE.has(account.code),
+  );
+  const otherGainAccounts = accountsByGroup("income_revenue").filter(
+    (account) => !account.isContra && NON_OPERATING_REVENUE.has(account.code),
   );
   const contraRevenueAccounts = accountsByGroup("income_revenue").filter(
     (account) => account.isContra,
@@ -173,12 +178,16 @@ export function computeIncomeStatement(
   const contraRevenue = sumNet(contraRevenueAccounts, -1);
   const netSales = grossSales - contraRevenue;
 
+  // Contra accounts under 5010 (5015 purchase discounts) are shown separately below —
+  // counting them here too would deduct the same discount twice.
   const cogsAccounts = accounts.filter(
     (account) =>
-      account.code === "5010" ||
+      !account.isContra &&
+      account.code !== "5015" &&
+      (account.code === "5010" ||
       account.parentCode === "5010" ||
       (mapping.get(account.code) === "income_cogs" &&
-        account.code.startsWith("5010")),
+        account.code.startsWith("5010"))),
   );
   const cogs = sumNet(cogsAccounts, -1);
   const purchaseDiscountAccounts = accounts.filter(
@@ -210,7 +219,8 @@ export function computeIncomeStatement(
       }
     }
   }
-  const netIncome = grossProfit - operatingExpenses;
+  const otherGains = sumNet(otherGainAccounts, 1);
+  const netIncome = grossProfit - operatingExpenses + otherGains;
 
   const lines: StatementLineItem[] = [
     line("sales", "إجمالي إيرادات المبيعات", "Gross Sales Revenue", grossSales, revenueAccounts.map((a) => a.code)),
@@ -228,6 +238,7 @@ export function computeIncomeStatement(
     line("net-cogs", "صافي تكلفة البضاعة المباعة", "Net Cost of Goods Sold", netCogs, [...cogsAccounts, ...purchaseDiscountAccounts].map((a) => a.code), { isSubtotal: true }),
     line("gross-profit", "مجمل الربح / (الخسارة)", "Gross Profit / (Loss)", grossProfit, [...revenueAccounts, ...contraRevenueAccounts, ...cogsAccounts].map((a) => a.code), { isSubtotal: true, isTotal: true }),
     line("opex", "إجمالي المصروفات التشغيلية", "Total Operating Expenses", operatingExpenses, operatingExpenseAccounts.map((a) => a.code)),
+    ...(otherGainAccounts.length ? [line("other-gains", "أرباح / (خسائر) غير تشغيلية — استبعاد أصول", "Non-operating Gains / (Losses)", otherGains, otherGainAccounts.map((a) => a.code))] : []),
     line("net-income", "صافي الربح / (الخسارة)", "Net Income / (Loss)", netIncome, [...revenueAccounts, ...contraRevenueAccounts, ...cogsAccounts, ...operatingExpenseAccounts].map((a) => a.code), { isTotal: true }),
   ];
 
@@ -243,6 +254,7 @@ export function computeIncomeStatement(
     netCogsMinor: netCogs,
     grossProfitMinor: grossProfit,
     operatingExpensesMinor: operatingExpenses,
+    otherGainsMinor: otherGains,
     netIncomeMinor: netIncome,
     lines,
   };
@@ -322,7 +334,7 @@ export function computeEquityStatement(
 
   const lines: StatementLineItem[] = [
     line("opening-capital", "رأس المال في أول الفترة", "Opening Capital", openingCapital, capitalAccounts.map((a) => a.code)),
-    line("capital-additions", "إضافات / (سحوبات) رأس المال", "Capital Additions / (Withdrawals)", capitalAdditions, capitalAccounts.map((a) => a.code)),
+    line("capital-additions", "إضافات / (سحوبات) رأس المال", "Capital Additions / (Withdrawals)", capitalAdditions, capitalAccounts.map((a) => a.code), { noteAr: "إيداع رأس المال المؤرخ داخل الفترة (مثل CAP-2026-01 بمبلغ 1,000,000.00) يظهر هنا كإضافة، فيطابق رأس المال الختامي رصيد 3010 في الأستاذ." }),
     line("ending-capital", "رأس المال في نهاية الفترة", "Ending Capital", endingCapital, capitalAccounts.map((a) => a.code), { isSubtotal: true }),
     line("opening-retained", "الأرباح المحتجزة في أول الفترة", "Opening Retained Earnings", openingRetained, retainedAccount ? [retainedAccount.code] : [], { noteAr: "يشمل الأرباح غير المقفلة من الفترات السابقة." }),
     line("period-income", "صافي ربح / (خسارة) الفترة", "Period Net Income / (Loss)", income.netIncomeMinor, []),
@@ -377,8 +389,12 @@ export function computeBalanceSheet(
   const accumulatedDepreciation = accounts.find(
     (account) => account.code === "1060",
   );
+  // 2030 / 2031 are shown once, as the NET tax position below (not also one by one).
   const liabilityAccounts = accounts.filter(
-    (account) => mapping.get(account.code) === "balance_sheet_liability",
+    (account) =>
+      mapping.get(account.code) === "balance_sheet_liability" &&
+      account.code !== "2030" &&
+      account.code !== "2031",
   );
   const capitalAccounts = accounts.filter(
     (account) =>
@@ -395,9 +411,16 @@ export function computeBalanceSheet(
   for (const account of nonCurrentAssetAccounts) {
     grossFixedAssets += normalSide(account);
   }
-  const accumulatedDepreciationAmount = accumulatedDepreciation
-    ? -normalSide(accumulatedDepreciation)
-    : 0;
+  // Accumulated depreciation as a positive credit balance (credit − debit), whatever
+  // the account's configured normal side — it is always deducted from fixed assets.
+  let accumulatedDepreciationAmount = 0;
+  if (accumulatedDepreciation) {
+    for (const entry of posted) {
+      for (const line of entry.lines) {
+        if (line.accountCode === accumulatedDepreciation.code) accumulatedDepreciationAmount += line.creditMinor - line.debitMinor;
+      }
+    }
+  }
   const netFixedAssets = grossFixedAssets - accumulatedDepreciationAmount;
 
   const netTaxCreditMinusDebit =
@@ -542,6 +565,17 @@ export function computeCashFlowStatement(
       continue;
     }
 
+    // Any entry touching fixed assets (1050 / 1060 family) is investing in full:
+    // disposal gains/losses inside it are non-cash.
+    const touchesFixedAssets = entry.lines.some((line) => {
+      if (cashCodes.has(line.accountCode)) return false;
+      const account = accounts.find((item) => item.code === line.accountCode);
+      return Boolean(account && (["1050", "1060"].includes(account.code) || account.parentCode === "1050"));
+    });
+    if (touchesFixedAssets) {
+      investing += netCash;
+      continue;
+    }
     const categories = new Set<"operating" | "investing" | "financing">();
     for (const line of entry.lines) {
       if (cashCodes.has(line.accountCode)) continue;
@@ -568,13 +602,13 @@ export function computeCashFlowStatement(
           if (cashCodes.has(line.accountCode)) continue;
           const account = accounts.find((item) => item.code === line.accountCode);
           if (!account) continue;
-          const category =
+          const lineCategory =
             account.code === "1050" || account.parentCode === "1050"
               ? "investing"
               : account.code === "3010" || account.code === "3020" || account.parentCode === "3010"
                 ? "financing"
                 : "operating";
-          if (category === category) weight += Math.abs(line.debitMinor - line.creditMinor);
+          if (lineCategory === category) weight += Math.abs(line.debitMinor - line.creditMinor);
         }
         return { category, weight };
       });

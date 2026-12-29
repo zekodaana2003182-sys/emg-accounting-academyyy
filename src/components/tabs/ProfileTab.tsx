@@ -3,6 +3,7 @@ import {
   useMemo,
   useRef,
   useState,
+  useSyncExternalStore,
 } from "react";
 import {
   ArrowLeftRight,
@@ -33,6 +34,7 @@ import {
   Upload,
   UserCog,
   X,
+  UserRound,
 } from "lucide-react";
 import Drawer from "@/components/common/Drawer";
 import ConfirmModal from "@/components/common/ConfirmModal";
@@ -44,6 +46,7 @@ import MistakeLogPanel from "@/components/profile/MistakeLogPanel";
 import DailyReviewCard from "@/components/learning/DailyReviewCard";
 import BackupAndSafetyPanel from "@/components/profile/BackupAndSafetyPanel";
 import SyncStatusCard from "@/components/profile/SyncStatusCard";
+import { getSyncSnapshot, subscribeSync } from "@/services/syncService";
 import AppUserGuidePanel from "@/components/profile/AppUserGuidePanel";
 import {
   PERMISSION_LABELS,
@@ -120,7 +123,7 @@ const EMPTY_EXPERIENCE: ExperienceForm = {
   solutionLearned: "",
 };
 
-type ProfileSubTab = "review" | "settings";
+type ProfileSubTab = "review" | "sync" | "settings";
 
 interface ProfileTabProps extends RouteSubProps {
   api: AppApi;
@@ -159,6 +162,7 @@ export default function ProfileTab({
     reportRouteSub.current?.(PROFILE_SUB_SLUG[subTab]);
   }, [subTab]);
   const [guideOpen, setGuideOpen] = useState(false);
+  const syncSnap = useSyncExternalStore(subscribeSync, getSyncSnapshot);
   /* Live progress legend: completed lessons / all lessons, plus skip-challenge unlocks. */
   const masteredLessonsCount = (state.completedLessonIds ?? []).length;
   const totalLessonsCount = ALL_AVAILABLE_LESSONS.length;
@@ -179,7 +183,11 @@ export default function ProfileTab({
             style={{ background: "var(--emg-ink)", color: "var(--emg-gold)" }}
             aria-hidden="true"
           >
-            {(state.learnerName.trim().charAt(0) || "E").toUpperCase()}
+            {state.learnerName.trim()
+              ? state.learnerName.trim().charAt(0).toUpperCase()
+              : syncSnap.user?.email
+                ? syncSnap.user.email.charAt(0).toUpperCase()
+                : <UserRound size={22} aria-label={isEn ? "Guest" : "زائر"} />}
           </span>
           <div className="min-w-0 flex-1">
             <h1 className="truncate text-lg font-bold text-[var(--emg-ink)]">
@@ -207,7 +215,7 @@ export default function ProfileTab({
 
         {/* Compact segmented switch safe on 360px mobile */}
         <div
-          className="mt-3 grid grid-cols-2 gap-1.5 rounded-full border border-[var(--emg-border)] bg-[var(--emg-surface-alt)] p-1"
+          className="mt-3 grid grid-cols-3 gap-1.5 rounded-full border border-[var(--emg-border)] bg-[var(--emg-surface-alt)] p-1"
           role="tablist"
           aria-label={isEn ? "Profile sections" : "أقسام ملفي"}
         >
@@ -216,11 +224,19 @@ export default function ProfileTab({
               {
                 id: "review" as const,
                 ar: "تقدّمي والمراجعة",
+                shortAr: "تقدّمي",
                 en: "Progress & Review",
+              },
+              {
+                id: "sync" as const,
+                ar: "المزامنة السحابية",
+                shortAr: "المزامنة",
+                en: "Cloud Sync",
               },
               {
                 id: "settings" as const,
                 ar: "النسخ الاحتياطي والإعدادات",
+                shortAr: "الإعدادات",
                 en: "Backup & Settings",
               },
             ] as const
@@ -240,18 +256,13 @@ export default function ProfileTab({
                     : "text-[var(--emg-ink)] hover:bg-[var(--emg-surface)]",
                 )}
               >
-                <span className={cn("inline-block", active && "emg-pop")}>{isEn ? item.en : item.ar}</span>
+                <span className={cn("inline-block", active && "emg-pop")}>{isEn ? item.en : <><span className="sm:hidden">{item.shortAr}</span><span className="hidden sm:inline">{item.ar}</span></>}</span>
               </button>
             );
           })}
         </div>
       </header>
 
-      <SyncStatusCard
-        isEn={isEn}
-        onOpenAuth={onOpenAuth ?? (() => {})}
-        onSignOut={onSignOut ?? (() => {})}
-      />
 
       {/* Prominent Expandable Interactive User Guide */}
       <section className="emg-card overflow-hidden">
@@ -301,7 +312,14 @@ export default function ProfileTab({
         ) : null}
       </section>
 
-      {subTab === "review" ? (
+      {subTab === "sync" ? (
+        <SyncStatusCard
+          isEn={isEn}
+          onOpenAuth={onOpenAuth ?? (() => {})}
+          onSignOut={onSignOut ?? (() => {})}
+          onRestored={() => window.location.reload()}
+        />
+      ) : subTab === "review" ? (
         <div className="space-y-3">
           <div className="flex flex-wrap gap-1.5 px-1 text-[11px] font-bold text-[var(--emg-muted)]">
             <span className="rounded-full border border-[var(--emg-border)] bg-white px-2.5 py-1">
@@ -898,7 +916,7 @@ function PreferencesSection({ api }: { api: AppApi }) {
         </div>
 
         {/* Daily time */}
-        <div>
+        <div id="daily-time-setting" className="scroll-mt-24">
           <p className="emg-label">{isEn ? "Daily time" : "الوقت اليومي"}</p>
           <div className="flex flex-wrap gap-2">
             {DAILY_TIME_OPTIONS.map((option) => (

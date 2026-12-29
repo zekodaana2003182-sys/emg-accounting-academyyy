@@ -78,7 +78,7 @@ export const TASK11_TARGETS = {
   customerName: AFAQ_CUSTOMER,
   customerControlCode: "1030" as const,
   customerTaxOffMinor: 2000000, // 20,000.00 Dr
-  customerTaxOnMinor: 3092000, // 30,920.00 Dr
+  customerTaxOnMinor: 3050000, // 30,500.00 Dr (60,920.00 − 3,420.00 CN-001 − 27,000.00 CHQ-4410)
   supplierName: NILE_SUPPLIER,
   supplierControlCode: "2010" as const,
   supplierTaxOffMinor: 3000000, // 30,000.00 Cr
@@ -451,10 +451,10 @@ export const SIMULATOR_TASKS_PART2: SimulatorTask[] = [
           0,
           0,
           [
-            { descriptionAr: "مراجعة حساب العملاء 1030 (مكتب الأفق للتجهيزات)", descriptionEn: "AR 1030 check (Afaq Office)", amountMinor: 2000000 },
-            { descriptionAr: "مراجعة حساب الموردين 2010 (شركة النيل)", descriptionEn: "AP 2010 check (Nile Co.)", amountMinor: 3000000 },
+            { descriptionAr: "رصيد العملاء المستهدف 1030 — مكتب الأفق (30,500.00 بالضريبة / 20,000.00 بدونها)", descriptionEn: "AR 1030 target — Afaq Office (30,500.00 tax on / 20,000.00 tax off)", amountMinor: 3050000 },
+            { descriptionAr: "رصيد الموردين المستهدف 2010 — شركة النيل (52,400.00 بالضريبة / 30,000.00 بدونها)", descriptionEn: "AP 2010 target — Nile Co. (52,400.00 tax on / 30,000.00 tax off)", amountMinor: 5240000 },
           ],
-          { stampAr: "فحص فقط", notesAr: "لا يُنشأ قيد في هذه المهمة." },
+          { stampAr: "فحص فقط", notesAr: "مهمة فحص ومطابقة بدون قيد يومية — لذلك يظهر إجمالي المستند 0.00، والأرقام أعلاه أرصدة مستهدفة للمطابقة لا مبالغ قيد." },
         ),
         "أرشفة",
         [],
@@ -577,7 +577,8 @@ export const SIMULATOR_TASKS_PART2: SimulatorTask[] = [
           2500000,
           [
             { descriptionAr: "صافي رواتب محوّلة بنكيًا", descriptionEn: "Net salaries wired by bank", amountMinor: 2200000 },
-            { descriptionAr: "استقطاعات / مستحقات معلقة (حساب 2020)", descriptionEn: "Pending dues / deductions (2020)", amountMinor: 300000 },
+            { descriptionAr: "تأمينات اجتماعية مستحقة — حصة الموظفين 11% تدريبيًا (حساب 2080)", descriptionEn: "Social insurance payable — employees 11% (training) (2080)", amountMinor: 275000 },
+            { descriptionAr: "ضريبة كسب العمل المستحقة — تقدير تدريبي (حساب 2085)", descriptionEn: "Payroll (salaries) tax payable — training estimate (2085)", amountMinor: 25000 },
           ],
           {
             paymentMethodAr: "تحويل بنكي + استحقاق مؤجل",
@@ -589,9 +590,10 @@ export const SIMULATOR_TASKS_PART2: SimulatorTask[] = [
         [
           { accountCode: "5020", nameAr: "الرواتب", debitMinor: 2500000, creditMinor: 0 },
           { accountCode: "1020", nameAr: "البنك", debitMinor: 0, creditMinor: 2200000 },
-          { accountCode: "2020", nameAr: "مصروفات مستحقة", debitMinor: 0, creditMinor: 300000 },
+          { accountCode: "2080", nameAr: "تأمينات اجتماعية مستحقة", debitMinor: 0, creditMinor: 275000 },
+          { accountCode: "2085", nameAr: "ضريبة كسب العمل المستحقة", debitMinor: 0, creditMinor: 25000 },
         ],
-        "إجمالي الرواتب 5020 مدين 25,000.00، البنك 1020 دائن 22,000.00، ومصروفات مستحقة 2020 دائن 3,000.00.",
+        "إجمالي الرواتب 5020 مدين 25,000.00، البنك 1020 دائن 22,000.00 (الصافي)، والاستقطاعات 3,000.00 التزامات للجهات: 2080 تأمينات اجتماعية مستحقة دائن 2,750.00 + 2085 ضريبة كسب العمل المستحقة دائن 250.00 (ليست 2020 ولا 2030 ضريبة المخرجات).",
         "Dr Salaries 5020 25,000.00, Cr Bank 1020 22,000.00, Cr Accrued Expenses 2020 3,000.00.",
       ),
     ],
@@ -669,17 +671,17 @@ export const SIMULATOR_TASKS_PART2: SimulatorTask[] = [
           {
             paymentMethodAr: "تحويل بنكي",
             stampAr: "استبعاد",
-            notesAr: "خسارة الاستبعاد = 11,800.00 − 10,800.00 = 1,000.00 (تُسجل مؤقتًا في 5060؛ في الأدلة الموسّعة يُخصص لها حساب مستقل ضمن الفئة 5).",
+            notesAr: "خسارة الاستبعاد = 11,800.00 − 10,800.00 = 1,000.00 تُسجل مدينًا في 4060 أرباح/خسائر استبعاد أصول (حساب مستقل غير تشغيلي، مثل درس الإهلاك والاستبعاد). فرضية تدريبية: بيع الأصل المستعمل في هذه المهمة معفى من ضريبة القيمة المضافة التدريبية، فلا ضريبة مخرجات على الحصيلة 10,800.00.",
           },
         ),
         "قيد يومية",
         [
           { accountCode: "1020", nameAr: "البنك", debitMinor: 1080000, creditMinor: 0 },
           { accountCode: "1060", nameAr: "مجمع الإهلاك", debitMinor: 20000, creditMinor: 0 },
-          { accountCode: "5060", nameAr: "مصروفات إدارية", debitMinor: 100000, creditMinor: 0 },
+          { accountCode: "4060", nameAr: "أرباح/خسائر استبعاد أصول", debitMinor: 100000, creditMinor: 0 },
           { accountCode: "1050", nameAr: "الأصول الثابتة", debitMinor: 0, creditMinor: 1200000 },
         ],
-        "مجمع الإهلاك 1060 دائن بطبيعته؛ لذا عند إلغائه في الاستبعاد يُكتب **مدين** 200.00!",
+        "مجمع الإهلاك 1060 دائن بطبيعته؛ لذا عند إلغائه في الاستبعاد يُكتب **مدين** 200.00! والخسارة 1,000.00 مدين في 4060 أرباح/خسائر استبعاد أصول (وليس 5060).",
         "1060 is contra-credit by nature; on disposal you must DEBIT 1060 for 200.00!",
         { misconceptionId: "contra_account_wrong_side" },
       ),
@@ -751,14 +753,14 @@ export const SIMULATOR_TASKS_PART2: SimulatorTask[] = [
             { descriptionAr: "الخطأ المسجل: 1050 الأصول الثابتة مدين", descriptionEn: "Wrong debit: 1050 Fixed Assets", amountMinor: 320000 },
             { descriptionAr: "الصحيح: 5040 الكهرباء والمرافق مدين", descriptionEn: "Correct debit: 5040 Utilities Expense", amountMinor: 320000 },
           ],
-          { stampAr: "مطلوب تصحيح", notesAr: "يتم التصحيح عبر: (1) تحديد الخطأ، (2) قيد عكسي فعلي، (3) قيد صحيح + مذكرة مدير." },
+          { stampAr: "مطلوب تصحيح", notesAr: "القيد الخاطئ: مدين 1050 / دائن 1020 بمبلغ 3,200.00 (الدفع من البنك صحيح، والتبويب خطأ). التصحيح: (1) تحديد الخطأ، (2) قيد عكسي فعلي ثم الصحيح مدين 5040 / دائن 1020 — أو قيد واحد يصحّح الأثر بالكامل (4 سطور مجمّعة أو إعادة تبويب مدين 5040 / دائن 1050)، (3) مذكرة مدير. الشرط: ألا يبقى 1050 مضخّمًا بعد الترحيل." },
         ),
         "قيد يومية",
         [
           { accountCode: "5040", nameAr: "الكهرباء والمرافق", debitMinor: 320000, creditMinor: 0 },
           { accountCode: "1020", nameAr: "البنك", debitMinor: 0, creditMinor: 320000 },
         ],
-        "اعكس ERR-2026-01 أولًا ثم رحّل Dr 5040 / Cr 1020 بمبلغ 3,200.00 واكتب مذكرة المدير.",
+        "اعكس ERR-2026-01 بزر القيد العكسي ثم رحّل Dr 5040 / Cr 1020 بمبلغ 3,200.00 — أو، بدون زر العكس، رحّل القيد المجمّع (Dr 1020 / Cr 1050 + Dr 5040 / Cr 1020) أو إعادة التبويب Dr 5040 / Cr 1050. المصحّح يقبل أي حل يترك 1050 بلا تضخيم و5040 مدينًا بـ 3,200.00، واكتب مذكرة المدير.",
         "Reverse ERR-2026-01 first, then post Dr 5040 / Cr 1020 for 3,200.00 with a manager memo.",
       ),
     ],
@@ -844,7 +846,7 @@ export const SIMULATOR_TASKS_PART2: SimulatorTask[] = [
           [
             { descriptionAr: "تحويل أرصدة الفئة 4 و 5 إلى الأرباح المحتجزة 3020", descriptionEn: "Close categories 4 & 5 into Retained Earnings 3020", amountMinor: 0 },
           ],
-          { stampAr: "إقفال شهري", notesAr: "بعد الإقفال يُمنع الترحيل داخل 2026-01، بينما تظل مبيعات وخسارة يناير ظاهرة في قائمة الدخل." },
+          { stampAr: "إقفال شهري", notesAr: "الإقفال هنا مباشر من حسابات الفئتين 4 و5 إلى 3020 الأرباح المحتجزة في قيد واحد (CL-2026-01) — النتيجة نفسها لو مرّت على 3050 ملخص الدخل (حساب موسّع تستخدمه دروس شركات الأشخاص)، لكن الخطوة الوسيطة لا تضيف هنا إلا قيدًا إضافيًا. بعد الإقفال يُمنع الترحيل داخل 2026-01، بينما تظل مبيعات وخسارة يناير ظاهرة في قائمة الدخل." },
         ),
         "أرشفة",
         [],

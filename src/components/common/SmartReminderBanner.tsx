@@ -18,23 +18,32 @@ export default function SmartReminderBanner({
   api,
   lessonId,
   excelFunctionId,
+  excelFunctionIds,
   termId,
 }: {
   api: AppApi;
   lessonId?: string;
   excelFunctionId?: string;
+  /** Several Excel functions at once → still ONE reminder card (no duplicates). */
+  excelFunctionIds?: string[];
   termId?: string;
 }) {
+  const idsKey = (excelFunctionIds ?? []).join("|");
+  const collect = (): MistakeLogEntry[] => {
+    const ids = excelFunctionIds ?? [];
+    if (ids.length === 0) return getUnresolvedMistakesForTarget({ lessonId, excelFunctionId, termId });
+    const seen = new Set<string>();
+    return ids.flatMap((id) => getUnresolvedMistakesForTarget({ excelFunctionId: id })).filter((entry) => !seen.has(entry.id) && Boolean(seen.add(entry.id)));
+  };
   const { state, isEn } = api;
-  const [pending, setPending] = useState<MistakeLogEntry[]>(() =>
-    getUnresolvedMistakesForTarget({ lessonId, excelFunctionId, termId }),
-  );
+  const [pending, setPending] = useState<MistakeLogEntry[]>(collect);
   const [dismissed, setDismissed] = useState(false);
 
   useEffect(() => {
-    setPending(getUnresolvedMistakesForTarget({ lessonId, excelFunctionId, termId }));
+    setPending(collect());
     setDismissed(false);
-  }, [lessonId, excelFunctionId, termId]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [lessonId, excelFunctionId, termId, idsKey]);
 
   if (dismissed || pending.length === 0) return null;
   const mistake = pending[0];
@@ -42,7 +51,7 @@ export default function SmartReminderBanner({
   const reminderText = isEn
     ? "Reminder: you stumbled on this exact point in a challenge before. Here is the correct rule."
     : state.explanationTone === "colleague"
-      ? "خد بالك يا بشمحاسب، إنت كنت وقعت في الحتة دي قبل كده في التحدي!"
+      ? `خد بالك يا بشمحاسب، إنت كنت وقعت في الحتة دي قبل كده في ${mistake.source === "review" ? "المراجعة اليومية" : "التحدي"}!`
       : state.explanationTone === "calm_lecturer"
         ? "تذكير هادئ: واجهت هذا الخطأ من قبل. راجع القاعدة الصحيحة التالية بهدوء."
         : "تذكير سريع: خطأ سابق في النقطة دي — القاعدة الصحيحة تحت.";

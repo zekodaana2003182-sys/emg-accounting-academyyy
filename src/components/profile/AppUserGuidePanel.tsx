@@ -23,7 +23,7 @@ import {
   X,
 } from "lucide-react";
 import { ACCOUNTING_ROLES } from "@/data/accountingRoles";
-import { ACCOUNTING_SOFTWARE_GUIDE } from "@/data/accountingSoftware";
+import { TOOLS_COUNT_INCLUDING_EXCEL } from "@/data/accountingSoftware";
 import { ALL_AVAILABLE_LESSONS } from "@/data/curriculumIndex";
 import {
   EXCEL_DRILLS,
@@ -64,7 +64,7 @@ const GUIDE_FAQS: GuideFaqItem[] = [
   {
     id: "faq_privacy",
     qAr: "ليه كل بياناتي مش بتظهر لصاحبي على موبايله؟",
-    aAr: "لأن الأكاديمية شغالة محليًا 100% داخل متصفح جهازك فقط (بدون تسجيل دخول أو سيرفر أو سحابة). كل متعلم له نسخته الخاصة المحفوظة على جهازه فقط، ولو حابب تشارك تقدّمك مع مدرب أو صديق تقدر تنسخ «ملخص التقدّم» من تبويب ملفي.",
+    aAr: "لأن الأكاديمية شغالة محليًا 100% داخل متصفح جهازك فقط (بدون تسجيل دخول إجباري؛ والحساب السحابي اختياري لمزامنة التقدّم بين أجهزتك). كل متعلم له نسخته الخاصة المحفوظة على جهازه فقط، ولو حابب تشارك تقدّمك مع مدرب أو صديق تقدر تنسخ «ملخص التقدّم» من تبويب ملفي.",
   },
   {
     id: "faq_level1",
@@ -99,10 +99,10 @@ function buildPlainGuideText(counts: {
     "دليل الاستخدام الكامل — منصة ZeroSum المحاسبية",
     "",
     "1) خريطة التبويبات الأربعة (أسفل الشاشة على الموبايل):",
-    "- رحلتي: نقطة البداية اليومية، بطاقة درسك التالي، المسار الكامل (18 درس)، تركيز مسارك الوظيفي، والمراجعة السريعة.",
+    "- رحلتي: نقطة البداية اليومية، بطاقة درسك التالي، المسار الكامل (52 درسًا)، تركيز مسارك الوظيفي، والمراجعة السريعة.",
     "- المعمل: محاكي شركة EMG Trading (18 مهمة عملية من القيود حتى الإقفال والقوائم المالية).",
     `- المراجع: دليل الوظائف (${counts.roles}) ومسارات ما بعد التخرج (${counts.tracks}) والملفات المهنية، القاموس (${counts.glossary})، برامج المحاسبة (${counts.software})، بنك الإنترفيو (${counts.interviews})، Excel العملي (${counts.excelFormulas} دالة)، ونماذج العمل (${counts.templates}).`,
-    "- ملفي: لوحة تقدّمك، اختبار المراجعة الشاملة (10 أسئلة)، تبديل المسار والوظيفة المستهدفة، والنسخ الاحتياطي JSON.",
+    "- ملفي: لوحة تقدّمك، المراجعة الشاملة والامتحان النهائي الموحّد (45 سؤالًا / 60 دقيقة)، تبديل المسار والوظيفة المستهدفة، والنسخ الاحتياطي JSON.",
     "",
     "2) اختيار المسار:",
     "- من الصفر: يبدأ من Level 0 بإيقاع تدريجي هادئ.",
@@ -116,7 +116,7 @@ function buildPlainGuideText(counts: {
     "- استخدم أزرار البحث الذكي للوصول السريع لمصادر يوتيوب وOpenStax وAccountingCoach والمصادر العربية.",
     "",
     "4) الحفظ والنسخ الاحتياطي:",
-    "- كل البيانات محفوظة محليًا داخل متصفحك فقط (بدون تسجيل دخول أو سحابة).",
+    "- كل البيانات محفوظة محليًا داخل متصفحك، والحساب السحابي اختياري لمزامنة تقدّمك بين أجهزتك.",
     "- احمِ تقدّمك دوريًا عبر تصدير نسخة احتياطية JSON من تبويب ملفي، واستعدها عبر استيراد JSON على أي جهاز جديد.",
     "",
     "5) أسئلة شائعة:",
@@ -163,7 +163,7 @@ export default function AppUserGuidePanel({
       lessons: ALL_AVAILABLE_LESSONS.length,
       roles: ACCOUNTING_ROLES.length,
       tracks: CAREER_TRACKS.length,
-      software: ACCOUNTING_SOFTWARE_GUIDE.length,
+      software: TOOLS_COUNT_INCLUDING_EXCEL,
       interviews: INTERVIEW_QUESTIONS.length,
       excelFormulas: EXCEL_FORMULAS.length,
       excelErrors: EXCEL_ERRORS.length,
@@ -229,7 +229,7 @@ export default function AppUserGuidePanel({
         tab: "home" as const,
         title: "رحلتي",
         icon: Compass,
-        desc: "نقطة البداية اليومية: بطاقة درسك التالي، خريطة الـ 18 درس، تركيز مسارك الوظيفي، قاعدة الإتقان، والمراجعة السريعة.",
+        desc: "نقطة البداية اليومية: بطاقة درسك التالي، خريطة الـ 52 درسًا، تركيز مسارك الوظيفي، قاعدة الإتقان، والمراجعة السريعة.",
         cta: "روح لرحلتي الآن",
       },
       {
@@ -243,14 +243,14 @@ export default function AppUserGuidePanel({
         tab: "references" as const,
         title: "المراجع",
         icon: BookOpen,
-        desc: `مكتبتك الكاملة: ${counts.roles} وظيفة + ${counts.tracks} مسارات بملفها المهني، ${counts.glossary} مصطلحًا، ${counts.software} برامج، ${counts.interviews} سؤال إنترفيو، Excel، و${counts.templates} نماذج عمل.`,
+        desc: `مكتبتك الكاملة: ${counts.roles} وظيفة + ${counts.tracks} مسارات بملفها المهني، ${counts.glossary} مصطلحًا، ${counts.software} ${counts.software >= 11 ? "أداة" : "أدوات"} شاملة Excel، ${counts.interviews} سؤال إنترفيو، Excel، و${counts.templates} نماذج عمل.`,
         cta: "روح للمراجع الآن",
       },
       {
         tab: "profile" as const,
         title: "ملفي",
         icon: SlidersHorizontal,
-        desc: "لوحة تقدّمك، اختبار المراجعة الشاملة (10 أسئلة)، تبديل مسار البداية والوظيفة المستهدفة، وتصدير/استيراد JSON.",
+        desc: "لوحة تقدّمك، المراجعة الشاملة والامتحان النهائي الموحّد (45 سؤالًا / 60 دقيقة)، تبديل مسار البداية والوظيفة المستهدفة، وتصدير/استيراد JSON.",
         cta: "أنت في ملفي الآن",
       },
     ],
@@ -289,7 +289,7 @@ export default function AppUserGuidePanel({
       },
       {
         section: "software" as const,
-        title: `برامج المحاسبة (${counts.software} برامج وأدوات)`,
+        title: `برامج المحاسبة (${counts.software} ${counts.software >= 11 ? "أداة" : "أدوات"} شاملة Excel)`,
         icon: MonitorSmartphone,
         desc: "دليل مقارن لأشهر برامج المحاسبة والـ ERP في السوق العربي ومناسبتها لكل حجم شركة ووظيفة.",
         cta: "افتح البرامج",
@@ -482,7 +482,7 @@ export default function AppUserGuidePanel({
                     لو تخطّيت الاختبار
                   </p>
                   <p className="mt-1 text-[11px] leading-relaxed text-[var(--emg-muted)]">
-                    تقدر تفتح أي درس مباشرة من خريطة المنهج أو تبدّل مسارك في أي وقت من <span className="font-bold">ملفي</span> بدون فقدان أي تقدّم.
+                    الدروس بتتفتح بالتتابع: كل درس بيتفتح لما تتقن اللي قبله (إجابتان صح بدون تلميح في سياقين مختلفين)، أو تعدّي تحدّي التخطّي بـ 4 من 5 من أسئلة الدرس السابق (من غير ما يتسجّل إتقان). وتقدر تبدّل مسارك في أي وقت من <span className="font-bold">ملفي</span> بدون فقدان أي تقدّم.
                   </p>
                 </div>
               </div>
@@ -500,7 +500,7 @@ export default function AppUserGuidePanel({
         </div>
       ) : null}
 
-      {/* ---------------- 2. المذاكرة والدروس (18 درس) ---------------- */}
+      {/* ---------------- 2. المذاكرة والدروس (52 درسًا) ---------------- */}
       {section === "lessons" || searchActive ? (
         !searchActive ||
         matchesSearch("درس وضع المبتدئ الوضع السريع مذكرة الشرح الكاملة مصادر الدرس مثال محلول 2/2 إتقان يوتيوب OpenStax AccountingCoach") ? (
@@ -669,14 +669,14 @@ export default function AppUserGuidePanel({
       {section === "progress_faq" || searchActive ? (
         <div className="space-y-3">
           {!searchActive ||
-          matchesSearch("ملفي مراجعة شاملة 10 أسئلة اختبار نسخ ملخص التقدم تبديل المسار الوظيفة المستهدفة") ? (
+          matchesSearch("ملفي مراجعة شاملة امتحان نهائي 45 سؤالًا 60 دقيقة اختبار نسخ ملخص التقدم تبديل المسار الوظيفة المستهدفة") ? (
             <div className="rounded-xl border border-[var(--emg-border)] bg-[var(--emg-surface-alt)] p-3.5">
               <p className="flex items-center gap-1.5 text-xs font-bold text-[var(--emg-ink)]">
                 <SlidersHorizontal size={14} aria-hidden="true" className="text-[var(--emg-brand)]" />
                 كل ما يوجد داخل تبويب «ملفي»
               </p>
               <ul className="mt-1.5 space-y-1 text-[11px] leading-relaxed text-[var(--emg-muted)]">
-                <li>• <span className="font-bold text-[var(--emg-ink)]">تقدّمي والمراجعة:</span> لوحة الإنجاز + اختبار المراجعة الشاملة الديناميكي (10 أسئلة) + نسخ ملخص التقدّم.</li>
+                <li>• <span className="font-bold text-[var(--emg-ink)]">تقدّمي والمراجعة:</span> لوحة الإنجاز + المراجعة الشاملة الديناميكية + الامتحان النهائي الموحّد (45 سؤالًا / 60 دقيقة) + نسخ ملخص التقدّم.</li>
                 <li>• <span className="font-bold text-[var(--emg-ink)]">تفضيلات التعلم:</span> تبديل مسار البداية في أي وقت، واختيار أو تغيير مسارك الوظيفي المستهدف.</li>
                 <li>• <span className="font-bold text-[var(--emg-ink)]">سجل الخبرة وإعدادات الضريبة التدريبية:</span> لتوثيق المواقف العملية وتجربة الضريبة تدريبيًا بأمان.</li>
               </ul>

@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { Check, FileSearch, PenLine } from "lucide-react";
 import { ACCOUNTING_ROLES, ROLE_GROUP_LABELS, type RoleGroup } from "@/data/accountingRoles";
 import { CV_EXAMPLES, GROUP_KEYWORDS } from "@/data/jobReadyData";
+import { cvHasSkill, extractAdSkills } from "@/utils/jobAdKeywords";
 import { cn } from "@/utils/cn";
 import type { AppApi } from "@/types/ui";
 
@@ -12,14 +13,6 @@ import type { AppApi } from "@/types/ui";
    ========================================================================== */
 
 const GROUPS: RoleGroup[] = ["A", "B", "C", "D", "E", "F"];
-
-function normalizeText(value: string): string {
-  return value
-    .toLowerCase()
-    .replace(/[أإآ]/g, "ا")
-    .replace(/ة/g, "ه")
-    .replace(/ى/g, "ي");
-}
 
 export default function CvToolsPanel({ api }: { api: AppApi }) {
   const { isEn } = api;
@@ -33,19 +26,10 @@ export default function CvToolsPanel({ api }: { api: AppApi }) {
 
   const analysis = useMemo(() => {
     if (!adText.trim()) return null;
-    const universe = new Set<string>();
-    for (const keywords of Object.values(GROUP_KEYWORDS)) {
-      for (const word of [...keywords.ar, ...keywords.en]) universe.add(word);
-    }
-    for (const item of ACCOUNTING_ROLES) {
-      for (const skill of item.skills) universe.add(skill);
-      for (const title of item.alternateTitles) universe.add(title);
-    }
-    const adNorm = normalizeText(adText);
-    const cvNorm = normalizeText(cvText);
-    const adKeywords = Array.from(universe).filter((word) => adNorm.includes(normalizeText(word)));
-    const found = adKeywords.filter((word) => cvNorm.includes(normalizeText(word)));
-    const missing = adKeywords.filter((word) => !cvNorm.includes(normalizeText(word)));
+    // Skills come from the ad itself (dynamic phrases) merged with the accounting dictionary.
+    const adKeywords = extractAdSkills(adText);
+    const found = adKeywords.filter((word) => cvHasSkill(cvText, word));
+    const missing = adKeywords.filter((word) => !cvHasSkill(cvText, word));
     const coverage = adKeywords.length > 0 ? Math.round((found.length / adKeywords.length) * 100) : 0;
     const hasNumbers = /\d/.test(cvText);
     const suggestions: string[] = [];

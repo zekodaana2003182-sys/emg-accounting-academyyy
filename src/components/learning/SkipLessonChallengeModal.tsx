@@ -3,6 +3,7 @@ import { AlertTriangle, Check, LockOpen, X } from "lucide-react";
 import { getFeedback, SKIP_FAILURE_TITLE } from "@/data/egyptianFeedback";
 import { MISCONCEPTION_BY_ID } from "@/data/misconceptions";
 import { toneText } from "@/data/onboardingContent";
+import { parseAmountText, parseJournalAnswerLines } from "@/utils/journalAnswerParse";
 import { checkJournalAnswer, checkMcqAnswer, checkNumericAnswer, pickSkipChallengeQuestions, questionsCountAr, skipPassScore } from "@/utils/questionPicker";
 import type { JournalAnswerLine, PickedQuestion, QuestionVariant } from "@/utils/questionBankTypes";
 import { recordDaily } from "@/utils/dailyProgress";
@@ -44,6 +45,7 @@ export default function SkipLessonChallengeModal({ api, target, previous, onClos
   const [status, setStatus] = useState<"question" | "failed" | "passed" | "storage_error">("question");
   const [answer, setAnswer] = useState("");
   const [message, setMessage] = useState("");
+  const [inputError, setInputError] = useState("");
   const [score, setScore] = useState(0);
   const [missed, setMissed] = useState<MissedQuestion[]>([]);
   const [persisted, setPersisted] = useState(true);
@@ -61,6 +63,7 @@ export default function SkipLessonChallengeModal({ api, target, previous, onClos
   useEffect(() => {
     submitting.current = false;
     setAnswer("");
+    setInputError("");
   }, [index]);
 
   useEffect(() => {
@@ -102,7 +105,9 @@ export default function SkipLessonChallengeModal({ api, target, previous, onClos
       if (!saved.ok) { setStatus("storage_error"); return; }
       setPersisted(saved.persisted);
       setMessage(getFeedback("skipSuccess", api.state.explanationTone, api.isEn));
-      if (saved.persisted) {
+      // A perfect score opens the lesson at once; with a miss, the result screen shows what to review first.
+      const missedCount = missed.length + (correct ? 0 : 1);
+      if (saved.persisted && missedCount === 0) {
         // Passed → the target lesson opens at once; the previous lesson is NOT marked mastered.
         api.showToast(`نجحت ${nextScore}/${total} — اتفتح الدرس. التخطي مش بيسجّل الدرس السابق كمتقن.`, "success");
         onOpenTarget(target.id);
@@ -129,15 +134,22 @@ export default function SkipLessonChallengeModal({ api, target, previous, onClos
 
   const submitTyped = () => {
     if (!question) return;
-    if (question.type === "numeric") { submit(checkNumericAnswer(question, answer)); return; }
+    if (!answer.trim()) { setInputError("اكتب إجابتك الأول — الإجابة الفاضية مش هتتحسب."); return; }
+    if (question.type === "numeric") {
+      const value = parseAmountText(answer);
+      if (!Number.isFinite(value)) { setInputError("أدخل رقمًا صحيحًا (مثال: 12,996.00)."); return; }
+      setInputError("");
+      submit(checkNumericAnswer(question, String(value)));
+      return;
+    }
     if (question.type === "journal") {
-      const lines: (JournalAnswerLine | null)[] = answer.split("\n").filter((line) => line.trim()).map((line) => {
-        const [account = "", rawSide = "", amount = ""] = line.split("|").map((part) => part.trim());
-        const side = rawSide.toLowerCase();
-        if (side !== "debit" && side !== "credit" && side !== "مدين" && side !== "دائن") return null;
-        return { account, side: side === "debit" || side === "مدين" ? "debit" : "credit", amount: Number(amount.replace(/,/g, "")) };
-      });
-      submit(!lines.includes(null) && checkJournalAnswer(question, lines.filter((line): line is JournalAnswerLine => line !== null)));
+      const lines = parseJournalAnswerLines(answer);
+      if (lines.length === 0 || lines.includes(null)) {
+        setInputError("في سطر مش مفهوم — اكتب كل سطر كده: 1040 المخزون | مدين | 9,000.00");
+        return;
+      }
+      setInputError("");
+      submit(checkJournalAnswer(question, lines.filter((line): line is JournalAnswerLine => line !== null)));
     }
   };
 
@@ -182,6 +194,18 @@ export default function SkipLessonChallengeModal({ api, target, previous, onClos
             <p data-testid="skip-score" className="num-tabular text-sm font-bold text-[#047857]">نتيجتك: <bdi dir="ltr">{score}/{total}</bdi></p>
             <p className="text-sm leading-relaxed text-[#4B6364]">{api.isEn ? "The target lesson is unlocked. The previous lesson is marked as skipped, not mastered." : "اتفتح الدرس المطلوب. الدرس السابق متسجل كتخطي بالاختبار، مش كإتقان للدرس."}</p>
             {!persisted ? <p role="alert" className="text-sm font-semibold text-[#B42E2A]">تعذّر الحفظ في المتصفح؛ الفتح متاح في الجلسة الحالية فقط.</p> : null}
+            {missed.length > 0 ? (
+              <div data-testid="skip-passed-missed" className="space-y-2">
+                <p className="text-sm font-bold text-[#0F2A26]">الأسئلة اللي غلطت فيها (راجعها قبل الدرس):</p>
+                {missed.map((item, itemIndex) => (
+                  <div key={itemIndex} className="space-y-1.5 rounded-xl border border-[#EAD2D0] bg-white p-3 text-sm leading-relaxed text-[#0F2A26]">
+                    <p className="font-bold">{item.question.titleAr}</p>
+                    <p><strong>فين الغلط؟ </strong>{item.note}</p>
+                    <p><strong>الإجابة الصحيحة: </strong>{correctAnswer(item.question)}</p>
+                  </div>
+                ))}
+              </div>
+            ) : null}
             <button type="button" onClick={() => onOpenTarget(target.id)} className="relative z-10 min-h-11 rounded-xl bg-[#047857] px-5 text-sm font-bold text-white">{api.isEn ? "Open lesson now" : "افتح الدرس الآن ←"}</button>
           </div>
         ) : status === "storage_error" ? (
@@ -202,8 +226,12 @@ export default function SkipLessonChallengeModal({ api, target, previous, onClos
                 </button>
               ))}</div> : <div className="space-y-2">
                 <label htmlFor="skip-answer" className="block text-sm font-bold">{question.type === "numeric" ? "إجابتك الرقمية" : "سطور القيد: الحساب | مدين/دائن | المبلغ"}</label>
+                <p data-testid="skip-format-example" className="rounded-lg border border-dashed border-[#047857]/40 bg-[#FAF9F6] px-2.5 py-1.5 text-[11px] leading-relaxed text-[#0F2A26]">
+                  {question.type === "numeric" ? <>مثال للتنسيق: <bdi dir="ltr">12,996.00</bdi> (الفواصل مقبولة)</> : <>مثال للتنسيق — سطر لكل حساب: <bdi dir="ltr">1040 المخزون | مدين | 9,000.00</bdi> (الكود مع الاسم أو بدونه، والفواصل مقبولة)</>}
+                </p>
                 {question.type === "numeric" ? <input id="skip-answer" dir="ltr" inputMode="decimal" value={answer} onChange={(event) => setAnswer(event.target.value)} className="emg-input num-tabular" /> : <textarea id="skip-answer" dir="ltr" value={answer} onChange={(event) => setAnswer(event.target.value)} className="emg-textarea num-tabular min-h-24" />}
-                <button type="button" disabled={!answer.trim()} onClick={submitTyped} className="relative z-10 emg-btn emg-btn-primary text-white">تحقق من الإجابة</button>
+                {inputError ? <p role="alert" data-testid="skip-input-error" className="text-xs font-bold text-[#B42E2A]">{inputError}</p> : null}
+                <button type="button" onClick={submitTyped} className="relative z-10 emg-btn emg-btn-primary text-white">تحقق من الإجابة</button>
               </div>}
             </div> : <p>{api.isEn ? "Preparing questions..." : "بنجهّز الأسئلة..."}</p>}
             <p className="flex items-center gap-1 text-xs text-[#4B6364]"><Check size={13} aria-hidden="true" />{api.isEn ? "No hints; this does not grant lesson mastery." : "بدون تلميحات، والتحدي لا يسجّل إتقانًا للدرس السابق."}</p>

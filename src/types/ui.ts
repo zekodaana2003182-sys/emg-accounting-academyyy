@@ -24,7 +24,9 @@ export type ReferencesSection =
   | "software"
   | "postgrad"
   | "excel"
-  | "templates";
+  | "templates"
+  | "cv"
+  | "guide";
 
 export type SaveStatus = "saved" | "saving";
 

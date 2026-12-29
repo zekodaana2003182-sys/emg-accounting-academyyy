@@ -244,6 +244,7 @@ export default function HomeTab({
             <bdi dir="ltr" className="num-tabular">
               {masteredLessonsCount} / {totalLessonsCount}
             </bdi>
+            <span className="mt-0.5 block text-[10px] font-medium leading-snug text-[var(--emg-muted)]">{isEn ? "2 correct unassisted answers in 2 different contexts" : "إجابتان صح بدون تلميح في سياقين مختلفين"}</span>
           </span>
           <div className="emg-progress-track h-1.5 flex-1" dir="ltr">
             <span
@@ -285,6 +286,7 @@ export default function HomeTab({
               <bdi dir="ltr" className="num-tabular">
                 {masteredLessonsCount} / {totalLessonsCount}
               </bdi>
+              <span className="mt-0.5 block text-[10px] font-medium leading-snug text-[var(--emg-muted)]">{isEn ? "2 correct unassisted answers in 2 different contexts" : "إجابتان صح بدون تلميح في سياقين مختلفين"}</span>
             </span>
           </div>
           <div className="emg-progress-track mt-2 h-1.5 max-w-md">

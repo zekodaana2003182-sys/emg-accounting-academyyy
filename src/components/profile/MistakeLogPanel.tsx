@@ -11,6 +11,7 @@ import {
   clearMistakes,
   getMistakes,
   markMistakeResolved,
+  markMistakeUnresolved,
   type MistakeCategory,
   type MistakeLogEntry,
   type MistakeSource,
@@ -25,12 +26,13 @@ import type { AppApi } from "@/types/ui";
    resolution, and a guarded clear-all.
    ========================================================================== */
 
-type SourceFilter = "all" | "unresolved" | MistakeSource;
+type SourceFilter = "all" | "unresolved" | "resolved" | MistakeSource;
 type CategoryFilter = "all" | MistakeCategory;
 
 const SOURCE_FILTERS: { id: SourceFilter; ar: string; en: string }[] = [
   { id: "all", ar: "الكل", en: "All" },
   { id: "unresolved", ar: "غير محلول", en: "Unresolved" },
+  { id: "resolved", ar: "محلول", en: "Resolved" },
   { id: "millionaire", ar: "اختبر ذاكرتك المحاسبية", en: "Memory Game" },
   { id: "trap", ar: "الفخ", en: "Trap Game" },
   { id: "review", ar: "المراجعة اليومية", en: "Daily review" },
@@ -69,6 +71,7 @@ export default function MistakeLogPanel({
 
   const visible = mistakes.filter((mistake) => {
     if (sourceFilter === "unresolved" && mistake.resolved) return false;
+    if (sourceFilter === "resolved" && !mistake.resolved) return false;
     if (
       (sourceFilter === "millionaire" || sourceFilter === "trap" || sourceFilter === "review") &&
       mistake.source !== sourceFilter
@@ -82,6 +85,11 @@ export default function MistakeLogPanel({
 
   const handleResolved = (id: string) => {
     markMistakeResolved(id);
+    refresh();
+  };
+
+  const handleUnresolved = (id: string) => {
+    markMistakeUnresolved(id);
     refresh();
   };
 
@@ -118,7 +126,7 @@ export default function MistakeLogPanel({
           : "افتح المصطلح";
 
   return (
-    <section className="emg-card overflow-hidden">
+    <section id="mistake-log" className="emg-card scroll-mt-24 overflow-hidden">
       <button
         type="button"
         onClick={() => setOpen((value) => !value)}
@@ -286,7 +294,16 @@ export default function MistakeLogPanel({
                           <Check size={12} aria-hidden="true" />
                           {isEn ? "Got it ✓" : "فهمتها خلاص ✓"}
                         </button>
-                      ) : null}
+                      ) : (
+                        <button
+                          type="button"
+                          data-testid="mistake-unresolve"
+                          onClick={() => handleUnresolved(mistake.id)}
+                          className="relative z-10 inline-flex min-h-9 cursor-pointer items-center gap-1 rounded-lg border border-[var(--emg-border)] bg-[var(--emg-surface)] px-2.5 text-[11px] font-bold text-[var(--emg-ink)] transition hover:border-[#047857]/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40"
+                        >
+                          {isEn ? "Undo / back to review" : "تراجع / أعد للمراجعة"}
+                        </button>
+                      )}
                     </div>
                   </li>
                 ))}

@@ -2,6 +2,8 @@ import type { GuidedTask, LessonDefinition, LessonOption, SoloTask, ToneCopy } f
 import type { JournalAnswerLine } from "@/utils/questionBankTypes";
 import { LESSON_PRACTICE_CATALOG } from "./lessonPracticeCatalog";
 import { getPracticeAccounts, practiceAccountName } from "./practiceAccounts";
+import { NUMERIC_PRACTICE_DISTRACTORS } from "./numericPracticeDistractors";
+import { ANALYTICAL_PRACTICE_DISTRACTORS } from "./analyticalPracticeDistractors";
 
 const copy = (text: string): ToneCopy => ({ colleague: text, calm_lecturer: text, direct_pro: text });
 const amount = (value: number) => new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(value);
@@ -14,10 +16,38 @@ export function formatPracticeEntry(lines: JournalAnswerLine[]): string {
   return lines.map(line => `${line.side === "debit" ? "مدين" : "دائن"} ${line.account} ${practiceAccountName(line.account)} ${amount(line.amount)}`).join(" / ");
 }
 
-function journalOptions(lines: JournalAnswerLine[], rule: string): LessonOption[] {
+/* Accounts a learner really confuses with each other (wrong-account distractor). */
+const CONFUSABLE: Record<string, string[]> = {
+  "1010": ["1020", "1011"], "1011": ["1010", "5060"], "1020": ["1010", "1035"], "1030": ["1035", "4010"], "1035": ["1030", "1020"],
+  "1040": ["5010", "1050"], "1050": ["5050", "1040"], "1060": ["5050", "1050"], "2010": ["2015", "1030"], "2015": ["2010", "1035"],
+  "2020": ["2010", "1070"], "2030": ["2031", "2010"], "2031": ["2030", "1030"], "3010": ["3020", "2050"], "3020": ["3010", "3050"],
+  "4010": ["1030", "2040"], "4020": ["4010", "5010"], "4030": ["5015", "4020"], "5010": ["1040", "4020"], "5015": ["4030", "5010"],
+  "5020": ["2020", "5060"], "5030": ["2020", "1070"], "5040": ["2020", "5030"], "5050": ["1060", "1050"], "5060": ["5040", "5030"],
+};
+const FALLBACK_WRONG = ["1020", "2010", "4010", "3010", "5040", "1030", "2020", "5030"];
+
+function wrongAccountFor(lines: JournalAnswerLine[], seed: string): string {
+  const used = new Set(lines.map(line => line.account));
+  const offset = [...seed].reduce((sum, char) => sum + char.charCodeAt(0), 0) % FALLBACK_WRONG.length;
+  const rotated = [...FALLBACK_WRONG.slice(offset), ...FALLBACK_WRONG.slice(0, offset)];
+  return [...(CONFUSABLE[lines[0].account] ?? []), ...rotated].find(code => !used.has(code)) ?? (lines[0].account === "5060" ? "1050" : "5060");
+}
+
+/* Balanced amount slip: 14% tax added by mistake on every line (totals stay equal). */
+function taxSlipLines(lines: JournalAnswerLine[]): JournalAnswerLine[] {
+  const scaled = lines.map(line => ({ ...line, amount: Math.round(line.amount * 114) / 100 }));
+  const debit = scaled.filter(line => line.side === "debit").reduce((sum, line) => sum + line.amount, 0);
+  const credit = scaled.filter(line => line.side === "credit").reduce((sum, line) => sum + line.amount, 0);
+  const lastCredit = scaled.map(line => line.side).lastIndexOf("credit");
+  if (lastCredit >= 0) scaled[lastCredit] = { ...scaled[lastCredit], amount: Math.round((scaled[lastCredit].amount + debit - credit) * 100) / 100 };
+  return scaled;
+}
+
+function journalOptions(lines: JournalAnswerLine[], rule: string, seed = ""): LessonOption[] {
   const reversed = lines.map(line => ({ ...line, side: line.side === "debit" ? "credit" as const : "debit" as const }));
-  const wrongAmount = lines.map((line, index) => ({ ...line, amount: line.amount + (index === 0 ? 100 : 0) }));
-  const wrongAccount = lines.map((line, index) => ({ ...line, account: index === 0 ? (line.account === "5060" ? "1050" : "5060") : line.account }));
+  const wrongAmount = taxSlipLines(lines);
+  const confusedAccount = wrongAccountFor(lines, seed);
+  const wrongAccount = lines.map((line, index) => ({ ...line, account: index === 0 ? confusedAccount : line.account }));
   // The fallback options keep existing self-review consumers compatible. The
   // independent lesson player always renders these as real journal inputs.
   return options([lines, reversed, wrongAmount, wrongAccount].map(formatPracticeEntry), rule);
@@ -40,6 +70,14 @@ function secondGuided(lesson: LessonDefinition, entry: SoloTask): GuidedTask {
   };
 }
 
+/* Realistic numeric distractors (see numericPracticeDistractors.ts); generic tax/sign slips as a safe fallback. */
+function numericDistractors(lessonId: string, answer: number): number[] {
+  const authored = NUMERIC_PRACTICE_DISTRACTORS[lessonId];
+  if (authored) return authored;
+  const round = (value: number) => Math.round(value * 100) / 100;
+  return [round(answer * 1.14), round(answer * 0.86), round(-answer)];
+}
+
 export function withLessonPractice(lesson: LessonDefinition): LessonDefinition {
   const spec = LESSON_PRACTICE_CATALOG[lesson.id];
   if (!spec) return lesson;
@@ -56,7 +94,7 @@ export function withLessonPractice(lesson: LessonDefinition): LessonDefinition {
     titleAr: index === 0 ? "عملي بقيود: اعمل القيد" : "عملي بقيود: طبّق أو صحّح",
     scenarioAr: [entry.prompt, taxNote].filter(Boolean).join("\n"),
     hintAr: "حدد الحسابات من دليل التدريب، ثم اكتب المبلغ في مدين أو دائن. الأصل والمصروف يزيدان مدينًا؛ الالتزام وحقوق الملكية والإيراد يزيدون دائنًا، مع مراعاة الحسابات العكسية.",
-    options: journalOptions(entry.lines, entry.rule),
+    options: journalOptions(entry.lines, entry.rule, contexts[index]),
     correctLines: entry.lines.map(line => ({ ...line })),
     verificationLines: [entry.rule, `القيد الصحيح: ${formatPracticeEntry(entry.lines)}`],
     whyCommonAr: "سهل تحفظ المبلغ وتنسى طبيعة الحساب أو تعكس جانب الزيادة والنقص؛ توازن القيد وحده مش كفاية.",
@@ -68,7 +106,7 @@ export function withLessonPractice(lesson: LessonDefinition): LessonDefinition {
     titleAr: "عملي بأرقام: احسب الناتج",
     scenarioAr: [spec.numeric.prompt, taxNote].filter(Boolean).join("\n"),
     hintAr: "حدد المطلوب ووحدته، اكتب المعادلة، وعوض بالأرقام قبل تقريب الناتج إلى قرشين.",
-    options: options([spec.numeric.answer, spec.numeric.answer + 1, spec.numeric.answer - 1, spec.numeric.answer + 100].map(amount), spec.numeric.steps.join(" ")),
+    options: options([spec.numeric.answer, ...numericDistractors(lesson.id, spec.numeric.answer)].map(amount), spec.numeric.steps.join(" ")),
     correctValue: spec.numeric.answer,
     tolerance: 0.01,
     verificationLines: spec.numeric.steps,
@@ -81,7 +119,8 @@ export function withLessonPractice(lesson: LessonDefinition): LessonDefinition {
     titleAr: "تحليلي: اختار أفضل تصرف",
     scenarioAr: [spec.scenario.prompt, taxNote].filter(Boolean).join("\n"),
     hintAr: "اربط القرار بالحدث الحقيقي والمستند وطبيعة الحساب أو التكلفة، مش بشكل الرقم وحده.",
-    options: options(spec.scenario.choices, spec.scenario.reason),
+    // Correct choice unchanged; balanced distractors (same length/detail) replace the short originals.
+    options: options([spec.scenario.choices[0], ...(ANALYTICAL_PRACTICE_DISTRACTORS[lesson.id] ?? spec.scenario.choices.slice(1))], spec.scenario.reason),
     verificationLines: [spec.scenario.reason],
     whyCommonAr: "ضغط الشغل أو الحكم من رقم واحد ممكن يخلينا نختار إجراء سريع يخالف جوهر المعاملة أو يكرر أثرها.",
     praise: copy(`اختيارك هو الأفضل بالمعطيات. ${spec.scenario.reason}`),

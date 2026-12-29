@@ -111,7 +111,7 @@ export const LESSONS_PARTNERSHIP_B: LessonDefinition[] = [
     soloTasks: [
       {
         contextId: "ctx_corp05_capitalize_reserve",
-        titleAr: "رسملة احتياطي ليست ربحًا جديدًا",
+        titleAr: "تحويل احتياطي وأرباح متراكمة إلى رأس مال",
         scenarioAr: "حوّلت شركة احتياطيًا وأرباحًا متراكمة 60,000.00 لرأس مال الشركاء بنسبهم. أثر ذلك على ثروة كل شريك وسيولة الشركة؟",
         hintAr: "اسأل: دخلت فلوس جديدة ولا اتبدل اسم حق موجود أصلًا؟",
         options: [
@@ -287,7 +287,7 @@ export const LESSONS_PARTNERSHIP_B: LessonDefinition[] = [
   /* --------------------------- 07 · Liquidation --------------------------- */
   {
     id: "lesson_corp_07_liquidation",
-    level: 3,
+    level: 8,
     order: 52,
     skillId: "skill_corp_07_liquidation",
     skillTitleAr: "انقضاء وتصفية شركات التضامن وتوزيع ناتجها",

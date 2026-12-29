@@ -286,7 +286,7 @@ export const LESSONS_COST_OPERATIONS: LessonDefinition[] = [
   /* --------------------- 06 · Overhead & service centers --------------------- */
   {
     id: "lesson_cost_06_overhead",
-    level: 2,
+    level: 5,
     order: 34,
     skillId: "skill_cost_06_overhead",
     skillTitleAr: "التكاليف غير المباشرة وتوزيع مراكز الخدمات",

@@ -1,10 +1,22 @@
 import { ALL_AVAILABLE_LESSONS } from "@/data/curriculumIndex";
 import { MILLIONAIRE_STATIC_QUESTIONS } from "@/data/millionaireBank";
-import { TRAP_QUESTIONS } from "@/data/trapBank";
+import { TRAP_PROMPT_AR, TRAP_QUESTIONS } from "@/data/trapBank";
 import type { ExamLevel, ExamQuestion } from "@/types/exam";
 import type { IndependentQuestionType } from "@/types/lesson";
+import { annotateAccountCodes } from "@/utils/accountLabels";
 
-export const examPlainText = (text: string): string => text.replace(/\[\[[^|\]]+\|([^\]]+)\]\]/g, "$1").trim();
+/** Plain exam text (same approach as previewText.ts):
+ *  "[[id|الاسم]]" → "الاسم" · bare "[[some_id]]" → "some id" · stray brackets removed · spaces tidied. */
+export const examPlainText = (text: string): string =>
+  annotateAccountCodes(text
+    .replace(/\[\[[^|\]]+\|([^\]]+)\]\]/g, "$1")
+    .replace(/\[\[([^\]|]+)\]\]/g, (_match, id: string) => id.replace(/_/g, " "))
+    .replace(/\[\[|\]\]/g, "")
+    .replace(/[ \t\u00A0]+/g, " ")
+    .trim());
+
+/** Fixed closing line for trap questions inside the final exam (the trap title is never printed). */
+export const EXAM_TRAP_PROMPT_AR = TRAP_PROMPT_AR;
 const lessonsById = new Map(ALL_AVAILABLE_LESSONS.map(lesson => [lesson.id, lesson]));
 
 function buildExamBank(): ExamQuestion[] {
@@ -36,7 +48,7 @@ function buildExamBank(): ExamQuestion[] {
   for (const item of TRAP_QUESTIONS) {
     const lesson = item.lessonId ? lessonsById.get(item.lessonId) : undefined;
     if (!lesson || item.category === "excel") continue;
-    candidates.push({ id: `exam:challenge:trap:${item.dedupKey}`, level: `L${lesson.level}` as ExamLevel, type: item.category === "entry" ? "entry" : item.category === "term" ? "theory" : "scenario", question: examPlainText(`${item.titleAr}\n${item.scenarioAr}`), options: item.options.map(examPlainText), correctIndex: 0, explanation: examPlainText(item.trapExplanationAr), skillId: lesson.skillId, lessonId: lesson.id, source: "challenge" });
+    candidates.push({ id: `exam:challenge:trap:${item.dedupKey}`, level: `L${lesson.level}` as ExamLevel, type: item.category === "entry" ? "entry" : item.category === "term" ? "theory" : "scenario", question: `${examPlainText(item.scenarioAr)}\n${EXAM_TRAP_PROMPT_AR}`, options: item.options.map(examPlainText), correctIndex: 0, explanation: examPlainText(item.trapExplanationAr), skillId: lesson.skillId, lessonId: lesson.id, source: "challenge" });
   }
   const ids = new Set<string>();
   const stems = new Set<string>();

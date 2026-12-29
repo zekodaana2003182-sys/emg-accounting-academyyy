@@ -1,3 +1,4 @@
+import { accountNameWithKind, annotateAccountCodes } from "@/utils/accountLabels";
 import { conceptQuestion, entry, journalQuestion, money, numericQuestion, roundMoney } from "@/data/questionBankGenerators";
 import type { QuestionBank } from "@/utils/questionBankTypes";
 
@@ -153,11 +154,12 @@ const classifications: [string, string, string, string, string, string][] = [
 ];
 const coaClassification = classifications.map(([scenario, correct, wrong1, wrong2, wrong3, explanation], i) => conceptQuestion({
   id: id("l1_coa", i), title: "تصنيف الحسابات والمستندات",
-  scenario: `في شركة ${firms[i]} تظهر بالترتيب: ${scenario}. اختر الأكواد المحاسبية بالترتيب.`,
+  scenario: `في شركة ${firms[i]} تظهر بالترتيب: ${scenario}. اختر الحساب الصحيح لكل بند بالترتيب.`,
   hint: "حدّد طبيعة كل بند: أصل أو التزام أو حساب عكسي أو مصروف.",
-  explanation: [explanation, `الأكواد بالترتيب: ${correct}.`],
+  explanation: [explanation, `الأكواد بالترتيب: ${annotateAccountCodes(correct)}.`],
   wrongReasons: ["راجع طبيعة كل بند قبل اختيار الكود.", "أحد الأكواد لا يطابق طبيعة البند المذكور.", "لا تخلط الأصل أو المصروف بالالتزام أو بالحساب العكسي."],
-  answers: [correct, wrong1, wrong2, wrong3],
+  // Choices show "اسم الحساب (نوعه)" instead of bare codes; the codes stay in the feedback above.
+  answers: [correct, wrong1, wrong2, wrong3].map((value) => value.replace(/\b(\d{4})\b/g, (_match, code: string) => accountNameWithKind(code))) as [string, string, string, string],
 }));
 
 const accrualPrinciple = [

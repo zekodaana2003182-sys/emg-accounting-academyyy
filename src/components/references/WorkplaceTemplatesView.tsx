@@ -126,6 +126,7 @@ export default function WorkplaceTemplatesView({ api }: { api: AppApi }) {
         document.body.removeChild(el);
       }
       setCopiedId(template.id);
+      api.showToast(isEn ? "Copied ✓" : "تم النسخ ✓", "success");
       window.setTimeout(() => {
         setCopiedId((prev) => (prev === template.id ? null : prev));
       }, 2000);

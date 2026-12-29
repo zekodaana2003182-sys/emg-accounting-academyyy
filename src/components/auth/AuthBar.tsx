@@ -23,11 +23,11 @@ export default function AuthBar({
       <button
         type="button"
         onClick={onOpenAuth}
-        aria-label="تسجيل الدخول أو إنشاء حساب"
+        aria-label="تسجيل الدخول"
         className="inline-flex h-10 shrink-0 cursor-pointer items-center gap-1.5 rounded-xl border border-[var(--emg-border)] bg-[var(--emg-surface)] px-3 text-xs font-bold text-[var(--emg-brand)] transition hover:border-[#047857]/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40"
       >
         <LogIn size={15} aria-hidden="true" />
-        <span className="hidden sm:inline">دخول</span>
+        <span className="hidden sm:inline">تسجيل الدخول</span>
       </button>
     );
   }

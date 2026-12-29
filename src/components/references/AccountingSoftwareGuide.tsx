@@ -15,6 +15,7 @@ import {
   SOFTWARE_DISCLAIMER_EN,
   type AccountingSoftwareItem,
   type SoftwareCategory,
+  TOOLS_COUNT_INCLUDING_EXCEL,
 } from "@/data/accountingSoftware";
 import { cn } from "@/utils/cn";
 import type { AppApi } from "@/types/ui";
@@ -128,12 +129,12 @@ export default function AccountingSoftwareGuide({ api }: { api: AppApi }) {
             </h2>
             <p className="mt-1 text-xs leading-relaxed text-[var(--emg-muted)]">
               {isEn
-                ? "10 neutral, non-sponsored tools covering spreadsheets, Arabic cloud SMEs, mid-size ERPs, and enterprise overviews."
-                : "10 أدوات تعليمية محايدة بدون رعاية تجارية: من الجداول اليومية والسحابي للصغيرة إلى الـ ERP والمؤسسات الكبرى."}
+                ? `${TOOLS_COUNT_INCLUDING_EXCEL} neutral, non-sponsored tools including Excel: from daily spreadsheets and Arabic cloud SMEs to mid-size ERPs and enterprise overviews.`
+                : `${TOOLS_COUNT_INCLUDING_EXCEL} ${TOOLS_COUNT_INCLUDING_EXCEL >= 11 ? "أداة تعليمية محايدة" : "أدوات تعليمية محايدة"} شاملة Excel وبدون رعاية تجارية: من الجداول اليومية والسحابي للصغيرة إلى الـ ERP والمؤسسات الكبرى.`}
             </p>
           </div>
           <span className="num-tabular emg-badge emg-badge-gold shrink-0" dir="ltr">
-            {ACCOUNTING_SOFTWARE_GUIDE.length} {isEn ? "tools" : "أدوات"}
+            {TOOLS_COUNT_INCLUDING_EXCEL} {isEn ? "tools incl. Excel" : TOOLS_COUNT_INCLUDING_EXCEL >= 11 ? "أداة شاملة Excel" : "أدوات شاملة Excel"}
           </span>
         </div>
 

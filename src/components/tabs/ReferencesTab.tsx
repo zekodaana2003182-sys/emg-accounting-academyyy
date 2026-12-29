@@ -18,7 +18,7 @@ import {
 import { cn } from "@/utils/cn";
 import { ACCOUNTING_ROLES } from "@/data/accountingRoles";
 import { GLOSSARY_TERMS } from "@/data/glossaryTerms";
-import { ACCOUNTING_SOFTWARE_GUIDE } from "@/data/accountingSoftware";
+import { TOOLS_COUNT_INCLUDING_EXCEL } from "@/data/accountingSoftware";
 import { INTERVIEW_QUESTIONS } from "@/data/postGradTracks";
 import { EXCEL_FORMULAS } from "@/data/excelAccountingData";
 import { WORKPLACE_TEMPLATES } from "@/data/workplaceTemplates";
@@ -88,7 +88,7 @@ const SECTIONS: {
     en: "Core Terms",
     shortAr: "المصطلحات",
     shortEn: "Terms",
-    blurbAr: "20 مصطلحًا ثنائي اللغة للمراجعة السريعة قبل الإنترفيو — ابحث واحفظ اللي عايز تراجعه.",
+    blurbAr: "20 مصطلحًا محاسبيًا ثنائي اللغة للمراجعة السريعة قبل الإنترفيو — ابحث واحفظ اللي عايز تراجعه.",
     blurbEn: "20 bilingual terms for a fast pre-interview review — search and save what you want to revise.",
     icon: BookOpen,
   },
@@ -126,7 +126,7 @@ const SECTIONS: {
     id: "roles",
     ar: "دليل الوظائف",
     en: "Accounting Roles",
-    shortAr: "الوظائف",
+    shortAr: "دليل الوظائف",
     shortEn: "Roles",
     blurbAr: "استعرض 24 وظيفة محاسبية بمهامها اليومية وأدواتها وحدّد هدفك الوظيفي بوضوح.",
     blurbEn: "Browse 24 accounting roles with daily duties, tools, and set your career target.",
@@ -134,13 +134,33 @@ const SECTIONS: {
   },
   {
     id: "postgrad",
-    ar: "مسارات ما بعد التخرج وبنك الإنترفيو",
+    ar: "مسارات بعد التخرج وبنك الإنترفيو",
     en: "Post-Grad & Interviews",
-    shortAr: "بعد التخرج",
+    shortAr: "مسارات بعد التخرج",
     shortEn: "Post-Grad",
     blurbAr: "اكتشف مسارات التطوير بعد التخرج وتدرّب على أهم أسئلة الإنترفيو بإجاباتها النموذجية.",
     blurbEn: "Explore post-graduation career tracks and practice key interview questions.",
     icon: GraduationCap,
+  },
+  {
+    id: "cv",
+    ar: "تجهيز الـ CV والإنترفيو",
+    en: "CV & Interview",
+    shortAr: "CV والإنترفيو",
+    shortEn: "CV & Interview",
+    blurbAr: "فاحص الـ CV مقابل الإعلان ومحاكي الإنترفيو — جهّز نفسك قبل التقديم.",
+    blurbEn: "CV vs job-ad checker and the interview simulator — get ready before applying.",
+    icon: PenLine,
+  },
+  {
+    id: "guide",
+    ar: "دليل البداية والأمان",
+    en: "Starter Guide & Safety",
+    shortAr: "البداية والأمان",
+    shortEn: "Guide & Safety",
+    blurbAr: "خطة أول أسبوع في الشغل وعلامات التحذير اللي لازم تاخد بالك منها.",
+    blurbEn: "Your first-week plan at work and the red flags to watch for.",
+    icon: ShieldAlert,
   },
   {
     id: "templates",
@@ -206,6 +226,8 @@ const SECTION_GROUP: Record<ReferencesSection, ReferenceGroup> = {
   software: "technical",
   excel: "technical",
   templates: "ready",
+  cv: "ready",
+  guide: "ready",
   roles: "jobs",
   postgrad: "jobs",
 };
@@ -243,12 +265,12 @@ export default function ReferencesTab({
   const [weakestAxis, setWeakestAxis] = useState<InterviewAxis | null>(null);
   const [interviewRoleId, setInterviewRoleId] = useState<string | null>(null);
   const [activeGroup, setActiveGroup] = useState<ReferenceGroup>(() => SECTION_GROUP[section]);
-  const [readyTab, setReadyTab] = useState<"cv" | "docs" | "guide">("cv");
+  /* The job-ready sub-tab follows the URL (#references/cv · templates · guide). */
+  const readyTab: "cv" | "docs" | "guide" = section === "cv" ? "cv" : section === "guide" ? "guide" : "docs";
 
   /* External jumps (for example from My Profile) always land in the right group. */
   useEffect(() => {
     setActiveGroup(SECTION_GROUP[section]);
-    if (section === "templates") setReadyTab("docs");
   }, [section]);
 
   const activeMeta = SECTIONS.find((item) => item.id === section) ?? SECTIONS[0];
@@ -269,7 +291,7 @@ export default function ReferencesTab({
             <p className="mt-1 max-w-2xl text-sm leading-relaxed text-[var(--emg-muted)]">
               {isEn
                 ? "A complete, searchable reference: 24 roles, 20 bilingual terms, and the software & Excel roadmap. Everything is stored locally in this browser."
-                : "مرجع بحثي كامل: 24 وظيفة، و20 مصطلحًا ثنائي اللغة، وخريطة البرامج وExcel. كل البيانات محفوظة محليًا في المتصفح."}
+                : "مرجع بحثي كامل: 24 وظيفة، و20 مصطلحًا محاسبيًا ثنائي اللغة، و27 مصطلح إعلانات توظيف، وخريطة البرامج وExcel. كل البيانات محفوظة محليًا في المتصفح."}
             </p>
           </div>
           <div className="flex flex-wrap gap-1.5">
@@ -285,14 +307,14 @@ export default function ReferencesTab({
               <span className="num-tabular" dir="ltr">
                 {GLOSSARY_TERMS.length}
               </span>
-              {isEn ? "terms" : "مصطلحات"}
+              {isEn ? "accounting terms" : "مصطلح محاسبي"}
             </span>
             <span className="emg-badge">
               <MonitorSmartphone size={11} aria-hidden="true" />
               <span className="num-tabular" dir="ltr">
-                {ACCOUNTING_SOFTWARE_GUIDE.length}
+                {TOOLS_COUNT_INCLUDING_EXCEL}
               </span>
-              {isEn ? "tools" : "برامج"}
+              {isEn ? "tools incl. Excel" : TOOLS_COUNT_INCLUDING_EXCEL >= 11 ? "أداة شاملة Excel" : "أدوات شاملة Excel"}
             </span>
             <span className="emg-badge">
               <GraduationCap size={11} aria-hidden="true" />
@@ -369,7 +391,7 @@ export default function ReferencesTab({
                   type="button"
                   role="tab"
                   aria-selected={active}
-                  onClick={() => setReadyTab(item.id)}
+                  onClick={() => onSectionChange(item.id === "cv" ? "cv" : item.id === "guide" ? "guide" : "templates")}
                   className={cn(
                     "relative z-10 inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-full border px-3.5 text-xs font-bold transition-colors",
                     active

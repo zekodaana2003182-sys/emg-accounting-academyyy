@@ -393,7 +393,7 @@ export const RESERVED_EXPANSION_ACCOUNTS: Account[] = [
     statementGroup: "balance_sheet_liability",
     synonymsAr: ["VAT المدخلات", "ضريبة المشتريات التدريبية"],
     descriptionAr:
-      "ضريبة مدخلات تدريبية حساب عكسي. تَتَفَعَّل بس لما مفتاح الضريبة التدريبية يكون شغال.",
+      "ضريبة مدخلات تدريبية على المشتريات — رصيدها مدين (ضريبة قابلة للخصم) رغم تبويبها مع الضرائب؛ تُعرض للتقاص مع ضريبة المخرجات 2030، وصافي الموقف يظهر في الميزانية مرة واحدة.",
     descriptionEn:
       "Training-only contra input tax account. Active only when the Training Tax switch is ON.",
     trainingTaxOnly: true,
@@ -433,6 +433,35 @@ export const RESERVED_EXPANSION_ACCOUNTS: Account[] = [
 /* --------------------------------------------------------------------------
    Training tax defaults + disclaimer (exact)
    -------------------------------------------------------------------------- */
+
+/* --------------------------------------------------------------------------
+   EXPANDED TRAINING CODES — «أكواد تدريبية موسّعة للدروس المتقدمة»
+   Used by advanced lessons, the final exam and simulator explanations only.
+   NOT part of the 19 baseline or the 6 reserved accounts: the simulator lists
+   stay exactly 19 + 6, and nothing here is ever posted to the learner's ledger.
+   -------------------------------------------------------------------------- */
+
+function expandedTraining(seed: AccountSeed): Account {
+  return { ...seed, active: false, isSystemBaseline: false };
+}
+
+const TRAINING_NOTE_EN = "Expanded training code for advanced lessons only (not in the simulator ledger).";
+
+export const EXPANDED_TRAINING_ACCOUNTS: Account[] = [
+  expandedTraining({ code: "1100", nameAr: "إنتاج تحت التشغيل", nameEn: "Work in Process", category: 1, normalBalance: "debit", isContra: false, parentCode: null, statementGroup: "balance_sheet_current", synonymsAr: ["إنتاج تحت التشغيل"], descriptionAr: "تكلفة إنتاج لم يكتمل بعد في دروس محاسبة التكاليف (أصل متداول).", descriptionEn: TRAINING_NOTE_EN }),
+  expandedTraining({ code: "2040", nameAr: "إيرادات مقدمة", nameEn: "Unearned Revenue", category: 2, normalBalance: "credit", isContra: false, parentCode: null, statementGroup: "balance_sheet_liability", synonymsAr: ["إيراد مقدم", "التزامات عقود"], descriptionAr: "مبالغ محصّلة مقدمًا عن خدمة أو بضاعة لم تُسلّم بعد (التزام).", descriptionEn: TRAINING_NOTE_EN }),
+  expandedTraining({ code: "2050", nameAr: "قروض بنكية", nameEn: "Bank Loans", category: 2, normalBalance: "credit", isContra: false, parentCode: null, statementGroup: "balance_sheet_liability", synonymsAr: ["قرض بنكي"], descriptionAr: "تمويل مقترض من البنك يُسدَّد مع فوائده (التزام).", descriptionEn: TRAINING_NOTE_EN }),
+  expandedTraining({ code: "2080", nameAr: "تأمينات اجتماعية مستحقة", nameEn: "Social Insurance Payable", category: 2, normalBalance: "credit", isContra: false, parentCode: null, statementGroup: "balance_sheet_liability", synonymsAr: ["تأمينات مستحقة"], descriptionAr: "حصة الموظفين (وصاحب العمل إن وُجدت) المستقطعة من الرواتب ومستحقة التوريد لهيئة التأمينات (التزام).", descriptionEn: TRAINING_NOTE_EN }),
+  expandedTraining({ code: "2085", nameAr: "ضريبة كسب العمل المستحقة", nameEn: "Payroll (Salaries) Tax Payable", category: 2, normalBalance: "credit", isContra: false, parentCode: null, statementGroup: "balance_sheet_liability", synonymsAr: ["ضريبة المرتبات المستحقة"], descriptionAr: "ضريبة كسب العمل المستقطعة من رواتب الموظفين ومستحقة التوريد لمصلحة الضرائب — غير ضريبة القيمة المضافة 2030 (التزام).", descriptionEn: TRAINING_NOTE_EN }),
+  expandedTraining({ code: "3011", nameAr: "رأس مال الشريك أحمد", nameEn: "Partner Capital — Ahmed", category: 3, normalBalance: "credit", isContra: false, parentCode: "3010", statementGroup: "balance_sheet_equity", synonymsAr: ["رأس مال الشريك"], descriptionAr: "حصة الشريك الأول في رأس مال شركة الأشخاص (حقوق ملكية).", descriptionEn: TRAINING_NOTE_EN }),
+  expandedTraining({ code: "3012", nameAr: "رأس مال الشريك باسم", nameEn: "Partner Capital — Bassem", category: 3, normalBalance: "credit", isContra: false, parentCode: "3010", statementGroup: "balance_sheet_equity", synonymsAr: ["رأس مال الشريك"], descriptionAr: "حصة الشريك الثاني في رأس مال شركة الأشخاص (حقوق ملكية).", descriptionEn: TRAINING_NOTE_EN }),
+  expandedTraining({ code: "3050", nameAr: "ملخص الدخل", nameEn: "Income Summary", category: 3, normalBalance: "credit", isContra: false, parentCode: null, statementGroup: "balance_sheet_equity", synonymsAr: ["ملخص الدخل وتوزيع الأرباح"], descriptionAr: "حساب إقفال مؤقت تُجمع فيه الإيرادات والمصروفات قبل نقل النتيجة لحقوق الملكية.", descriptionEn: TRAINING_NOTE_EN }),
+  expandedTraining({ code: "3060", nameAr: "حساب التصفية", nameEn: "Realization (Liquidation) Account", category: 3, normalBalance: "credit", isContra: false, parentCode: null, statementGroup: "balance_sheet_equity", synonymsAr: ["التصفية"], descriptionAr: "حساب مؤقت لتصفية شركة الأشخاص وتحديد ربح أو خسارة التصفية.", descriptionEn: TRAINING_NOTE_EN }),
+  expandedTraining({ code: "4060", nameAr: "أرباح/خسائر استبعاد أصول", nameEn: "Gain/Loss on Asset Disposal", category: 4, normalBalance: "credit", isContra: false, parentCode: null, statementGroup: "income_revenue", synonymsAr: ["أرباح استبعاد أصول", "خسائر استبعاد أصول"], descriptionAr: "الفرق بين ثمن بيع أصل ثابت وصافي قيمته الدفترية (غير تشغيلي، وليس إيراد مبيعات).", descriptionEn: TRAINING_NOTE_EN }),
+  expandedTraining({ code: "5110", nameAr: "خسائر غير عادية وهدر", nameEn: "Abnormal Losses & Waste", category: 5, normalBalance: "debit", isContra: false, parentCode: null, statementGroup: "income_expense", synonymsAr: ["هدر غير عادي"], descriptionAr: "هدر أو تلف غير عادي يُحمّل خسارة للفترة ولا يدخل تكلفة الإنتاج (مصروف).", descriptionEn: TRAINING_NOTE_EN }),
+];
+
+export const EXPANDED_TRAINING_ACCOUNT_CODES = new Set(EXPANDED_TRAINING_ACCOUNTS.map((account) => account.code));
 
 export const TAX_DEFAULTS: {
   enabled: boolean;

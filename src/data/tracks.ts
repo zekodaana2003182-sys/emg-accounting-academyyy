@@ -26,7 +26,7 @@ export interface AcademyTrack {
   lessonIds: string[];
 }
 
-export const OPEN_LOCALLY_BADGE_AR = "المحتوى مفتوح بالكامل محليًا بدون تسجيل دخول";
+export const OPEN_LOCALLY_BADGE_AR = "التعلّم متاح بالكامل محليًا بدون تسجيل دخول، والحساب السحابي اختياري لمزامنة تقدّمك بين أجهزتك.";
 export const OPEN_LOCALLY_BADGE_EN = "All content is open locally — no sign-in";
 
 export const ACADEMY_TRACKS: AcademyTrack[] = [

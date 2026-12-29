@@ -9,8 +9,8 @@ import type { LessonDefinition } from "../types/lesson";
 
 export const LESSON_PROVISIONS: LessonDefinition = {
   id: "lesson_2_provisions",
-  level: 2,
-  order: 16,
+  level: 3,
+  order: 18,
   skillId: "skill_l2_provisions",
   skillTitleAr: "المخصصات والديون المشكوك فيها ومخصص الديون المعدومة",
   skillTitleEn: "Provisions, Doubtful Debts & Allowance for Doubtful Accounts",
@@ -210,7 +210,7 @@ export const LESSON_PROVISIONS: LessonDefinition = {
     },
     {
       contextId: "ctx_l2_prov_writeoff",
-      titleAr: "إعدام دين مغطى بالمخصص",
+      titleAr: "إعدام دين له مخصص قائم",
       scenarioAr:
         "عميل أُفلس رسميًا ومستحق عليه 8,000.00 جنيه، ويوجد مخصص ديون مشكوك فيها قائم 10,000.00 جنيه. ما قيد الإعدام الصحيح؟",
       hintAr: "الدين المعدوم بيُقفل من المخصص اللي اتكوّن عشانه، ورصيد العميل بيتصفّر.",

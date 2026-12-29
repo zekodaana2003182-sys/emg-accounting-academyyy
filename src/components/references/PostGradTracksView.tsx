@@ -620,7 +620,7 @@ export default function PostGradTracksView({
                               )}
                             >
                               <Check size={14} aria-hidden="true" />
-                              {checked ? "راجعته ✓" : "علّمه كـ راجعته"}
+                              {checked ? "تمت مراجعته ✓" : "تمت مراجعته"}
                             </button>
 
                           </div>

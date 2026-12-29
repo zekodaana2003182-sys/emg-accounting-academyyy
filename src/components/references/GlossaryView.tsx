@@ -86,7 +86,7 @@ export default function GlossaryView({ api }: { api: AppApi }) {
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="emg-section-title">
             <BookOpen size={17} aria-hidden="true" />
-            {isEn ? "20 bilingual terms" : "20 مصطلحًا ثنائي اللغة"}
+            {isEn ? "20 bilingual accounting terms" : "20 مصطلحًا محاسبيًا ثنائي اللغة"}
           </h2>
           <span className="num-tabular emg-badge" dir="ltr">
             {filtered.length} / {GLOSSARY_TERMS.length}

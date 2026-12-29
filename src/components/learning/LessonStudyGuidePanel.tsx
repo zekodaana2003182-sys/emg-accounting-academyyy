@@ -25,6 +25,9 @@ import type { AppApi } from "@/types/ui";
      as external search links — ZERO invented PDF/chapter/video IDs.
    ========================================================================== */
 
+/** Data titles sometimes start with their own "1)" — the UI numbers them already. */
+const stripLeadNum = (text: string): string => text.replace(/^\s*(?:\d+|[٠-٩]+)\s*[).\-–:]\s*/, "");
+
 export type StudyGuideTab = "concepts" | "mistakes_cheat" | "resources";
 const GUIDE_TABS: StudyGuideTab[] = ["concepts", "mistakes_cheat", "resources"];
 const sessionVisits = new Map<string, StudyGuideTab[]>();
@@ -121,7 +124,7 @@ function buildPlainTextNote(titleAr: string, guide: LessonStudyGuide): string {
 
   lines.push("", "خطوات التطبيق:");
   guide.stepByStepMethodAr.forEach((step, idx) => {
-    lines.push(`${idx + 1}. ${step}`);
+    lines.push(`${idx + 1}. ${stripLeadNum(step)}`);
   });
 
   lines.push("", "أخطاء شائعة يجب تجنبها:");
@@ -383,7 +386,7 @@ export default function LessonStudyGuidePanel({
                         className="border-b border-[#EAE8E1] py-3 first:pt-1 last:border-b-0"
                       >
                         <h4 className="text-xs font-bold text-[var(--emg-brand)]">
-                          <span dir="ltr" className="num-tabular">{idx + 1})</span> {concept.titleAr}
+                          <span dir="ltr" className="num-tabular">{idx + 1})</span> {stripLeadNum(concept.titleAr)}
                         </h4>
                         <p className="mt-1 text-xs leading-relaxed text-[var(--emg-ink)]">
                           <RichText api={api} text={concept.explanationAr} />
@@ -506,7 +509,7 @@ export default function LessonStudyGuidePanel({
                         className="rounded-xl border border-[var(--emg-danger)] bg-[#FDECEC] p-3 text-[11px] leading-relaxed"
                       >
                         <p className="font-bold text-[#B42E2A]">
-                          {idx + 1}) <RichText api={api} text={item.mistakeAr} />
+                          {idx + 1}) <RichText api={api} text={stripLeadNum(item.mistakeAr)} />
                         </p>
                         <p className="mt-1 text-[var(--emg-ink)]">
                           <span className="font-bold text-[#B42E2A]">ليه خطأ؟ </span>

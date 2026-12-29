@@ -76,9 +76,27 @@ export default function DocumentsLibrary({ api }: { api: AppApi }) {
                   <div className="space-y-3 border-t border-[var(--emg-border)] p-4">
                     {/* Simplified visual model */}
                     <div className="rounded-xl border border-dashed border-[#047857]/40 bg-[#FAF9F6] p-3">
-                      <p className="text-[10px] font-bold text-[var(--emg-muted)]">
-                        {isEn ? "Simplified model" : "نموذج مبسّط"}
-                      </p>
+                      <div className="flex items-center justify-between gap-2">
+                        <p className="text-[10px] font-bold text-[var(--emg-muted)]">
+                          {isEn ? "Simplified model" : "نموذج مبسّط"}
+                        </p>
+                        <button
+                          type="button"
+                          data-testid="doc-copy"
+                          onClick={async () => {
+                            const text = `${doc.titleAr}\n${doc.sampleLinesAr.join("\n")}`;
+                            try {
+                              await navigator.clipboard.writeText(text);
+                              api.showToast(isEn ? "Copied ✓" : "تم النسخ ✓", "success");
+                            } catch {
+                              api.showToast(isEn ? "Could not copy — select the text manually." : "تعذّر النسخ التلقائي — انسخ النص يدويًا.", "info");
+                            }
+                          }}
+                          className="inline-flex min-h-8 items-center rounded-lg border border-[#047857]/40 bg-white px-2.5 text-[10px] font-bold text-[#047857] hover:bg-[#F2F7F6]"
+                        >
+                          {isEn ? "Copy model" : "نسخ النموذج"}
+                        </button>
+                      </div>
                       <div className="mt-1.5 space-y-1">
                         {doc.sampleLinesAr.map((line) => (
                           <p key={line} className="num-tabular rounded-lg bg-white px-2.5 py-1.5 text-[11px] font-semibold leading-relaxed text-[var(--emg-ink)]">

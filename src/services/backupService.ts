@@ -59,6 +59,12 @@ export interface EmgBackupPayloadV1 {
   mistakesLog?: MistakeLogEntry[];
   /** emg_daily_v1 — daily goal minutes + streak. Optional: older backups do not carry it. */
   dailyProgress?: DailyData;
+  /** emg_interview_attempts_v1 — interview simulator attempt statistics. */
+  interviewAttempts?: Record<string, unknown>;
+  /** emg_first30_notes_v1 — free-text notes for the first 30 days (plain text). */
+  first30Notes?: string;
+  /** zerosum_theme_v1 — light / dark preference (not progress; restored only when valid). */
+  themePreference?: string;
 }
 
 export interface BackupSummary {
@@ -68,6 +74,8 @@ export interface BackupSummary {
   interviewCheckedCount: number;
   checklistTicksCount: number;
   careerChecklistTicksCount: number;
+  interviewAttemptsCount: number;
+  first30NotesChars: number;
 }
 
 export type ParseBackupResult =
@@ -159,7 +167,35 @@ export function summarizeBackup(payload: EmgBackupPayloadV1): BackupSummary {
     interviewCheckedCount,
     checklistTicksCount,
     careerChecklistTicksCount,
+    interviewAttemptsCount: Number(payload.interviewAttempts?.count) || 0,
+    first30NotesChars: payload.first30Notes?.trim().length ?? 0,
   };
+}
+
+/* Extra keys owned by their screens (not part of AppStateV1). */
+export const INTERVIEW_ATTEMPTS_KEY = "emg_interview_attempts_v1";
+export const FIRST30_NOTES_KEY = "emg_first30_notes_v1";
+export const THEME_KEY = "zerosum_theme_v1";
+const THEME_VALUES = new Set(["light", "dark", "system"]);
+
+function readExtraKeys(): Pick<EmgBackupPayloadV1, "interviewAttempts" | "first30Notes" | "themePreference"> {
+  const out: Pick<EmgBackupPayloadV1, "interviewAttempts" | "first30Notes" | "themePreference"> = {};
+  try {
+    const attempts = window.localStorage.getItem(INTERVIEW_ATTEMPTS_KEY);
+    const parsed: unknown = attempts ? JSON.parse(attempts) : null;
+    if (isPlainObject(parsed)) out.interviewAttempts = parsed;
+  } catch {
+    /* unreadable attempts are skipped */
+  }
+  try {
+    const notes = window.localStorage.getItem(FIRST30_NOTES_KEY);
+    if (notes) out.first30Notes = notes;
+    const theme = window.localStorage.getItem(THEME_KEY);
+    if (theme && THEME_VALUES.has(theme)) out.themePreference = theme;
+  } catch {
+    /* storage blocked */
+  }
+  return out;
 }
 
 export function buildBackupPayload(currentState?: AppStateV1): EmgBackupPayloadV1 {
@@ -176,6 +212,7 @@ export function buildBackupPayload(currentState?: AppStateV1): EmgBackupPayloadV
     skippedUnlocks: readSkipUnlocks(),
     mistakesLog: getMistakes(),
     dailyProgress: readDaily(),
+    ...readExtraKeys(),
   };
 }
 
@@ -318,6 +355,12 @@ export function parseAndValidateBackup(rawJson: string): ParseBackupResult {
   if (parsed.dailyProgress !== undefined && !isDaily(parsed.dailyProgress)) {
     return { ok: false, errorAr: "حقل الهدف اليومي والسلسلة غير صالح." };
   }
+  if (parsed.interviewAttempts !== undefined && !(isPlainObject(parsed.interviewAttempts) && typeof parsed.interviewAttempts.count === "number")) {
+    return { ok: false, errorAr: "حقل محاولات محاكي الإنترفيو غير صالح." };
+  }
+  if (parsed.first30Notes !== undefined && typeof parsed.first30Notes !== "string") {
+    return { ok: false, errorAr: "حقل ملاحظات أول 30 يوم غير صالح." };
+  }
 
   const payload: EmgBackupPayloadV1 = {
     format: BACKUP_FORMAT,
@@ -337,6 +380,9 @@ export function parseAndValidateBackup(rawJson: string): ParseBackupResult {
     ...(parsed.skippedUnlocks !== undefined ? { skippedUnlocks: sanitizeSkipUnlocks(parsed.skippedUnlocks) } : {}),
     ...(parsed.mistakesLog !== undefined ? { mistakesLog: sanitizeMistakes(parsed.mistakesLog) } : {}),
     ...(parsed.dailyProgress !== undefined ? { dailyProgress: sanitizeDaily(parsed.dailyProgress) } : {}),
+    ...(isPlainObject(parsed.interviewAttempts) ? { interviewAttempts: parsed.interviewAttempts } : {}),
+    ...(typeof parsed.first30Notes === "string" ? { first30Notes: parsed.first30Notes.slice(0, 20000) } : {}),
+    ...(typeof parsed.themePreference === "string" && THEME_VALUES.has(parsed.themePreference) ? { themePreference: parsed.themePreference } : {}),
   };
 
   return {
@@ -387,6 +433,14 @@ export function restoreBackupPayload(payload: EmgBackupPayloadV1): {
   if (payload.mistakesLog !== undefined && !writeMistakes(payload.mistakesLog)) ok = false;
   // Backups made before the daily goal existed leave today's progress untouched.
   if (payload.dailyProgress !== undefined && !writeDaily(payload.dailyProgress)) ok = false;
+  // Backups made before these keys existed leave the current values untouched.
+  try {
+    if (payload.interviewAttempts !== undefined) window.localStorage.setItem(INTERVIEW_ATTEMPTS_KEY, JSON.stringify(payload.interviewAttempts));
+    if (payload.first30Notes !== undefined) window.localStorage.setItem(FIRST30_NOTES_KEY, payload.first30Notes);
+    if (payload.themePreference !== undefined) window.localStorage.setItem(THEME_KEY, payload.themePreference);
+  } catch {
+    ok = false;
+  }
 
   return { ok, normalizedState };
 }
@@ -409,6 +463,13 @@ export function clearAllEmgLocalData(): void {
   }
   try {
     window.localStorage.removeItem(CAREER_CHECKLIST_STORAGE_KEY);
+  } catch {
+    // Ignore storage removal errors gracefully.
+  }
+  // Interview results and first-30-days notes are progress too (the theme preference is kept).
+  try {
+    window.localStorage.removeItem(INTERVIEW_ATTEMPTS_KEY);
+    window.localStorage.removeItem(FIRST30_NOTES_KEY);
   } catch {
     // Ignore storage removal errors gracefully.
   }

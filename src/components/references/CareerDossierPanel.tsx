@@ -238,8 +238,8 @@ export default function CareerDossierPanel({
               className="num-tabular emg-badge"
               dir="ltr"
             >
-              {studyProgress.doneCount} / {studyProgress.totalCount}{" "}
-              {isEn ? "lessons" : "درس"}
+              {isEn ? "Path lessons " : "دروس المسار "}
+              {studyProgress.doneCount} / {studyProgress.totalCount}
             </span>
           </div>
           <h3 className="mt-1.5 text-sm font-bold text-[var(--emg-ink)] sm:text-base">
@@ -444,6 +444,12 @@ export default function CareerDossierPanel({
                 style={{ transform: `scaleX(${studyRatio})` }}
               />
             </div>
+            <p className="mt-2 flex items-start gap-1 text-[10px] leading-relaxed text-[var(--emg-muted)]">
+              <Lock size={11} aria-hidden="true" className="mt-0.5 shrink-0" />
+              {isEn
+                ? "«Locked» below only refers to opening a lesson inside My Journey (sequential access). This dossier is fully readable, and «Set as my target career path» works at any time."
+                : "«مقفل» تحت يخص فتح الدرس داخل رحلتي بالتتابع فقط — محتوى الملف المهني ده متاح للقراءة كاملًا، وزر «اعتمد كمساري الوظيفي المستهدف» شغال في أي وقت."}
+            </p>
             {studyProgress.doneCount > 0 ? <p className="num-tabular mt-2 text-xs font-semibold text-[#047857]">{state.explanationTone === "colleague" && !isEn ? careerMessage : getFeedback("careerProgress", state.explanationTone, isEn)} {Math.round(studyRatio * 100)}%</p> : null}
           </div>
 
@@ -609,6 +615,7 @@ export default function CareerDossierPanel({
                 قائمة أول 90 يوم في الوظيفة (محفوظة محليًا)
               </p>
               <span className="num-tabular emg-badge" dir="ltr">
+                {isEn ? "90-day plan " : "خطة 90 يوم "}
                 {checklistDone} / {checklistTotal}
               </span>
             </div>

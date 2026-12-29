@@ -150,7 +150,7 @@ export const LESSONS_MANAGERIAL_PLANNING: LessonDefinition[] = [
   /* --------------------------- 05 · Inventory --------------------------- */
   {
     id: "lesson_man_05_inventory",
-    level: 2,
+    level: 6,
     order: 39,
     skillId: "skill_man_05_inventory",
     skillTitleAr: "تخطيط ورقابة المخزون: EOQ ونقطة إعادة الطلب",

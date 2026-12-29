@@ -459,3 +459,8 @@ export const ACCOUNTING_SOFTWARE_GUIDE: AccountingSoftwareItem[] = [
     searchHintAr: "SAP Business One vs Oracle NetSuite accounting O2C P2P overview",
   },
 ];
+
+
+/** Tools shown across References: every software in this guide + Excel (unless Excel is already listed). */
+export const TOOLS_COUNT_INCLUDING_EXCEL =
+  ACCOUNTING_SOFTWARE_GUIDE.length + (ACCOUNTING_SOFTWARE_GUIDE.some((tool) => /excel/i.test(tool.nameEn)) ? 0 : 1);

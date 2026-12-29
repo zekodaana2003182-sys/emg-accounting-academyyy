@@ -61,7 +61,7 @@ export default function UnitReviewQuiz({
     if (answered) return;
     setSelected(optionId);
     setResults((previous) => [...previous, correct]);
-    setPersonality(getFeedback(correct ? "correct" : "wrong", tone, isEn));
+    setPersonality(getFeedback(correct ? "correct" : "wrong", tone, isEn, "concept"));
   };
 
   const next = () => {

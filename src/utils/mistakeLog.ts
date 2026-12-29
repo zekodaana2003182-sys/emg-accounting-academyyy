@@ -211,6 +211,15 @@ export function logMistake(input: LogMistakeInput): MistakeLogEntry {
   return entry;
 }
 
+/** «تراجع / أعد للمراجعة»: puts a resolved mistake back in the review list. */
+export function markMistakeUnresolved(id: string): boolean {
+  const entries = getMistakes();
+  const index = entries.findIndex((entry) => entry.id === id);
+  if (index < 0) return false;
+  entries[index] = { ...entries[index], resolved: false };
+  return writeMistakes(entries);
+}
+
 export function markMistakeResolved(id: string): boolean {
   const entries = getMistakes();
   const index = entries.findIndex((entry) => entry.id === id);
@@ -226,6 +235,8 @@ export function getUnresolvedMistakesForTarget(target: {
 }): MistakeLogEntry[] {
   return getMistakes().filter((entry) => {
     if (entry.resolved) return false;
+    // Only a REAL logged mistake (with the learner's wrong choice or the correct answer) can trigger a reminder.
+    if (!(entry.count >= 1) || (!entry.wrongChoiceText?.trim() && !entry.correctAnswerText?.trim())) return false;
     if (target.lessonId && entry.lessonId === target.lessonId) return true;
     if (target.excelFunctionId && entry.excelFunctionId === target.excelFunctionId) return true;
     if (target.termId && entry.termId === target.termId) return true;

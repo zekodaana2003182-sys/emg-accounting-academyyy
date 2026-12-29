@@ -21,7 +21,8 @@ import {
   requestSync,
   startSyncWatcher,
 } from "@/services/syncService";
-import AuthModal from "@/components/auth/AuthModal";
+import AuthModal, { PasswordRecoveryModal } from "@/components/auth/AuthModal";
+import SyncConflictModal from "@/components/auth/SyncConflictModal";
 import { BASELINE_ACCOUNTS, RESERVED_EXPANSION_ACCOUNTS } from "@/config/emgConfig";
 import {
   buildSamplePracticeEntries,
@@ -41,6 +42,7 @@ import {
   parseRouteHash,
   REFERENCE_SUB_SLUG,
   referenceSectionForSlug,
+  unknownRouteReason,
 } from "@/utils/routeHash";
 import {
   recordSkillAttempt as recordSkillAttemptEngine,
@@ -56,6 +58,7 @@ import {
 } from "@/data/simulatorTasksPart2";
 import {
   gradeSimulatorEntry,
+  gradeTask16NetEffect,
   resolveSimulatorAccounts,
 } from "@/engine/simulatorGrader";
 import type {
@@ -107,6 +110,8 @@ export default function App() {
   const [previewLessonId, setPreviewLessonId] = useState<string | null>(null);
   /* Supabase auth modal (guests keep using the app locally). */
   const [authOpen, setAuthOpen] = useState(false);
+  /* Opened when the learner returns from the password-recovery email link. */
+  const [recoveryOpen, setRecoveryOpen] = useState(false);
 
   const stateRef = useRef(state);
   const toastTimer = useRef<number | null>(null);
@@ -162,7 +167,8 @@ export default function App() {
     void supabase.auth.getSession().then(({ data }) => {
       void applySession(data.session?.user.id ?? null);
     });
-    const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
+    const { data: listener } = supabase.auth.onAuthStateChange((event, session) => {
+      if (event === "PASSWORD_RECOVERY") setRecoveryOpen(true);
       void applySession(session?.user.id ?? null);
     });
     return () => {
@@ -340,7 +346,14 @@ export default function App() {
     if (!state.onboardingCompleted) return;
     const syncRouteFromHash = () => {
       const parsed = parseRouteHash(window.location.hash);
-      if (!parsed) return; // lesson routes are handled by the effect above
+      const unknown = unknownRouteReason(window.location.hash);
+      if (unknown) {
+        showToast(unknown === "tab" ? "الرابط ده مش معروف — رجّعناك لرحلتي." : "القسم ده مش موجود — فتحنالك الصفحة الرئيسية للتبويب.", "info");
+      }
+      if (!parsed) {
+        if (unknown === "tab") window.location.replace("#journey");
+        return; // lesson routes are handled by the effect above
+      }
       applyActiveTab(parsed.tab);
       setRouteSub(parsed.sub);
       if (parsed.tab === "references") {
@@ -349,8 +362,14 @@ export default function App() {
       }
     };
     window.addEventListener("hashchange", syncRouteFromHash);
+    // A refresh / pasted link with an unknown path gets the same friendly message.
+    const initialUnknown = unknownRouteReason(window.location.hash);
+    if (initialUnknown) {
+      showToast(initialUnknown === "tab" ? "الرابط ده مش معروف — رجّعناك لرحلتي." : "القسم ده مش موجود — فتحنالك الصفحة الرئيسية للتبويب.", "info");
+      if (initialUnknown === "tab") window.location.replace("#journey");
+    }
     return () => window.removeEventListener("hashchange", syncRouteFromHash);
-  }, [state.onboardingCompleted]);
+  }, [state.onboardingCompleted, showToast]);
 
   /* a tab reports the internal screen it shows → hash follows */
   const handleRouteSubChange = useCallback((sub: string | null) => {
@@ -361,6 +380,8 @@ export default function App() {
     const tab = activeTabRef.current;
     const next = buildRouteHash(tab, sub);
     if (window.location.hash === next) return;
+    // Keep an inner-tab segment (#lab/ledger/trial-balance) when the screen itself is unchanged.
+    if (window.location.hash.startsWith(`${next}/`)) return;
     const current = parseRouteHash(window.location.hash);
     const hasDefaultScreen = defaultRouteSub(tab, referencesSectionRef.current) !== null;
     if (hasDefaultScreen && current && current.tab === tab && current.sub === null) {
@@ -1126,40 +1147,44 @@ export default function App() {
   const seedSimulatorTask16Error = useCallback(() => {
     const current = stateRef.current;
     const sim = current.simulatorState;
-    if (!sim || sim.task16ErrorSeeded) return;
-    if (sim.entries.some((e) => e.id === TASK16_ERROR_ENTRY_SPEC.id)) {
-      setState((previous) => ({
-        ...previous,
-        simulatorState: previous.simulatorState
-          ? {
-              ...previous.simulatorState,
-              task16ErrorSeeded: true,
-              task16ErrorEntryId: TASK16_ERROR_ENTRY_SPEC.id,
-            }
-          : previous.simulatorState,
-      }));
-      return;
-    }
+    if (!sim) return;
+    const errorId = TASK16_ERROR_ENTRY_SPEC.id;
     const errEntry = buildTask16ErrorEntry({
       enabled: sim.taxSnapshot.enabled,
       ratePercent: sim.taxSnapshot.ratePercent,
       treatment: sim.taxSnapshot.treatment,
     });
     const nowISO = new Date().toISOString();
-    setState((previous) => ({
-      ...previous,
-      simulatorState: previous.simulatorState
-        ? {
-            ...previous.simulatorState,
-            entries: [errEntry, ...previous.simulatorState.entries],
-            task16ErrorSeeded: true,
-            task16ErrorEntryId: errEntry.id,
-          }
-        : previous.simulatorState,
-      savedAtISO: nowISO,
-    }));
+    /* Idempotent inside the updater: StrictMode / double effects can call this twice
+       with a stale ref — ERR-2026-01 must exist exactly once (a duplicate would leave
+       1050 inflated after the single reversal). Legacy duplicates are removed too. */
+    setState((previous) => {
+      const prevSim = previous.simulatorState;
+      if (!prevSim) return previous;
+      const copies = prevSim.entries.filter((e) => e.id === errorId).length;
+      if (copies > 1) {
+        let kept = false;
+        const deduped = prevSim.entries.filter((e) => {
+          if (e.id !== errorId) return true;
+          if (kept) return false;
+          kept = true;
+          return true;
+        });
+        return { ...previous, simulatorState: { ...prevSim, entries: deduped, task16ErrorSeeded: true, task16ErrorEntryId: errorId }, savedAtISO: nowISO };
+      }
+      if (copies === 1) {
+        return prevSim.task16ErrorSeeded && prevSim.task16ErrorEntryId === errorId
+          ? previous
+          : { ...previous, simulatorState: { ...prevSim, task16ErrorSeeded: true, task16ErrorEntryId: errorId } };
+      }
+      if (prevSim.task16ErrorSeeded) return previous;
+      return {
+        ...previous,
+        simulatorState: { ...prevSim, entries: [errEntry, ...prevSim.entries], task16ErrorSeeded: true, task16ErrorEntryId: errEntry.id },
+        savedAtISO: nowISO,
+      };
+    });
   }, []);
-
   const identifySimulatorTask16Error = useCallback(
     (errorType: string) => {
       const current = stateRef.current;
@@ -1247,19 +1272,21 @@ export default function App() {
       }
       const sim = current.simulatorState;
       if (!sim) return { ok: false as const, error: "المحاكي غير بدأ." };
-      if (!sim.task16ReversedEntryId) {
-        return { ok: false as const, error: "نفّذ القيد العكسي أولًا قبل القيد الصحيح." };
-      }
       if (managerMemo.trim().length < 8) {
         return { ok: false as const, error: "اكتب مذكرة توضيحية للمدير (8 أحرف على الأقل)." };
       }
       const task16 = SIMULATOR_TASKS_PART2.find((t) => t.id === "sim_t16");
       const step16 = task16?.steps[0];
       if (!step16) return { ok: false as const, error: "المهمة 16 غير موجودة." };
-      const grade = gradeSimulatorEntry(step16, sim.taxSnapshot.enabled, lines);
-      if (!grade.ok) {
-        return { ok: false as const, error: grade.messageAr };
-      }
+      /* Net-effect grading: ERR-2026-01 + its reversal (if posted) + this entry must
+         equal exactly Dr 5040 / Cr 1020 3,200.00 — so 1050 can never stay inflated.
+         Accepts: reversal button + Dr 5040 / Cr 1020, or one reclassification entry. */
+      const errorEntry = sim.entries.find((e) => e.id === (sim.task16ErrorEntryId ?? TASK16_ERROR_ENTRY_SPEC.id));
+      if (!errorEntry) return { ok: false as const, error: "القيد الخاطئ ERR-2026-01 غير موجود." };
+      const reversalEntry = sim.task16ReversedEntryId ? sim.entries.find((e) => e.id === sim.task16ReversedEntryId) : undefined;
+      const t16Grade = gradeTask16NetEffect(errorEntry.lines, reversalEntry?.lines ?? [], lines, TASK16_ERROR_ENTRY_SPEC);
+      if (!t16Grade.ok) return { ok: false as const, error: t16Grade.messageAr };
+      const embeddedReversal = !sim.task16ReversedEntryId;
       const accounts = resolveSimulatorAccounts(
         current.customAccounts ?? [],
         sim.taxSnapshot.enabled,
@@ -1311,6 +1338,8 @@ export default function App() {
               entries: [corrEntry, ...previous.simulatorState.entries],
               nextEntrySeq: previous.simulatorState.nextEntrySeq + 1,
               task16CorrectionEntryId: corrEntry.id,
+              // A single reclassification entry neutralizes 1050 itself → counts as the reversal step.
+              task16ReversedEntryId: previous.simulatorState.task16ReversedEntryId ?? corrEntry.id,
               task16ManagerMemo: managerMemo.trim(),
               taskProgress: {
                 ...previous.simulatorState.taskProgress,
@@ -1330,7 +1359,9 @@ export default function App() {
       }));
       addAudit({
         actionType: "simulator_error_fixed",
-        summaryAr: `تم عكس ERR-2026-01 وترحيل القيد الصحيح (5040 / 1020) — ${managerMemo.trim()}`,
+        summaryAr: embeddedReversal
+          ? `تم تصحيح ERR-2026-01 بقيد إعادة تبويب واحد ألغى أثر 1050 (5040 / 1050) — ${managerMemo.trim()}`
+          : `تم عكس ERR-2026-01 وترحيل القيد الصحيح (5040 / 1020) — ${managerMemo.trim()}`,
         beforeValue: "1050 (خطأ)",
         afterValue: "5040 (صحيح)",
       });
@@ -1834,6 +1865,8 @@ export default function App() {
         onClose={() => setAuthOpen(false)}
         onAuthenticated={() => setState(loadState())}
       />
+      <PasswordRecoveryModal open={recoveryOpen} onClose={() => setRecoveryOpen(false)} />
+      <SyncConflictModal onReload={() => setState(loadState())} />
       <PreviewLessonDrawer open={lessonOpen} onClose={closePreviewLesson} api={api} />
       {skipNode}
       {previewNode}

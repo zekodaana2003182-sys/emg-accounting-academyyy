@@ -125,7 +125,7 @@ export const LESSONS_COST_FOUNDATIONS: LessonDefinition[] = [
       },
       {
         contextId: "ctx_cost01_system_design",
-        titleAr: "بداية تصميم النظام الصحيحة",
+        titleAr: "طلب برنامج تكاليف قبل تجهيز البيانات",
         scenarioAr: "مدير عايز «برنامج تكاليف» فورًا ومفيش اتفاق على مراكز تكلفة ولا مستندات صرف مواد. أول خطوة مهنية؟",
         hintAr: "البرنامج أداة فوق هيكل؛ الهيكل بيتبني بالمفاهيم والمستندات الأول.",
         options: [
@@ -287,7 +287,7 @@ export const LESSONS_COST_FOUNDATIONS: LessonDefinition[] = [
   /* --------------------- 03 · Cost flow & theories --------------------- */
   {
     id: "lesson_cost_03_flow_theories",
-    level: 2,
+    level: 5,
     order: 31,
     skillId: "skill_cost_03_flow_theories",
     skillTitleAr: "تدفق تكلفة الإنتاج ونظريات تحميل التكاليف",

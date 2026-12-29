@@ -2,6 +2,7 @@ import { BookOpen, Check, ChevronDown, ExternalLink, Eye, Layers } from "lucide-
 import { useState } from "react";
 import Drawer from "@/components/common/Drawer";
 import RichText from "@/components/learning/RichText";
+import { ACCOUNT_SHORT_NAME } from "@/utils/accountLabels";
 import LessonStudyGuidePanel from "@/components/learning/LessonStudyGuidePanel";
 import ExplainAnotherWayPanel from "@/components/learning/ExplainAnotherWayPanel";
 import ConfusingTwinCard from "@/components/learning/ConfusingTwinCard";
@@ -195,9 +196,7 @@ export default function LessonReadOnlyDrawer({
               <p className="emg-label">{isEn ? "Related CoA codes" : "أكواد حسابات مرتبطة"}</p>
               <div className="flex flex-wrap gap-1.5">
                 {lesson.relatedCoaCodes.map((code) => (
-                  <span key={code} className="num-tabular emg-badge" dir="ltr">
-                    {code}
-                  </span>
+                  <span key={code} className="emg-badge"><bdi dir="ltr" className="num-tabular">{code}</bdi> {ACCOUNT_SHORT_NAME.get(code) ?? ""}</span>
                 ))}
               </div>
             </div>

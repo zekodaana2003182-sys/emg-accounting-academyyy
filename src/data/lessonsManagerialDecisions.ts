@@ -286,7 +286,7 @@ export const LESSONS_MANAGERIAL_DECISIONS: LessonDefinition[] = [
   /* --------------------- 03 · Short-term decisions --------------------- */
   {
     id: "lesson_man_03_decisions",
-    level: 2,
+    level: 6,
     order: 37,
     skillId: "skill_man_03_decisions",
     skillTitleAr: "المعلومات المحاسبية وقرارات قصيرة الأجل",

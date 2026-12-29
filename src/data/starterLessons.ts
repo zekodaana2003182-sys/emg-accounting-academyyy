@@ -167,32 +167,32 @@ export const STARTER_LESSONS: LessonDefinition[] = [
           stepNumber: 1,
           titleAr: "الرأس مال",
           detailAr:
-            "Dr 1010 50,000.00 | Cr 3010 50,000.00. الكاش 50,000.00.",
+            "Dr 1010 الصندوق 50,000.00 | Cr 3010 رأس المال 50,000.00. الكاش 50,000.00.",
         },
         {
           stepNumber: 2,
           titleAr: "شراء المخزون",
           detailAr:
-            "Dr 1040 30,000.00 | Cr 1010 30,000.00. الكاش 20,000.00.",
+            "Dr 1040 المخزون 30,000.00 | Cr 1010 الصندوق 30,000.00. الكاش 20,000.00.",
         },
         {
           stepNumber: 3,
           titleAr: "البيع بالآجل",
           detailAr:
-            "Dr 1030 42,000.00 | Cr 4010 42,000.00. الربح قبل التكلفة = 12,000.00. الكاش 20,000.00.",
+            "Dr 1030 العملاء 42,000.00 | Cr 4010 إيرادات المبيعات 42,000.00. الربح قبل التكلفة = 12,000.00. الكاش 20,000.00.",
           visualTag: "آجل",
         },
         {
           stepNumber: 4,
           titleAr: "قيد التكلفة",
           detailAr:
-            "Dr 5010 30,000.00 | Cr 1040 30,000.00. الربح = 12,000.00.",
+            "Dr 5010 تكلفة البضاعة المباعة 30,000.00 | Cr 1040 المخزون 30,000.00. الربح = 12,000.00.",
         },
         {
           stepNumber: 5,
           titleAr: "دفع الإيجار",
           detailAr:
-            "Dr 5030 4,000.00 | Cr 1010 4,000.00. الربح = 8,000.00، الكاش = 16,000.00.",
+            "Dr 5030 الإيجار 4,000.00 | Cr 1010 الصندوق 4,000.00. الربح = 8,000.00، الكاش = 16,000.00.",
         },
       ],
       verificationAr:
@@ -247,7 +247,7 @@ export const STARTER_LESSONS: LessonDefinition[] = [
         contextId: "ctx_l0_pc_credit_sale",
         titleAr: "بيع بالآجل + مصروف توصيل",
         scenarioAr:
-          "بعنا لابتوبات تكلفتها 18,000.00 بسعر 27,000.00 بالآجل (لم يُحصّل شيء)، ودفعنا مصروف توصيل 1,500.00 كاش.",
+          "بعنا لابتوبات تكلفتها 18,000.00 بسعر 27,000.00 بالآجل (لم يُحصّل شيء)، ودفعنا مصروف توصيل 1,500.00 كاش. المطلوب: احسب صافي الربح وأثر العملية على الكاش.",
         hintAr:
           "الربح = 27,000 − 18,000 − 1,500. الكاش = 0 − 1,500.",
         options: [
@@ -292,7 +292,7 @@ export const STARTER_LESSONS: LessonDefinition[] = [
         contextId: "ctx_l0_pc_unpaid_expense",
         titleAr: "تحصيل فاتورة قديمة + فاتورة كهرباء مستحق",
         scenarioAr:
-          "دخلنا 15,000.00 بالبنك سدادًا لفاتورة العميل من الشهر الماضي، ووصلت فاتورة الكهرباء 2,500.00 تخص الشهر الحالي ولسه هتتدفع.",
+          "دخلنا 15,000.00 بالبنك سدادًا لفاتورة العميل من الشهر الماضي، ووصلت فاتورة الكهرباء 2,500.00 تخص الشهر الحالي ولسه هتتدفع. المطلوب: بيّن أثر العمليتين على ربح الشهر وعلى الكاش.",
         hintAr:
           "التحصيل من الشهر الماضي مش إيراد جديد. فاتورة الكهرباء تستحق الشهر الحالي ولو لسه ما اتدفعتش.",
         options: [
@@ -303,19 +303,19 @@ export const STARTER_LESSONS: LessonDefinition[] = [
           },
           {
             id: "B",
-            labelAr: "ربح 15,000.00 | كاش 15,000.00",
+            labelAr: "صافي ربح 15,000.00 | أثر الكاش +15,000.00",
             isCorrect: false,
             misconceptionId: "cash_equals_revenue",
           },
           {
             id: "C",
-            labelAr: "ربح 0.00 | كاش 15,000.00",
+            labelAr: "صافي ربح 0.00 | أثر الكاش +15,000.00",
             isCorrect: false,
             misconceptionId: "prepaid_vs_accrued",
           },
           {
             id: "D",
-            labelAr: "ربح 12,500.00 | كاش 12,500.00",
+            labelAr: "صافي ربح 12,500.00 | أثر الكاش +12,500.00",
             isCorrect: false,
             misconceptionId: "cash_equals_profit",
           },
@@ -337,14 +337,14 @@ export const STARTER_LESSONS: LessonDefinition[] = [
       },
     ],
     summary: LESSON_1_SUMMARY,
-    relatedCoaCodes: ["1010", "1020", "1030", "1040", "4010", "5010"],
+    relatedCoaCodes: ["1010", "1020", "1030", "1040", "3010", "4010", "5010", "5030"],
     relatedGlossaryIds: ["profit_vs_cash", "accrual_basis", "cogs"],
     autoSearchQuery: "الفرق بين الربح والكاش محاسبة",
   },
   {
     id: "lesson_1_equation",
     level: 1,
-    order: 2,
+    order: 3,
     skillId: "skill_l1_equation",
     skillTitleAr: "المعادلة المحاسبية",
     skillTitleEn: "The Accounting Equation",
@@ -516,7 +516,7 @@ export const STARTER_LESSONS: LessonDefinition[] = [
         contextId: "ctx_l1_eq_asset_swap",
         titleAr: "شراء أصل ثابت كاش",
         scenarioAr:
-          "قبل المعاملة: أصول 500,000.00 | خصوم 150,000.00 | حقوق ملكية 350,000.00. اشتريت لابتوب مكتبي (أصل ثابت 1050) بـ 25,000.00 من البنك (1020).",
+          "قبل المعاملة: أصول 500,000.00 | خصوم 150,000.00 | حقوق ملكية 350,000.00. اشتريت لابتوب مكتبي (1050 الأصول الثابتة) بـ 25,000.00 من البنك (1020 البنك). المطلوب: اكتب إجمالي الأصول والخصوم وحقوق الملكية بعد المعاملة.",
         hintAr:
           "البنك نقص 25,000، والأصول الثابتة زادت 25,000. الأصول الكلية ما اتغيرتش.",
         options: [
@@ -562,7 +562,7 @@ export const STARTER_LESSONS: LessonDefinition[] = [
         contextId: "ctx_l1_eq_pay_debt_and_accrue",
         titleAr: "دفع مورد + استحقاق إيجار",
         scenarioAr:
-          "قبل المعاملة: أصول 300,000.00 | خصوم 100,000.00 | حقوق ملكية 200,000.00. دفعت مورّد 30,000.00 كاش (1010)، وسجّلت إيجار شهر غير مدفوع 10,000.00 (5030 مقابل 2020).",
+          "قبل المعاملة: أصول 300,000.00 | خصوم 100,000.00 | حقوق ملكية 200,000.00. دفعت مورّد 30,000.00 كاش (1010 الصندوق)، وسجّلت إيجار شهر غير مدفوع 10,000.00 (5030 الإيجار مقابل 2020 مصروفات مستحقة).",
         hintAr:
           "الدفع بيقلل الكاش والموردين. الإيجار المستحق بيزيد الخصوم ويقلل الربح.",
         options: [
@@ -613,7 +613,7 @@ export const STARTER_LESSONS: LessonDefinition[] = [
   {
     id: "lesson_1_debit_credit",
     level: 1,
-    order: 3,
+    order: 4,
     skillId: "skill_l1_dr_cr",
     skillTitleAr: "المدين والدائن والحسابات العكسية",
     skillTitleEn: "Debit, Credit & Contra Accounts",
@@ -822,7 +822,7 @@ export const STARTER_LESSONS: LessonDefinition[] = [
         contextId: "ctx_l1_dc_bank_and_depreciation",
         titleAr: "دفع مورد + إهلاك شهري",
         scenarioAr:
-          "دفعت الشركة 25,000.00 من البنك (1020) لمورد، وسجّلت إهلاك شهري 2,000.00 على الأصول الثابتة (1060). صنّف 2010 و1060.",
+          "دفعت الشركة 25,000.00 من البنك (1020 البنك) لمورد، وسجّلت إهلاك شهري 2,000.00 على الأصول الثابتة (1060 مجمع الإهلاك). صنّف 2010 الموردون و1060 مجمع الإهلاك.",
         hintAr:
           "2010 موردون: دفع الالتزامات ينقصها فيمدين. 1060 مجمع الإهلاك: حساب عكسي يزيد دائن.",
         options: [
@@ -833,19 +833,19 @@ export const STARTER_LESSONS: LessonDefinition[] = [
           },
           {
             id: "B",
-            labelAr: "2010 مدين (Dr) | 1060 مدين (Dr)",
+            labelAr: "2010 الموردون مدين (Dr) | 1060 مجمع الإهلاك مدين (Dr)",
             isCorrect: false,
             misconceptionId: "contra_account_wrong_side",
           },
           {
             id: "C",
-            labelAr: "2010 دائن (Cr) | 1060 دائن (Cr)",
+            labelAr: "2010 الموردون دائن (Cr) | 1060 مجمع الإهلاك دائن (Cr)",
             isCorrect: false,
             misconceptionId: "credit_is_bad_debit_is_good",
           },
           {
             id: "D",
-            labelAr: "2010 دائن (Cr) | 1060 مدين (Dr)",
+            labelAr: "2010 الموردون دائن (Cr) | 1060 مجمع الإهلاك مدين (Dr)",
             isCorrect: false,
             misconceptionId: "bank_statement_perspective_swap",
           },

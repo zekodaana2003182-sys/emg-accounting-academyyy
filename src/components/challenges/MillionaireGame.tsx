@@ -8,7 +8,7 @@ import {
   Scissors,
   Trophy,
 } from "lucide-react";
-import { getFeedback } from "@/data/egyptianFeedback";
+import { feedbackContextFor, getFeedback } from "@/data/egyptianFeedback";
 import {
   buildMillionaireRound,
   type MillionaireCategoryFilter,
@@ -17,6 +17,7 @@ import {
 } from "@/data/millionaireBank";
 import { logMistake, type MistakeLogEntry } from "@/utils/mistakeLog";
 import { cn } from "@/utils/cn";
+import WrongAnswerLessonLinks from "@/components/review/WrongAnswerLessonLinks";
 import type { AppApi } from "@/types/ui";
 
 /* ==========================================================================
@@ -108,7 +109,7 @@ export default function MillionaireGame({
     });
     setRoundMistakes((previous) => [...previous, entry]);
     setPersonality(
-      getFeedback(current.category === "balance" ? "balanceError" : "wrong", tone, isEn),
+      getFeedback("wrong", tone, isEn, feedbackContextFor(current.category, current.questionAr)),
     );
   };
 
@@ -402,6 +403,8 @@ export default function MillionaireGame({
                 {isEn ? "Clean round — no mistakes logged." : "جولة نظيفة — مفيش أخطاء اتسجلت."}
               </p>
             )}
+
+            <WrongAnswerLessonLinks api={api} lessonIds={roundMistakes.map((mistake) => mistake.lessonId)} />
 
             <div className="flex flex-wrap gap-2">
               <button

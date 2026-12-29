@@ -8,7 +8,7 @@ import type { ExamResult, ExamSession } from "@/types/exam";
 
 interface Props {
   session: ExamSession;
-  onComplete: (result: ExamResult, questionIds: string[]) => void;
+  onComplete: (result: ExamResult, questionIds: string[], wrongLessonIds?: string[]) => void;
   onExit: () => void;
 }
 
@@ -33,7 +33,8 @@ export default function FinalExamSession({ session, onComplete, onExit }: Props)
     if (finished.current) return;
     finished.current = true;
     const result = gradeFinalExam(session.questions, answersRef.current, session.startedAt);
-    callbacks.current.onComplete(result, session.questions.map(question => question.id));
+    const wrongLessonIds = session.questions.filter(question => answersRef.current[question.id] !== question.correctIndex).map(question => question.lessonId);
+    callbacks.current.onComplete(result, session.questions.map(question => question.id), wrongLessonIds);
   }, [session]);
 
   useEffect(() => {

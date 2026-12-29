@@ -112,7 +112,7 @@ export const LESSONS_TAX_PART_A: LessonDefinition[] = [
     soloTasks: [
       {
         contextId: "ctx_tax01_input_credit_position",
-        titleAr: "مركز ضريبي دائن مرحّل",
+        titleAr: "مدخلات أكبر من مخرجات الشهر",
         scenarioAr: "مخرجات شهر 9,800.00 ومدخلات سليمة قابلة للخصم 14,000.00. ما مركز الشهر؟",
         hintAr: "قارن المخرجات المحصلة بالمدخلات القابلة للخصم وشوف مين أكبر.",
         options: [
@@ -288,7 +288,7 @@ export const LESSONS_TAX_PART_A: LessonDefinition[] = [
   /* --------------------- 03 · Timing, place, notes --------------------- */
   {
     id: "lesson_tax_03_timing_place",
-    level: 2,
+    level: 7,
     order: 42,
     skillId: "skill_tax_03_timing_place",
     skillTitleAr: "التوقيت ومكان التوريد والإشعارات الدائنة والمدينة",
@@ -384,7 +384,7 @@ export const LESSONS_TAX_PART_A: LessonDefinition[] = [
     soloTasks: [
       {
         contextId: "ctx_tax03_advance_vs_ifrs15",
-        titleAr: "مقدم: ضريبة وإيراد بتوقيتين",
+        titleAr: "مقدم عقد خدمة يُنفّذ بعد شهرين",
         scenarioAr: "قبضت شركة في مارس مقدم عقد 34,200.00 شامل (14%) لخدمة هتتنفذ في يونيو. الوصف الأدق في مارس؟",
         hintAr: "افصل ساعة الضريبة (قبض مقدم) عن ساعة IFRS 15 (وفاء بالأداء).",
         options: [

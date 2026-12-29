@@ -22,7 +22,7 @@ export const LESSONS_LEVEL_2_PART_A: LessonDefinition[] = [
   {
     id: "lesson_2_journal_entries",
     level: 2,
-    order: 7,
+    order: 8,
     skillId: "skill_l2_journal_entries",
     skillTitleAr: "القيود اليومية البسيطة والمركبة وعكس القيود",
     skillTitleEn: "Simple, Compound & Reversing Entries",
@@ -158,19 +158,19 @@ export const LESSONS_LEVEL_2_PART_A: LessonDefinition[] = [
         "اشترت الشركة معدات مكتبية للاستخدام الداخلي بقيمة 40,000.00: دفعت 15,000.00 من البنك (1020)، والباقي بالآجل لمورد (2010). اختر القيد المركب الصحيح.",
       givenSummaryLines: [
         "قيمة الأصول الثابتة (1050) = 40,000.00.",
-        "تحويل بنكي فوري (1020) = 15,000.00.",
+        "تحويل بنكي فوري (1020 البنك) = 15,000.00.",
         "الباقي بالآجل على حساب الموردين (2010) = 25,000.00.",
       ],
       missingLabelAr: "القيد المركب الصحيح",
       options: [
         {
           id: "A",
-          labelAr: "Dr 1050 (40,000.00) | Cr 1020 (15,000.00) + Cr 2010 (25,000.00)",
+          labelAr: "Dr 1050 الأصول الثابتة (40,000.00) | Cr 1020 البنك (15,000.00) + Cr 2010 الموردون (25,000.00)",
           isCorrect: true,
         },
         {
           id: "B",
-          labelAr: "Dr 5060 (40,000.00) | Cr 1020 (15,000.00) + Cr 2010 (25,000.00)",
+          labelAr: "Dr 5060 مصروفات إدارية (40,000.00) | Cr 1020 البنك (15,000.00) + Cr 2010 الموردون (25,000.00)",
           isCorrect: false,
           misconceptionId: "asset_vs_expense",
           customNoteAr:
@@ -178,7 +178,7 @@ export const LESSONS_LEVEL_2_PART_A: LessonDefinition[] = [
         },
         {
           id: "C",
-          labelAr: "Dr 1050 (40,000.00) | Cr 1020 (15,000.00) + Cr 2010 (15,000.00)",
+          labelAr: "Dr 1050 الأصول الثابتة (40,000.00) | Cr 1020 البنك (15,000.00) + Cr 2010 الموردون (15,000.00)",
           isCorrect: false,
           misconceptionId: "unbalanced_entry",
           customNoteAr:
@@ -186,7 +186,7 @@ export const LESSONS_LEVEL_2_PART_A: LessonDefinition[] = [
         },
         {
           id: "D",
-          labelAr: "Dr 1020 (15,000.00) + Dr 2010 (25,000.00) | Cr 1050 (40,000.00)",
+          labelAr: "Dr 1020 البنك (15,000.00) + Dr 2010 الموردون (25,000.00) | Cr 1050 الأصول الثابتة (40,000.00)",
           isCorrect: false,
           misconceptionId: "credit_is_bad_debit_is_good",
           customNoteAr:
@@ -213,12 +213,12 @@ export const LESSONS_LEVEL_2_PART_A: LessonDefinition[] = [
         options: [
           {
             id: "A",
-            labelAr: "Dr 1010 (24,000.00) + Dr 1030 (36,000.00) | Cr 4010 (60,000.00)",
+            labelAr: "Dr 1010 الصندوق (24,000.00) + Dr 1030 العملاء (36,000.00) | Cr 4010 إيرادات المبيعات (60,000.00)",
             isCorrect: true,
           },
           {
             id: "B",
-            labelAr: "Dr 1010 (60,000.00) | Cr 4010 (60,000.00)",
+            labelAr: "Dr 1010 الصندوق (60,000.00) | Cr 4010 إيرادات المبيعات (60,000.00)",
             isCorrect: false,
             misconceptionId: "cash_equals_revenue",
             customNoteAr:
@@ -226,7 +226,7 @@ export const LESSONS_LEVEL_2_PART_A: LessonDefinition[] = [
           },
           {
             id: "C",
-            labelAr: "Dr 1010 (24,000.00) | Cr 4010 (24,000.00)",
+            labelAr: "Dr 1010 الصندوق (24,000.00) | Cr 4010 إيرادات المبيعات (24,000.00)",
             isCorrect: false,
             misconceptionId: "cash_equals_revenue",
             customNoteAr:
@@ -234,7 +234,7 @@ export const LESSONS_LEVEL_2_PART_A: LessonDefinition[] = [
           },
           {
             id: "D",
-            labelAr: "Dr 1010 (36,000.00) + Dr 1030 (24,000.00) | Cr 4010 (60,000.00)",
+            labelAr: "Dr 1010 الصندوق (36,000.00) + Dr 1030 العملاء (24,000.00) | Cr 4010 إيرادات المبيعات (60,000.00)",
             isCorrect: false,
             customNoteAr:
               "القيد متوازن لكنه عكس المبالغ: المقبوض نقدًا 24,000.00 والباقي على العميل 36,000.00.",
@@ -258,19 +258,19 @@ export const LESSONS_LEVEL_2_PART_A: LessonDefinition[] = [
         contextId: "ctx_l2_je_reversal",
         titleAr: "تصحيح فاتورة كهرباء مرحّلة بالخطأ دون حذف",
         scenarioAr:
-          "تم ترحيل فاتورة كهرباء 4,500.00 بالخطأ كالتالي: Dr 1050 (4,500.00) | Cr 1020 (4,500.00). كيف تصحّح القيد مهنيًا بدون حذفه؟",
+          "تم ترحيل فاتورة كهرباء 4,500.00 بالخطأ كالتالي: Dr 1050 الأصول الثابتة (4,500.00) | Cr 1020 البنك (4,500.00). كيف تصحّح القيد مهنيًا بدون حذفه؟",
         hintAr:
-          "اعكس القيد الخاطئ بالكامل أولًا لتصفير 1050 و1020، ثم سجّل القيد الصحيح على 5040.",
+          "اعكس القيد الخاطئ بالكامل أولًا لتصفير 1050 الأصول الثابتة و1020 البنك، ثم سجّل القيد الصحيح على 5040 الكهرباء والمرافق.",
         options: [
           {
             id: "A",
             labelAr:
-              "قيد عكسي: Dr 1020 (4,500.00) | Cr 1050 (4,500.00) ثم قيد صحيح: Dr 5040 (4,500.00) | Cr 1020 (4,500.00)",
+              "قيد عكسي: Dr 1020 البنك (4,500.00) | Cr 1050 الأصول الثابتة (4,500.00) ثم قيد صحيح: Dr 5040 الكهرباء والمرافق (4,500.00) | Cr 1020 البنك (4,500.00)",
             isCorrect: true,
           },
           {
             id: "B",
-            labelAr: "تسجيل القيد الصحيح فقط: Dr 5040 (4,500.00) | Cr 1020 (4,500.00)",
+            labelAr: "تسجيل القيد الصحيح فقط: Dr 5040 الكهرباء والمرافق (4,500.00) | Cr 1020 البنك (4,500.00)",
             isCorrect: false,
             customNoteAr:
               "فخ خطير! كده خصمت البنك 1020 مرتين بإجمالي 9,000.00 ولسه 1050 متضخم بـ 4,500.00!",
@@ -284,7 +284,7 @@ export const LESSONS_LEVEL_2_PART_A: LessonDefinition[] = [
           },
           {
             id: "D",
-            labelAr: "قيد عكسي فقط: Dr 1020 (4,500.00) | Cr 1050 (4,500.00)",
+            labelAr: "قيد عكسي فقط: Dr 1020 البنك (4,500.00) | Cr 1050 الأصول الثابتة (4,500.00)",
             isCorrect: false,
             customNoteAr:
               "كده ألغيت الخطأ تمامًا بس لسه ما أثبتّش مصروف الكهرباء الفعلي (5040) ولا خروج البنك.",
@@ -325,7 +325,7 @@ export const LESSONS_LEVEL_2_PART_A: LessonDefinition[] = [
   {
     id: "lesson_2_ledgers_tb",
     level: 2,
-    order: 8,
+    order: 9,
     skillId: "skill_l2_ledgers_tb",
     skillTitleAr: "الأستاذ العام والمساعد وميزان المراجعة",
     skillTitleEn: "General Ledger, Sub-ledgers & Trial Balance",
@@ -555,7 +555,7 @@ export const LESSONS_LEVEL_2_PART_A: LessonDefinition[] = [
         scenarioAr:
           "فاتورة بيع آجل بقيمة 9,000.00 لم تُسجّل في اليومية أصلًا (سقطت سهوًا). ما أثر ذلك على ميزان المراجعة والقوائم المالية؟",
         hintAr:
-          "طالما طرفا القيد (1030 و4010) لم يدخلا الدفاتر معًا، هل يتأثر توازن المدين والدائن؟",
+          "طالما طرفا القيد (1030 العملاء و4010 إيرادات المبيعات) لم يدخلا الدفاتر معًا، هل يتأثر توازن المدين والدائن؟",
         options: [
           {
             id: "A",
@@ -621,7 +621,7 @@ export const LESSONS_LEVEL_2_PART_A: LessonDefinition[] = [
   {
     id: "lesson_2_cash_petty",
     level: 2,
-    order: 9,
+    order: 11,
     skillId: "skill_l2_cash_petty",
     skillTitleAr: "الخزينة والعُهد النقدية وجرد الصندوق",
     skillTitleEn: "Cash, Petty Cash & Cash Count",
@@ -757,8 +757,8 @@ export const LESSONS_LEVEL_2_PART_A: LessonDefinition[] = [
         "بعد التسوية السابقة بقي رصيد العُهدة (1011) = 2,750.00. نريد عمل استعاضة (Replenishment) لإرجاع العُهدة إلى 5,000.00 من البنك (1020). ما القيد الصحيح؟",
       givenSummaryLines: [
         "السقف الثابت للعُهدة المستديمة = 5,000.00.",
-        "الرصيد المتبقي حاليًا في 1011 = 2,750.00.",
-        "المطلوب: استعاضة بقيمة 2,250.00 من البنك 1020.",
+        "الرصيد المتبقي حاليًا في 1011 العُهد النقدية = 2,750.00.",
+        "المطلوب: استعاضة بقيمة 2,250.00 من البنك (1020).",
       ],
       missingLabelAr: "قيد الاستعاضة الصحيح",
       options: [
@@ -812,19 +812,19 @@ export const LESSONS_LEVEL_2_PART_A: LessonDefinition[] = [
           {
             id: "A",
             labelAr:
-              "Dr 5060 (1,100.00) + Dr 5040 (650.00) + Dr 1010 (2,250.00) | Cr 1011 (4,000.00)",
+              "Dr 5060 مصروفات إدارية (1,100.00) + Dr 5040 الكهرباء والمرافق (650.00) + Dr 1010 الصندوق (2,250.00) | Cr 1011 العُهد النقدية (4,000.00)",
             isCorrect: true,
           },
           {
             id: "B",
-            labelAr: "Dr 5060 (1,750.00) | Cr 1011 (1,750.00)",
+            labelAr: "Dr 5060 مصروفات إدارية (1,750.00) | Cr 1011 العُهد النقدية (1,750.00)",
             isCorrect: false,
             customNoteAr:
               "ناقص إثبات الكاش المرتجع للصندوق (2,250.00) وإلا هيفضل حساب كريم مفتوحًا برصيد وهمي.",
           },
           {
             id: "C",
-            labelAr: "Dr 5060 (4,000.00) | Cr 1011 (4,000.00)",
+            labelAr: "Dr 5060 مصروفات إدارية (4,000.00) | Cr 1011 العُهد النقدية (4,000.00)",
             isCorrect: false,
             customNoteAr:
               "كريم صرف 1,750.00 فقط ورجّع 2,250.00 كاش — تحميل الـ 4,000.00 كمصروف خطأ فادح.",
@@ -832,7 +832,7 @@ export const LESSONS_LEVEL_2_PART_A: LessonDefinition[] = [
           {
             id: "D",
             labelAr:
-              "Dr 5060 (650.00) + Dr 5040 (1,100.00) + Dr 1010 (2,250.00) | Cr 1011 (4,000.00)",
+              "Dr 5060 مصروفات إدارية (650.00) + Dr 5040 الكهرباء والمرافق (1,100.00) + Dr 1010 الصندوق (2,250.00) | Cr 1011 العُهد النقدية (4,000.00)",
             isCorrect: false,
             customNoteAr:
               "القيد متوازن لكنه بدّل تصنيف المصروفين: الإداري 1,100.00 والمرافق 650.00.",
@@ -862,12 +862,12 @@ export const LESSONS_LEVEL_2_PART_A: LessonDefinition[] = [
           {
             id: "A",
             labelAr:
-              "عجز صندوق 250.00 — يُثبت بمحضر جرد: Dr 5060 (أو عجز/ذمة أمين الخزينة حسب السياسة) (250.00) | Cr 1010 (250.00)",
+              "عجز صندوق 250.00 — يُثبت بمحضر جرد: Dr 5060 مصروفات إدارية (أو عجز/ذمة أمين الخزينة حسب السياسة) (250.00) | Cr 1010 الصندوق (250.00)",
             isCorrect: true,
           },
           {
             id: "B",
-            labelAr: "زيادة صندوق 250.00: Dr 1010 (250.00) | Cr 4010 (250.00)",
+            labelAr: "زيادة صندوق 250.00: Dr 1010 الصندوق (250.00) | Cr 4010 إيرادات المبيعات (250.00)",
             isCorrect: false,
             customNoteAr:
               "العدّ الفعلي أقل من الدفتر مش أكتر! ده عجز يخفض الصندوق دائن وليس زيادة.",
@@ -921,7 +921,7 @@ export const LESSONS_LEVEL_2_PART_A: LessonDefinition[] = [
   {
     id: "lesson_2_bank_rec",
     level: 2,
-    order: 10,
+    order: 13,
     skillId: "skill_l2_bank_rec",
     skillTitleAr: "مذكرة تسوية البنك",
     skillTitleEn: "Bank Reconciliation",
@@ -1153,7 +1153,7 @@ export const LESSONS_LEVEL_2_PART_A: LessonDefinition[] = [
       },
       {
         contextId: "ctx_l2_br_timing_trap",
-        titleAr: "فخ الشيك المعلق المسجل مسبقًا",
+        titleAr: "شيك صادر لم يُصرف قبل نهاية الشهر",
         scenarioAr:
           "أصدرنا شيك إيجار بقيمة 7,500.00 وتم تسجيله في الدفاتر يوم 28 يناير، لكنه لم يُصرف من البنك حتى 31 يناير. هل نعمل له قيدًا جديدًا يوم 31 يناير؟",
         hintAr:
@@ -1167,7 +1167,7 @@ export const LESSONS_LEVEL_2_PART_A: LessonDefinition[] = [
           },
           {
             id: "B",
-            labelAr: "نعم، نعمل قيد Dr 5030 / Cr 1020 مرة أخرى يوم 31 يناير",
+            labelAr: "نعم، نعمل قيد Dr 5030 الإيجار / Cr 1020 البنك مرة أخرى يوم 31 يناير",
             isCorrect: false,
             customNoteAr:
               "كده هتسجل مصروف الإيجار مرتين وتخفض البنك مرتين بـ 15,000.00!",
@@ -1222,7 +1222,7 @@ export const LESSONS_LEVEL_2_PART_A: LessonDefinition[] = [
   {
     id: "lesson_2_checks",
     level: 3,
-    order: 11,
+    order: 14,
     skillId: "skill_l2_checks",
     skillTitleAr: "الشيكات وأوراق القبض والدفع والشيك المرتد",
     skillTitleEn: "Checks, Notes Receivable/Payable & Bounced Checks",
@@ -1398,33 +1398,33 @@ export const LESSONS_LEVEL_2_PART_A: LessonDefinition[] = [
         contextId: "ctx_l2_chk_bounced",
         titleAr: "شيك عميل مرتد مع رسوم بنكية 150.00",
         scenarioAr:
-          "شيك الـ 15,000.00 المسجّل في 1035 من مكتب الأفق ارتدّ من البنك لعدم وجود رصيد، وخصم البنك 150.00 رسوم ارتداد من 1020 (هنا تُحمّل كمصروف 5060، مع ملاحظة أن بعض العقود تسمح بإعادة تحميلها على العميل). ما المعالجة الصحيحة؟",
+          "شيك الـ 15,000.00 المسجّل في 1035 أوراق القبض من مكتب الأفق ارتدّ من البنك لعدم وجود رصيد، وخصم البنك 150.00 رسوم ارتداد من 1020 البنك (هنا تُحمّل كمصروف 5060 مصروفات إدارية، مع ملاحظة أن بعض العقود تسمح بإعادة تحميلها على العميل). ما المعالجة الصحيحة؟",
         hintAr:
-          "ارجع المبلغ 15,000.00 على حساب العميل 1030 وأقفل 1035، ثم أثبت رسوم البنك 150.00.",
+          "ارجع المبلغ 15,000.00 على حساب العميل 1030 وأقفل 1035 أوراق القبض، ثم أثبت رسوم البنك 150.00.",
         options: [
           {
             id: "A",
             labelAr:
-              "Dr 1030 (15,000.00) | Cr 1035 (15,000.00) لإرجاع المديونية + Dr 5060 (150.00) | Cr 1020 (150.00)",
+              "Dr 1030 العملاء (15,000.00) | Cr 1035 أوراق القبض (15,000.00) لإرجاع المديونية + Dr 5060 مصروفات إدارية (150.00) | Cr 1020 البنك (150.00)",
             isCorrect: true,
           },
           {
             id: "B",
-            labelAr: "Dr 5060 (15,000.00) | Cr 1035 (15,000.00)",
+            labelAr: "Dr 5060 مصروفات إدارية (15,000.00) | Cr 1035 أوراق القبض (15,000.00)",
             isCorrect: false,
             customNoteAr:
               "العميل لسه مديون لينا! الشيك المرتد لا يصبح مصروفًا أو دينًا معدومًا فورًا، لازم يرجع على 1030.",
           },
           {
             id: "C",
-            labelAr: "Dr 1030 (15,000.00) | Cr 1020 (15,000.00) فقط",
+            labelAr: "Dr 1030 العملاء (15,000.00) | Cr 1020 البنك (15,000.00) فقط",
             isCorrect: false,
             customNoteAr:
               "الشيك لم يدخل البنك أصلًا — الإلغاء يتم من 1035 وليس 1020، وناقص قيد رسوم الـ 150.00.",
           },
           {
             id: "D",
-            labelAr: "Dr 1020 (15,150.00) | Cr 1035 (15,150.00)",
+            labelAr: "Dr 1020 البنك (15,150.00) | Cr 1035 أوراق القبض (15,150.00)",
             isCorrect: false,
             misconceptionId: "bank_statement_perspective_swap",
             customNoteAr:
@@ -1451,7 +1451,7 @@ export const LESSONS_LEVEL_2_PART_A: LessonDefinition[] = [
         scenarioAr:
           "اليوم ظهر في كشف البنك صرف الشيك المؤجل المسجّل سابقًا في 2015 أوراق دفع بقيمة 20,000.00 لصالح شركة النيل. ما القيد الصحيح؟",
         hintAr:
-          "احذر فخ خصم 2010 مرتين! 2010 اتقفل بالفعل يوم إصدار الشيك.",
+          "احذر فخ خصم 2010 الموردون مرتين! 2010 الموردون اتقفل بالفعل يوم إصدار الشيك.",
         options: [
           {
             id: "A",
@@ -1644,7 +1644,7 @@ export const LESSONS_LEVEL_2_PART_A: LessonDefinition[] = [
       promptAr:
         "فاتورة مورد صافية بمبلغ 30,000.00 بشروط سداد «2/10, n/30» (خصم 2% خلال 10 أيام). سدّدناها خلال 10 أيام من البنك (1020). ما القيد الصحيح؟",
       givenSummaryLines: [
-        "رصيد المورد 2010 = 30,000.00.",
+        "رصيد المورد 2010 الموردون = 30,000.00.",
         "الخصم المكتسب 2% × 30,000.00 = 600.00.",
         "المحول الفعلي من البنك 1020 = 29,400.00.",
       ],
@@ -1652,19 +1652,19 @@ export const LESSONS_LEVEL_2_PART_A: LessonDefinition[] = [
       options: [
         {
           id: "A",
-          labelAr: "Dr 2010 (30,000.00) | Cr 1020 (29,400.00) + Cr 5015 خصم مكتسب (600.00)",
+          labelAr: "Dr 2010 الموردون (30,000.00) | Cr 1020 البنك (29,400.00) + Cr 5015 خصم مكتسب (600.00)",
           isCorrect: true,
         },
         {
           id: "B",
-          labelAr: "Dr 2010 (29,400.00) | Cr 1020 (29,400.00)",
+          labelAr: "Dr 2010 الموردون (29,400.00) | Cr 1020 البنك (29,400.00)",
           isCorrect: false,
           customNoteAr:
             "كده سبت 600.00 معلقة على حساب المورد كأنك لسه مديون له رغم إن الفاتورة اتسددت بالكامل!",
         },
         {
           id: "C",
-          labelAr: "Dr 2010 (30,000.00) | Cr 1020 (29,400.00) + Cr 4030 (600.00)",
+          labelAr: "Dr 2010 الموردون (30,000.00) | Cr 1020 البنك (29,400.00) + Cr 4030 خصم مسموح به (600.00)",
           isCorrect: false,
           misconceptionId: "contra_account_wrong_side",
           customNoteAr:
@@ -1672,7 +1672,7 @@ export const LESSONS_LEVEL_2_PART_A: LessonDefinition[] = [
         },
         {
           id: "D",
-          labelAr: "Dr 2010 (29,400.00) + Dr 5015 (600.00) | Cr 1020 (30,000.00)",
+          labelAr: "Dr 2010 الموردون (29,400.00) + Dr 5015 خصم مكتسب (600.00) | Cr 1020 البنك (30,000.00)",
           isCorrect: false,
           misconceptionId: "contra_account_wrong_side",
           customNoteAr:
@@ -1699,19 +1699,19 @@ export const LESSONS_LEVEL_2_PART_A: LessonDefinition[] = [
         options: [
           {
             id: "A",
-            labelAr: "Dr 1020 (48,500.00) + Dr 4030 (1,500.00) | Cr 1030 (50,000.00)",
+            labelAr: "Dr 1020 البنك (48,500.00) + Dr 4030 خصم مسموح به (1,500.00) | Cr 1030 العملاء (50,000.00)",
             isCorrect: true,
           },
           {
             id: "B",
-            labelAr: "Dr 1020 (48,500.00) | Cr 1030 (48,500.00)",
+            labelAr: "Dr 1020 البنك (48,500.00) | Cr 1030 العملاء (48,500.00)",
             isCorrect: false,
             customNoteAr:
               "هيبقى العميل ظاهر مديون بـ 1,500.00 وهمية رغم إنه سوّى الفاتورة بالكامل بالخصم!",
           },
           {
             id: "C",
-            labelAr: "Dr 1020 (48,500.00) + Dr 5015 (1,500.00) | Cr 1030 (50,000.00)",
+            labelAr: "Dr 1020 البنك (48,500.00) + Dr 5015 خصم مكتسب (1,500.00) | Cr 1030 العملاء (50,000.00)",
             isCorrect: false,
             misconceptionId: "contra_account_wrong_side",
             customNoteAr:
@@ -1719,7 +1719,7 @@ export const LESSONS_LEVEL_2_PART_A: LessonDefinition[] = [
           },
           {
             id: "D",
-            labelAr: "Dr 1020 (50,000.00) | Cr 1030 (48,500.00) + Cr 4030 (1,500.00)",
+            labelAr: "Dr 1020 البنك (50,000.00) | Cr 1030 العملاء (48,500.00) + Cr 4030 خصم مسموح به (1,500.00)",
             isCorrect: false,
             misconceptionId: "contra_account_wrong_side",
             customNoteAr:

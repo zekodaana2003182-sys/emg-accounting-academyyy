@@ -54,6 +54,7 @@ export const CHALLENGE_SUB_SLUG = {
 /** Profile (ملفي) sub-tabs: internal id → slug. */
 export const PROFILE_SUB_SLUG = {
   review: "progress",
+  sync: "sync",
   settings: "backup",
 } as const;
 
@@ -68,6 +69,8 @@ export const REFERENCE_SUB_SLUG: Record<ReferencesSection, string> = {
   roles: "jobs",
   postgrad: "interview",
   templates: "templates",
+  cv: "cv",
+  guide: "guide",
 };
 
 const SLUG_TO_TAB: Record<string, TabId> = Object.fromEntries(
@@ -109,6 +112,29 @@ export function parseRouteHash(hash: string): ParsedRoute | null {
   if (!tab) return null;
   const sub = subSlug && VALID_SUBS[tab].has(subSlug) ? subSlug : null;
   return { tab, sub };
+}
+
+/** Third hash segment for screens with inner tabs (#lab/ledger/trial-balance → "trial-balance"). */
+export function routeDetail(hash: string = window.location.hash): string | null {
+  const parts = hash.replace(/^#\/?/, "").split("/");
+  return parts[2] ? decodeURIComponent(parts[2]) : null;
+}
+
+/** Writes the inner-tab segment while staying on the same screen (a history entry → back/forward work). */
+export function writeRouteDetail(base: string, detail: string | null): void {
+  const next = detail ? `${base}/${detail}` : base;
+  if (window.location.hash !== next) window.location.hash = next;
+}
+
+/** "tab" = unknown tab slug, "sub" = known tab but unknown section, null = fine (or a lesson route). */
+export function unknownRouteReason(hash: string): "tab" | "sub" | null {
+  const clean = hash.replace(/^#\/?/, "");
+  if (!clean || clean.startsWith("lesson/")) return null;
+  const [tabSlug, subSlug] = clean.split("/");
+  const tab = SLUG_TO_TAB[tabSlug];
+  if (!tab) return "tab";
+  if (subSlug && !VALID_SUBS[tab].has(subSlug)) return "sub";
+  return null;
 }
 
 export function buildRouteHash(tab: TabId, sub: string | null): string {

@@ -272,9 +272,9 @@ export interface ExcelTemplate {
 }
 
 export const EXCEL_TEMPLATE_BADGE_AR =
-  "تصفح القوالب العملية من تبويب «نماذج العمل»";
+  "قوالب Excel قريبًا — المتاح الآن النماذج الورقية في «جاهز للشغل»";
 export const EXCEL_TEMPLATE_BADGE_EN =
-  "Browse practical drafts in the Workplace Templates tab";
+  "Excel templates coming soon — paper templates available in Job Ready";
 
 export const EXCEL_TEMPLATES: ExcelTemplate[] = [
   { id: "ar_ap_aging", nameAr: "AR/AP Aging", nameEn: "AR/AP Aging", kind: "approved" },
